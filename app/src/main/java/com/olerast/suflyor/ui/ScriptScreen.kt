@@ -1,5 +1,6 @@
 package com.olerast.suflyor.ui
 
+import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,10 +18,12 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import com.olerast.suflyor.script.SpeechLang
 import com.olerast.suflyor.speech.SpeechPacks
 import androidx.compose.material3.IconButton
@@ -37,6 +41,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.olerast.suflyor.App
@@ -85,97 +90,115 @@ fun ScriptScreen(
             }
         }
 
-        Box(
-            Modifier.padding(horizontal = 16.dp).fillMaxWidth().weight(1f)
-                .clip(RoundedCornerShape(24.dp)).background(Color.Black),
-        ) {
-            Prompter(
-                model = model,
-                nextToken = state.nextToken,
-                fontSp = app.settings.fontSp,
-                linesAbove = 1f,
-                modifier = Modifier.fillMaxSize(),
-                onWordTap = { app.engine.jumpToToken(it) },
-            )
-            if (state.position > 0) {
-                Box(Modifier.align(Alignment.TopEnd).padding(10.dp)) {
-                    RoundIcon(
-                        R.drawable.ic_replay,
-                        stringResource(R.string.common_cd_restart),
-                        onClick = { app.engine.restart() },
-                        size = 36.dp,
-                    )
-                }
-            }
-        }
-
-        // What changes per take is here, one tap away: the language the recognizer listens for, and the timed speed.
-        Row(
-            Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp).horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Pill(stringResource(R.string.script_lang_chip, speechLangDisplayName(lang)), false) { showLang = true }
-            Pill(stringResource(R.string.speed_value, wpm), false) { showSpeed = true }
-        }
-        Text(
-            stringResource(
-                R.string.script_stats,
-                formatDuration(model.durationSeconds(wpm)),
-                pluralStringResource(R.plurals.words_count, model.spokenTokens, model.spokenTokens),
-                formatLabel(doc.format),
-            ),
-            style = MaterialTheme.typography.bodyMedium,
-            color = Palette.TextSecondary,
-            modifier = Modifier.padding(horizontal = 22.dp, vertical = 10.dp),
-        )
-        doc.warnings.forEach {
-            Text(
-                it.text(),
-                style = MaterialTheme.typography.bodyMedium,
-                color = Palette.TextMuted,
-                modifier = Modifier.padding(horizontal = 22.dp),
-            )
-        }
-
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            val packsVersionForCard = SpeechPackUi.version
-            val ctx = LocalContext.current
-            val langMissing = SpeechPacks.needsPack(lang) && !remember(packsVersionForCard, lang) { SpeechPacks.isInstalled(ctx, lang) }
-            if (!readiness.overlayVoice || langMissing) {
-                Card(Modifier.fillMaxWidth(), onClick = onFixReadiness) {
-                    Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Ic(R.drawable.ic_warning, null, tint = Palette.Accent, size = 20.dp)
-                        Spacer(Modifier.width(12.dp))
-                        Text(
-                            when {
-                                !readiness.mic -> stringResource(R.string.script_setup_mic)
-                                !readiness.a11yRunning -> stringResource(R.string.script_setup_a11y)
-                                else -> stringResource(R.string.session_error_pack_missing, lang.label)
-                            },
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.weight(1f),
+        val preview: @Composable (Modifier) -> Unit = { mod ->
+            Box(mod.clip(RoundedCornerShape(24.dp)).background(Color.Black)) {
+                Prompter(
+                    model = model,
+                    nextToken = state.nextToken,
+                    fontSp = app.settings.fontSp,
+                    linesAbove = 1f,
+                    modifier = Modifier.fillMaxSize(),
+                    onWordTap = { app.engine.jumpToToken(it) },
+                )
+                if (state.position > 0) {
+                    Box(Modifier.align(Alignment.TopEnd).padding(10.dp)) {
+                        RoundIcon(
+                            R.drawable.ic_replay,
+                            stringResource(R.string.common_cd_restart),
+                            onClick = { app.engine.restart() },
+                            size = 36.dp,
                         )
                     }
                 }
             }
-            ActionButton(stringResource(R.string.script_action_overlay), R.drawable.ic_layers, primary = true) { onStartOverlay(target) }
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                targets.forEach { t ->
-                    Pill(stringResource(t.label), t == target) {
-                        target = t
-                        app.settings.overlayTarget = t.name
+        }
+
+        val controls: @Composable () -> Unit = {
+            // What changes per take is here, one tap away: the language the recognizer listens for, and the timed speed.
+            Row(
+                Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp).horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Pill(stringResource(R.string.script_lang_chip, speechLangDisplayName(lang)), false) { showLang = true }
+                Pill(stringResource(R.string.speed_value, wpm), false) { showSpeed = true }
+            }
+            Text(
+                stringResource(
+                    R.string.script_stats,
+                    formatDuration(model.durationSeconds(wpm)),
+                    pluralStringResource(R.plurals.words_count, model.spokenTokens, model.spokenTokens),
+                    formatLabel(doc.format),
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = Palette.TextSecondary,
+                modifier = Modifier.padding(horizontal = 22.dp, vertical = 10.dp),
+            )
+            doc.warnings.forEach {
+                Text(
+                    it.text(),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Palette.TextMuted,
+                    modifier = Modifier.padding(horizontal = 22.dp),
+                )
+            }
+
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val packsVersionForCard = SpeechPackUi.version
+                val ctx = LocalContext.current
+                val langMissing = SpeechPacks.needsPack(lang) && !remember(packsVersionForCard, lang) { SpeechPacks.isInstalled(ctx, lang) }
+                if (!readiness.overlayVoice || langMissing) {
+                    Card(Modifier.fillMaxWidth(), onClick = onFixReadiness) {
+                        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Ic(R.drawable.ic_warning, null, tint = Palette.Accent, size = 20.dp)
+                            Spacer(Modifier.width(12.dp))
+                            Text(
+                                when {
+                                    !readiness.mic -> stringResource(R.string.script_setup_mic)
+                                    !readiness.a11yRunning -> stringResource(R.string.script_setup_a11y)
+                                    else -> stringResource(R.string.session_error_pack_missing, lang.label)
+                                },
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
                     }
                 }
+                ActionButton(stringResource(R.string.script_action_overlay), R.drawable.ic_layers, primary = true) { onStartOverlay(target) }
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    targets.forEach { t ->
+                        Pill(stringResource(t.label), t == target) {
+                            target = t
+                            app.settings.overlayTarget = t.name
+                        }
+                    }
+                }
+                Spacer(Modifier.height(2.dp))
+                ActionButton(stringResource(R.string.script_action_rehearse), R.drawable.ic_mic, onClick = onRehearse)
             }
-            Spacer(Modifier.height(2.dp))
-            ActionButton(stringResource(R.string.script_action_rehearse), R.drawable.ic_mic, onClick = onRehearse)
+            Spacer(Modifier.height(8.dp))
         }
-        Spacer(Modifier.height(8.dp))
+
+        if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            Row(Modifier.fillMaxWidth().weight(1f)) {
+                preview(Modifier.weight(1f).fillMaxHeight().padding(start = 16.dp, bottom = 12.dp))
+                Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())) {
+                    controls()
+                }
+            }
+        } else {
+            preview(Modifier.padding(horizontal = 16.dp).fillMaxWidth().weight(1f))
+            controls()
+        }
     }
 
     if (showLang && scriptId != null) {
-        ModalBottomSheet(onDismissRequest = { showLang = false }, containerColor = Palette.Surface, contentColor = Palette.Text) {
-            Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
+        ModalBottomSheet(
+            onDismissRequest = { showLang = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = Palette.Surface,
+            contentColor = Palette.Text,
+        ) {
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
                 Text(stringResource(R.string.script_lang_sheet_title), style = MaterialTheme.typography.titleLarge)
                 Text(
                     stringResource(R.string.script_lang_sheet_hint),
@@ -208,8 +231,13 @@ fun ScriptScreen(
     }
 
     if (showSpeed) {
-        ModalBottomSheet(onDismissRequest = { showSpeed = false }, containerColor = Palette.Surface, contentColor = Palette.Text) {
-            Column(Modifier.padding(bottom = 28.dp)) {
+        ModalBottomSheet(
+            onDismissRequest = { showSpeed = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = Palette.Surface,
+            contentColor = Palette.Text,
+        ) {
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 28.dp)) {
                 Text(
                     stringResource(R.string.script_speed_sheet_title),
                     style = MaterialTheme.typography.titleLarge,

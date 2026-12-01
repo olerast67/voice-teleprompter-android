@@ -16,7 +16,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -24,6 +26,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -148,8 +151,13 @@ fun RehearsalScreen(onBack: () -> Unit) {
     }
 
     if (showView) {
-        ModalBottomSheet(onDismissRequest = { showView = false }, containerColor = Palette.Surface, contentColor = Palette.Text) {
-            Column(Modifier.padding(bottom = 28.dp)) {
+        ModalBottomSheet(
+            onDismissRequest = { showView = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = Palette.Surface,
+            contentColor = Palette.Text,
+        ) {
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 28.dp)) {
                 Text(
                     stringResource(R.string.rehearsal_view),
                     style = MaterialTheme.typography.titleLarge,
