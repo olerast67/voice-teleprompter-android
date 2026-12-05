@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
 import android.media.MediaRecorder
+import androidx.core.content.edit
 import com.olerast.suflyor.data.ScriptRepository
 import com.olerast.suflyor.diag.CrashLog
 import com.olerast.suflyor.diag.DiagLog
@@ -70,92 +71,92 @@ class Settings(context: Context) {
 
     var audioSource: Int
         get() = prefs.getInt("audioSource", MediaRecorder.AudioSource.VOICE_RECOGNITION)
-        set(v) = prefs.edit().putInt("audioSource", v).apply()
+        set(v) = prefs.edit { putInt("audioSource", v) }
     var sampleRate: Int
         get() = prefs.getInt("sampleRate", 48000)
-        set(v) = prefs.edit().putInt("sampleRate", v).apply()
+        set(v) = prefs.edit { putInt("sampleRate", v) }
     var phraseMode: Boolean
         get() = prefs.getBoolean("phraseMode", true)
-        set(v) = prefs.edit().putBoolean("phraseMode", v).apply()
+        set(v) = prefs.edit { putBoolean("phraseMode", v) }
     var maxWords: Int
         get() = prefs.getInt("maxWords", 7)
-        set(v) = prefs.edit().putInt("maxWords", v).apply()
+        set(v) = prefs.edit { putInt("maxWords", v) }
     var fontSp: Int
         get() = prefs.getInt("fontSp", 26)
-        set(v) = prefs.edit().putInt("fontSp", v).apply()
+        set(v) = prefs.edit { putInt("fontSp", v) }
     var overlayLines: Int
         get() = prefs.getInt("overlayLines", 3)
-        set(v) = prefs.edit().putInt("overlayLines", v).apply()
+        set(v) = prefs.edit { putInt("overlayLines", v) }
 
     /** Sideways the text fills the window's height; this is the window's width, % of the long side of the screen. */
     var overlaySideWidthPct: Int
         get() = prefs.getInt("overlaySideWidthPct", 46)
-        set(v) = prefs.edit().putInt("overlaySideWidthPct", v).apply()
+        set(v) = prefs.edit { putInt("overlaySideWidthPct", v) }
     var useHotwords: Boolean
         get() = prefs.getBoolean("useHotwords", true)
-        set(v) = prefs.edit().putBoolean("useHotwords", v).apply()
+        set(v) = prefs.edit { putBoolean("useHotwords", v) }
     /** Compose state, not only a preference: the window, the script screen and Settings all show and change it. */
     private val wpmState = androidx.compose.runtime.mutableIntStateOf(prefs.getInt("autoScrollWpm", 130))
     var autoScrollWpm: Int
         get() = wpmState.intValue
         set(v) {
             wpmState.intValue = v
-            prefs.edit().putInt("autoScrollWpm", v).apply()
+            prefs.edit { putInt("autoScrollWpm", v) }
         }
     var showDiagnostics: Boolean
         get() = prefs.getBoolean("showDiagnostics2", false)
-        set(v) = prefs.edit().putBoolean("showDiagnostics2", v).apply()
+        set(v) = prefs.edit { putBoolean("showDiagnostics2", v) }
 
     /** While the reader is speaking, show the position this many words ahead of what was recognized (hides ASR latency). */
     var leadWords: Int
         get() = prefs.getInt("leadWords", 1)
-        set(v) = prefs.edit().putInt("leadWords", v).apply()
+        set(v) = prefs.edit { putInt("leadWords", v) }
     var wordHighlight: Boolean
         get() = prefs.getBoolean("wordHighlight", false)
-        set(v) = prefs.edit().putBoolean("wordHighlight", v).apply()
+        set(v) = prefs.edit { putBoolean("wordHighlight", v) }
 
     /** Background opacity of the floating window, percent. */
     var overlayAlpha: Int
         get() = prefs.getInt("overlayAlpha", 72)
-        set(v) = prefs.edit().putInt("overlayAlpha", v).apply()
+        set(v) = prefs.edit { putInt("overlayAlpha", v) }
     var overlayY: Int
         get() = prefs.getInt("overlayY2", 0)
-        set(v) = prefs.edit().putInt("overlayY2", v).apply()
+        set(v) = prefs.edit { putInt("overlayY2", v) }
 
     /** Horizontal text margins of the floating window, dp. Defaults match the previous constants. */
     var overlayPadStartDp: Int
         get() = prefs.getInt("overlayPadStartDp", 18)
-        set(v) = prefs.edit().putInt("overlayPadStartDp", v).apply()
+        set(v) = prefs.edit { putInt("overlayPadStartDp", v) }
     var overlayPadEndDp: Int
         get() = prefs.getInt("overlayPadEndDp", 14)
-        set(v) = prefs.edit().putInt("overlayPadEndDp", v).apply()
+        set(v) = prefs.edit { putInt("overlayPadEndDp", v) }
 
     /** Horizontal text margins of the full-screen rehearsal prompter, dp. Defaults match the previous constants. */
     var fullScreenPadStartDp: Int
         get() = prefs.getInt("fullScreenPadStartDp", 20)
-        set(v) = prefs.edit().putInt("fullScreenPadStartDp", v).apply()
+        set(v) = prefs.edit { putInt("fullScreenPadStartDp", v) }
     var fullScreenPadEndDp: Int
         get() = prefs.getInt("fullScreenPadEndDp", 16)
-        set(v) = prefs.edit().putInt("fullScreenPadEndDp", v).apply()
+        set(v) = prefs.edit { putInt("fullScreenPadEndDp", v) }
 
     var currentScriptId: String?
         get() = prefs.getString("currentScriptId", null)
-        set(v) = prefs.edit().putString("currentScriptId", v).apply()
+        set(v) = prefs.edit { putString("currentScriptId", v) }
 
     /** Which app "Поверх камеры" opens: name of [com.olerast.suflyor.overlay.CameraTarget]. */
     var overlayTarget: String
         get() = prefs.getString("overlayTarget", "INSTAGRAM") ?: "INSTAGRAM"
-        set(v) = prefs.edit().putString("overlayTarget", v).apply()
+        set(v) = prefs.edit { putString("overlayTarget", v) }
 
     /** Hardware keys (volume, Bluetooth remote, ring, keyboard) control the prompter during a session. */
     var keyControl: Boolean
         get() = prefs.getBoolean("keyControl", true)
-        set(v) = prefs.edit().putBoolean("keyControl", v).apply()
+        set(v) = prefs.edit { putBoolean("keyControl", v) }
 
     /** Off: volume keys go to the camera app (e.g. a selfie remote that starts recording with "volume up"). */
     var volumeKeys: Boolean
         get() = prefs.getBoolean("volumeKeys", true)
-        set(v) = prefs.edit().putBoolean("volumeKeys", v).apply()
+        set(v) = prefs.edit { putBoolean("volumeKeys", v) }
 
     private var cachedBindings: Map<Int, com.olerast.suflyor.overlay.KeyAction>? = null
     var keyBindings: Map<Int, com.olerast.suflyor.overlay.KeyAction>
@@ -163,13 +164,13 @@ class Settings(context: Context) {
             .also { cachedBindings = it }
         set(v) {
             cachedBindings = v
-            prefs.edit().putString("keyBindings", com.olerast.suflyor.overlay.KeyBindings.format(v)).apply()
+            prefs.edit { putString("keyBindings", com.olerast.suflyor.overlay.KeyBindings.format(v)) }
         }
 
     /** Language the reader speaks: "auto" (from the script's alphabet), or a [SpeechLang] code. */
     var speechLang: String
         get() = prefs.getString("speechLang", "auto") ?: "auto"
-        set(v) = prefs.edit().putString("speechLang", v).apply()
+        set(v) = prefs.edit { putString("speechLang", v) }
 
     /** The script's own choice first, then the default from Settings, then the script's alphabet. */
     fun speechLangFor(doc: ScriptDocument): SpeechLang =
@@ -178,35 +179,35 @@ class Settings(context: Context) {
     /** The microphone permission was requested at least once (tells "never asked" from "denied for good"). */
     var micAsked: Boolean
         get() = prefs.getBoolean("micAsked", false)
-        set(v) = prefs.edit().putBoolean("micAsked", v).apply()
+        set(v) = prefs.edit { putBoolean("micAsked", v) }
 
     /** Seconds of 3-2-1 before timed scrolling starts or resumes; 0 = off. */
     var countdownSec: Int
         get() = prefs.getInt("countdownSec", 3)
-        set(v) = prefs.edit().putInt("countdownSec", v).apply()
+        set(v) = prefs.edit { putInt("countdownSec", v) }
 
     /** Full-screen prompter: text size (it may be read from a distance, so it goes bigger than in the window). */
     /** Full-screen prompter with its controls hidden: the whole screen for the text, remote keys still work. */
     var fullScreenControlsHidden: Boolean
         get() = prefs.getBoolean("fullScreenControlsHidden", false)
-        set(v) = prefs.edit().putBoolean("fullScreenControlsHidden", v).apply()
+        set(v) = prefs.edit { putBoolean("fullScreenControlsHidden", v) }
 
     var fullScreenFontSp: Int
         get() = prefs.getInt("fullScreenFontSp", 30)
-        set(v) = prefs.edit().putInt("fullScreenFontSp", v).apply()
+        set(v) = prefs.edit { putInt("fullScreenFontSp", v) }
 
     /** Full-screen prompter under teleprompter glass: the reflection swaps left and right. */
     var mirror: Boolean
         get() = prefs.getBoolean("mirror", false)
-        set(v) = prefs.edit().putBoolean("mirror", v).apply()
+        set(v) = prefs.edit { putBoolean("mirror", v) }
 
     /** Some rigs reflect top to bottom as well (phone above the glass). */
     var mirrorVertical: Boolean
         get() = prefs.getBoolean("mirrorVertical", false)
-        set(v) = prefs.edit().putBoolean("mirrorVertical", v).apply()
+        set(v) = prefs.edit { putBoolean("mirrorVertical", v) }
 
     /** Turn the floating window with the phone for landscape recording. */
     var autoRotate: Boolean
         get() = prefs.getBoolean("autoRotate", true)
-        set(v) = prefs.edit().putBoolean("autoRotate", v).apply()
+        set(v) = prefs.edit { putBoolean("autoRotate", v) }
 }

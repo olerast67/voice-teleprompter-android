@@ -6,6 +6,7 @@ import android.content.Context
 import android.os.Build
 import android.util.AtomicFile
 import androidx.annotation.RequiresApi
+import androidx.core.content.edit
 import com.olerast.suflyor.BuildConfig
 import java.io.File
 import java.text.SimpleDateFormat
@@ -70,7 +71,7 @@ object CrashLog {
         val info = am.getHistoricalProcessExitReasons(context.packageName, 0, 1).firstOrNull() ?: return
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (info.timestamp <= prefs.getLong(KEY_EXIT_SEEN, 0L)) return
-        prefs.edit().putLong(KEY_EXIT_SEEN, info.timestamp).apply()
+        prefs.edit { putLong(KEY_EXIT_SEEN, info.timestamp) }
         val reason = when (info.reason) {
             ApplicationExitInfo.REASON_CRASH -> "crash"
             ApplicationExitInfo.REASON_CRASH_NATIVE -> "native crash"
