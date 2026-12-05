@@ -142,7 +142,31 @@ fun LibraryScreen(
             items(items, key = { it.id }) { meta ->
                 ScriptCard(meta, current = meta.id == app.scripts.currentId, onClick = { onOpen(meta.id) })
             }
-            if (items.isEmpty()) {
+            if (items.isEmpty() && query.isBlank()) {
+                // No scripts at all: "Nothing found" would read like a failed search, so offer the first steps instead.
+                item {
+                    Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(
+                            stringResource(R.string.library_empty),
+                            color = Palette.TextMuted,
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 16.dp, bottom = 6.dp),
+                        )
+                        SheetAction(
+                            R.drawable.ic_edit,
+                            stringResource(R.string.library_add_write),
+                            stringResource(R.string.library_add_write_hint),
+                            onClick = onWrite,
+                        )
+                        SheetAction(
+                            R.drawable.ic_file,
+                            stringResource(R.string.library_add_file),
+                            stringResource(R.string.library_add_file_formats),
+                            onClick = onPickFile,
+                        )
+                    }
+                }
+            } else if (items.isEmpty()) {
                 item {
                     Text(
                         stringResource(R.string.library_search_empty),
