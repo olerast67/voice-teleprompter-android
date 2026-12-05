@@ -2,6 +2,7 @@ package com.olerast.suflyor.script
 
 import com.olerast.suflyor.doc.Paragraph
 import com.olerast.suflyor.doc.ScriptDocument
+import java.util.Locale
 
 /** One word of the displayed script. [start]/[end] are offsets in [ScriptModel.displayText], end exclusive. */
 data class Token(
@@ -60,10 +61,10 @@ fun ScriptModel.biasWords(): List<String> = tokens.indices.asSequence()
                     if (!tokens[k].hyphenNext) break
                     k++
                 }
-                glued.toString().lowercase()
+                glued.toString().lowercase(Locale.ROOT)
             }
             !t.spoken || t.weight < 1f -> null
-            lang == SpeechLang.RU -> displayText.substring(t.start, t.end).lowercase()
+            lang == SpeechLang.RU -> displayText.substring(t.start, t.end).lowercase(Locale.ROOT)
             // The Turkish model prints what TurkishNorm makes of the written word: tr-TR lowercase, no apostrophe
             // ("İstanbul'da" -> "istanbulda"). Normalized again from the display text so the rule lives in one place.
             lang == SpeechLang.TR -> TurkishNorm.normalizeWord(displayText.substring(t.start, t.end))
@@ -243,13 +244,14 @@ object PhraseBreaker {
         }
         if (words.size <= 1) return emptyList()
 
+        val nextLocale = if (lang == SpeechLang.TR) TurkishNorm.LOCALE else Locale.ROOT
         // breakAfter[k] == true -> line break after word k.
         val breakAfter = BooleanArray(words.size)
         var count = 0
         for (k in 0 until words.size - 1) {
             count++
             val w = words[k]
-            val next = words[k + 1].lowercase().trim { !it.isLetterOrDigit() }
+            val next = words[k + 1].lowercase(nextLocale).trim { !it.isLetterOrDigit() }
             val cut = when {
                 endsSentence(w) -> true
                 (CLAUSE_END.containsMatchIn(w) || w in DASHES) && count >= 3 -> true
