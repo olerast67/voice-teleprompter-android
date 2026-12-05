@@ -1,0 +1,25 @@
+name: Translation
+description: Translate the interface into a language that isn't listed in the open translation issues
+labels: [translation]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: Polish (pl)
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who translates
+      options:
+        - I'll translate it myself
+        - I'm asking for it, someone else would need to translate
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: A regional variant, a term the app should use for "teleprompter", or anything else.
