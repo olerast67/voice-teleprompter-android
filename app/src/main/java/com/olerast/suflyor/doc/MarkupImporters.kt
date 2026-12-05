@@ -2,6 +2,7 @@ package com.olerast.suflyor.doc
 
 import java.io.ByteArrayOutputStream
 import java.nio.charset.Charset
+import java.util.Locale
 
 /** Minimal RTF reader: paragraphs, \b bold, \'hh bytes in the document code page, \uN escapes; skips tables of fonts, pictures etc. */
 object RtfImporter {
@@ -277,7 +278,7 @@ object HtmlImporter {
             if (m.range.first > last) pb.append(decode(src.substring(last, m.range.first)), boldDepth > 0)
             last = m.range.last + 1
             val closing = m.groupValues[1] == "/"
-            val name = m.groupValues[2].lowercase()
+            val name = m.groupValues[2].lowercase(Locale.ROOT)
             val attrs = m.groupValues[3]
             when {
                 name in BLOCK -> {
