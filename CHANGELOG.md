@@ -2,6 +2,14 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.15 — 2026-12-06
+
+- **An error while processing the sound no longer closes the app** (#41, contributed by @gitaetherlumine-ai). If the microphone, the session or the recognizer throws on the audio thread, the error goes to the log with its stack trace, the window shows "Audio processing stopped" and the text keeps moving on the timer, the same as when the microphone stops.
+- **The library no longer re-reads every script after a save** (#45, @gitaetherlumine-ai): adding, editing or deleting a script changes one entry of the list.
+- **An empty library shows Write and Open file** (#51, @gitaetherlumine-ai) instead of "Nothing found", which now appears only for a search without results.
+- **Camera app buttons wrap to a second line** on narrow screens (#52, @gitaetherlumine-ai); before, the last one was cut off.
+- Code cleanup after lint (#34, #36, @gitaetherlumine-ai). The Russian README lists Arabic among the speech packs (#37, @iyazici00).
+
 ## 0.14 — 2026-12-05
 
 - **Restoring the same backup twice no longer duplicates scripts** (#42, contributed by @d4tam05h-alt). A script whose title and text match one already in the library is skipped; a script with the same title and different text is kept. The message after restoring counts duplicates and scripts that couldn't be saved separately.
