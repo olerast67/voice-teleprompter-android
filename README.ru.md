@@ -30,6 +30,20 @@
 > [!NOTE]
 > **Следит за голосом на 13 языках.** Русский, английский и турецкий встроены, а португальский, испанский, немецкий, французский, итальянский, нидерландский, шведский, иврит, корейский и китайский ставятся [пакетами речи](#пакеты-речи), которые скачиваются один раз. Язык Суфлёр выбирает по тексту сценария, или его можно задать в настройках. Интерфейс на русском, английском, турецком и бразильском португальском, по языку телефона.
 
+## Помочь проекту
+
+Почти всё здесь делается без программирования. Полный список открытых задач в [задаче #39](https://github.com/olerast67/voice-teleprompter-android/issues/39).
+
+<p align="center">
+  <a href="https://github.com/olerast67/voice-teleprompter-android/issues/new?template=phone_report.yml"><img alt="Проверить на своём телефоне" src="https://img.shields.io/badge/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D1%81%D0%B2%D0%BE%D1%91%D0%BC%20%D1%82%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%D0%B5-46D778?style=for-the-badge" height="32"></a>
+  &nbsp;
+  <a href="https://github.com/olerast67/voice-teleprompter-android/labels/translation"><img alt="Перевести приложение" src="https://img.shields.io/badge/%D0%9F%D0%B5%D1%80%D0%B5%D0%B2%D0%B5%D1%81%D1%82%D0%B8%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-FFB020?style=for-the-badge" height="32"></a>
+  &nbsp;
+  <a href="https://github.com/olerast67/voice-teleprompter-android/issues/39"><img alt="Взять задачу" src="https://img.shields.io/badge/%D0%92%D0%B7%D1%8F%D1%82%D1%8C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83-9F7AEA?style=for-the-badge" height="32"></a>
+  &nbsp;
+  <a href="https://github.com/olerast67/voice-teleprompter-android/issues/new?template=bug_report.yml"><img alt="Сообщить об ошибке" src="https://img.shields.io/badge/%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B5-FF5A5A?style=for-the-badge" height="32"></a>
+</p>
+
 ## Скриншоты
 
 <p align="center">
@@ -182,7 +196,7 @@ cd suflyor
 |---|---|---|---|---|
 | Samsung Galaxy S24 FE, One UI 6.1.1 | 14 | работает | работает | не проверено |
 
-Попробовал на другом телефоне? Напиши в [Issues](https://github.com/olerast67/voice-teleprompter-android/issues) модель, версию Android, в каких приложениях записывал и шёл ли текст за голосом. Сообщение «всё работает» тоже полезно.
+Попробовал на другом телефоне? Заполни [отчёт о телефоне](https://github.com/olerast67/voice-teleprompter-android/issues/new?template=phone_report.yml): модель, версию Android, в каких приложениях записывал и шёл ли текст за голосом. Сообщение «всё работает» тоже полезно. Если получится, добавь строку в эту таблицу сам через pull request, как описано в [#38](https://github.com/olerast67/voice-teleprompter-android/issues/38).
 
 ## Планы
 

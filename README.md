@@ -30,6 +30,20 @@ It is made for creators who hold the phone, read a couple of lines to the lens, 
 > [!NOTE]
 > **Follows your voice in 14 languages.** English, Russian and Turkish are built in; Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean, Chinese and Arabic (Egyptian) are [speech packs](#speech-packs) you download once. Suflyor picks the language from your script's text, or you set it in Settings. The interface is in English, Russian, Turkish and Brazilian Portuguese and follows your phone's language.
 
+## Help the project
+
+Most of this needs no code. The full list of open tasks is in [issue #39](https://github.com/olerast67/voice-teleprompter-android/issues/39).
+
+<p align="center">
+  <a href="https://github.com/olerast67/voice-teleprompter-android/issues/new?template=phone_report.yml"><img alt="Test on your phone" src="https://img.shields.io/badge/Test%20on%20your%20phone-46D778?style=for-the-badge" height="32"></a>
+  &nbsp;
+  <a href="https://github.com/olerast67/voice-teleprompter-android/labels/translation"><img alt="Translate the app" src="https://img.shields.io/badge/Translate%20the%20app-FFB020?style=for-the-badge" height="32"></a>
+  &nbsp;
+  <a href="https://github.com/olerast67/voice-teleprompter-android/issues/39"><img alt="Take a task" src="https://img.shields.io/badge/Take%20a%20task-9F7AEA?style=for-the-badge" height="32"></a>
+  &nbsp;
+  <a href="https://github.com/olerast67/voice-teleprompter-android/issues/new?template=bug_report.yml"><img alt="Report a bug" src="https://img.shields.io/badge/Report%20a%20bug-FF5A5A?style=for-the-badge" height="32"></a>
+</p>
+
 ## Screenshots
 
 <p align="center">
@@ -202,7 +216,7 @@ Whether the voice keeps being heard while a camera app records depends on the ph
 |---|---|---|---|---|
 | Samsung Galaxy S24 FE, One UI 6.1.1 | 14 | works | works | not checked |
 
-Tried it on another phone? Open an [issue](https://github.com/olerast67/voice-teleprompter-android/issues) with the model, the Android version, which apps you recorded in and whether the text followed you. "Everything works" is a useful report too.
+Tried it on another phone? Fill in the [phone report](https://github.com/olerast67/voice-teleprompter-android/issues/new?template=phone_report.yml): the model, the Android version, which apps you recorded in and whether the text followed you. "Everything works" is a useful report too. If you can, add the row to this table yourself in a pull request, as described in [#38](https://github.com/olerast67/voice-teleprompter-android/issues/38).
 
 ## Roadmap
 
