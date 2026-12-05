@@ -2,10 +2,13 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
-## Unreleased
+## 0.12 — 2026-12-05
 
 - **Window width sideways.** With the phone turned to landscape the window over the camera took 46% of the screen, so long lines broke after two or three words. Now its width goes from 28% to 100%: "Aa" → Width right over the camera (in landscape it stands where Lines is in portrait), or Settings → Window over the camera. Portrait and the number of lines don't change.
 - **Speech pack: Arabic (Egyptian)**, 253 MB, contributed by @emamm1. Follows Egyptian colloquial Arabic and Modern Standard Arabic; Auto recognizes Arabic letters.
+- **Back to start on a remote key** (thanks to @rodolfostanic): Settings → Remote controls and buttons can assign "Back to start" to a key or a remote button, next to pause and line back or forward.
+- **Landscape on phones** (thanks to @rodolfostanic): the script screen puts the text on the left and the controls on the right, and the bottom sheets (View, Speech, Speed, Add script) scroll, so their lower options are reachable.
+- **Help the project** in Settings → About: a phone report that opens a GitHub form with the phone's model and Android version filled in, links to translations and open tasks, and the poll on internet access. The links open in the browser; the app still has no internet permission.
 
 ## 0.11 — 2026-11-04
 
