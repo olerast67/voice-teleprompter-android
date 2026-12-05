@@ -136,6 +136,8 @@
     <string name="settings_sample_rate">Sample rate</string>
     <string name="settings_rate_khz">%1$d kHz</string>
 
+    <string name="settings_section_help">Help the project</string>
+    <string name="settings_sum_help">Poll, phone test, translation, tasks</string>
     <string name="settings_section_about">About</string>
     <!-- Android 13+ only: opens the system per-app language screen. -->
     <string name="settings_language_title">App language</string>

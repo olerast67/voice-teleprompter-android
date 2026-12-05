@@ -18,7 +18,7 @@ I reply to issues and review pull requests within a few days.
 
 Open an issue using the **Bug report** form. The most useful thing you can attach is the app log: **Settings → About → Log → Share** (Настройки → О приложении → Журнал → Поделиться). It shows what the microphone and the speech recognizer were doing, and the device model and Android version.
 
-Phones differ a lot (Samsung, Xiaomi, Honor…), so "works on my phone / doesn't on mine" reports are valuable too. The **Phone report** form asks for this; the app opens it with your phone's model filled in from **Settings → About → Report how it works on your phone**.
+Phones differ a lot (Samsung, Xiaomi, Honor…), so "works on my phone / doesn't on mine" reports are valuable too. The **Phone report** form asks for this; the app opens it with your phone's model filled in from **Settings → Help the project → Report how it works on your phone**.
 
 ## Building
 
