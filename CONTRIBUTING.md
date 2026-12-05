@@ -2,6 +2,17 @@
 
 Thanks for wanting to make Suflyor better! Bug reports, testing on your phone, translations and code are all welcome.
 
+## Your first pull request
+
+Open tasks for newcomers have the [good first issue](https://github.com/olerast67/voice-teleprompter-android/labels/good%20first%20issue) label. Each one names the files to change and how to check the result. Translations have the [translation](https://github.com/olerast67/voice-teleprompter-android/labels/translation) label and need no Android Studio: the strings are XML files you can edit in the browser.
+
+1. Write "I'll take it" in the issue. I assign it to you, so two people don't do the same work. If you can't finish, write that too, and the issue goes back to the list.
+2. Fork the repository, make a branch, change the files.
+3. Open a pull request and add `Closes #<issue number>` to its description.
+4. The CI build runs the unit tests and lint on every pull request. If it fails, the log is under **Details** next to the check. Ask in the pull request if the error is unclear.
+
+I reply to issues and review pull requests within a few days.
+
 ## Reporting bugs
 
 Open an issue using the **Bug report** form. The most useful thing you can attach is the app log: **Settings → About → Log → Share** (Настройки → О приложении → Журнал → Поделиться). It shows what the microphone and the speech recognizer were doing, and the device model and Android version.
@@ -25,6 +36,20 @@ On Windows you can also use `.\build.ps1` and `.\install.ps1`. They read `sdk.di
 - **Style.** Match the surrounding code; comments explain *why*, not *what*.
 - **No emojis** in the app's text, the docs, the website, commit messages or release notes; a heart next to a donation link is the only exception. Where a picture helps, use an icon (a vector drawable in the app, an inline SVG on the website).
 - **Pull requests.** One topic per pull request. Describe how you tested it and on which phone.
+
+## Translating the interface
+
+The interface is in English, Russian, Turkish and Brazilian Portuguese. The voice following works in 14 languages, and speakers of 10 of them see the menus in English. A translation is about 310 short strings in five files.
+
+1. Copy the folder `app/src/main/res/values` to `values-<code>`, for example `values-es`, `values-de` or `values-zh-rCN`. Delete `colors.xml` and `themes.xml` from the copy.
+2. Translate the text between the tags. Leave out every string marked `translatable="false"`: those are brand names. Keep placeholders such as `%1$s` and `%d`, and escape apostrophes as `\'`.
+3. In `<plurals>`, write the forms your language uses. Lint checks this: Russian needs `one`, `few`, `many` and `other`, Chinese only `other`.
+4. Add the language to `app/src/main/res/xml/locales_config.xml` and to `localeFilters` in `app/build.gradle.kts`. Without these two lines the APK leaves your strings out.
+5. Lint fails the build if any string is missing, so translate all of them before marking the pull request ready. A draft pull request with part of the work is fine.
+
+To check it on a phone with Android 13 or newer, choose the language in **Settings → Apps → Suflyor → Language**. The `values-pt-rBR` and `values-tr` folders are finished translations to compare with.
+
+The store description lives in `fastlane/metadata/android/<locale>/`. Translating it is a separate, optional pull request.
 
 ## Languages
 

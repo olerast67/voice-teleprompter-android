@@ -270,7 +270,11 @@ Starring the repository and telling other creators about it helps too.
 
 ## Contributing
 
-Bug reports from different phones are the most valuable help. Attach the in-app log: **Settings → About → Log → Share**. See [CONTRIBUTING.md](CONTRIBUTING.md) for building, code style and adding a language. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+Bug reports from different phones are the most valuable help. Attach the in-app log: **Settings → About → Log → Share**.
+
+The interface needs translators. Suflyor follows speech in Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Arabic, Korean and Chinese, and people who record in these languages see the menus in English. These ten languages, Ukrainian and Polish each have an [open issue](https://github.com/olerast67/voice-teleprompter-android/labels/translation), and a translation can be done in the browser. Smaller code and documentation tasks have the [good first issue](https://github.com/olerast67/voice-teleprompter-android/labels/good%20first%20issue) label.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to take a task, build the app, translate it and add a speech language. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Credits
 
