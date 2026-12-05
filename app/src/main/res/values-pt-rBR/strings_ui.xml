@@ -149,6 +149,14 @@
     <string name="settings_link_code">Código-fonte</string>
     <string name="settings_link_issue">Informar um problema</string>
     <string name="settings_link_issue_hint">No GitHub; anexe o registro de Configurações, Sobre, Registro, Compartilhar</string>
+    <string name="settings_link_poll">O Suflyor deve ter acesso à internet?</string>
+    <string name="settings_link_poll_hint">Uma enquete no GitHub: atualizações e pacotes de fala com um toque, ou sem internet como agora</string>
+    <string name="settings_link_phone_report">Conte como funciona no seu celular</string>
+    <string name="settings_link_phone_report_hint">Um formulário no GitHub com o modelo e a versão do Android deste celular já preenchidos</string>
+    <string name="settings_link_translate">Traduza o Suflyor</string>
+    <string name="settings_link_translate_hint">Para o seu idioma, no GitHub; os textos podem ser editados no navegador</string>
+    <string name="settings_link_tasks">Ajude com o código</string>
+    <string name="settings_link_tasks_hint">Tarefas para novos colaboradores no GitHub</string>
     <string name="settings_link_donate">Apoie o projeto</string>
     <string name="settings_link_donate_hint">Boosty, cripto: as doações pagam novos idiomas e celulares de teste</string>
     <string name="settings_about_license">Software livre sob GPL-3.0, fornecido sem garantia.</string>

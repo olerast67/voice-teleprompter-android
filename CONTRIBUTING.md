@@ -6,10 +6,11 @@ Thanks for wanting to make Suflyor better! Bug reports, testing on your phone, t
 
 Open tasks for newcomers have the [good first issue](https://github.com/olerast67/voice-teleprompter-android/labels/good%20first%20issue) label. Each one names the files to change and how to check the result. Translations have the [translation](https://github.com/olerast67/voice-teleprompter-android/labels/translation) label and need no Android Studio: the strings are XML files you can edit in the browser.
 
-1. Write "I'll take it" in the issue. I assign it to you, so two people don't do the same work. If you can't finish, write that too, and the issue goes back to the list.
+1. Write "I'll take it" (or "/take", or "беру") in the issue. A workflow assigns it to you right away, so two people don't do the same work. If you can't finish, write that too, and the issue goes back to the list.
 2. Fork the repository, make a branch, change the files.
 3. Open a pull request and add `Closes #<issue number>` to its description.
 4. The CI build runs the unit tests and lint on every pull request. If it fails, the log is under **Details** next to the check. Ask in the pull request if the error is unclear.
+5. When the build passes, its APK is on the check's **Summary** page under **Artifacts** (you need to be signed in to GitHub). It installs next to the regular app as "Suflyor debug", so your scripts in the regular app stay as they are. Testers can install it from there too.
 
 I reply to issues and review pull requests within a few days.
 
@@ -17,7 +18,7 @@ I reply to issues and review pull requests within a few days.
 
 Open an issue using the **Bug report** form. The most useful thing you can attach is the app log: **Settings → About → Log → Share** (Настройки → О приложении → Журнал → Поделиться). It shows what the microphone and the speech recognizer were doing, and the device model and Android version.
 
-Phones differ a lot (Samsung, Xiaomi, Honor…), so "works on my phone / doesn't on mine" reports are valuable too.
+Phones differ a lot (Samsung, Xiaomi, Honor…), so "works on my phone / doesn't on mine" reports are valuable too. The **Phone report** form asks for this; the app opens it with your phone's model filled in from **Settings → About → Report how it works on your phone**.
 
 ## Building
 
@@ -41,7 +42,7 @@ On Windows you can also use `.\build.ps1` and `.\install.ps1`. They read `sdk.di
 
 The interface is in English, Russian, Turkish and Brazilian Portuguese. The voice following works in 14 languages, and speakers of 10 of them see the menus in English. A translation is about 310 short strings in five files.
 
-1. Copy the folder `app/src/main/res/values` to `values-<code>`, for example `values-es`, `values-de` or `values-zh-rCN`. Delete `colors.xml` and `themes.xml` from the copy.
+1. Copy the folder `app/src/main/res/values` to `values-<code>`, for example `values-es`, `values-de` or `values-zh-rCN`. Delete `colors.xml` and `themes.xml` from the copy. With Python, `python tools/new_translation.py es` does this step and step 4 for you.
 2. Translate the text between the tags. Leave out every string marked `translatable="false"`: those are brand names. Keep placeholders such as `%1$s` and `%d`, and escape apostrophes as `\'`.
 3. In `<plurals>`, write the forms your language uses. Lint checks this: Russian needs `one`, `few`, `many` and `other`, Chinese only `other`.
 4. Add the language to `app/src/main/res/xml/locales_config.xml` and to `localeFilters` in `app/build.gradle.kts`. Without these two lines the APK leaves your strings out.

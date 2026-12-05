@@ -165,6 +165,14 @@
     <string name="settings_link_code">Source code</string>
     <string name="settings_link_issue">Report a problem</string>
     <string name="settings_link_issue_hint">On GitHub; attach the log from Settings, About, Log, Share</string>
+    <string name="settings_link_poll">Should Suflyor get internet access?</string>
+    <string name="settings_link_poll_hint">A poll on GitHub: one-tap updates and speech packs, or no internet as now</string>
+    <string name="settings_link_phone_report">Report how it works on your phone</string>
+    <string name="settings_link_phone_report_hint">A GitHub form with this phone\'s model and Android version filled in</string>
+    <string name="settings_link_translate">Translate Suflyor</string>
+    <string name="settings_link_translate_hint">Into your language, on GitHub; the strings can be edited in the browser</string>
+    <string name="settings_link_tasks">Help with the code</string>
+    <string name="settings_link_tasks_hint">Tasks for new contributors on GitHub</string>
     <string name="settings_link_donate">Support the project</string>
     <string name="settings_link_donate_hint">Boosty, crypto: donations pay for new languages and test phones</string>
     <string name="settings_about_license">Free software under GPL-3.0, provided without warranty.</string>
