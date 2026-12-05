@@ -154,6 +154,8 @@
     <string name="backup_failed">Couldn\'t save the archive: %1$s</string>
     <string name="backup_restored">Scripts restored: %1$d.</string>
     <string name="backup_skipped">Skipped (empty or too long): %1$d.</string>
+    <string name="backup_duplicates">Duplicates skipped: %1$d.</string>
+    <string name="backup_write_failed">Could not save: %1$d.</string>
     <string name="settings_section_fullscreen">Full-screen prompter</string>
     <string name="settings_mirror_title">Mirrored text</string>
     <string name="settings_section_scripts">Scripts</string>
