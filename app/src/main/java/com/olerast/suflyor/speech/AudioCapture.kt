@@ -38,6 +38,11 @@ sealed interface CaptureError {
         override fun toString() = "Microphone read error: $code"
     }
 
+    /** An exception on the capture thread, from the recorder or from processing the audio. */
+    data class Failed(val detail: String) : CaptureError {
+        override fun toString() = "Audio processing stopped: $detail"
+    }
+
     /** What the user sees (the window's diagnostics line). */
     fun message(context: Context): String = when (this) {
         is RateUnsupported -> context.getString(R.string.session_error_rate_unsupported, hz)
@@ -46,6 +51,7 @@ sealed interface CaptureError {
         is StartFailed -> context.getString(R.string.session_error_record_start, detail)
         MicBusy -> context.getString(R.string.session_error_mic_busy)
         is ReadFailed -> context.getString(R.string.session_error_mic_read, code)
+        is Failed -> context.getString(R.string.session_error_audio_failed, detail)
     }
 }
 
@@ -59,8 +65,8 @@ class AudioCapture(
     private val listener: Listener,
 ) {
     interface Listener {
-        /** Called on the capture thread with ~100 ms of mono audio in [-1, 1]. */
-        fun onAudio(samples: FloatArray, sampleRate: Int, rmsDb: Float, digitalSilence: Boolean)
+        /** Called on the capture thread with ~100 ms of mono audio in [-1, 1]; [source] as in [onCaptureError]. */
+        fun onAudio(source: AudioCapture, samples: FloatArray, sampleRate: Int, rmsDb: Float, digitalSilence: Boolean)
         /** The microphone stopped for good; [source] tells an old capture's late report from the current one. */
         fun onCaptureError(source: AudioCapture, error: CaptureError)
     }
@@ -125,6 +131,13 @@ class AudioCapture(
 
     private fun loop(first: AudioRecord) {
         Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
+        CaptureGuard.run({ running }, { error, e ->
+            DiagLog.e("Capture thread failed", e)
+            listener.onCaptureError(this, error)
+        }) { readLoop(first) }
+    }
+
+    private fun readLoop(first: AudioRecord) {
         var rec = first
         var reopens = 0
         val chunk = sampleRate / 10
@@ -158,7 +171,7 @@ class AudioCapture(
             }
             val rms = sqrt(sum / n)
             val db = if (rms > 1e-7) (20 * log10(rms)).toFloat() else -120f
-            listener.onAudio(samples, sampleRate, db, !nonZero)
+            listener.onAudio(this, samples, sampleRate, db, !nonZero)
         }
     }
 

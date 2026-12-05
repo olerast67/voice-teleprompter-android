@@ -31,6 +31,7 @@
     <string name="session_error_record_start">Kayıt başlatılamadı: %1$s</string>
     <string name="session_error_mic_busy">Android kaydı başlatamadı — mikrofon başka bir uygulama tarafından kullanılıyor</string>
     <string name="session_error_mic_read">Mikrofon okuma hatası: %1$d</string>
+    <string name="session_error_audio_failed">Ses işleme durdu: %1$s</string>
 
     <string name="key_name_volume_up">Ses +</string>
     <string name="key_name_volume_down">Ses −</string>

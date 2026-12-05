@@ -29,6 +29,7 @@
     <string name="session_error_record_start">Не удалось начать запись: %1$s</string>
     <string name="session_error_mic_busy">Система не дала начать запись — микрофон занят другим приложением</string>
     <string name="session_error_mic_read">Ошибка чтения микрофона: %1$d</string>
+    <string name="session_error_audio_failed">Обработка звука остановилась: %1$s</string>
 
     <string name="key_name_volume_up">Громкость +</string>
     <string name="key_name_volume_down">Громкость −</string>
