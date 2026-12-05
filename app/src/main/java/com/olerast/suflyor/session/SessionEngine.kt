@@ -345,8 +345,11 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         val s = app.settings
         resetStats()
         val cap = AudioCapture(s.audioSource, s.sampleRate, this)
+        // Current before it starts: its first chunk arrives about 100 ms later, possibly before start() returns here.
+        capture = cap
         val err = cap.start()
         if (err != null) {
+            capture = null
             DiagLog.e(err.toString())
             update { copy(mode = Mode.IDLE, starting = false, listening = false, error = SessionError.Capture(err)) }
             // The model may have loaded before the microphone refused: free it later like after a normal stop.
@@ -354,7 +357,6 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
             main.postDelayed(unloadIdle, UNLOAD_AFTER_MS)
             return
         }
-        capture = cap
         monitor = RecordingMonitor(app, { cap.audioSessionId }) { onRecordings(it) }.also { it.start() }
         val a11y = PrompterAccessibilityService.instance != null
         DiagLog.i(
@@ -447,7 +449,9 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
 
     // ---- audio thread -------------------------------------------------------------------------------------------
 
-    override fun onAudio(samples: FloatArray, sampleRate: Int, rmsDb: Float, digitalSilence: Boolean) {
+    override fun onAudio(source: AudioCapture, samples: FloatArray, sampleRate: Int, rmsDb: Float, digitalSilence: Boolean) {
+        // A late chunk from a stopped capture must not change the state of the session that replaced it.
+        if (source !== capture) return
         val now = SystemClock.elapsedRealtime()
         statFrames++
         if (digitalSilence) statZeroFrames++
