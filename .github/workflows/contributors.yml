@@ -1,0 +1,68 @@
+# Less waiting for new contributors:
+#   - "I'll take it" (or "/take", "беру") in an open issue assigns it to the person who wrote it;
+#   - a first pull request gets a short welcome with where to find the test APK.
+# Nothing here checks out or runs code from a pull request, so the write token can't be used by it.
+name: Contributors
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_target:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  take:
+    if: github.event_name == 'issue_comment' && !github.event.issue.pull_request && github.event.issue.state == 'open'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE: ${{ github.event.issue.number }}
+      WHO: ${{ github.event.comment.user.login }}
+      USER_TYPE: ${{ github.event.comment.user.type }}
+      BODY: ${{ github.event.comment.body }}
+      ASSIGNEES: ${{ join(github.event.issue.assignees.*.login, ' ') }}
+    steps:
+      - name: Assign the issue
+        run: |
+          [ "$USER_TYPE" = "User" ] || exit 0
+          # Only a short comment that is a claim, so "who will take it?" doesn't assign anyone. tr lowercases Latin only,
+          # so the Russian words are listed in both cases.
+          text=$(printf '%s' "$BODY" | tr '[:upper:]' '[:lower:]' | tr -s '[:space:]' ' ' | sed 's/^ //; s/ $//')
+          [ ${#text} -le 60 ] || exit 0
+          case "$text" in
+            "/take"*|"i'll take it"*|"i’ll take it"*|"i will take it"*|"i'll take this"*|"i’ll take this"*|"i can take it"*|"беру"*|"Беру"*|"возьму"*|"Возьму"*|"я возьму"*|"Я возьму"*|"я беру"*|"Я беру"*) ;;
+            *) exit 0 ;;
+          esac
+          if [ -n "$ASSIGNEES" ]; then
+            for a in $ASSIGNEES; do [ "$a" = "$WHO" ] && exit 0; done
+            gh issue comment "$ISSUE" --body "@$WHO this issue is already assigned to @${ASSIGNEES// /, @}. The [Start here](https://github.com/$GH_REPO/issues/39) list has other open tasks."
+            exit 0
+          fi
+          gh issue edit "$ISSUE" --add-assignee "$WHO"
+          gh issue comment "$ISSUE" --body "Assigned to @$WHO, thank you! [CONTRIBUTING.md](https://github.com/$GH_REPO/blob/main/CONTRIBUTING.md#your-first-pull-request) has the steps. Questions can go right here in the issue. If you can't finish it, write that too and the issue goes back to the list."
+
+  welcome:
+    if: >-
+      github.event_name == 'pull_request_target' &&
+      (github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR' ||
+       github.event.pull_request.author_association == 'FIRST_TIMER') &&
+      github.event.pull_request.user.type == 'User'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      WHO: ${{ github.event.pull_request.user.login }}
+    steps:
+      - name: Welcome
+        run: |
+          gh pr comment "$PR" --body "Thank you for your first pull request, @$WHO! The CI build runs the unit tests and lint; if it fails, the log is under **Details** next to the check. When it passes, the test APK is on the check's **Summary** page under **Artifacts**; it installs next to the regular app as \"Suflyor debug\". I'll review within a few days."

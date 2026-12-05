@@ -157,6 +157,14 @@
     <string name="settings_link_code">Исходный код</string>
     <string name="settings_link_issue">Сообщить о проблеме</string>
     <string name="settings_link_issue_hint">На GitHub; приложи журнал: Настройки, О приложении, Журнал, Поделиться</string>
+    <string name="settings_link_poll">Дать ли Суфлёру интернет?</string>
+    <string name="settings_link_poll_hint">Опрос на GitHub: обновления и пакеты речи в одно касание или без интернета, как сейчас</string>
+    <string name="settings_link_phone_report">Рассказать, как работает на твоём телефоне</string>
+    <string name="settings_link_phone_report_hint">Форма на GitHub, модель и версия Android этого телефона уже вписаны</string>
+    <string name="settings_link_translate">Перевести Суфлёр</string>
+    <string name="settings_link_translate_hint">На свой язык, на GitHub; строки правятся в браузере</string>
+    <string name="settings_link_tasks">Помочь с кодом</string>
+    <string name="settings_link_tasks_hint">Задачи для новых участников на GitHub</string>
     <string name="settings_link_donate">Поддержать проект</string>
     <string name="settings_link_donate_hint">Boosty, криптовалюта: донаты идут на новые языки и телефоны для тестов</string>
     <string name="settings_about_license">Свободная программа под лицензией GPL-3.0, без каких-либо гарантий.</string>

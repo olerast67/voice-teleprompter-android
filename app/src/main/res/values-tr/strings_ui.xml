@@ -156,6 +156,14 @@
     <string name="settings_link_code">Kaynak kodu</string>
     <string name="settings_link_issue">Sorun bildir</string>
     <string name="settings_link_issue_hint">GitHub üzerinde; Ayarlar, Hakkında, Günlük, Paylaş bölümünden günlüğü ekleyin</string>
+    <string name="settings_link_poll">Suflyor internete erişebilmeli mi?</string>
+    <string name="settings_link_poll_hint">GitHub\'da anket: tek dokunuşla güncellemeler ve konuşma paketleri ya da şimdiki gibi internetsiz</string>
+    <string name="settings_link_phone_report">Telefonunuzda nasıl çalıştığını bildirin</string>
+    <string name="settings_link_phone_report_hint">Bu telefonun modeli ve Android sürümü doldurulmuş bir GitHub formu</string>
+    <string name="settings_link_translate">Suflyor\'u çevirin</string>
+    <string name="settings_link_translate_hint">Kendi dilinize, GitHub üzerinde; metinler tarayıcıda düzenlenebilir</string>
+    <string name="settings_link_tasks">Koda yardım edin</string>
+    <string name="settings_link_tasks_hint">GitHub\'da yeni katkıda bulunanlar için görevler</string>
     <string name="settings_link_donate">Projeyi destekle</string>
     <string name="settings_link_donate_hint">Bağışlar yeni diller ve test telefonları için kullanılır</string>
     <string name="settings_about_license">GPL-3.0 lisansı altında özgür yazılımdır, herhangi bir garanti verilmeksizin sunulur.</string>

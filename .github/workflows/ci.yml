@@ -55,6 +55,17 @@ jobs:
           chmod +x ./gradlew
           ./gradlew --no-daemon --stacktrace assembleDebug assembleLite testDebugUnitTest lintDebug
 
+      # Contributors and testers can install a pull request's build without building it: it installs next to the
+      # regular app (applicationIdSuffix .debug), so the real script library stays untouched.
+      - name: Keep the test APK
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: suflyor-debug-pr${{ github.event.pull_request.number }}
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+          compression-level: 0
+
       - name: Keep test reports
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

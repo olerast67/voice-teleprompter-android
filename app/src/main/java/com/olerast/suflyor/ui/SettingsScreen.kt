@@ -50,6 +50,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.olerast.suflyor.App
 import com.olerast.suflyor.BuildConfig
+import com.olerast.suflyor.diag.ContributeLinks
 import com.olerast.suflyor.R
 import com.olerast.suflyor.overlay.KeyAction
 import com.olerast.suflyor.overlay.KeyBindings
@@ -527,6 +528,21 @@ private fun AboutPage(onJournal: () -> Unit) {
     LinkRow(stringResource(R.string.settings_link_issue), stringResource(R.string.settings_link_issue_hint)) {
         openUrl(context, "$REPO_URL/issues/new/choose")
     }
+    LinkRow(stringResource(R.string.settings_link_poll), stringResource(R.string.settings_link_poll_hint)) {
+        openUrl(context, ContributeLinks.INTERNET_POLL)
+    }
+    LinkRow(stringResource(R.string.settings_link_phone_report), stringResource(R.string.settings_link_phone_report_hint)) {
+        openUrl(
+            context,
+            ContributeLinks.phoneReport(Build.MANUFACTURER, Build.MODEL, Build.VERSION.RELEASE, BuildConfig.VERSION_NAME),
+        )
+    }
+    LinkRow(stringResource(R.string.settings_link_translate), stringResource(R.string.settings_link_translate_hint)) {
+        openUrl(context, ContributeLinks.TRANSLATIONS)
+    }
+    LinkRow(stringResource(R.string.settings_link_tasks), stringResource(R.string.settings_link_tasks_hint)) {
+        openUrl(context, ContributeLinks.TASKS)
+    }
     LinkRow(stringResource(R.string.settings_link_donate), stringResource(R.string.settings_link_donate_hint)) {
         openUrl(context, "$REPO_URL/blob/main/DONATE.md")
     }
@@ -539,7 +555,7 @@ private fun AboutPage(onJournal: () -> Unit) {
 /** [com.olerast.suflyor.Settings.speechLang] value that picks the language from the script's alphabet. */
 private const val AUTO = "auto"
 
-private const val REPO_URL = "https://github.com/olerast67/voice-teleprompter-android"
+private const val REPO_URL = ContributeLinks.REPO
 private const val SITE_URL = "https://olerast67.github.io/voice-teleprompter-android/"
 
 /** Timed and sound scrolling speed, shared by Settings, the script screen, the floating window and the prompter. */
