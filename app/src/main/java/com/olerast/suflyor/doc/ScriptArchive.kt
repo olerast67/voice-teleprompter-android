@@ -3,6 +3,7 @@ package com.olerast.suflyor.doc
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.OutputStream
+import java.util.Locale
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
@@ -38,7 +39,7 @@ object ScriptArchive {
                 val base = fileName(script.title)
                 var name = "$base.md"
                 var n = 2
-                while (!used.add(name.lowercase())) name = "$base ($n).md".also { n++ }
+                while (!used.add(name.lowercase(Locale.ROOT))) name = "$base ($n).md".also { n++ }
                 zip.putNextEntry(ZipEntry(name))
                 zip.write(script.text.toByteArray(Charsets.UTF_8))
                 zip.closeEntry()
@@ -112,7 +113,7 @@ object ScriptArchive {
         val base = name.substringAfterLast('/')
         // macOS adds "__MACOSX/._name" resource forks next to every file.
         if (base.startsWith("._") || name.startsWith("__MACOSX/")) return false
-        val ext = base.substringAfterLast('.', "").lowercase()
+        val ext = base.substringAfterLast('.', "").lowercase(Locale.ROOT)
         return ext == "md" || ext == "markdown" || ext == "txt"
     }
 

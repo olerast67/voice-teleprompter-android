@@ -1,6 +1,7 @@
 package com.olerast.suflyor.script
 
 import java.text.Normalizer
+import java.util.Locale
 
 /**
  * Word normalization and fuzzy comparison for English speech. The English recognizer prints UPPER CASE words with
@@ -171,7 +172,7 @@ object EnglishNorm {
 
     /** "Mr.", "e.g.", "U.S." or an initial ("J."): the period does not end a sentence. */
     fun isAbbreviation(word: String): Boolean {
-        val core = word.trimStart { !it.isLetterOrDigit() }.trimEnd { !it.isLetterOrDigit() }.lowercase()
+        val core = word.trimStart { !it.isLetterOrDigit() }.trimEnd { !it.isLetterOrDigit() }.lowercase(Locale.ROOT)
         return core in ABBREVIATIONS || (core.length == 1 && core[0].isLetter() && core != "i" && core != "a")
     }
 }

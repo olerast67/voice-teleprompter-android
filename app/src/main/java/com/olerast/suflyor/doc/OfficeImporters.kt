@@ -6,6 +6,7 @@ import org.xml.sax.ext.DefaultHandler2
 import org.xml.sax.helpers.DefaultHandler
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import java.util.Locale
 import java.util.zip.ZipInputStream
 import javax.xml.parsers.SAXParserFactory
 
@@ -180,7 +181,7 @@ object DocxImporter {
                         isHeading = false
                     }
                     "name" -> {
-                        val name = attr(attrs, "val")?.lowercase().orEmpty()
+                        val name = attr(attrs, "val")?.lowercase(Locale.ROOT).orEmpty()
                         if (name.startsWith("heading") || name == "title" || name.startsWith("заголовок")) isHeading = true
                     }
                     "outlineLvl" -> if ((attr(attrs, "val")?.toIntOrNull() ?: 9) < 9) isHeading = true
@@ -266,7 +267,7 @@ object DocxImporter {
                     if (pDepth-- > MAX_NESTED_PARAGRAPHS) return
                     val frame = stack.removeLastOrNull() ?: return
                     val style = frame.style
-                    val heading = (style != null && (style in headingStyles || style.lowercase().startsWith("heading"))) ||
+                    val heading = (style != null && (style in headingStyles || style.lowercase(Locale.ROOT).startsWith("heading"))) ||
                         (frame.outline != null && frame.outline!! < 9)
                     frame.builder.build(if (heading) Paragraph.Kind.HEADING else Paragraph.Kind.BODY)?.let { paragraphs += it }
                 }
