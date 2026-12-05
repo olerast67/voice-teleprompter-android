@@ -1,0 +1,1 @@
+Restoring the same backup twice no longer duplicates scripts: a script with the same title and text as one in the library is skipped, one with different text is kept. The message after restoring counts the duplicates separately.
