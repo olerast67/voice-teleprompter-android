@@ -3,7 +3,7 @@
     <string name="library_title">Roteiros</string>
     <string name="library_search_hint">Buscar</string>
     <string name="library_search_empty">Nada encontrado</string>
-    <string name="library_empty">Ainda não há roteiros. Escreva um novo ou abra um arquivo.</string>
+    <string name="library_empty">Ainda não há roteiros.</string>
     <string name="library_cd_add">Adicionar roteiro</string>
     <string name="library_add_title">Novo roteiro</string>
     <string name="library_add_file">Abrir arquivo</string>
