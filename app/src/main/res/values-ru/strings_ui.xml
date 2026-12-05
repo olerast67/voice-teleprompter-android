@@ -148,6 +148,8 @@
     <string name="backup_failed">Не удалось сохранить архив: %1$s</string>
     <string name="backup_restored">Восстановлено сценариев: %1$d.</string>
     <string name="backup_skipped">Пропущено пустых или слишком длинных: %1$d.</string>
+    <string name="backup_duplicates">Пропущено дубликатов: %1$d.</string>
+    <string name="backup_write_failed">Не удалось сохранить: %1$d.</string>
     <string name="settings_section_fullscreen">Суфлёр на весь экран</string>
     <string name="settings_mirror_title">Зеркальный текст</string>
     <string name="settings_section_scripts">Сценарии</string>

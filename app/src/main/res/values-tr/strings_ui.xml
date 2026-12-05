@@ -147,6 +147,8 @@
     <string name="backup_failed">Arşiv kaydedilemedi: %1$s</string>
     <string name="backup_restored">Geri yüklenen senaryolar: %1$d.</string>
     <string name="backup_skipped">Atlananlar (boş veya çok uzun): %1$d.</string>
+    <string name="backup_duplicates">Atlanan kopyalar: %1$d.</string>
+    <string name="backup_write_failed">Kaydedilemeyenler: %1$d.</string>
     <string name="settings_section_fullscreen">Tam ekran prompter</string>
     <string name="settings_mirror_title">Aynalanmış metin</string>
     <string name="settings_section_scripts">Senaryolar</string>

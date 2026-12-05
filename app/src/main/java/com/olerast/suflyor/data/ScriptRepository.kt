@@ -97,12 +97,17 @@ class ScriptRepository(context: Context, private val settings: Settings) {
 
     /**
      * Writes several scripts (restoring a backup) without changing the current one. Safe off the main thread;
-     * call [refresh] on the main thread afterwards. @return how many were saved.
+     * call [refresh] on the main thread afterwards. Serializes restores so they can't both insert the same script.
      */
-    fun writeAll(docs: List<ScriptDocument>): Int {
+    @Synchronized
+    internal fun writeAll(docs: List<ScriptDocument>): ScriptRestore.Result {
+        val existing = dir.listFiles { f -> f.extension == "json" }.orEmpty()
+            .asSequence().mapNotNull { read(it.nameWithoutExtension) }
         val now = System.currentTimeMillis()
         // Older timestamps for later files keep the archive's order at the top of the library.
-        return docs.withIndex().count { (i, doc) -> write(newId(), doc, createdAt = now - i, updatedAt = now - i) }
+        return ScriptRestore.write(existing, docs) { i, doc ->
+            write(newId(), doc, createdAt = now - i, updatedAt = now - i)
+        }
     }
 
     /** Re-reads the library list (after [writeAll]). */

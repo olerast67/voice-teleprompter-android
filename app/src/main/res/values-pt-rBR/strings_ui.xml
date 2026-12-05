@@ -140,6 +140,8 @@
     <string name="backup_failed">Não foi possível salvar o arquivo: %1$s</string>
     <string name="backup_restored">Roteiros restaurados: %1$d.</string>
     <string name="backup_skipped">Ignorados (vazios ou longos demais): %1$d.</string>
+    <string name="backup_duplicates">Duplicados ignorados: %1$d.</string>
+    <string name="backup_write_failed">Não foi possível salvar: %1$d.</string>
     <string name="settings_section_fullscreen">Teleprompter em tela cheia</string>
     <string name="settings_mirror_title">Texto espelhado</string>
     <string name="settings_section_scripts">Roteiros</string>

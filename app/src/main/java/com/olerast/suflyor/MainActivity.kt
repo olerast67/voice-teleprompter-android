@@ -424,18 +424,21 @@ class MainActivity : ComponentActivity() {
     private sealed interface Imported {
         data class One(val doc: ScriptDocument) : Imported
         /** A restored backup: the scripts are already written (in the background); the list only needs a refresh. */
-        data class Many(val saved: Int, val skipped: Int) : Imported
+        data class Many(val saved: Int, val skipped: Int, val duplicates: Int, val failed: Int) : Imported
     }
 
     private fun onImported(result: Imported) = when (result) {
         is Imported.One -> addScript(result.doc)
         is Imported.Many -> {
             app.scripts.refresh()
-            DiagLog.i("Backup restored: ${result.saved} scripts, ${result.skipped} skipped")
-            toast(
-                getString(R.string.backup_restored, result.saved) +
-                    if (result.skipped > 0) " " + getString(R.string.backup_skipped, result.skipped) else "",
-            )
+            DiagLog.i("Backup restored: ${result.saved} scripts, ${result.skipped} skipped, " +
+                "${result.duplicates} duplicates, ${result.failed} write failures")
+            toast(buildString {
+                append(getString(R.string.backup_restored, result.saved))
+                if (result.duplicates > 0) append(" ").append(getString(R.string.backup_duplicates, result.duplicates))
+                if (result.skipped > 0) append(" ").append(getString(R.string.backup_skipped, result.skipped))
+                if (result.failed > 0) append(" ").append(getString(R.string.backup_write_failed, result.failed))
+            })
             backStack.clear()
             backStack.add(Screen.Library)
         }
@@ -512,8 +515,13 @@ class MainActivity : ComponentActivity() {
                     }.getOrNull()?.takeIf { !it.isEmpty }
                 }
                 if (docs.isEmpty()) throw ImportException(ImportError.NoText)
-                val saved = app.scripts.writeAll(docs)
-                Imported.Many(saved, contents.entries.size - docs.size + contents.dropped + (docs.size - saved))
+                val restored = app.scripts.writeAll(docs)
+                Imported.Many(
+                    saved = restored.saved,
+                    skipped = contents.entries.size - docs.size + contents.dropped,
+                    duplicates = restored.duplicates,
+                    failed = restored.failed,
+                )
             } else {
                 Imported.One(DocumentImporter.import(bytes, name, mime, untitled) { b, t -> PdfTextExtractor.extract(this, b, t) })
             }
