@@ -1,14 +1,16 @@
 # Less waiting for new contributors:
 #   - "I'll take it" (or "/take", "беру") in an open issue assigns it to the person who wrote it;
-#   - a first pull request gets a short welcome with where to find the test APK.
+#   - when CI passes on someone's first pull request, it gets a short welcome with a link to the test APK.
 # Nothing here checks out or runs code from a pull request, so the write token can't be used by it.
+# The welcome waits for CI through workflow_run: GitHub blocks pull_request_target on public repositories by default.
 name: Contributors
 
 on:
   issue_comment:
     types: [created]
-  pull_request_target:
-    types: [opened]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
 
 permissions: {}
 
@@ -49,10 +51,9 @@ jobs:
 
   welcome:
     if: >-
-      github.event_name == 'pull_request_target' &&
-      (github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR' ||
-       github.event.pull_request.author_association == 'FIRST_TIMER') &&
-      github.event.pull_request.user.type == 'User'
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -60,9 +61,18 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      PR: ${{ github.event.pull_request.number }}
-      WHO: ${{ github.event.pull_request.user.login }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
     steps:
       - name: Welcome
         run: |
-          gh pr comment "$PR" --body "Thank you for your first pull request, @$WHO! The CI build runs the unit tests and lint; if it fails, the log is under **Details** next to the check. When it passes, the test APK is on the check's **Summary** page under **Artifacts**; it installs next to the regular app as \"Suflyor debug\". I'll review within a few days."
+          # A fork's pull request is not in workflow_run.pull_requests, so it is found by its head commit.
+          pr=$(gh api "repos/$GH_REPO/pulls?state=open&per_page=100"             --jq ".[] | select(.head.sha == \"$SHA\") | select(.user.type == \"User\")
+                  | select(.author_association == \"FIRST_TIME_CONTRIBUTOR\" or .author_association == \"FIRST_TIMER\")
+                  | \"\(.number) \(.user.login)\"" | head -n 1)
+          [ -n "$pr" ] || exit 0
+          num=${pr%% *}; who=${pr#* }
+          marker="<!-- suflyor-welcome -->"
+          if gh api "repos/$GH_REPO/issues/$num/comments?per_page=100" --jq '.[].body' | grep -qF "$marker"; then exit 0; fi
+          gh pr comment "$num" --body "$marker
+          Thank you for your first pull request, @$who! The CI build passed. The test APK is on [the build's page]($RUN_URL) under **Artifacts**; it installs next to the regular app as \"Suflyor debug\". I'll review within a few days."
