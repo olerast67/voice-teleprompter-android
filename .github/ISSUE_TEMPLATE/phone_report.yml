@@ -1,0 +1,54 @@
+name: Phone report
+description: Tried Suflyor on your phone? Tell which apps it worked in
+labels: [phone report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A report from any phone helps, "everything works" too. Можно писать по-русски.
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and firmware
+      placeholder: Xiaomi Redmi Note 13, HyperOS 1.0.5
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      placeholder: "14"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Suflyor version
+      description: Settings → About
+      placeholder: "0.11"
+  - type: dropdown
+    id: instagram
+    attributes:
+      label: Over Instagram
+      options: [Text followed my voice, Text didn't follow, Not checked]
+    validations:
+      required: true
+  - type: dropdown
+    id: tiktok
+    attributes:
+      label: Over TikTok
+      options: [Text followed my voice, Text didn't follow, Not checked]
+    validations:
+      required: true
+  - type: dropdown
+    id: camera
+    attributes:
+      label: Over the stock camera app
+      options: [Text followed my voice, Text didn't follow, Not checked]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What else you noticed (optional)
+      description: If something didn't work, attach the log from Settings → About → Log → Share.
