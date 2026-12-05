@@ -603,61 +603,6 @@
     </issue>
 
     <issue
-        id="UseKtx"
-        message="Use the KTX extension function `String.toUri` instead?"
-        errorLine1="        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse(&quot;package:$packageName&quot;)))"
-        errorLine2="                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/olerast/suflyor/MainActivity.kt"
-            line="306"
-            column="76"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension property `View.isVisible` instead?"
-        errorLine1="        if (showDiag != (diag.visibility == View.VISIBLE)) diag.visibility = if (showDiag) View.VISIBLE else View.GONE"
-        errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/olerast/suflyor/overlay/OverlayController.kt"
-            line="527"
-            column="26"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `Canvas.withSave` instead?"
-        errorLine1="        canvas.save()"
-        errorLine2="        ~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/olerast/suflyor/overlay/PrompterView.kt"
-            line="168"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `String.toUri` instead?"
-        errorLine1="                        context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse(&quot;package:${context.packageName}&quot;)))"
-        errorLine2="                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/olerast/suflyor/ui/SettingsScreen.kt"
-            line="127"
-            column="100"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `String.toUri` instead?"
-        errorLine1="    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }"
-        errorLine2="                                                                   ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/olerast/suflyor/ui/SettingsScreen.kt"
-            line="421"
-            column="68"/>
-    </issue>
-
-    <issue
         id="ByteOrderMark"
         message="Found byte-order-mark in the middle of a file"
         errorLine1="                    ch == &apos;⁠&apos; || ch == &apos;﻿&apos; -> Unit"

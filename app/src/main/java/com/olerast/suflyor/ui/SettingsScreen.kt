@@ -48,6 +48,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import com.olerast.suflyor.App
 import com.olerast.suflyor.BuildConfig
 import com.olerast.suflyor.diag.ContributeLinks
@@ -208,7 +209,7 @@ private fun ReadinessPage(readiness: Readiness, onRequestPermissions: () -> Unit
             style = MaterialTheme.typography.labelMedium,
             color = Palette.Accent,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp).clickable {
-                context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}")))
+                context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri()))
             },
         )
     }
@@ -586,7 +587,7 @@ private fun Hint(text: String) {
 }
 
 private fun openUrl(context: Context, url: String) {
-    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
         .onFailure { Toast.makeText(context, url, Toast.LENGTH_LONG).show() }
 }
 
