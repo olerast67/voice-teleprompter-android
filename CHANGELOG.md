@@ -2,6 +2,10 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.14 — 2026-12-05
+
+- **Restoring the same backup twice no longer duplicates scripts** (#42, contributed by @d4tam05h-alt). A script whose title and text match one already in the library is skipped; a script with the same title and different text is kept. The message after restoring counts duplicates and scripts that couldn't be saved separately.
+
 ## 0.13 — 2026-12-05
 
 - **Help the project** moved from Settings → About to its own item on the main Settings screen, with a heart icon: the poll on internet access, a phone report with the model and Android version filled in, translations, open tasks and donations. The links open in the browser; the app still has no internet permission.
