@@ -67,11 +67,14 @@ jobs:
       - name: Welcome
         run: |
           # A fork's pull request is not in workflow_run.pull_requests, so it is found by its head commit.
-          pr=$(gh api "repos/$GH_REPO/pulls?state=open&per_page=100"             --jq ".[] | select(.head.sha == \"$SHA\") | select(.user.type == \"User\")
-                  | select(.author_association == \"FIRST_TIME_CONTRIBUTOR\" or .author_association == \"FIRST_TIMER\")
-                  | \"\(.number) \(.user.login)\"" | head -n 1)
+          pr=$(gh api "repos/$GH_REPO/pulls?state=open&per_page=100"             --jq ".[] | select(.head.sha == \"$SHA\") | select(.user.type == \"User\") | \"\(.number) \(.user.login)\"" | head -n 1)
+          echo "pull request: ${pr:-none}"
           [ -n "$pr" ] || exit 0
           num=${pr%% *}; who=${pr#* }
+          # First pull request: the author has nothing merged here yet. A filter on author_association found nothing for #66 in Actions.
+          merged=$(gh api -X GET search/issues -f q="repo:$GH_REPO is:pr is:merged author:$who" --jq .total_count)
+          echo "merged before: $merged"
+          [ "$merged" = "0" ] || exit 0
           marker="<!-- suflyor-welcome -->"
           if gh api "repos/$GH_REPO/issues/$num/comments?per_page=100" --jq '.[].body' | grep -qF "$marker"; then exit 0; fi
           gh pr comment "$num" --body "$marker
