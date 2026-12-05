@@ -88,9 +88,8 @@ class ScriptRepository(context: Context, private val settings: Settings) {
     /** Adds a script and makes it current. @return its id, or null when it couldn't be saved (the user is told). */
     fun add(doc: ScriptDocument): String? {
         val id = newId()
-        val saved = write(id, doc, createdAt = System.currentTimeMillis())
-        items = loadAllMeta()
-        if (!saved) return null
+        val meta = write(id, doc, createdAt = System.currentTimeMillis()) ?: return null
+        items = LibraryIndex.put(items, meta, Meta::id, Meta::updatedAt)
         select(id)
         return id
     }
@@ -106,7 +105,7 @@ class ScriptRepository(context: Context, private val settings: Settings) {
         val now = System.currentTimeMillis()
         // Older timestamps for later files keep the archive's order at the top of the library.
         return ScriptRestore.write(existing, docs) { i, doc ->
-            write(newId(), doc, createdAt = now - i, updatedAt = now - i)
+            write(newId(), doc, createdAt = now - i, updatedAt = now - i) != null
         }
     }
 
@@ -123,8 +122,7 @@ class ScriptRepository(context: Context, private val settings: Settings) {
 
     fun update(id: String, doc: ScriptDocument) {
         val created = runCatching { JSONObject(readText(file(id))).optLong("createdAt") }.getOrDefault(System.currentTimeMillis())
-        write(id, doc, created)
-        items = loadAllMeta()
+        write(id, doc, created)?.let { items = LibraryIndex.put(items, it, Meta::id, Meta::updatedAt) }
         if (id == currentId) {
             document = doc
             relayout()
@@ -133,7 +131,7 @@ class ScriptRepository(context: Context, private val settings: Settings) {
 
     fun delete(id: String) {
         AtomicFile(file(id)).delete()
-        items = loadAllMeta()
+        items = LibraryIndex.remove(items, id, Meta::id)
         if (items.isEmpty()) add(sample())
         if (id == currentId) {
             val next = items.firstOrNull()?.id
@@ -157,8 +155,8 @@ class ScriptRepository(context: Context, private val settings: Settings) {
 
     private fun file(id: String) = File(dir, "$id.json")
 
-    /** @return whether the script is on disk now; a failure is logged and shown to the user. */
-    private fun write(id: String, doc: ScriptDocument, createdAt: Long, updatedAt: Long = System.currentTimeMillis()): Boolean {
+    /** @return the library entry of the script now on disk, or null on failure (logged and shown to the user). */
+    private fun write(id: String, doc: ScriptDocument, createdAt: Long, updatedAt: Long = System.currentTimeMillis()): Meta? {
         // Counted with the speech language's rules: "don't" is one English word, not two.
         val lang = settings.speechLangFor(doc)
         val words = ScriptLayout.build(doc, phraseMode = false, lang = lang).spokenWords
@@ -187,7 +185,7 @@ class ScriptRepository(context: Context, private val settings: Settings) {
             DiagLog.e("Couldn't save script", it)
             val msg = appContext.getString(R.string.library_save_failed, it.message ?: it.javaClass.simpleName)
             main.post { Toast.makeText(appContext, msg, Toast.LENGTH_LONG).show() }
-        }.isSuccess
+        }.map { Meta(id, doc.title, formatCode(doc.format), words, updatedAt) }.getOrNull()
     }
 
     /**
