@@ -34,11 +34,22 @@ class SherpaAsr private constructor(
     private var lastText = ""
     private var released = false
 
+    /** Set by [reset] on any thread, applied by the next [accept] on the capture thread. */
+    @Volatile
+    private var resetPending = false
+
     @Synchronized
     override fun accept(samples: FloatArray, sampleRate: Int): AsrUpdate? {
         // The engine may be swapped for another language while the audio thread still holds this one.
         if (released) return null
-        if (hotwordsChanged) recreateStream()
+        if (hotwordsChanged) {
+            resetPending = false
+            recreateStream()
+        } else if (resetPending) {
+            resetPending = false
+            recognizer.reset(stream)
+            lastText = ""
+        }
         stream.acceptWaveform(samples, sampleRate)
         while (recognizer.isReady(stream)) recognizer.decode(stream)
         val rawText = recognizer.getResult(stream).text.trim()
@@ -69,11 +80,13 @@ class SherpaAsr private constructor(
         lastText = ""
     }
 
-    @Synchronized
+    /**
+     * Doesn't wait for a chunk being decoded: a remote key or a tap on a word would otherwise wait on the main thread
+     * for up to a chunk (1.28 s with a speech pack). The audio fed before the reset is dropped by the next [accept];
+     * a result decoded meanwhile is dropped by the session's epoch check.
+     */
     override fun reset() {
-        if (released) return
-        recognizer.reset(stream)
-        lastText = ""
+        resetPending = true
     }
 
     @Synchronized

@@ -18,6 +18,7 @@ interface AsrEngine {
     /** Words of the current script to bias recognition towards (may be ignored by the engine). */
     fun setBiasWords(words: List<String>)
 
+    /** Forgets the audio heard so far. Safe on any thread and returns at once; the next [accept] starts clean. */
     fun reset()
 
     /** Frees the model. Safe to call twice; afterwards [accept] returns null and the other calls do nothing. */

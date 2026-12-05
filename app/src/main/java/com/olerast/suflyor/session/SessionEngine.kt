@@ -294,6 +294,8 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         val token = ++sessionToken
         Thread({
             val asrError = ensureAsr()
+            // A take started right after a stop: let the old capture release the mic here, off the main thread.
+            AudioCapture.awaitPreviousReleased(1500)
             main.post { if (token == sessionToken && state.mode == mode && state.starting) continueStart(mode, asrError) }
         }, "asr-load").start()
     }
