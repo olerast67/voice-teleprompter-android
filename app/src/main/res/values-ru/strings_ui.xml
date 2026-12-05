@@ -130,6 +130,8 @@
     <string name="settings_sample_rate">Частота</string>
     <string name="settings_rate_khz">%1$d кГц</string>
 
+    <string name="settings_section_help">Помочь проекту</string>
+    <string name="settings_sum_help">Опрос, проверка телефона, перевод, задачи</string>
     <string name="settings_section_about">О приложении</string>
     <string name="settings_language_title">Язык приложения</string>
     <string name="settings_language_value">Русский</string>

@@ -122,6 +122,8 @@
     <string name="settings_sample_rate">Taxa de amostragem</string>
     <string name="settings_rate_khz">%1$d kHz</string>
 
+    <string name="settings_section_help">Ajude o projeto</string>
+    <string name="settings_sum_help">Enquete, teste de celular, tradução, tarefas</string>
     <string name="settings_section_about">Sobre</string>
     <string name="settings_language_title">Idioma do app</string>
     <string name="settings_language_value">Português (Brasil)</string>

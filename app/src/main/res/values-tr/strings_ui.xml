@@ -129,6 +129,8 @@
     <string name="settings_sample_rate">Örnekleme hızı</string>
     <string name="settings_rate_khz">%1$d kHz</string>
 
+    <string name="settings_section_help">Projeye yardım et</string>
+    <string name="settings_sum_help">Anket, telefon testi, çeviri, görevler</string>
     <string name="settings_section_about">Hakkında</string>
     <string name="settings_language_title">Uygulama dili</string>
     <string name="settings_language_value">Türkçe</string>

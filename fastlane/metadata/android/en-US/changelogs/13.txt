@@ -1,0 +1,1 @@
+Help the project now has its own item on the main Settings screen: the poll on internet access, a phone report with the model filled in, translations, open tasks and donations. The app still has no internet permission.

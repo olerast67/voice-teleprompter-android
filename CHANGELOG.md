@@ -2,6 +2,10 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.13 — 2026-12-05
+
+- **Help the project** moved from Settings → About to its own item on the main Settings screen, with a heart icon: the poll on internet access, a phone report with the model and Android version filled in, translations, open tasks and donations. The links open in the browser; the app still has no internet permission.
+
 ## 0.12 — 2026-12-05
 
 - **Window width sideways.** With the phone turned to landscape the window over the camera took 46% of the screen, so long lines broke after two or three words. Now its width goes from 28% to 100%: "Aa" → Width right over the camera (in landscape it stands where Lines is in portrait), or Settings → Window over the camera. Portrait and the number of lines don't change.

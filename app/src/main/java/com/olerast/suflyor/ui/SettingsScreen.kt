@@ -72,6 +72,7 @@ enum class SettingsPage(val key: String, @StringRes val title: Int, @DrawableRes
     TEXT("text", R.string.settings_section_text, R.drawable.ic_text),
     KEYS("keys", R.string.settings_section_keys, R.drawable.ic_remote),
     SCRIPTS("scripts", R.string.settings_section_scripts, R.drawable.ic_file),
+    HELP("help", R.string.settings_section_help, R.drawable.ic_heart),
     ADVANCED("advanced", R.string.settings_section_advanced, R.drawable.ic_settings),
     ABOUT("about", R.string.settings_section_about, R.drawable.ic_info),
     ;
@@ -106,6 +107,7 @@ fun SettingsScreen(
                 SettingsPage.TEXT -> TextPage()
                 SettingsPage.KEYS -> KeysPage()
                 SettingsPage.SCRIPTS -> ScriptsPage(onBackup, onRestore)
+                SettingsPage.HELP -> HelpPage()
                 SettingsPage.ADVANCED -> AdvancedPage()
                 SettingsPage.ABOUT -> AboutPage(onJournal)
             }
@@ -147,6 +149,7 @@ private fun SettingsHome(readiness: Readiness, onOpen: (SettingsPage) -> Unit) {
                 }
                 SettingsPage.KEYS -> stringResource(if (s.keyControl) R.string.settings_sum_keys_on else R.string.settings_sum_keys_off)
                 SettingsPage.SCRIPTS -> stringResource(R.string.settings_sum_scripts)
+                SettingsPage.HELP -> stringResource(R.string.settings_sum_help)
                 SettingsPage.ADVANCED -> stringResource(R.string.settings_sum_advanced)
                 SettingsPage.ABOUT -> stringResource(R.string.settings_sum_about, BuildConfig.VERSION_NAME)
             }
@@ -161,7 +164,7 @@ private fun SettingsHome(readiness: Readiness, onOpen: (SettingsPage) -> Unit) {
                         Ic(
                             if (warn) R.drawable.ic_warning else p.icon,
                             null,
-                            tint = if (warn || p == SettingsPage.READINESS) Palette.Accent else Palette.TextSecondary,
+                            tint = if (warn || p == SettingsPage.READINESS || p == SettingsPage.HELP) Palette.Accent else Palette.TextSecondary,
                             size = 20.dp,
                         )
                     }
@@ -513,21 +516,9 @@ private fun AdvancedPage() {
 }
 
 @Composable
-private fun AboutPage(onJournal: () -> Unit) {
+private fun HelpPage() {
     val context = LocalContext.current
-    // Android 13+ has a per-app language screen; older versions have none, and the app follows the phone's language.
-    if (Build.VERSION.SDK_INT >= 33) {
-        LinkRow(stringResource(R.string.settings_language_title), stringResource(R.string.settings_language_value)) {
-            openAppLanguageSettings(context)
-        }
-    }
-    LinkRow(stringResource(R.string.journal_title), stringResource(R.string.settings_log_hint), onJournal)
     // Links open in the browser: the app itself has no internet permission.
-    LinkRow(stringResource(R.string.settings_link_site), SITE_URL) { openUrl(context, SITE_URL) }
-    LinkRow(stringResource(R.string.settings_link_code), REPO_URL) { openUrl(context, REPO_URL) }
-    LinkRow(stringResource(R.string.settings_link_issue), stringResource(R.string.settings_link_issue_hint)) {
-        openUrl(context, "$REPO_URL/issues/new/choose")
-    }
     LinkRow(stringResource(R.string.settings_link_poll), stringResource(R.string.settings_link_poll_hint)) {
         openUrl(context, ContributeLinks.INTERNET_POLL)
     }
@@ -545,6 +536,24 @@ private fun AboutPage(onJournal: () -> Unit) {
     }
     LinkRow(stringResource(R.string.settings_link_donate), stringResource(R.string.settings_link_donate_hint)) {
         openUrl(context, "$REPO_URL/blob/main/DONATE.md")
+    }
+}
+
+@Composable
+private fun AboutPage(onJournal: () -> Unit) {
+    val context = LocalContext.current
+    // Android 13+ has a per-app language screen; older versions have none, and the app follows the phone's language.
+    if (Build.VERSION.SDK_INT >= 33) {
+        LinkRow(stringResource(R.string.settings_language_title), stringResource(R.string.settings_language_value)) {
+            openAppLanguageSettings(context)
+        }
+    }
+    LinkRow(stringResource(R.string.journal_title), stringResource(R.string.settings_log_hint), onJournal)
+    // Links open in the browser: the app itself has no internet permission.
+    LinkRow(stringResource(R.string.settings_link_site), SITE_URL) { openUrl(context, SITE_URL) }
+    LinkRow(stringResource(R.string.settings_link_code), REPO_URL) { openUrl(context, REPO_URL) }
+    LinkRow(stringResource(R.string.settings_link_issue), stringResource(R.string.settings_link_issue_hint)) {
+        openUrl(context, "$REPO_URL/issues/new/choose")
     }
     Hint(stringResource(R.string.settings_about_license))
     Hint(stringResource(R.string.settings_about_version, BuildConfig.VERSION_NAME))
