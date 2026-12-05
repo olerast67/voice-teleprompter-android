@@ -5,6 +5,7 @@
     <string name="library_title">Scripts</string>
     <string name="library_search_hint">Search</string>
     <string name="library_search_empty">Nothing found</string>
+    <string name="library_empty">No scripts yet. Write one or open a file.</string>
     <string name="library_cd_add">Add script</string>
     <string name="library_add_title">New script</string>
     <string name="library_add_file">Open file</string>
