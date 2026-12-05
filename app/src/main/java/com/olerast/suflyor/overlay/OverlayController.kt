@@ -27,6 +27,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.StringRes
+import androidx.core.view.isVisible
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
 import com.olerast.suflyor.diag.DiagLog
@@ -539,8 +540,8 @@ class OverlayController(private val context: Context, private val windowType: In
         statusText.text = context.getString(label)
         // The error text shows even with diagnostics off: the status row has room for one word only.
         val showDiag = app.settings.showDiagnostics || s.error != null
-        if (showDiag != (diag.visibility == View.VISIBLE)) {
-            diag.visibility = if (showDiag) View.VISIBLE else View.GONE
+        if (showDiag != diag.isVisible) {
+            diag.isVisible = showDiag
             // The window's height changes: the unlock button sits right under it.
             if (locked) positionBubble()
         }

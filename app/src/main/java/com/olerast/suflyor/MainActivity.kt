@@ -1,5 +1,6 @@
 package com.olerast.suflyor
 
+import androidx.core.net.toUri
 import com.olerast.suflyor.ui.SpeechPackUi
 import com.olerast.suflyor.speech.SpeechPacks
 import android.text.format.Formatter
@@ -342,7 +343,7 @@ class MainActivity : ComponentActivity() {
     /** Only app settings can bring the microphone back once it is denied for good. */
     private fun openMicSettings() {
         toast(getString(R.string.main_mic_blocked))
-        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
     }
 
     private fun withMic(action: () -> Unit) {

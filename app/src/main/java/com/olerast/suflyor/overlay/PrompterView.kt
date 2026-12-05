@@ -20,6 +20,7 @@ import android.util.TypedValue
 import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.View
+import androidx.core.graphics.withSave
 import com.olerast.suflyor.script.ScriptModel
 import kotlin.math.abs
 import kotlin.math.exp
@@ -181,21 +182,24 @@ class PrompterView(context: Context) : View(context) {
             posY += (targetY - posY) * k
             if (abs(targetY - posY) < 0.5f) posY = targetY
         }
-        canvas.save()
-        if (mirrorX || mirrorY) canvas.scale(if (mirrorX) -1f else 1f, if (mirrorY) -1f else 1f, width / 2f, height / 2f)
-        canvas.clipRect(0, 0, width, height)
-        canvas.translate(textLeft.toFloat(), paddingTop - posY)
-        if (model.tokens.isNotEmpty() && nextToken < model.tokens.size) {
-            val top = l.getLineTop(currentLine).toFloat()
-            val bottom = l.getLineBottom(currentLine).toFloat() - (LINE_SPACING - 1f) * lineHeightPx / LINE_SPACING
-            // The bar stands where the line starts: on the right for Hebrew and other right-to-left text.
-            val rtl = l.getParagraphDirection(currentLine) == android.text.Layout.DIR_RIGHT_TO_LEFT
-            val x = if (rtl) l.width + dp(9f) - dp(3.5f) else -dp(9f)
-            markRect.set(x, top + dp(3f), x + dp(3.5f), bottom - dp(1f))
-            canvas.drawRoundRect(markRect, dp(2f), dp(2f), markPaint)
+        // The view's size, read out here: inside withSave, width and height would be the Canvas's.
+        val w = width
+        val h = height
+        canvas.withSave {
+            if (mirrorX || mirrorY) canvas.scale(if (mirrorX) -1f else 1f, if (mirrorY) -1f else 1f, w / 2f, h / 2f)
+            canvas.clipRect(0, 0, w, h)
+            canvas.translate(textLeft.toFloat(), paddingTop - posY)
+            if (model.tokens.isNotEmpty() && nextToken < model.tokens.size) {
+                val top = l.getLineTop(currentLine).toFloat()
+                val bottom = l.getLineBottom(currentLine).toFloat() - (LINE_SPACING - 1f) * lineHeightPx / LINE_SPACING
+                // The bar stands where the line starts: on the right for Hebrew and other right-to-left text.
+                val rtl = l.getParagraphDirection(currentLine) == android.text.Layout.DIR_RIGHT_TO_LEFT
+                val x = if (rtl) l.width + dp(9f) - dp(3.5f) else -dp(9f)
+                markRect.set(x, top + dp(3f), x + dp(3.5f), bottom - dp(1f))
+                canvas.drawRoundRect(markRect, dp(2f), dp(2f), markPaint)
+            }
+            l.draw(canvas)
         }
-        l.draw(canvas)
-        canvas.restore()
         if (posY != targetY || now < manualUntil) postInvalidateOnAnimation() else lastFrame = 0L
     }
 
