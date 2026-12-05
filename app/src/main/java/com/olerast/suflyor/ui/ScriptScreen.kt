@@ -164,7 +164,12 @@ fun ScriptScreen(
                     }
                 }
                 ActionButton(stringResource(R.string.script_action_overlay), R.drawable.ic_layers, primary = true) { onStartOverlay(target) }
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Wraps to a second line on narrow screens: a scrolling row cut the last app off with no hint it scrolls.
+                @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+                androidx.compose.foundation.layout.FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     targets.forEach { t ->
                         Pill(stringResource(t.label), t == target) {
                             target = t
