@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="overlay_cd_lock">잠금: 터치가 카메라로 전달됩니다</string>
+    <string name="overlay_cd_close">닫기</string>
+    <string name="overlay_cd_unlock">창 잠금 해제</string>
+
+    <string name="overlay_status_starting">시작 중…</string>
+    <string name="overlay_status_stopped">중지됨</string>
+    <string name="overlay_status_paused">일시정지</string>
+    <string name="overlay_status_auto">속도</string>
+    <string name="overlay_status_mic_busy">마이크 사용 중</string>
+    <string name="overlay_status_cant_hear">안 들림</string>
+    <string name="overlay_status_listening">듣는 중</string>
+
+    <string name="overlay_toast_closed_a11y_off">접근성 서비스가 꺼져서 Suflyor 창을 닫았습니다</string>
+
+    <string name="tile_label">Suflyor</string>
+    <string name="tile_subtitle_listening">듣는 중</string>
+
+    <string name="notification_channel_session">Suflyor 실행 중</string>
+    <string name="notification_session_title">Suflyor가 듣고 있습니다</string>
+    <string name="notification_session_text">플로팅 창이 켜져 있습니다</string>
+    <string name="notification_action_stop">중지</string>
+
+    <string name="session_error_asr_failed">음성 인식을 불러오지 못했습니다: %1$s</string>
+    <string name="session_error_rate_unsupported">마이크가 %1$dHz를 지원하지 않습니다</string>
+    <string name="session_error_recorder_create">AudioRecord를 만들지 못했습니다: %1$s</string>
+    <string name="session_error_recorder_init">AudioRecord를 초기화하지 못했습니다(마이크 권한이 없나요?)</string>
+    <string name="session_error_record_start">녹음을 시작하지 못했습니다: %1$s</string>
+    <string name="session_error_mic_busy">다른 앱이 마이크를 사용하고 있어 Android가 녹음을 시작하지 않았습니다</string>
+    <string name="session_error_mic_read">마이크 읽기 오류: %1$d</string>
+    <string name="session_error_audio_failed">오디오 처리가 중단되었습니다: %1$s</string>
+
+    <string name="key_name_volume_up">볼륨 +</string>
+    <string name="key_name_volume_down">볼륨 −</string>
+    <string name="key_name_space">스페이스</string>
+    <string name="key_name_dpad_center">방향키 가운데</string>
+    <string name="key_name_next_track">다음 트랙</string>
+    <string name="key_name_previous_track">이전 트랙</string>
+    <string name="key_name_headset">헤드셋 버튼</string>
+    <string name="key_name_fast_forward">빨리 감기</string>
+    <string name="key_name_rewind">되감기</string>
+    <string name="key_name_gamepad_a">게임패드 A</string>
+    <string name="overlay_status_error">오류</string>
+    <string name="overlay_status_sound">소리 감지</string>
+    <string name="overlay_cd_tune">글자 크기, 줄 수, 배경, 속도</string>
+    <string name="overlay_tune_font">글자</string>
+    <string name="overlay_tune_lines">줄 수</string>
+    <string name="overlay_tune_width">너비</string>
+    <string name="overlay_tune_background">배경</string>
+    <string name="overlay_tune_speed">속도</string>
+    <string name="overlay_tune_margin_start">왼쪽</string>
+    <string name="overlay_tune_margin_end">오른쪽</string>
+
+    <string name="session_error_pack_missing">%1$s에는 음성 팩이 필요합니다: 설정 → 음성 따라가기 → 음성 언어</string>
+</resources>
