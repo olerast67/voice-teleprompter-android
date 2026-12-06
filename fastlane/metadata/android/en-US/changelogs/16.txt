@@ -1,0 +1,1 @@
+Korean interface. English scripts work on phones set to Turkish: words with the letter i are no longer dropped from recognition, and HTML and DOCX headings are found. Stop and Start in a row no longer leave the microphone busy, and remote keys respond at once.
