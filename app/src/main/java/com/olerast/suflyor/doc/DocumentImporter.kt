@@ -1,5 +1,7 @@
 package com.olerast.suflyor.doc
 
+import java.util.Locale
+
 /** Picks an importer by file content first (magic bytes), then by extension / MIME type. */
 object DocumentImporter {
     enum class Kind { TXT, MARKDOWN, DOCX, ODT, RTF, HTML, PDF, LEGACY_DOC, ENCRYPTED_OFFICE, UNKNOWN_ZIP }
@@ -18,7 +20,7 @@ object DocumentImporter {
     const val MAX_CHARS = 300_000
 
     fun detect(bytes: ByteArray, name: String?, mime: String?): Kind {
-        val ext = name?.substringAfterLast('.', "")?.lowercase().orEmpty()
+        val ext = name?.substringAfterLast('.', "")?.lowercase(Locale.ROOT).orEmpty()
         fun startsWith(vararg sig: Int) = bytes.size >= sig.size && sig.indices.all { bytes[it] == sig[it].toByte() }
         return when {
             startsWith(0x25, 0x50, 0x44, 0x46) -> Kind.PDF // %PDF
@@ -35,7 +37,7 @@ object DocumentImporter {
             ext in setOf("md", "markdown", "mdown", "mkd") || mime == "text/markdown" || mime == "text/x-markdown" -> Kind.MARKDOWN
             ext in setOf("html", "htm", "xhtml") || mime == "text/html" -> Kind.HTML
             else -> {
-                val head = String(bytes, 0, minOf(bytes.size, 512), Charsets.ISO_8859_1).trimStart().lowercase()
+                val head = String(bytes, 0, minOf(bytes.size, 512), Charsets.ISO_8859_1).trimStart().lowercase(Locale.ROOT)
                 if (head.startsWith("<!doctype html") || head.startsWith("<html")) Kind.HTML else Kind.TXT
             }
         }

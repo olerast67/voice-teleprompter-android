@@ -12,6 +12,7 @@ import com.k2fsa.sherpa.onnx.OnlineTransducerModelConfig
 import com.olerast.suflyor.App
 import com.olerast.suflyor.script.SpeechLang
 import com.olerast.suflyor.script.TurkishNorm
+import java.util.Locale
 
 /**
  * Offline streaming recognizer: sherpa-onnx with a streaming Zipformer per language (int8, in assets). Russian:
@@ -221,10 +222,10 @@ class SherpaAsr private constructor(
 internal fun hotwordList(lang: SpeechLang, words: List<String>): String {
     val usable = when (lang) {
         SpeechLang.RU -> words.asSequence()
-            .map { it.lowercase() }
+            .map { it.lowercase(Locale.ROOT) }
             .filter { w -> w.length >= 4 && w.all { it in 'а'..'я' || it == 'ё' } }
         SpeechLang.EN -> words.asSequence()
-            .map { it.uppercase() }
+            .map { it.uppercase(Locale.ROOT) }
             .filter { w -> w.count { it in 'A'..'Z' } >= 4 && w.all { it in 'A'..'Z' || it == '\'' } }
         SpeechLang.TR -> words.asSequence()
             .map { TurkishNorm.normalizeWord(it) }

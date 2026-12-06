@@ -2,6 +2,7 @@ package com.olerast.suflyor.script
 
 import com.olerast.suflyor.doc.Paragraph
 import com.olerast.suflyor.doc.ScriptDocument
+import java.util.Locale
 
 /**
  * Language the reader speaks: picks the recognizer model and the rules for comparing heard and written words.
@@ -220,7 +221,7 @@ enum class SpeechLang(val code: String, val label: String, val rules: PackRules?
          * English, so an English script with a few French names stays English.
          */
         internal fun latinByFunctionWords(text: CharSequence): SpeechLang {
-            val words = WordNorm.WORD.findAll(text).take(4000).map { it.value.lowercase() }.toList()
+            val words = WordNorm.WORD.findAll(text).take(4000).map { it.value.lowercase(Locale.ROOT) }.toList()
             val english = words.count { it in EnglishNorm.STOP }
             var best = EN
             var bestHits = 0
