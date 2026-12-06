@@ -2,6 +2,12 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.16 — 2026-12-06
+
+- **Korean interface** (#30, contributed by @baejungsim591). On Android 13 and newer it can be picked for Suflyor alone in Settings → About → App language.
+- **English scripts work on phones set to Turkish** (contributed by @hedigrrr1). In Turkish, "i" becomes "İ" in upper case, so English words with an i were dropped from the recognizer's hint list, upper case HTML tags such as `<DIV>` and `<LI>` and DOCX heading styles were missed, and the script language was guessed worse. Case changes in service strings no longer depend on the phone's language.
+- **Stop and Start in a row no longer leave the microphone busy** (#43, #44). The new recording waits for the previous one to release the microphone, and a remote key or a tap on a word no longer waits for the recognizer on the main thread.
+
 ## 0.15 — 2026-12-06
 
 - **An error while processing the sound no longer closes the app** (#41, contributed by @gitaetherlumine-ai). If the microphone, the session or the recognizer throws on the audio thread, the error goes to the log with its stack trace, the window shows "Audio processing stopped" and the text keeps moving on the timer, the same as when the microphone stops.
