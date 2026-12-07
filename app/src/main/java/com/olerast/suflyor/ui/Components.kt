@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -122,18 +124,28 @@ fun ActionButton(
 
 @Composable
 fun Pill(text: String, selected: Boolean, onClick: () -> Unit) {
+    PillContent(text, selected, Modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onClick))
+}
+
+@Composable
+fun ActionPill(text: String, highlighted: Boolean = false, onClick: () -> Unit) {
+    PillContent(text, highlighted, Modifier.clickable(role = Role.Button, onClick = onClick))
+}
+
+@Composable
+private fun PillContent(text: String, highlighted: Boolean, interaction: Modifier) {
     val shape = RoundedCornerShape(14.dp)
     Box(
         Modifier.clip(shape)
             // SurfaceHigh, not Surface: pills also sit on bottom sheets, whose background is Surface.
-            .background(if (selected) Palette.AccentSoft else Palette.SurfaceHigh)
-            .clickable(onClick = onClick)
+            .background(if (highlighted) Palette.AccentSoft else Palette.SurfaceHigh)
+            .then(interaction)
             .padding(horizontal = 14.dp, vertical = 9.dp),
     ) {
         Text(
             text,
             style = MaterialTheme.typography.labelMedium,
-            color = if (selected) Palette.Accent else Palette.TextSecondary,
+            color = if (highlighted) Palette.Accent else Palette.TextSecondary,
         )
     }
 }
@@ -281,6 +293,7 @@ fun formatDuration(seconds: Int): String = "%d:%02d".format(seconds / 60, second
 @Composable
 fun MirrorPicker(mode: MirrorMode, onChange: (MirrorMode) -> Unit) {
     androidx.compose.foundation.layout.FlowRow(
+        modifier = Modifier.selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {

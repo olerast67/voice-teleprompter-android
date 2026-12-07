@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
@@ -119,8 +120,8 @@ fun ScriptScreen(
                 Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp).horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Pill(stringResource(R.string.script_lang_chip, speechLangDisplayName(lang)), false) { showLang = true }
-                Pill(stringResource(R.string.speed_value, wpm), false) { showSpeed = true }
+                ActionPill(stringResource(R.string.script_lang_chip, speechLangDisplayName(lang))) { showLang = true }
+                ActionPill(stringResource(R.string.speed_value, wpm)) { showSpeed = true }
             }
             Text(
                 stringResource(
@@ -167,6 +168,7 @@ fun ScriptScreen(
                 // Wraps to a second line on narrow screens: a scrolling row cut the last app off with no hint it scrolls.
                 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
                 androidx.compose.foundation.layout.FlowRow(
+                    modifier = Modifier.selectableGroup(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {

@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -338,7 +339,7 @@ private fun VoicePage(onInstallSpeechPack: () -> Unit) {
     }
     @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
     androidx.compose.foundation.layout.FlowRow(
-        Modifier.padding(horizontal = 20.dp).padding(bottom = 6.dp),
+        Modifier.padding(horizontal = 20.dp).padding(bottom = 6.dp).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -447,7 +448,7 @@ private fun KeysPage() {
                     color = if (learning) Palette.Accent else Palette.TextMuted,
                 )
             }
-            Pill(stringResource(if (learning) R.string.common_cancel else R.string.settings_key_assign), learning) {
+            ActionPill(stringResource(if (learning) R.string.common_cancel else R.string.settings_key_assign), highlighted = learning) {
                 KeyLearning.action = if (KeyLearning.action == action) null else action
             }
         }
@@ -482,7 +483,7 @@ private fun AdvancedPage() {
         style = MaterialTheme.typography.bodyLarge,
         modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
     )
-    Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.padding(horizontal = 20.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(
             MediaRecorder.AudioSource.VOICE_RECOGNITION to R.string.settings_source_speech,
             MediaRecorder.AudioSource.MIC to R.string.settings_source_standard,
@@ -499,7 +500,7 @@ private fun AdvancedPage() {
         style = MaterialTheme.typography.bodyLarge,
         modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
     )
-    Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.padding(horizontal = 20.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(48000, 16000).forEach { value ->
             Pill(stringResource(R.string.settings_rate_khz, value / 1000), rate == value) {
                 rate = value
