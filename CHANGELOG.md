@@ -2,6 +2,14 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.17 — 2026-12-07
+
+- **Interface in Spanish, German, French, Italian, Swedish and Polish** (#22, #23, #24, #25, #27, #33, contributed by @V4LKYR13101). The app now speaks 11 languages; on Android 13 and newer any of them can be picked for Suflyor alone in Settings → About → App language.
+- **Mirrored text in the window over the camera** (#57, @V4LKYR13101): "Aa" → Mirrored text switches between off, horizontal, vertical and both, for teleprompter glass. The setting is shared with the full-screen prompter, so if mirroring was on there, the window over the camera opens mirrored too.
+- **Each switch in Settings is one TalkBack stop** (#50, @stasgaldanov-ux) that says its name and whether it is on.
+- **Tests for the session engine** (#54, @V4LKYR13101): a scripted recognizer checks following the text, re-reading a sentence, pause and resume. While writing them, a recognition result that arrived just before a remote key press could undo the key's move; it no longer does.
+- The store description lists all speech and interface languages.
+
 ## 0.16 — 2026-12-06
 
 - **Korean interface** (#30, contributed by @baejungsim591). On Android 13 and newer it can be picked for Suflyor alone in Settings → About → App language.
