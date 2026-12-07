@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">Tillbaka</string>
+    <string name="common_cd_restart">Till början</string>
+    <string name="common_cd_line_back">Föregående rad</string>
+    <string name="common_cd_line_forward">Nästa rad</string>
+    <string name="common_cd_pause">Pausa</string>
+    <string name="common_cd_resume">Fortsätt</string>
+    <string name="common_cd_scroll_mode">Rullningsläge: röst, hastighet eller ljud</string>
+    <string name="common_cancel">Avbryt</string>
+    <string name="common_delete">Ta bort</string>
+    <string name="common_untitled">Utan titel</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d ord</item>
+        <item quantity="other">%d ord</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">text</string>
+    <string name="format_sample">inbyggt</string>
+
+    <string name="key_action_pause">Pausa eller fortsätt</string>
+    <string name="key_action_back">Föregående rad</string>
+    <string name="key_action_forward">Nästa rad</string>
+    <string name="key_action_restart">Till början</string>
+
+    <string name="camera_target_camera">Kamera</string>
+    <string name="camera_target_window_only">Bara fönstret</string>
+
+    <string name="start_problem_no_host">Aktivera Suflyors tillgänglighetstjänst eller tillåt visning ovanpå andra appar</string>
+    <string name="start_problem_window_failed">Det gick inte att visa Suflyors fönster. Kontrollera Suflyors tillgänglighetstjänst.</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">Automatiskt</string>
+</resources>

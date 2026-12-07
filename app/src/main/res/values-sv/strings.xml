@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: flytande fönster och röst</string>
+    <string name="a11y_description">Låter Suflyor höra din röst när en annan app spelar in video och visa manuset över kamerabilden. Tjänsten används bara under en Suflyor-session. Då ser den vilken app som visas (för loggen) och tar emot knapptryckningar från volymknapparna, Bluetooth-fjärrkontrollen och tangentbordet enligt det du har valt i Inställningar. Den läser inte innehållet på skärmen. Inget lämnar din telefon eftersom appen saknar internetåtkomst.</string>
+</resources>
