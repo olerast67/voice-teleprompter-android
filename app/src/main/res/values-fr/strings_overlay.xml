@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Floating window, Quick Settings tile, session notification, microphone errors, key names. -->
+<resources>
+    <!-- Floating window buttons (read by TalkBack). The A−/A+ buttons show their label as text. -->
+    <string name="overlay_cd_lock">Verrouiller la fenêtre pour transmettre les appuis à la caméra</string>
+    <string name="overlay_cd_close">Fermer</string>
+    <string name="overlay_cd_unlock">Déverrouiller la fenêtre</string>
+
+    <!-- Status next to the level meter. It shares a row with eight buttons: keep it to about 10 characters. -->
+    <string name="overlay_status_starting">Démarrage…</string>
+    <string name="overlay_status_stopped">Arrêté</string>
+    <string name="overlay_status_paused">En pause</string>
+    <string name="overlay_status_auto">Vitesse</string>
+    <string name="overlay_status_mic_busy">Micro pris</string>
+    <string name="overlay_status_cant_hear">Inaudible</string>
+    <string name="overlay_status_listening">À l\'écoute</string>
+
+    <string name="overlay_toast_closed_a11y_off">La fenêtre de Suflyor a été fermée après la désactivation du service d\'accessibilité</string>
+
+    <!-- Quick Settings tile. The subtitle shows the script title when not running. -->
+    <string name="tile_label">Suflyor</string>
+    <string name="tile_subtitle_listening">À l\'écoute</string>
+
+    <!-- Notification while the window is over other apps -->
+    <string name="notification_channel_session">Suflyor en cours d\'exécution</string>
+    <string name="notification_session_title">Suflyor vous écoute</string>
+    <string name="notification_session_text">La fenêtre flottante est active</string>
+    <string name="notification_action_stop">Arrêter</string>
+
+    <!-- Why listening failed; shown in the window's diagnostics line -->
+    <string name="session_error_asr_failed">Impossible de charger la reconnaissance vocale : %1$s</string>
+    <string name="session_error_rate_unsupported">Le microphone ne prend pas en charge %1$d Hz</string>
+    <string name="session_error_recorder_create">Impossible de créer AudioRecord : %1$s</string>
+    <string name="session_error_recorder_init">Impossible d\'initialiser AudioRecord. L\'accès au microphone est-il autorisé ?</string>
+    <string name="session_error_record_start">Impossible de démarrer l\'enregistrement : %1$s</string>
+    <string name="session_error_mic_busy">Android n\'a pas démarré l\'enregistrement, car une autre application utilise le microphone</string>
+    <string name="session_error_mic_read">Erreur de lecture du microphone : %1$d</string>
+    <string name="session_error_audio_failed">Le traitement audio s\'est arrêté : %1$s</string>
+
+    <!-- Hardware keys in Settings → Remote and buttons. Enter, Page Up/Down, arrows and Play/Pause are not translated. -->
+    <string name="key_name_volume_up">Augmenter le volume</string>
+    <string name="key_name_volume_down">Baisser le volume</string>
+    <string name="key_name_space">Barre d\'espace</string>
+    <string name="key_name_dpad_center">Centre de la croix directionnelle</string>
+    <string name="key_name_next_track">Piste suivante</string>
+    <string name="key_name_previous_track">Piste précédente</string>
+    <string name="key_name_headset">Bouton du casque</string>
+    <string name="key_name_fast_forward">Avance rapide</string>
+    <string name="key_name_rewind">Retour rapide</string>
+    <string name="key_name_gamepad_a">Bouton A de la manette</string>
+    <string name="overlay_status_error">Erreur</string>
+    <string name="overlay_status_sound">Au son</string>
+    <string name="overlay_cd_tune">Taille du texte, lignes, arrière-plan et vitesse</string>
+    <string name="overlay_tune_font">Texte</string>
+    <string name="overlay_tune_lines">Lignes</string>
+    <string name="overlay_tune_width">Largeur</string>
+    <string name="overlay_tune_background">Arrière-plan</string>
+    <string name="overlay_tune_speed">Vitesse</string>
+    <string name="overlay_tune_margin_start">Gauche</string>
+    <string name="overlay_tune_margin_end">Droite</string>
+
+    <!-- Speech packs -->
+    <string name="session_error_pack_missing">Un pack vocal est requis pour %1$s. Ouvrez Paramètres → Défilement à la voix → Langues de reconnaissance vocale.</string>
+</resources>

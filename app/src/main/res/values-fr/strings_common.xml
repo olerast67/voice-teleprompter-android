@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">Retour</string>
+    <string name="common_cd_restart">Revenir au début</string>
+    <string name="common_cd_line_back">Ligne précédente</string>
+    <string name="common_cd_line_forward">Ligne suivante</string>
+    <string name="common_cd_pause">Mettre en pause</string>
+    <string name="common_cd_resume">Reprendre</string>
+    <string name="common_cd_scroll_mode">Mode de défilement : voix, vitesse ou son</string>
+    <string name="common_cancel">Annuler</string>
+    <string name="common_delete">Supprimer</string>
+    <string name="common_untitled">Sans titre</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d mot</item>
+        <item quantity="many">%d mots</item>
+        <item quantity="other">%d mots</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">texte</string>
+    <string name="format_sample">intégré</string>
+
+    <string name="key_action_pause">Mettre en pause ou reprendre</string>
+    <string name="key_action_back">Ligne précédente</string>
+    <string name="key_action_forward">Ligne suivante</string>
+    <string name="key_action_restart">Revenir au début</string>
+
+    <string name="camera_target_camera">Appareil photo</string>
+    <string name="camera_target_window_only">Fenêtre seule</string>
+
+    <string name="start_problem_no_host">Activez le service d\'accessibilité de Suflyor ou autorisez l\'affichage par-dessus les autres applications</string>
+    <string name="start_problem_window_failed">Impossible d\'afficher la fenêtre de Suflyor. Vérifiez son service d\'accessibilité.</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">Automatique</string>
+</resources>
