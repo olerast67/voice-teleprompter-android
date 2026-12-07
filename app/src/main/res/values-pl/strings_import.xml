@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">Plik jest pusty</string>
+    <string name="import_error_file_too_big">Plik ma ponad %1$d MB. Czy to na pewno scenariusz?</string>
+    <string name="import_error_text_file_too_big">Plik tekstowy jest za duży na scenariusz</string>
+    <string name="import_error_legacy_doc">Stary format .doc (Word 97–2003) nie jest obsługiwany. Zapisz plik jako .docx lub .pdf.</string>
+    <string name="import_error_encrypted">Dokument jest chroniony hasłem. Usuń hasło i otwórz go ponownie.</string>
+    <string name="import_error_unknown_zip">To archiwum, ale nie jest plikiem DOCX ani ODT</string>
+    <string name="import_error_no_text">Nie znaleziono tekstu w pliku</string>
+    <string name="import_error_not_text">To nie jest plik tekstowy</string>
+    <string name="import_error_pasted_too_long">Tekst jest za długi na scenariusz</string>
+    <string name="import_error_text_too_long_count">Tekst jest za długi (%1$d tys. znaków). Limit aplikacji Suflyor to %2$d tys. znaków.</string>
+    <string name="import_error_text_too_long_max">Tekst jest za długi. Limit aplikacji Suflyor to %1$d tys. znaków.</string>
+    <string name="import_error_not_rtf">To nie jest plik RTF</string>
+    <string name="import_error_zip_too_many_files">Archiwum zawiera zbyt wiele plików</string>
+    <string name="import_error_zip_too_large">Po rozpakowaniu archiwum zajmuje zbyt dużo miejsca</string>
+    <string name="import_error_unsafe">Dokument jest uszkodzony lub niebezpieczny</string>
+    <string name="import_error_not_docx">Brakuje pliku word/document.xml. To nie jest dokument programu Word.</string>
+    <string name="import_error_not_odt">Brakuje pliku content.xml. To nie jest dokument ODT.</string>
+    <string name="import_error_pdf_unsupported">Ta wersja Androida nie odczytuje jeszcze tekstu z plików PDF. Otwórz plik DOCX lub TXT.</string>
+    <string name="import_error_pdf_password">Plik PDF jest chroniony hasłem</string>
+    <string name="import_error_pdf_scan">Plik PDF nie ma warstwy tekstowej i wygląda na skan. Obsługa skanów pojawi się później.</string>
+    <string name="import_error_open_failed">Nie udało się otworzyć pliku</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">Nie udało się odczytać pliku: %1$s</string>
+    <string name="import_error_generic">Import nie powiódł się</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">Akapity odtworzono z wierszy pliku PDF. Sprawdź, jak podzielono tekst.</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">Dokument zawiera jedną tabelę. Zawartość komórek jest wyświetlana po kolei jako zwykły tekst.</item>
+        <item quantity="few">Dokument zawiera %1$d tabele. Zawartość komórek jest wyświetlana po kolei jako zwykły tekst.</item>
+        <item quantity="many">Dokument zawiera %1$d tabel. Zawartość komórek jest wyświetlana po kolei jako zwykły tekst.</item>
+        <item quantity="other">Dokument zawiera %1$d tabeli. Zawartość komórek jest wyświetlana po kolei jako zwykły tekst.</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">Udostępniony tekst</string>
+    <string name="import_title_clipboard">Ze schowka</string>
+
+    <string name="import_opening">Otwieranie…</string>
+    <string name="import_nothing">Nie ma nic do zaimportowania</string>
+    <string name="import_clipboard_empty">W schowku nie ma tekstu</string>
+
+    <string name="main_mic_blocked">Mikrofon jest zablokowany. Zezwól na dostęp do niego w uprawnieniach aplikacji.</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">Nie udało się otworzyć aplikacji %1$s</string>
+    <string name="main_no_words">Tekst nie zawiera słów</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">Edytuj</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
+    <string name="script_setup_mic">Zezwól na dostęp do mikrofonu, aby Suflyor mógł Cię słyszeć</string>
+    <string name="script_setup_a11y">Włącz usługę Suflyor w ustawieniach ułatwień dostępu, aby aplikacja mogła Cię słyszeć podczas nagrywania</string>
+    <string name="script_action_overlay">Wyświetl nad obrazem z kamery</string>
+    <string name="script_action_rehearse">Przećwicz</string>
+    <string name="script_delete_title">Usunąć scenariusz?</string>
+    <string name="script_delete_message">Scenariusz „%1$s” zostanie usunięty z biblioteki. Oryginalny plik pozostanie na telefonie.</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">Przykład</string>
+    <string name="sample_script"># Przykładowy scenariusz\n\nCześć! Dziś pokażę Ci, jak teleprompter podąża za Twoim głosem i sam przewija tekst. Dzięki temu możesz czytać we własnym tempie.\n\n**Przeczytaj kilka wierszy**, spójrz w obiektyw, a potem znów zerknij na tekst. Jeśli się przejęzyczysz i zaczniesz zdanie od nowa, tekst wróci do początku tego zdania.\n\n[Zrób przerwę i uśmiechnij się] Gdy przestaniesz mówić, tekst zaczeka, aż wrócisz do czytania.\n\nTeraz spróbuj przeczytać ten akapit z teleprompterem podczas nagrywania w aplikacji aparatu, na Instagramie lub na TikToku. Suflyor będzie Cię słyszeć również podczas nagrywania.</string>
+</resources>
