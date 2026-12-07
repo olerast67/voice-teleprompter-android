@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: pływające okno i rozpoznawanie mowy</string>
+    <string name="a11y_description">Pozwala aplikacji Suflyor słyszeć Twój głos, gdy inna aplikacja nagrywa film, i wyświetlać tekst nad obrazem z kamery. Usługa działa tylko podczas sesji Suflyor. Rozpoznaje, która aplikacja jest na ekranie (na potrzeby dziennika), i odbiera naciśnięcia przycisków głośności, pilota Bluetooth i klawiszy skonfigurowanych w ustawieniach. Nie odczytuje treści ekranu. Żadne dane nie opuszczają telefonu, ponieważ aplikacja nie ma dostępu do internetu.</string>
+</resources>
