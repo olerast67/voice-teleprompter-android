@@ -18,4 +18,4 @@
 
 <p><b>Private</b>: the app has no internet permission. Audio never leaves the phone. The accessibility service works only during a session and cannot read screen content.</p>
 
-<p>Follows speech in 14 languages: English, Russian and Turkish are built in; Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean, Chinese and Arabic (Egyptian) are speech packs you download once. The speech language is picked from your script. The interface is in English, Russian, Turkish, Brazilian Portuguese, Korean, Spanish, German, French, Italian, Swedish and Polish, and follows your phone's language.</p>
+<p>Follows speech in 14 languages: English, Russian and Turkish are built in; Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean, Chinese and Arabic (Egyptian) are speech packs you download once. The speech language is picked from your script. The interface is in English, Russian, Turkish, Brazilian Portuguese, Korean, Spanish, German, French, Italian, Swedish, Polish and Simplified Chinese, and follows your phone's language.</p>

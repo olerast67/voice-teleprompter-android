@@ -40,7 +40,7 @@ On Windows you can also use `.\build.ps1` and `.\install.ps1`. They read `sdk.di
 
 ## Translating the interface
 
-The interface is in English, Russian, Turkish, Brazilian Portuguese, Korean, Spanish, German, French, Italian, Swedish and Polish. The voice following works in 14 languages, and speakers of 4 of them see the menus in English. A translation is about 310 short strings in five files.
+The interface is in English, Russian, Turkish, Brazilian Portuguese, Korean, Spanish, German, French, Italian, Swedish, Polish and Simplified Chinese. The voice following works in 14 languages, and speakers of 3 of them see the menus in English. A translation is about 310 short strings in five files.
 
 1. Copy the folder `app/src/main/res/values` to `values-<code>`, for example `values-es`, `values-de` or `values-zh-rCN`. Delete `colors.xml` and `themes.xml` from the copy. With Python, `python tools/new_translation.py es` does this step and step 4 for you.
 2. Translate the text between the tags. Leave out every string marked `translatable="false"`: those are brand names. Keep placeholders such as `%1$s` and `%d`, and escape apostrophes as `\'`.
