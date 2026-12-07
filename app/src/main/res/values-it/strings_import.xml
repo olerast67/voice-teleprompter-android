@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">Il file è vuoto</string>
+    <string name="import_error_file_too_big">Il file supera %1$d MB. È davvero un copione?</string>
+    <string name="import_error_text_file_too_big">Il file di testo è troppo grande per un copione</string>
+    <string name="import_error_legacy_doc">Il vecchio formato .doc (Word 97–2003) non è supportato. Salva il file come .docx o .pdf.</string>
+    <string name="import_error_encrypted">Il documento è protetto da password. Rimuovi la password e aprilo di nuovo.</string>
+    <string name="import_error_unknown_zip">Questo archivio non è un file DOCX o ODT</string>
+    <string name="import_error_no_text">Nessun testo trovato nel file</string>
+    <string name="import_error_not_text">Questo non è un file di testo</string>
+    <string name="import_error_pasted_too_long">Il testo è troppo lungo per un copione</string>
+    <string name="import_error_text_too_long_count">Il testo è troppo lungo (%1$d mila caratteri). Suflyor ne accetta al massimo %2$d mila.</string>
+    <string name="import_error_text_too_long_max">Il testo è troppo lungo. Suflyor accetta al massimo %1$d mila caratteri.</string>
+    <string name="import_error_not_rtf">Questo non è un file RTF</string>
+    <string name="import_error_zip_too_many_files">L\'archivio contiene troppi file</string>
+    <string name="import_error_zip_too_large">Una volta estratto, l\'archivio occupa troppo spazio</string>
+    <string name="import_error_unsafe">Il documento è danneggiato o non è sicuro</string>
+    <string name="import_error_not_docx">Manca word/document.xml. Il file non è un documento di Word.</string>
+    <string name="import_error_not_odt">Manca content.xml. Il file non è un documento ODT.</string>
+    <string name="import_error_pdf_unsupported">Questa versione di Android non può ancora leggere il testo dei PDF. Apri un file DOCX o TXT.</string>
+    <string name="import_error_pdf_password">Il PDF è protetto da password</string>
+    <string name="import_error_pdf_scan">Il PDF non contiene un livello di testo e sembra una scansione. Il supporto per le scansioni arriverà più avanti.</string>
+    <string name="import_error_open_failed">Impossibile aprire il file</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">Impossibile leggere il file: %1$s</string>
+    <string name="import_error_generic">Importazione non riuscita</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">I paragrafi sono stati ricostruiti a partire dalle righe del PDF. Controlla come è stato suddiviso il testo.</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">Il documento contiene una tabella. Le celle sono mostrate in ordine come testo semplice.</item>
+        <item quantity="many">Il documento contiene %1$d tabelle. Le celle sono mostrate in ordine come testo semplice.</item>
+        <item quantity="other">Il documento contiene %1$d tabelle. Le celle sono mostrate in ordine come testo semplice.</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">Testo condiviso</string>
+    <string name="import_title_clipboard">Dagli appunti</string>
+
+    <string name="import_opening">Apertura…</string>
+    <string name="import_nothing">Niente da importare</string>
+    <string name="import_clipboard_empty">Non c\'è testo negli appunti</string>
+
+    <string name="main_mic_blocked">Il microfono è bloccato. Consenti l\'accesso nelle autorizzazioni dell\'app.</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">Impossibile aprire %1$s</string>
+    <string name="main_no_words">Il testo non contiene parole</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">Modifica</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
+    <string name="script_setup_mic">Consenti l\'accesso al microfono per permettere a Suflyor di sentirti</string>
+    <string name="script_setup_a11y">Attiva il servizio di Suflyor in Accessibilità perché possa sentirti durante la registrazione</string>
+    <string name="script_action_overlay">Sovrapponi alla fotocamera</string>
+    <string name="script_action_rehearse">Fai una prova</string>
+    <string name="script_delete_title">Eliminare il copione?</string>
+    <string name="script_delete_message">«%1$s» verrà rimosso dalla raccolta. Il file originale resterà sul telefono.</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">Esempio</string>
+    <string name="sample_script"># Copione di esempio\n\nCiao! Oggi ti mostro come questo teleprompter segue la tua voce e fa scorrere il testo da solo, così puoi leggere al tuo ritmo.\n\n**Leggi un paio di righe**, guarda verso la fotocamera e poi torna a guardare il testo. Se ti sbagli e ricominci una frase, il testo torna all\'inizio di quella frase.\n\n[Fai una pausa e sorridi] Se smetti di parlare, il testo rimane fermo finché non riprendi.\n\nOra prova a leggere questo paragrafo con il teleprompter sopra la fotocamera, Instagram o TikTok. Suflyor continua ad ascoltarti anche mentre registri.</string>
+</resources>

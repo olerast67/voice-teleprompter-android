@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">Indietro</string>
+    <string name="common_cd_restart">Torna all\'inizio</string>
+    <string name="common_cd_line_back">Riga precedente</string>
+    <string name="common_cd_line_forward">Riga successiva</string>
+    <string name="common_cd_pause">Metti in pausa</string>
+    <string name="common_cd_resume">Riprendi</string>
+    <string name="common_cd_scroll_mode">Modalità di scorrimento: voce, velocità o suono</string>
+    <string name="common_cancel">Annulla</string>
+    <string name="common_delete">Elimina</string>
+    <string name="common_untitled">Senza titolo</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d parola</item>
+        <item quantity="many">%d parole</item>
+        <item quantity="other">%d parole</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">testo</string>
+    <string name="format_sample">integrato</string>
+
+    <string name="key_action_pause">Metti in pausa o riprendi</string>
+    <string name="key_action_back">Riga precedente</string>
+    <string name="key_action_forward">Riga successiva</string>
+    <string name="key_action_restart">Torna all\'inizio</string>
+
+    <string name="camera_target_camera">Fotocamera</string>
+    <string name="camera_target_window_only">Solo la finestra</string>
+
+    <string name="start_problem_no_host">Attiva il servizio di accessibilità di Suflyor oppure consenti la visualizzazione sopra altre app</string>
+    <string name="start_problem_window_failed">Impossibile mostrare la finestra di Suflyor. Controlla il servizio di accessibilità di Suflyor.</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">Automatica</string>
+</resources>
