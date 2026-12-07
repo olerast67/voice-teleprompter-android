@@ -2,6 +2,11 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.18 — 2026-12-08
+
+- **Interface in Simplified Chinese** (#31, contributed by @bananomonkey). Chinese speech already had a speech pack; now the menus can be in Chinese too. On Android 13 and newer it can be picked for Suflyor alone in Settings → About → App language.
+- **TalkBack says which option is selected** (#49, @lttrung2001) in the camera app, speech language, mirrored text, microphone source and sample rate groups. The language and speed buttons on the script screen and Assign key are announced as buttons.
+
 ## 0.17 — 2026-12-07
 
 - **Interface in Spanish, German, French, Italian, Swedish and Polish** (#22, #23, #24, #25, #27, #33, contributed by @V4LKYR13101). The app now speaks 11 languages; on Android 13 and newer any of them can be picked for Suflyor alone in Settings → About → App language.
