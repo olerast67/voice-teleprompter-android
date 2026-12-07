@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 应用屏幕：文稿库、编辑器、排练、设置、日志。 -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 文稿库 -->
+    <string name="library_title">文稿</string>
+    <string name="library_search_hint">搜索</string>
+    <string name="library_search_empty">未找到</string>
+    <string name="library_empty">还没有文稿。</string>
+    <string name="library_cd_add">添加文稿</string>
+    <string name="library_add_title">新建文稿</string>
+    <string name="library_add_file">打开文件</string>
+    <string name="library_add_paste">从剪贴板粘贴</string>
+    <string name="library_add_paste_hint">从任意应用复制的文本</string>
+    <string name="library_add_write">撰写</string>
+    <string name="library_add_write_hint">自己输入或粘贴文本</string>
+    <string name="library_setup_title">设置相机上方的录制</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">已完成 %1$d/%2$d：需要麦克风和 Suflyor 服务</string>
+
+    <!-- 编辑器 -->
+    <string name="editor_title_new">新建文稿</string>
+    <string name="editor_title_edit">编辑文稿</string>
+    <string name="editor_action_done">完成</string>
+    <string name="editor_hint_title">标题</string>
+    <string name="editor_hint_text">粘贴或输入你的文本。每个段落另起一行。</string>
+    <string name="editor_syntax_help">**粗体** — 强调 · # 标题 · [注释] — 显示但不朗读</string>
+
+    <!-- 排练：电平表旁的状态 -->
+    <string name="rehearsal_status_starting">正在启动…</string>
+    <string name="rehearsal_status_idle">未在聆听</string>
+    <string name="rehearsal_status_paused">已暂停</string>
+    <string name="rehearsal_status_auto">速度 · %1$d 词/分钟</string>
+    <string name="rehearsal_status_mic_busy">另一个应用正在使用麦克风</string>
+    <string name="rehearsal_status_fallback">听不到你——正在自动滚动</string>
+    <string name="rehearsal_status_listening">正在聆听</string>
+
+    <!-- 日志（日志行在所有语言中均为英文：它们会进入错误报告） -->
+    <string name="journal_title">日志</string>
+    <string name="journal_clip_label">Suflyor 日志</string>
+    <string name="journal_toast_copied">日志已复制</string>
+    <string name="journal_cd_copy">复制</string>
+    <string name="journal_share_title">发送日志</string>
+    <string name="journal_cd_share">分享</string>
+    <string name="journal_cd_clear">清除</string>
+
+    <!-- 设置项的 −/+ 按钮；%1$s 是设置项名称 -->
+    <string name="stepper_cd_decrease">减小%1$s</string>
+    <string name="stepper_cd_increase">增大%1$s</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">设置</string>
+    <string name="settings_action_allow">允许</string>
+    <string name="settings_action_open">打开</string>
+
+    <string name="settings_section_readiness">准备在相机上方录制</string>
+    <string name="settings_mic_title">麦克风</string>
+    <!-- 引用 Android 自带权限对话框中的选项。 -->
+    <string name="settings_mic_hint">最佳选择：“仅在使用该应用时”</string>
+    <string name="settings_a11y_title">Suflyor 无障碍服务</string>
+    <string name="settings_a11y_not_running">已开启但未运行——请关闭再重新开启</string>
+    <string name="settings_a11y_hint">没有它，当其他应用录制视频时 Android 会静音麦克风</string>
+    <!-- %1$s 是 Android 列出的应用名称。 -->
+    <string name="settings_a11y_restricted">如果开关呈灰色：设置 → 应用 → %1$s → ⋮ → “允许受限设置”。</string>
+    <string name="settings_app_info">应用信息</string>
+    <string name="settings_notifications_title">通知</string>
+    <string name="settings_notifications_hint">Suflyor 聆听时通知栏中会显示图标，并带有“停止”按钮</string>
+
+    <string name="settings_section_voice">语音跟随</string>
+    <!-- %1$s 是 settings_speech_lang_name_ru、_en 或 _tr。 -->
+    <string name="settings_speech_lang_auto_hint">自动根据文稿文本选择——当前：%1$s</string>
+    <string name="settings_speech_lang_name_ru">俄语</string>
+    <string name="settings_speech_lang_name_en">英语</string>
+    <string name="settings_speech_lang_name_tr">土耳其语</string>
+    <string name="settings_lead_title">提前量</string>
+    <plurals name="settings_lead_value">
+        <item quantity="other">%d 个词</item>
+    </plurals>
+    <string name="settings_lead_hint">说话时文本比识别内容提前多远</string>
+    <string name="settings_highlight_title">高亮下一个词</string>
+    <string name="settings_highlight_hint">否则只标记当前行</string>
+    <string name="settings_hotwords_title">增强文稿词汇</string>
+    <string name="settings_hotwords_hint">对生僻词效果更好。下次启动应用时生效</string>
+
+    <string name="settings_section_text">文本</string>
+    <string name="settings_phrase_title">每行一句</string>
+    <string name="settings_phrase_hint">把文本拆分成可以一口气说完的短语</string>
+    <string name="settings_max_words_title">每行词数</string>
+    <string name="settings_max_words_value">最多 %1$d</string>
+    <string name="settings_font_title">文字大小</string>
+
+    <string name="settings_section_tile">快捷设置图块</string>
+    <string name="settings_tile_hint">下拉通知栏并点按“Suflyor”——当前文稿的窗口会显示在打开的应用上方。再次点按即可停止。</string>
+    <string name="settings_tile_add">将图块添加到快捷设置</string>
+    <string name="settings_tile_manual">将通知栏完全拉下 → ✎（编辑）→ 将“Suflyor”图块向上拖动。</string>
+    <!-- Android“添加图块”对话框中图块的名称。 -->
+    <string name="settings_tile_added">图块已添加到快捷设置</string>
+    <string name="settings_tile_already_added">图块已在快捷设置中</string>
+
+    <string name="settings_section_keys">遥控器和按键</string>
+    <string name="settings_keys_title">用按键控制</string>
+    <string name="settings_keys_hint">音量键、蓝牙遥控器、戒指、键盘：在相机上方的窗口和全屏提词器中</string>
+    <string name="settings_volume_keys_title">也使用音量键</string>
+    <string name="settings_volume_keys_hint">如果你的遥控器用音量键开始相机录制，请关闭</string>
+    <string name="settings_key_waiting">请按下遥控器上的按键…</string>
+    <string name="settings_key_none">未分配</string>
+    <string name="settings_key_assign">分配</string>
+    <string name="settings_keys_reset">将按键重置为默认值</string>
+
+    <string name="settings_section_overlay">相机上方的窗口</string>
+    <string name="settings_rotate_title">横屏录制时旋转</string>
+    <string name="settings_rotate_hint">手机横放——文本会移到镜头旁并旋转</string>
+    <string name="settings_lines_title">窗口中的行数</string>
+    <string name="settings_side_width_title">横向窗口宽度</string>
+    <string name="settings_margin_start_title">左侧文字边距</string>
+    <string name="settings_margin_end_title">右侧文字边距</string>
+    <string name="settings_opacity_title">背景不透明度</string>
+    <string name="settings_opacity_hint">越低越能透过窗口看到自己</string>
+    <string name="settings_diag_title">窗口中的诊断信息</string>
+    <string name="settings_diag_hint">Suflyor 听到的内容以及还有谁在录制音频</string>
+
+    <string name="settings_section_autoscroll">无语音时滚动</string>
+    <string name="settings_wpm_title">速度</string>
+    <string name="settings_wpm_hint">每分钟词数：用于自动滚动和时间估算</string>
+    <string name="settings_countdown_title">开始前倒计时</string>
+    <string name="settings_countdown_off">关闭</string>
+    <string name="settings_countdown_value">%1$d 秒</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">自动滚动开始前 3-2-1</string>
+
+    <string name="settings_section_mic">麦克风</string>
+    <string name="settings_audio_source">音频源</string>
+    <string name="settings_source_speech">语音</string>
+    <string name="settings_source_standard">标准</string>
+    <string name="settings_source_raw">未处理</string>
+    <string name="settings_sample_rate">采样率</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">帮助项目</string>
+    <string name="settings_sum_help">投票、手机测试、翻译、任务</string>
+    <string name="settings_section_about">关于</string>
+    <!-- 仅 Android 13+：打开系统的按应用语言屏幕。 -->
+    <string name="settings_language_title">应用语言</string>
+    <!-- 此文件所用的语言：显示应用当前使用的翻译。 -->
+    <string name="settings_language_value">简体中文</string>
+    <string name="settings_log_hint">麦克风和识别发生了什么</string>
+    <string name="settings_about_version">Suflyor %1$s · 语音识别：sherpa-onnx；模型：alphacep（俄语）、icefall LibriSpeech（英语）、Apache-2.0</string>
+    <string name="rehearsal_status_error">错误，见下方</string>
+    <string name="rehearsal_status_sound">说话时 · %1$d 词/分钟</string>
+    <string name="library_save_failed">无法保存文稿：%1$s</string>
+    <string name="script_copy_title">%1$s（副本）</string>
+    <string name="script_cd_share">分享文本</string>
+    <string name="script_cd_duplicate">复制文稿</string>
+    <string name="script_share_title">发送文稿</string>
+    <string name="backup_saved">文稿已保存到归档：%1$d</string>
+    <string name="backup_failed">无法保存归档：%1$s</string>
+    <string name="backup_restored">已恢复文稿：%1$d。</string>
+    <string name="backup_skipped">已跳过（为空或过长）：%1$d。</string>
+    <string name="backup_duplicates">已跳过重复项：%1$d。</string>
+    <string name="backup_write_failed">无法保存：%1$d。</string>
+    <string name="settings_section_fullscreen">全屏提词器</string>
+    <string name="settings_mirror_title">镜像文字</string>
+    <string name="settings_section_scripts">文稿</string>
+    <string name="settings_backup_title">保存所有文稿</string>
+    <string name="settings_backup_hint">一个 zip，每个文稿一个 Markdown 文件：用于新手机或重装</string>
+    <string name="settings_restore_title">从归档恢复</string>
+    <string name="settings_restore_hint">添加此类 zip 中的文稿；你现有的文稿会保留</string>
+    <string name="settings_link_site">网站</string>
+    <string name="settings_link_code">源代码</string>
+    <string name="settings_link_issue">报告问题</string>
+    <string name="settings_link_issue_hint">在 GitHub 上；请附上设置 → 关于 → 日志 → 分享中的日志</string>
+    <string name="settings_link_poll">Suflyor 是否应该获得网络访问权限？</string>
+    <string name="settings_link_poll_hint">GitHub 上的投票：一键更新和语音包，还是像现在一样不联网</string>
+    <string name="settings_link_phone_report">报告在你的手机上运行的情况</string>
+    <string name="settings_link_phone_report_hint">一个已填好此手机型号和 Android 版本的 GitHub 表单</string>
+    <string name="settings_link_translate">翻译 Suflyor</string>
+    <string name="settings_link_translate_hint">翻译成你的语言，在 GitHub 上；字符串可以在浏览器中编辑</string>
+    <string name="settings_link_tasks">帮助编写代码</string>
+    <string name="settings_link_tasks_hint">GitHub 上面向新贡献者的任务</string>
+    <string name="settings_link_donate">支持项目</string>
+    <string name="settings_link_donate_hint">Boosty、加密货币：捐款用于新语言和测试手机</string>
+    <string name="settings_about_license">基于 GPL-3.0 的自由软件，不提供任何担保。</string>
+    <string name="editor_stats">%1$s · 以 %3$d 词/分钟约为 %2$s</string>
+    <string name="journal_crash_title">上次运行以崩溃结束</string>
+    <string name="journal_crash_hint">报告保存在此手机上。其中不包含识别出的语音、应用名称和文稿标题。</string>
+    <string name="journal_crash_share">分享报告</string>
+    <string name="settings_section_advanced">高级用户</string>
+    <string name="settings_sum_ready_all">一切就绪</string>
+    <string name="settings_sum_ready_part">已完成 %1$d/%2$d：点按完成</string>
+    <string name="settings_sum_overlay">行数：%1$d · 文字 %2$d · 背景 %3$d%%</string>
+    <string name="settings_sum_fullscreen">文字 %1$d · 镜像：%2$s</string>
+    <string name="settings_sum_voice">语音语言：%1$s</string>
+    <string name="settings_sum_timed">%1$d 词/分钟 · 倒计时：%2$s</string>
+    <string name="settings_sum_text_phrases">每句最多 %1$d 个词</string>
+    <string name="settings_sum_text_paragraphs">按文本原样分段</string>
+    <string name="settings_sum_keys_on">开</string>
+    <string name="settings_sum_keys_off">关</string>
+    <string name="settings_sum_scripts">全部保存到归档或恢复</string>
+    <string name="settings_sum_advanced">麦克风源和采样率、诊断信息行</string>
+    <string name="settings_sum_about">版本 %1$s · 日志 · 链接</string>
+    <string name="settings_overlay_page_hint">也可以在窗口中用 Aa 按钮在相机上方直接更改。</string>
+    <string name="settings_fullscreen_page_hint">排练屏幕：用于练习，或将手机放在提词器玻璃下。排练屏幕上的“视图”中也有相同选项。</string>
+    <string name="settings_mirror_pick_hint">选择在玻璃中文字方向正确的那一项。</string>
+    <string name="settings_speech_lang_default_title">默认语音语言</string>
+    <string name="settings_speech_lang_default_hint">用于未在文稿屏幕中选择语言的文稿。</string>
+    <string name="settings_timed_page_hint">用于速度和声音模式以及时长估算。速度也可以在文稿屏幕和窗口中更改。</string>
+    <string name="settings_scripts_page_hint">与文稿列表的 ⋮ 菜单中相同。</string>
+    <string name="mirror_off">关闭</string>
+    <string name="mirror_horizontal">水平</string>
+    <string name="mirror_vertical">垂直</string>
+    <string name="mirror_both">双向</string>
+    <string name="speed_value">%1$d 词/分钟</string>
+    <string name="script_lang_chip">语音：%1$s</string>
+    <string name="script_lang_sheet_title">此文稿的语音语言</string>
+    <string name="script_lang_sheet_hint">会聆听该语言的语音模型，并按照其规则匹配和统计词汇。</string>
+    <string name="script_lang_follow">与设置相同（当前为 %1$s）</string>
+    <string name="script_speed_sheet_title">无语音时的速度</string>
+    <string name="script_speed_sheet_hint">用于速度和声音模式以及时长估算。</string>
+    <string name="library_cd_menu">更多</string>
+    <string name="library_add_archive">从备份</string>
+    <string name="library_add_archive_hint">使用“保存所有文稿”保存的 zip</string>
+    <string name="rehearsal_view">视图</string>
+    <string name="rehearsal_hide_controls">隐藏控件</string>
+    <string name="rehearsal_show_controls">显示控件</string>
+    <string name="scroll_mode_voice">语音</string>
+    <string name="scroll_mode_auto">速度</string>
+    <string name="scroll_mode_sound">声音</string>
+    <string name="speed_unit">每分钟词数</string>
+
+    <!-- 语音包 -->
+    <string name="settings_packs_title">语音语言</string>
+    <string name="settings_packs_hint">内置俄语、英语和土耳其语。其他语言需要一次性下载：浏览器会保存语音包，然后点按“安装已下载的语音包”并选择文件，或从下载内容中用 Suflyor 打开。Suflyor 本身没有网络访问权限。</string>
+    <string name="settings_pack_installed">已安装 · %1$s</string>
+    <string name="settings_pack_not_installed">未安装 · %1$s 下载</string>
+    <string name="settings_pack_update">新版本 · %1$s 下载</string>
+    <string name="settings_pack_download">下载</string>
+    <string name="settings_pack_delete">删除</string>
+    <string name="settings_pack_install_file">安装已下载的语音包</string>
+    <string name="settings_pack_installing">正在安装语音包… %1$s</string>
+    <string name="script_lang_pack_missing">需要下载</string>
+    <string name="pack_installed">%1$s 已安装</string>
+    <string name="pack_unknown_file">此文件不是 Suflyor 语音包，或下载不完整。请重新下载。</string>
+    <string name="pack_no_space">空间不足：语音包需要 %1$s</string>
+    <string name="pack_failed">无法安装语音包：%1$s</string>
+    <string name="pack_deleted">%1$s 已移除</string>
+    <string name="settings_packs_hint_lite">此精简版不包含语音模型。请一次性下载你阅读所用语言的语音包：浏览器会保存它，然后点按“安装已下载的语音包”并选择文件，或从下载内容中用 Suflyor 打开。Suflyor 本身没有网络访问权限。</string>
+    <string name="settings_ready_pack_hint">精简版需要你所用语言的语音包</string>
+    <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">已完成 %1$d/%2$d：需要麦克风、Suflyor 服务和语音包</string>
+</resources>

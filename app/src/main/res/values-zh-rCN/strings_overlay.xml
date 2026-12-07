@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 悬浮窗、快捷设置图块、会话通知、麦克风错误、按键名称。 -->
+<resources>
+    <!-- 悬浮窗按钮（由 TalkBack 朗读）。A−/A+ 按钮将其标签显示为文字。 -->
+    <string name="overlay_cd_lock">锁定：点击将穿透到相机</string>
+    <string name="overlay_cd_close">关闭</string>
+    <string name="overlay_cd_unlock">解锁窗口</string>
+
+    <!-- 电平表旁的状态。它与八个按钮共享一行：请保持在约 10 个字符以内。 -->
+    <string name="overlay_status_starting">正在启动…</string>
+    <string name="overlay_status_stopped">已停止</string>
+    <string name="overlay_status_paused">已暂停</string>
+    <string name="overlay_status_auto">速度</string>
+    <string name="overlay_status_mic_busy">麦克风占用</string>
+    <string name="overlay_status_cant_hear">听不到</string>
+    <string name="overlay_status_listening">正在听</string>
+
+    <string name="overlay_toast_closed_a11y_off">Suflyor 窗口已关闭：无障碍服务已关闭</string>
+
+    <!-- 快捷设置图块。未运行时副标题显示文稿标题。 -->
+    <string name="tile_label">Suflyor</string>
+    <string name="tile_subtitle_listening">正在听</string>
+
+    <!-- 窗口位于其他应用上方时的通知 -->
+    <string name="notification_channel_session">Suflyor 正在运行</string>
+    <string name="notification_session_title">Suflyor 正在聆听</string>
+    <string name="notification_session_text">悬浮窗已开启</string>
+    <string name="notification_action_stop">停止</string>
+
+    <!-- 聆听失败的原因；显示在窗口的诊断信息行中 -->
+    <string name="session_error_asr_failed">语音识别未能加载：%1$s</string>
+    <string name="session_error_rate_unsupported">麦克风不支持 %1$d Hz</string>
+    <string name="session_error_recorder_create">无法创建 AudioRecord：%1$s</string>
+    <string name="session_error_recorder_init">AudioRecord 未能初始化（没有麦克风权限？）</string>
+    <string name="session_error_record_start">无法开始录音：%1$s</string>
+    <string name="session_error_mic_busy">Android 无法开始录音——另一个应用正在使用麦克风</string>
+    <string name="session_error_mic_read">麦克风读取错误：%1$d</string>
+    <string name="session_error_audio_failed">音频处理已停止：%1$s</string>
+
+    <!-- 设置 → 遥控器和按键中的硬件按键。Enter、Page Up/Down、方向键和播放/暂停不翻译。 -->
+    <string name="key_name_volume_up">音量 +</string>
+    <string name="key_name_volume_down">音量 −</string>
+    <string name="key_name_space">空格</string>
+    <string name="key_name_dpad_center">方向键中央</string>
+    <string name="key_name_next_track">下一曲</string>
+    <string name="key_name_previous_track">上一曲</string>
+    <string name="key_name_headset">耳机按钮</string>
+    <string name="key_name_fast_forward">快进</string>
+    <string name="key_name_rewind">快退</string>
+    <string name="key_name_gamepad_a">游戏手柄 A</string>
+    <string name="overlay_status_error">错误</string>
+    <string name="overlay_status_sound">按声音</string>
+    <string name="overlay_cd_tune">文字大小、行数、背景、速度</string>
+    <string name="overlay_tune_font">文字</string>
+    <string name="overlay_tune_lines">行数</string>
+    <string name="overlay_tune_width">宽度</string>
+    <string name="overlay_tune_background">背景</string>
+    <string name="overlay_tune_speed">速度</string>
+    <string name="overlay_tune_margin_start">左</string>
+    <string name="overlay_tune_margin_end">右</string>
+
+    <!-- 语音包 -->
+    <string name="session_error_pack_missing">需要 %1$s 的语音包：设置 → 语音跟随 → 语音语言</string>
+</resources>
