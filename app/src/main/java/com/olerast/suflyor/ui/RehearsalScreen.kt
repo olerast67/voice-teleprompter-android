@@ -29,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -47,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
+import com.olerast.suflyor.overlay.MirrorMode
 import com.olerast.suflyor.overlay.OverlayController
 import com.olerast.suflyor.session.SessionEngine
 
@@ -64,7 +66,7 @@ fun RehearsalScreen(onBack: () -> Unit) {
     val layoutVersion = app.scripts.layoutVersion
     val view = LocalView.current
     var font by remember { mutableIntStateOf(s.fullScreenFontSp) }
-    var mirror by remember { mutableStateOf(MirrorMode.of(s)) }
+    val mirror by s.mirrorMode.collectAsState()
     var wpm by remember { mutableIntStateOf(s.autoScrollWpm) }
     var padStart by remember { mutableIntStateOf(s.fullScreenPadStartDp) }
     var padEnd by remember { mutableIntStateOf(s.fullScreenPadEndDp) }
@@ -217,10 +219,7 @@ fun RehearsalScreen(onBack: () -> Unit) {
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
                 )
                 Box(Modifier.padding(horizontal = 20.dp, vertical = 6.dp)) {
-                    MirrorPicker(mirror) {
-                        mirror = it
-                        it.save(s)
-                    }
+                    MirrorPicker(mirror, s::setMirrorMode)
                 }
                 SpeedStepper(wpm) {
                     wpm = it

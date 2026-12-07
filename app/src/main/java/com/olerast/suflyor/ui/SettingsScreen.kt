@@ -35,6 +35,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -120,6 +121,7 @@ fun SettingsScreen(
 @Composable
 private fun SettingsHome(readiness: Readiness, onOpen: (SettingsPage) -> Unit) {
     val s = App.instance.settings
+    val mirror by s.mirrorMode.collectAsState()
     val ready = readiness.doneCount == readiness.total
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SettingsPage.entries.forEach { p ->
@@ -131,7 +133,7 @@ private fun SettingsHome(readiness: Readiness, onOpen: (SettingsPage) -> Unit) {
                 }
                 SettingsPage.OVERLAY -> stringResource(R.string.settings_sum_overlay, s.overlayLines, s.fontSp, s.overlayAlpha)
                 SettingsPage.FULLSCREEN ->
-                    stringResource(R.string.settings_sum_fullscreen, s.fullScreenFontSp, stringResource(MirrorMode.of(s).label))
+                    stringResource(R.string.settings_sum_fullscreen, s.fullScreenFontSp, stringResource(mirror.label))
                 SettingsPage.VOICE -> stringResource(R.string.settings_sum_voice, SpeechLang.fromCode(s.speechLang)?.label ?: stringResource(R.string.speech_lang_auto))
                 SettingsPage.TIMED -> stringResource(
                     R.string.settings_sum_timed,
@@ -300,7 +302,7 @@ private fun OverlayPage() {
 private fun FullScreenPage() {
     val s = App.instance.settings
     var font by remember { mutableIntStateOf(s.fullScreenFontSp) }
-    var mirror by remember { mutableStateOf(MirrorMode.of(s)) }
+    val mirror by s.mirrorMode.collectAsState()
     Hint(stringResource(R.string.settings_fullscreen_page_hint))
     StepperRow(
         stringResource(R.string.settings_font_title), "$font", null,
@@ -311,10 +313,7 @@ private fun FullScreenPage() {
         Text(stringResource(R.string.settings_mirror_title), style = MaterialTheme.typography.bodyLarge)
         Text(stringResource(R.string.settings_mirror_pick_hint), style = MaterialTheme.typography.bodyMedium, color = Palette.TextMuted)
         Spacer(Modifier.height(8.dp))
-        MirrorPicker(mirror) {
-            mirror = it
-            it.save(s)
-        }
+        MirrorPicker(mirror, s::setMirrorMode)
     }
 }
 
