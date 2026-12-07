@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
 import android.hardware.display.DisplayManager
 import android.os.Build
 import android.os.Handler
@@ -27,10 +28,15 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.StringRes
+import androidx.core.view.ViewCompat
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
 import com.olerast.suflyor.diag.DiagLog
 import com.olerast.suflyor.session.SessionEngine
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 /**
  * The floating prompter. In portrait it hangs from the top edge: text right under the front camera, controls below.
@@ -74,9 +80,11 @@ class OverlayController(private val context: Context, private val windowType: In
     private lateinit var pauseBtn: ImageView
     private lateinit var modeBtn: ImageView
 
-    /** "Aa" opens it under the buttons: text size, lines, background and speed, adjusted right over the camera. */
+    /** "Aa" opens the window's view options beneath the buttons. */
     private lateinit var tuneRow: View
     private val tuneValues = ArrayList<() -> Unit>()
+    private lateinit var mirrorButton: TextView
+    private var mirrorJob: Job? = null
 
     /** "Lines" means nothing sideways, where the text fills the window's height: there the same place holds "Width". */
     private var linesGroup: View? = null
@@ -242,6 +250,16 @@ class OverlayController(private val context: Context, private val windowType: In
         }
 
         wm.addView(root, params)
+        mirrorJob = CoroutineScope(Dispatchers.Main.immediate).launch {
+            app.settings.mirrorMode.collect { mode ->
+                prompter.mirrorX = mode.x
+                prompter.mirrorY = mode.y
+                val label = context.getString(mode.label)
+                mirrorButton.text = label
+                mirrorButton.setTextColor(if (mode == MirrorMode.OFF) Color.WHITE else PrompterView.ACCENT)
+                ViewCompat.setStateDescription(mirrorButton, label)
+            }
+        }
         prompter.setScript(app.scripts.model)
         lastScript = app.scripts.model
         app.engine.addListener(listener)
@@ -251,6 +269,8 @@ class OverlayController(private val context: Context, private val windowType: In
 
     fun hide() {
         app.engine.removeListener(listener)
+        mirrorJob?.cancel()
+        mirrorJob = null
         orientationListener?.disable()
         orientationListener = null
         runCatching { displays.unregisterDisplayListener(displayListener) }
@@ -595,6 +615,44 @@ class OverlayController(private val context: Context, private val windowType: In
                     tuneGroup(R.string.overlay_tune_margin_end, { "${s.overlayPadEndDp}" }, { changeMarginEnd(-4) }, { changeMarginEnd(4) }),
                 ),
             )
+            addView(buildMirrorControl())
+        }
+    }
+
+    private fun buildMirrorControl(): View {
+        val title = context.getString(R.string.settings_mirror_title)
+        mirrorButton = TextView(context).apply {
+            contentDescription = title
+            textSize = 13f
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            maxLines = 2
+            minHeight = dp(48)
+            background = RippleDrawable(
+                ColorStateList.valueOf(Color.argb(64, 255, 255, 255)),
+                GradientDrawable().apply {
+                    cornerRadius = dp(12).toFloat()
+                    setColor(Color.argb(32, 255, 255, 255))
+                },
+                null,
+            )
+            setOnClickListener {
+                val settings = app.settings
+                settings.setMirrorMode(settings.mirrorMode.value.next())
+            }
+        }
+        return LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPaddingRelative(0, dp(4), dp(4), 0)
+            addView(TextView(context).apply {
+                text = title
+                setTextColor(Color.argb(170, 255, 255, 255))
+                textSize = 11f
+                setPadding(dp(4), 0, dp(2), 0)
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            addView(mirrorButton, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         }
     }
 

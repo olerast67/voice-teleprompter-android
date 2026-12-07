@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
+import com.olerast.suflyor.overlay.MirrorMode
 import com.olerast.suflyor.overlay.PrompterView
 import com.olerast.suflyor.script.ScriptModel
 import com.olerast.suflyor.session.SessionEngine
@@ -274,24 +275,6 @@ fun LevelMeter(db: Float, muted: Boolean, modifier: Modifier = Modifier) {
 }
 
 fun formatDuration(seconds: Int): String = "%d:%02d".format(seconds / 60, seconds % 60)
-
-/** How the full-screen prompter is flipped for teleprompter glass; rigs differ, so both axes can be chosen. */
-enum class MirrorMode(val x: Boolean, val y: Boolean, @androidx.annotation.StringRes val label: Int) {
-    OFF(false, false, R.string.mirror_off),
-    HORIZONTAL(true, false, R.string.mirror_horizontal),
-    VERTICAL(false, true, R.string.mirror_vertical),
-    BOTH(true, true, R.string.mirror_both),
-    ;
-
-    fun save(s: com.olerast.suflyor.Settings) {
-        s.mirror = x
-        s.mirrorVertical = y
-    }
-
-    companion object {
-        fun of(s: com.olerast.suflyor.Settings): MirrorMode = entries.first { it.x == s.mirror && it.y == s.mirrorVertical }
-    }
-}
 
 /** Wraps to a second line on narrow screens: every choice stays visible. */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)

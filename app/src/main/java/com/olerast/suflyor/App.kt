@@ -11,8 +11,11 @@ import com.olerast.suflyor.diag.CrashLog
 import com.olerast.suflyor.diag.DiagLog
 import com.olerast.suflyor.doc.PdfTextExtractor
 import com.olerast.suflyor.doc.ScriptDocument
+import com.olerast.suflyor.overlay.MirrorMode
 import com.olerast.suflyor.script.SpeechLang
 import com.olerast.suflyor.session.SessionEngine
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 class App : Application() {
     lateinit var settings: Settings
@@ -196,15 +199,19 @@ class Settings(context: Context) {
         get() = prefs.getInt("fullScreenFontSp", 30)
         set(v) = prefs.edit { putInt("fullScreenFontSp", v) }
 
-    /** Full-screen prompter under teleprompter glass: the reflection swaps left and right. */
-    var mirror: Boolean
-        get() = prefs.getBoolean("mirror", false)
-        set(v) = prefs.edit { putBoolean("mirror", v) }
+    // Keep the original keys so saved full-screen choices carry over to both prompters.
+    private val mirrorState = MutableStateFlow(
+        MirrorMode.fromAxes(prefs.getBoolean("mirror", false), prefs.getBoolean("mirrorVertical", false)),
+    )
+    val mirrorMode = mirrorState.asStateFlow()
 
-    /** Some rigs reflect top to bottom as well (phone above the glass). */
-    var mirrorVertical: Boolean
-        get() = prefs.getBoolean("mirrorVertical", false)
-        set(v) = prefs.edit { putBoolean("mirrorVertical", v) }
+    fun setMirrorMode(mode: MirrorMode) {
+        prefs.edit {
+            putBoolean("mirror", mode.x)
+            putBoolean("mirrorVertical", mode.y)
+        }
+        mirrorState.value = mode
+    }
 
     /** Turn the floating window with the phone for landscape recording. */
     var autoRotate: Boolean
