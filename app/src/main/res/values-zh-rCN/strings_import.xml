@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 导入文件和文本、主应用流程、文稿屏幕以及内置示例。 -->
+<resources>
+    <!-- 导入错误（doc/ImportError，在 ui/Messages.kt 中映射）。 -->
+    <string name="import_error_empty_file">文件为空</string>
+    <string name="import_error_file_too_big">文件超过 %1$d MB——这真的是文稿吗？</string>
+    <string name="import_error_text_file_too_big">此文本文件过大，无法作为文稿</string>
+    <string name="import_error_legacy_doc">不支持旧的 .doc 格式（Word 97–2003）。请将文件另存为 .docx 或 .pdf。</string>
+    <string name="import_error_encrypted">文档受密码保护。请移除密码后重新打开。</string>
+    <string name="import_error_unknown_zip">这是一个压缩包，但不是 DOCX 或 ODT 文件</string>
+    <string name="import_error_no_text">文件中未找到文本</string>
+    <string name="import_error_not_text">这不是文本文件</string>
+    <string name="import_error_pasted_too_long">文本过长，无法作为文稿</string>
+    <string name="import_error_text_too_long_count">文本过长：%1$dK 个字符。Suflyor 最多支持 %2$dK。</string>
+    <string name="import_error_text_too_long_max">文本过长：Suflyor 最多支持 %1$dK 个字符。</string>
+    <string name="import_error_not_rtf">这不是 RTF 文件</string>
+    <string name="import_error_zip_too_many_files">压缩包包含的文件过多</string>
+    <string name="import_error_zip_too_large">压缩包解压后的数据过大</string>
+    <string name="import_error_unsafe">文档已损坏或不安全</string>
+    <string name="import_error_not_docx">其中没有 word/document.xml——这不是 Word 文档</string>
+    <string name="import_error_not_odt">其中没有 content.xml——这不是 ODT 文档</string>
+    <string name="import_error_pdf_unsupported">此 Android 版本尚无法读取 PDF 文本。请改用 DOCX 或 TXT 文件。</string>
+    <string name="import_error_pdf_password">PDF 受密码保护</string>
+    <string name="import_error_pdf_scan">此 PDF 没有文本层——看起来是扫描件。扫描件支持将在后续推出。</string>
+    <string name="import_error_open_failed">无法打开文件</string>
+    <!-- %1$s：系统自身的错误文本。 -->
+    <string name="import_error_read_failed">无法读取文件：%1$s</string>
+    <string name="import_error_generic">导入失败</string>
+
+    <!-- 导入警告，显示在文稿下方。 -->
+    <string name="import_warning_pdf_paragraphs">段落是根据 PDF 的行重新构建的——请检查文本的拆分方式。</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="other">文档包含 %1$d 个表格：其单元格按顺序以纯文本显示。</item>
+    </plurals>
+
+    <!-- 导入文本的默认标题；随文稿一起保存。 -->
+    <string name="import_title_shared">共享文本</string>
+    <string name="import_title_clipboard">来自剪贴板</string>
+
+    <string name="import_opening">正在打开…</string>
+    <string name="import_nothing">没有可导入的内容</string>
+    <string name="import_clipboard_empty">剪贴板中没有文本</string>
+
+    <string name="main_mic_blocked">麦克风被阻止——请在应用权限中开启</string>
+    <!-- %1$s：窗口关闭后要打开的应用，例如 Instagram 或相机。 -->
+    <string name="main_open_app_failed">无法打开 %1$s</string>
+    <string name="main_no_words">文本中没有单词</string>
+
+    <!-- 文稿屏幕。 -->
+    <string name="script_cd_edit">编辑</string>
+    <!-- %1$s 时长，%2$s 词数（words_count），%3$s 格式（DOCX、PDF、文本…）。速度在单独的按钮上。 -->
+    <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
+    <string name="script_setup_mic">允许使用麦克风，让 Suflyor 听到你的声音</string>
+    <string name="script_setup_a11y">在无障碍设置中开启 Suflyor 服务——否则录音时 Suflyor 无法听到你的声音</string>
+    <string name="script_action_overlay">相机上层</string>
+    <string name="script_action_rehearse">排练</string>
+    <string name="script_delete_title">删除文稿？</string>
+    <string name="script_delete_message">“%1$s”将从文稿库中移除。原始文件仍保留在你的手机上。</string>
+
+    <!--
+        内置示例，在文稿库为空时按界面语言创建一次。轻量 Markdown：# 标题、
+        **粗体**、[注释]（显示但不朗读）。有一行包含 \n：资源编译器会合并换行。
+    -->
+    <string name="sample_title">示例</string>
+    <string name="sample_script"># 示例文稿\n\n你好！今天我将展示这个提词器如何跟随你的声音并自动滚动文本，让你永远不必追赶它。\n\n**读几行**，看向镜头，然后瞥一眼文本。如果你说错并重新开始一句话，文本会跳回那句话开头的位置。\n\n[暂停，微笑] 如果你安静下来，文本就会等着你。\n\n现在试着在相机、Instagram 或 TikTok 前朗读这段文字——即使你在录制，提词器也会继续听你说话。</string>
+</resources>
