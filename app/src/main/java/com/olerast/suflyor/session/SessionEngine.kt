@@ -1,12 +1,8 @@
 package com.olerast.suflyor.session
 
 import android.content.Context
-import android.os.Handler
-import android.os.Looper
-import android.os.SystemClock
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
-import com.olerast.suflyor.diag.DiagLog
 import com.olerast.suflyor.overlay.PrompterAccessibilityService
 import com.olerast.suflyor.script.ScriptModel
 import com.olerast.suflyor.script.SpeechLang
@@ -15,7 +11,6 @@ import com.olerast.suflyor.speech.AsrEngine
 import com.olerast.suflyor.speech.AsrUpdate
 import com.olerast.suflyor.speech.AudioCapture
 import com.olerast.suflyor.speech.CaptureError
-import com.olerast.suflyor.speech.SherpaAsr
 import com.olerast.suflyor.track.ScriptTracker
 import java.util.Locale
 import java.util.concurrent.CopyOnWriteArrayList
@@ -45,7 +40,12 @@ sealed interface SessionError {
 }
 
 /** Microphone -> recognizer -> tracker pipeline plus diagnostics. One session at a time, in-app or over other apps. */
-class SessionEngine(private val app: App) : AudioCapture.Listener {
+class SessionEngine internal constructor(
+    private val platform: SessionPlatform,
+    recognizer: AsrEngine? = null,
+) : AudioCapture.Listener {
+    constructor(app: App) : this(AndroidSessionPlatform(app))
+
     enum class Mode { IDLE, IN_APP, OVERLAY }
 
     /**
@@ -88,7 +88,6 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         val loadingModel: Boolean = false,
     )
 
-    private val main = Handler(Looper.getMainLooper())
     private val listeners = CopyOnWriteArrayList<(State) -> Unit>()
 
     @Volatile
@@ -104,7 +103,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
     private var lang = SpeechLang.RU
 
     @Volatile
-    private var asr: AsrEngine? = null
+    private var asr: AsrEngine? = recognizer
     private val asrLoadLock = Any()
     @Volatile
     private var capture: AudioCapture? = null
@@ -156,13 +155,11 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         listeners -= l
     }
 
-    private fun update(f: State.() -> State) {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            state = state.f()
-            listeners.forEach { it(state) }
-        } else {
-            main.post { update(f) }
-        }
+    private fun update(fromEpoch: Int? = null, f: State.() -> State) = platform.dispatch {
+        // A manual move can also happen after recognition, while its state update is queued.
+        if (fromEpoch != null && fromEpoch != epoch) return@dispatch
+        state = state.f()
+        listeners.forEach { it(state) }
     }
 
     // ---- script -------------------------------------------------------------------------------------------------
@@ -202,7 +199,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         Thread({
             if (old != null) {
                 old.release()
-                DiagLog.i("Recognizer released: ${old.lang.code}")
+                platform.logInfo("Recognizer released: ${old.lang.code}")
             }
             if (state.mode != Mode.IDLE) {
                 val error = ensureAsr()
@@ -228,9 +225,9 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
 
     /** 3-2-1 before timed scrolling (voice following needs none: it starts when the reader does). */
     private fun startCountdown() {
-        val n = app.settings.countdownSec
+        val n = platform.countdownSec
         if (n <= 0 || !state.listening) return
-        countdownEndsAt = SystemClock.elapsedRealtime() + n * 1000L
+        countdownEndsAt = platform.elapsedRealtime() + n * 1000L
         update { copy(countdown = n) }
     }
 
@@ -289,14 +286,14 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
 
     fun start(mode: Mode) {
         if (state.mode != Mode.IDLE) stop()
-        main.removeCallbacks(unloadIdle)
+        platform.remove(unloadIdle)
         update { copy(mode = mode, starting = true, error = null, paused = false, autoFallback = false, micFailed = false) }
         val token = ++sessionToken
         Thread({
             val asrError = ensureAsr()
             // A take started right after a stop: let the old capture release the mic here, off the main thread.
             AudioCapture.awaitPreviousReleased(1500)
-            main.post { if (token == sessionToken && state.mode == mode && state.starting) continueStart(mode, asrError) }
+            platform.dispatch { if (token == sessionToken && state.mode == mode && state.starting) continueStart(mode, asrError) }
         }, "asr-load").start()
     }
 
@@ -310,13 +307,13 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         while (true) {
             val want = synchronized(lock) { model.lang }
             asr?.let { current ->
-                if (current.lang == want && current.hotwordsSetting == app.settings.useHotwords) return null
+                if (current.lang == want && current.hotwordsSetting == platform.useHotwords) return null
                 synchronized(lock) { if (asr === current) asr = null }
                 current.release()
             }
             try {
-                val t0 = SystemClock.elapsedRealtime()
-                val engine = SherpaAsr.create(app, want)
+                val t0 = platform.elapsedRealtime()
+                val engine = platform.createRecognizer(want)
                 // Hints come from the script that is current now: another script may have been opened during the load.
                 val installed = synchronized(lock) {
                     (model.lang == want).also {
@@ -330,61 +327,62 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
                     engine.release()
                     continue
                 }
-                val ms = SystemClock.elapsedRealtime() - t0
-                DiagLog.i("Recognizer loaded in $ms ms: ${engine.description}")
+                val ms = platform.elapsedRealtime() - t0
+                platform.logInfo("Recognizer loaded in $ms ms: ${engine.description}")
                 return null
             } catch (missing: com.olerast.suflyor.speech.SpeechPackMissing) {
-                DiagLog.i("No speech pack for ${missing.lang.code}: voice following is off")
+                platform.logInfo("No speech pack for ${missing.lang.code}: voice following is off")
                 return SessionError.PackMissing(missing.lang)
             } catch (t: Throwable) {
-                DiagLog.e("Couldn't load the recognizer", t)
+                platform.logError("Couldn't load the recognizer", t)
                 return SessionError.AsrLoadFailed(t.message ?: t.javaClass.simpleName)
             }
         }
     }
 
     private fun continueStart(mode: Mode, asrError: SessionError?) {
-        val s = app.settings
+        val source = platform.audioSource
+        val sampleRate = platform.sampleRate
         resetStats()
-        val cap = AudioCapture(s.audioSource, s.sampleRate, this)
+        val cap = AudioCapture(source, sampleRate, this)
         // Current before it starts: its first chunk arrives about 100 ms later, possibly before start() returns here.
         capture = cap
         val err = cap.start()
         if (err != null) {
             capture = null
-            DiagLog.e(err.toString())
+            platform.logError(err.toString())
             update { copy(mode = Mode.IDLE, starting = false, listening = false, error = SessionError.Capture(err)) }
             // The model may have loaded before the microphone refused: free it later like after a normal stop.
-            main.removeCallbacks(unloadIdle)
-            main.postDelayed(unloadIdle, UNLOAD_AFTER_MS)
+            platform.remove(unloadIdle)
+            platform.post(unloadIdle, UNLOAD_AFTER_MS)
             return
         }
-        monitor = RecordingMonitor(app, { cap.audioSessionId }) { onRecordings(it) }.also { it.start() }
+        monitor = platform.createMonitor({ cap.audioSessionId }, ::onRecordings).also { it.start() }
         val a11y = PrompterAccessibilityService.instance != null
-        DiagLog.i(
+        platform.logInfo(
             "Start: ${if (mode == Mode.OVERLAY) "over other apps" else "in app"}, " +
-                "source ${AudioCapture.sourceName(s.audioSource)}, ${s.sampleRate} Hz, " +
+                "source ${AudioCapture.sourceName(source)}, $sampleRate Hz, " +
                 "accessibility ${if (a11y) "ON" else "off"}, " +
                 "recognizer: ${asr?.description ?: "none"}",
         )
         update { copy(starting = false, listening = true, error = asrError) }
-        lastTick = SystemClock.elapsedRealtime()
-        main.removeCallbacks(ticker)
-        main.post(ticker)
+        lastTick = platform.elapsedRealtime()
+        platform.remove(ticker)
+        platform.post(ticker)
     }
 
     fun stop() {
-        main.removeCallbacks(ticker)
+        platform.remove(ticker)
         capture?.stop()
         capture = null
         monitor?.stop()
         monitor = null
-        if (state.mode != Mode.IDLE) DiagLog.i("Session stopped")
+        if (state.mode != Mode.IDLE) platform.logInfo("Session stopped")
         lastRecordings = emptyList()
         // The model stays loaded for a quick next take, then frees its memory: the process lives on with the
         // accessibility service, so it would otherwise hold tens of megabytes forever.
-        main.removeCallbacks(unloadIdle)
-        main.postDelayed(unloadIdle, UNLOAD_AFTER_MS)
+        platform.remove(unloadIdle)
+        platform.post(unloadIdle, UNLOAD_AFTER_MS)
         update {
             copy(
                 mode = Mode.IDLE, starting = false, listening = false, partial = "", levelDb = -120f,
@@ -405,7 +403,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
                 if (state.mode != Mode.IDLE) return@Thread
                 val old = synchronized(lock) { asr.also { asr = null } } ?: return@Thread
                 old.release()
-                DiagLog.i("Recognizer released ($why): ${old.lang.code}")
+                platform.logInfo("Recognizer released ($why): ${old.lang.code}")
             }
         }, "asr-release").start()
     }
@@ -423,17 +421,17 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
     fun togglePause() {
         val paused = !state.paused
         update { copy(paused = paused) }
-        DiagLog.i(if (paused) "Paused" else "Resumed")
+        platform.logInfo(if (paused) "Paused" else "Resumed")
         if (!paused && state.scroll == Scroll.AUTO) startCountdown()
     }
 
     fun setScroll(scroll: Scroll) {
         autoCarry = 0.0
         update { copy(scroll = scroll) }
-        DiagLog.i(
+        platform.logInfo(
             when (scroll) {
-                Scroll.AUTO -> "Scroll: auto, ${app.settings.autoScrollWpm} wpm"
-                Scroll.SOUND -> "Scroll: while talking, ${app.settings.autoScrollWpm} wpm"
+                Scroll.AUTO -> "Scroll: auto, ${platform.autoScrollWpm} wpm"
+                Scroll.SOUND -> "Scroll: while talking, ${platform.autoScrollWpm} wpm"
                 Scroll.VOICE -> "Scroll: voice"
             },
         )
@@ -445,7 +443,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
 
     fun setForegroundApp(pkg: String) {
         if (pkg == state.foregroundApp) return
-        if (state.mode != Mode.IDLE) DiagLog.i("On screen: $pkg")
+        if (state.mode != Mode.IDLE) platform.logInfo("On screen: $pkg")
         update { copy(foregroundApp = pkg) }
     }
 
@@ -454,7 +452,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
     override fun onAudio(source: AudioCapture, samples: FloatArray, sampleRate: Int, rmsDb: Float, digitalSilence: Boolean) {
         // A late chunk from a stopped capture must not change the state of the session that replaced it.
         if (source !== capture) return
-        val now = SystemClock.elapsedRealtime()
+        val now = platform.elapsedRealtime()
         statFrames++
         if (digitalSilence) statZeroFrames++
         statDbSum += rmsDb
@@ -466,7 +464,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
             lastSilencedCheck = now
             val s = capture?.isSilencedBySystem
             if (s != null && s != silenced) {
-                DiagLog.i(if (s) "Android silenced our mic (another app has priority)" else "Mic hears again")
+                platform.logInfo(if (s) "Android silenced our mic (another app has priority)" else "Mic hears again")
             }
             silenced = s
         }
@@ -484,26 +482,8 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
             }
         }
 
-        // Recognition only matters while following the voice: paused, timed or long all-zero audio would decode for
-        // nothing. A short zero gap is still fed, so the recognizer can close the phrase instead of losing it.
-        val st = state
         val longZero = zeroSince != 0L && now - zeroSince > ZERO_FEED_MS
-        val engine = asr?.takeIf { st.scroll == Scroll.VOICE && !st.paused && !longZero }
-        if (engine != null && !feeding) {
-            // Audio from before the pause must not complete a word now.
-            runCatching { engine.reset() }
-        }
-        feeding = engine != null
-        if (engine != null) {
-            val e = epoch
-            val upd = try {
-                engine.accept(samples, sampleRate)
-            } catch (t: Throwable) {
-                DiagLog.e("Recognition error", t)
-                null
-            }
-            if (upd != null) onAsr(upd, e)
-        }
+        feedRecognizer(samples, sampleRate, longZero)
         // Voice and sound both depend on hearing: when Android feeds silence, the timer keeps the text moving.
         val needsMic = state.scroll == Scroll.VOICE || state.scroll == Scroll.SOUND
         val fallback = needsMic && (silenced == true || (zeroSince != 0L && now - zeroSince > 2000))
@@ -515,17 +495,38 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         }
     }
 
+    /** Called on the audio thread. Short silent gaps still let the recognizer finish an utterance. */
+    internal fun feedRecognizer(samples: FloatArray, sampleRate: Int, longSilence: Boolean) {
+        val st = state
+        val engine = asr?.takeIf { st.scroll == Scroll.VOICE && !st.paused && !longSilence }
+        if (engine != null && !feeding) {
+            // Audio from before the pause must not complete a word now.
+            runCatching { engine.reset() }
+        }
+        feeding = engine != null
+        if (engine != null) {
+            val e = epoch
+            val upd = try {
+                engine.accept(samples, sampleRate)
+            } catch (t: Throwable) {
+                platform.logError("Recognition error", t)
+                null
+            }
+            if (upd != null) onAsr(upd, e)
+        }
+    }
+
     private fun onAsr(upd: AsrUpdate, fromEpoch: Int) {
         // A result in the old language after a script change is dropped by the epoch check below.
         val words = lang.words(upd.text)
         var moved: ScriptTracker.Update? = null
         val pos: Int
         val next: Int
-        val now = SystemClock.elapsedRealtime()
-        if (!upd.isFinal) lastSpeechAt = now
+        val now = platform.elapsedRealtime()
         synchronized(lock) {
             // A manual move or a new script happened while this audio was being recognized: it would undo the move.
             if (fromEpoch != epoch) return
+            if (!upd.isFinal) lastSpeechAt = now
             if (upd.isFinal) {
                 words.forEach { finalWords.addLast(it) }
                 while (finalWords.size > lang.history) finalWords.removeFirst()
@@ -541,21 +542,21 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
             if (pos < before) displayPos = pos
             // The lead hides recognition latency while following the voice; it has no meaning when paused or timed.
             val voice = !state.paused && state.scroll == Scroll.VOICE
-            val maxLead = if (voice) app.settings.leadWords else 0
+            val maxLead = if (voice) platform.leadWords else 0
             val lead = if (voice && now - lastSpeechAt < SPEAKING_MS) maxLead else 0
             displayPos = maxOf(displayPos, minOf(pos + lead, tracker.size)).coerceAtMost(pos + maxLead)
             next = tracker.tokenIndexAt(displayPos)
         }
         moved?.let { u ->
             if (u.moved && u.reason != "follow") {
-                DiagLog.i("Tracker: ${u.reason} → word ${u.position}/${tracker.size} (matched ${u.matches}, score ${"%.1f".format(Locale.ROOT, u.score)})")
+                platform.logInfo("Tracker: ${u.reason} → word ${u.position}/${tracker.size} (matched ${u.matches}, score ${"%.1f".format(Locale.ROOT, u.score)})")
             }
         }
         if (upd.isFinal && upd.text.isNotBlank()) {
             statWords += words.size
-            DiagLog.i("Heard: ${upd.text}")
+            platform.logInfo("Heard: ${upd.text}")
         }
-        update {
+        update(fromEpoch) {
             copy(
                 partial = if (upd.isFinal) "" else upd.text,
                 lastFinal = if (upd.isFinal && upd.text.isNotBlank()) upd.text else lastFinal,
@@ -569,7 +570,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
     override fun onCaptureError(source: AudioCapture, error: CaptureError) {
         // A capture from an earlier session may report late, after a new one has started.
         if (source !== capture) return
-        DiagLog.e("$error; the text moves on the timer")
+        platform.logError("$error; the text moves on the timer")
         update { copy(error = SessionError.Capture(error), micFailed = true, levelDb = -120f) }
     }
 
@@ -579,7 +580,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         val described = recs.map { it.describe() }.sorted()
         if (described != lastRecordings) {
             lastRecordings = described
-            DiagLog.i("Audio capture on device: " + if (described.isEmpty()) "none" else described.joinToString(" | "))
+            platform.logInfo("Audio capture on device: " + if (described.isEmpty()) "none" else described.joinToString(" | "))
         }
         val ours = recs.firstOrNull { it.ours }
         update { copy(recordings = recs, silencedBySystem = ours?.silenced ?: silencedBySystem) }
@@ -587,7 +588,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
 
     private val ticker = object : Runnable {
         override fun run() {
-            val now = SystemClock.elapsedRealtime()
+            val now = platform.elapsedRealtime()
             val dt = (now - lastTick) / 1000.0
             lastTick = now
             val st = state
@@ -605,7 +606,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
             val timed = st.scroll == Scroll.AUTO || st.autoFallback || st.micFailed || (st.scroll == Scroll.SOUND && talking)
             if (st.listening && !st.paused && countdownEndsAt == 0L && timed) {
                 // The speed is in words; Chinese and Korean scripts move by characters.
-                autoCarry += app.settings.autoScrollWpm / 60.0 * dt * lang.unitsPerWord
+                autoCarry += platform.autoScrollWpm / 60.0 * dt * lang.unitsPerWord
                 if (autoCarry >= 1.0) {
                     val steps = autoCarry.toInt()
                     autoCarry -= steps
@@ -620,7 +621,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
                     update { copy(position = pos, nextToken = next) }
                 }
             }
-            main.postDelayed(this, 100)
+            platform.post(this, 100)
         }
     }
 
@@ -634,7 +635,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         feeding = false
         noiseFloorDb = Float.NaN
         lastVoiceAt = 0L
-        lastStatLog = SystemClock.elapsedRealtime()
+        lastStatLog = platform.elapsedRealtime()
     }
 
     private companion object {
@@ -657,7 +658,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         if (statFrames == 0) return
         val avg = statDbSum / statFrames
         val zeroPct = statZeroFrames * 100 / statFrames
-        DiagLog.i(
+        platform.logInfo(
             "Mic, last 5 s: avg %.0f dB, peak %.0f dB, zero frames %d%%, words %d, position %d/%d%s".format(
                 Locale.ROOT, avg, statDbMax, zeroPct, statWords, state.position, state.total,
                 // No app name here: it is logged once when it changes ("On screen:"), and crash reports leave it out.
