@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">Назад</string>
+    <string name="common_cd_restart">На початок</string>
+    <string name="common_cd_line_back">Попередній рядок</string>
+    <string name="common_cd_line_forward">Наступний рядок</string>
+    <string name="common_cd_pause">Пауза</string>
+    <string name="common_cd_resume">Продовжити</string>
+    <string name="common_cd_scroll_mode">Режим прокручування: голос, швидкість або звук</string>
+    <string name="common_cancel">Скасувати</string>
+    <string name="common_delete">Видалити</string>
+    <string name="common_untitled">Без назви</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d слово</item>
+        <item quantity="few">%d слова</item>
+        <item quantity="many">%d слів</item>
+        <item quantity="other">%d слова</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">текст</string>
+    <string name="format_sample">вбудований</string>
+
+    <string name="key_action_pause">Пауза / продовжити</string>
+    <string name="key_action_back">Попередній рядок</string>
+    <string name="key_action_forward">Наступний рядок</string>
+    <string name="key_action_restart">На початок</string>
+
+    <string name="camera_target_camera">Камера</string>
+    <string name="camera_target_window_only">Лише вікно</string>
+
+    <string name="start_problem_no_host">Увімкніть службу спеціальних можливостей Suflyor або дозвольте показ поверх інших застосунків</string>
+    <string name="start_problem_window_failed">Не вдалося показати вікно Suflyor. Перевірте службу спеціальних можливостей Suflyor.</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">Авто</string>
+</resources>
