@@ -1,0 +1,1 @@
+An error while processing the sound no longer closes the app: it goes to the log and the text keeps moving on the timer. The library no longer re-reads every script after a save. An empty library shows Write and Open file. Camera app buttons wrap to a second line on narrow screens.

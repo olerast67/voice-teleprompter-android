@@ -4,6 +4,7 @@
     <string name="library_title">Сценарии</string>
     <string name="library_search_hint">Поиск</string>
     <string name="library_search_empty">Ничего не нашлось</string>
+    <string name="library_empty">Сценариев пока нет.</string>
     <string name="library_cd_add">Добавить сценарий</string>
     <string name="library_add_title">Новый сценарий</string>
     <string name="library_add_file">Открыть файл</string>

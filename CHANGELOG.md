@@ -2,6 +2,33 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.18 — 2026-12-08
+
+- **Interface in Simplified Chinese** (#31, contributed by @bananomonkey). Chinese speech already had a speech pack; now the menus can be in Chinese too. On Android 13 and newer it can be picked for Suflyor alone in Settings → About → App language.
+- **TalkBack says which option is selected** (#49, @lttrung2001) in the camera app, speech language, mirrored text, microphone source and sample rate groups. The language and speed buttons on the script screen and Assign key are announced as buttons.
+
+## 0.17 — 2026-12-07
+
+- **Interface in Spanish, German, French, Italian, Swedish and Polish** (#22, #23, #24, #25, #27, #33, contributed by @V4LKYR13101). The app now speaks 11 languages; on Android 13 and newer any of them can be picked for Suflyor alone in Settings → About → App language.
+- **Mirrored text in the window over the camera** (#57, @V4LKYR13101): "Aa" → Mirrored text switches between off, horizontal, vertical and both, for teleprompter glass. The setting is shared with the full-screen prompter, so if mirroring was on there, the window over the camera opens mirrored too.
+- **Each switch in Settings is one TalkBack stop** (#50, @stasgaldanov-ux) that says its name and whether it is on.
+- **Tests for the session engine** (#54, @V4LKYR13101): a scripted recognizer checks following the text, re-reading a sentence, pause and resume. While writing them, a recognition result that arrived just before a remote key press could undo the key's move; it no longer does.
+- The store description lists all speech and interface languages.
+
+## 0.16 — 2026-12-06
+
+- **Korean interface** (#30, contributed by @baejungsim591). On Android 13 and newer it can be picked for Suflyor alone in Settings → About → App language.
+- **English scripts work on phones set to Turkish** (contributed by @hedigrrr1). In Turkish, "i" becomes "İ" in upper case, so English words with an i were dropped from the recognizer's hint list, upper case HTML tags such as `<DIV>` and `<LI>` and DOCX heading styles were missed, and the script language was guessed worse. Case changes in service strings no longer depend on the phone's language.
+- **Stop and Start in a row no longer leave the microphone busy** (#43, #44). The new recording waits for the previous one to release the microphone, and a remote key or a tap on a word no longer waits for the recognizer on the main thread.
+
+## 0.15 — 2026-12-06
+
+- **An error while processing the sound no longer closes the app** (#41, contributed by @gitaetherlumine-ai). If the microphone, the session or the recognizer throws on the audio thread, the error goes to the log with its stack trace, the window shows "Audio processing stopped" and the text keeps moving on the timer, the same as when the microphone stops.
+- **The library no longer re-reads every script after a save** (#45, @gitaetherlumine-ai): adding, editing or deleting a script changes one entry of the list.
+- **An empty library shows Write and Open file** (#51, @gitaetherlumine-ai) instead of "Nothing found", which now appears only for a search without results.
+- **Camera app buttons wrap to a second line** on narrow screens (#52, @gitaetherlumine-ai); before, the last one was cut off.
+- Code cleanup after lint (#34, #36, @gitaetherlumine-ai). The Russian README lists Arabic among the speech packs (#37, @iyazici00).
+
 ## 0.14 — 2026-12-05
 
 - **Restoring the same backup twice no longer duplicates scripts** (#42, contributed by @d4tam05h-alt). A script whose title and text match one already in the library is skipped; a script with the same title and different text is kept. The message after restoring counts duplicates and scripts that couldn't be saved separately.

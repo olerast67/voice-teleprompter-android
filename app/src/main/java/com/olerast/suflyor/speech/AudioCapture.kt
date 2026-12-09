@@ -7,8 +7,11 @@ import android.media.AudioRecord
 import android.media.MediaRecorder
 import android.os.Build
 import android.os.Process
+import android.os.SystemClock
 import com.olerast.suflyor.R
 import com.olerast.suflyor.diag.DiagLog
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.math.log10
 import kotlin.math.sqrt
 
@@ -38,6 +41,11 @@ sealed interface CaptureError {
         override fun toString() = "Microphone read error: $code"
     }
 
+    /** An exception on the capture thread, from the recorder or from processing the audio. */
+    data class Failed(val detail: String) : CaptureError {
+        override fun toString() = "Audio processing stopped: $detail"
+    }
+
     /** What the user sees (the window's diagnostics line). */
     fun message(context: Context): String = when (this) {
         is RateUnsupported -> context.getString(R.string.session_error_rate_unsupported, hz)
@@ -46,6 +54,7 @@ sealed interface CaptureError {
         is StartFailed -> context.getString(R.string.session_error_record_start, detail)
         MicBusy -> context.getString(R.string.session_error_mic_busy)
         is ReadFailed -> context.getString(R.string.session_error_mic_read, code)
+        is Failed -> context.getString(R.string.session_error_audio_failed, detail)
     }
 }
 
@@ -59,16 +68,20 @@ class AudioCapture(
     private val listener: Listener,
 ) {
     interface Listener {
-        /** Called on the capture thread with ~100 ms of mono audio in [-1, 1]. */
-        fun onAudio(samples: FloatArray, sampleRate: Int, rmsDb: Float, digitalSilence: Boolean)
+        /** Called on the capture thread with ~100 ms of mono audio in [-1, 1]; [source] as in [onCaptureError]. */
+        fun onAudio(source: AudioCapture, samples: FloatArray, sampleRate: Int, rmsDb: Float, digitalSilence: Boolean)
         /** The microphone stopped for good; [source] tells an old capture's late report from the current one. */
         fun onCaptureError(source: AudioCapture, error: CaptureError)
     }
 
     @Volatile
     private var running = false
+    @Volatile
     private var record: AudioRecord? = null
     private var thread: Thread? = null
+
+    /** Counted down when this capture has let go of the microphone. */
+    private val released = CountDownLatch(1)
 
     val audioSessionId: Int get() = record?.audioSessionId ?: 0
 
@@ -79,10 +92,16 @@ class AudioCapture(
     /** @return null when recording has started, otherwise why it could not. */
     fun start(): CaptureError? {
         require(source != MediaRecorder.AudioSource.CAMCORDER && source != MediaRecorder.AudioSource.VOICE_COMMUNICATION)
+        // Normally the previous capture let go long ago; right after a stop it may still be finishing its last chunk.
+        awaitPreviousReleased(START_WAIT_MS)
         val (rec, error) = open()
-        if (rec == null) return error
+        if (rec == null) {
+            released.countDown()
+            return error
+        }
         record = rec
         running = true
+        previous = released
         thread = Thread({ loop(rec) }, "audio-capture").also { it.start() }
         return null
     }
@@ -125,6 +144,23 @@ class AudioCapture(
 
     private fun loop(first: AudioRecord) {
         Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
+        try {
+            CaptureGuard.run({ running }, { error, e ->
+                DiagLog.e("Capture thread failed", e)
+                listener.onCaptureError(this, error)
+            }) { readLoop(first) }
+        } finally {
+            // The capture thread owns the recorder: [stop] only asks it to end, so the main thread never waits here.
+            synchronized(this) {
+                runCatching { record?.stop() }
+                runCatching { record?.release() }
+                record = null
+            }
+            released.countDown()
+        }
+    }
+
+    private fun readLoop(first: AudioRecord) {
         var rec = first
         var reopens = 0
         val chunk = sampleRate / 10
@@ -158,7 +194,7 @@ class AudioCapture(
             }
             val rms = sqrt(sum / n)
             val db = if (rms > 1e-7) (20 * log10(rms)).toFloat() else -120f
-            listener.onAudio(samples, sampleRate, db, !nonZero)
+            listener.onAudio(this, samples, sampleRate, db, !nonZero)
         }
     }
 
@@ -191,17 +227,42 @@ class AudioCapture(
         return null
     }
 
+    /**
+     * Returns at once: the capture thread finishes the chunk it is on, releases the recorder and ends. stop() on the
+     * recorder ends a read that waits for audio, and the interrupt ends a pause between reopen tries. The next
+     * [start] waits for the release, so two captures never hold the microphone at the same time.
+     */
     fun stop() {
         running = false
-        runCatching { record?.stop() }
-        thread?.join(700)
+        synchronized(this) { runCatching { record?.stop() } }
+        thread?.interrupt()
         thread = null
-        runCatching { record?.release() }
-        record = null
     }
 
     companion object {
         private val REOPEN_DELAYS_MS = longArrayOf(400L, 800L, 1600L)
+
+        /** A last guard on the main thread: SessionEngine.start already waited off it. */
+        private const val START_WAIT_MS = 300L
+
+        /** The release of the last capture that opened the microphone. */
+        @Volatile
+        private var previous: CountDownLatch? = null
+
+        /** @return true once the previous capture has released the microphone, false after [timeoutMs]. */
+        fun awaitPreviousReleased(timeoutMs: Long): Boolean {
+            val latch = previous ?: return true
+            if (latch.count == 0L) return true
+            val t0 = SystemClock.elapsedRealtime()
+            val done = try {
+                latch.await(timeoutMs, TimeUnit.MILLISECONDS)
+            } catch (_: InterruptedException) {
+                Thread.currentThread().interrupt()
+                false
+            }
+            DiagLog.i("Waited ${SystemClock.elapsedRealtime() - t0} ms for the previous capture to release the mic" + if (done) "" else " (gave up)")
+            return done
+        }
         private const val MAX_REOPENS_PER_SESSION = 5
 
         fun sourceName(source: Int): String = when (source) {

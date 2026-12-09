@@ -32,7 +32,7 @@
 It is made for creators who hold the phone, read a couple of lines to the lens, look back at the text and carry on. If you stumble and start a sentence again, the text goes back with you. If you skip a paragraph, it catches up.
 
 > [!NOTE]
-> **Follows your voice in 14 languages.** English, Russian and Turkish are built in; Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean, Chinese and Arabic (Egyptian) are [speech packs](#speech-packs) you download once. Suflyor picks the language from your script's text, or you set it in Settings. The interface is in English, Russian, Turkish and Brazilian Portuguese and follows your phone's language.
+> **Follows your voice in 14 languages.** English, Russian and Turkish are built in; Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean, Chinese and Arabic (Egyptian) are [speech packs](#speech-packs) you download once. Suflyor picks the language from your script's text, or you set it in Settings. The interface is in English, Russian, Turkish, Brazilian Portuguese, Korean, Spanish, German, French, Italian, Swedish, Polish and Simplified Chinese and follows your phone's language.
 
 > [!IMPORTANT]
 > **Should Suflyor get internet access?** It would bring updates and speech pack downloads in one tap; today the app has no internet permission. [Vote in the poll](https://github.com/olerast67/voice-teleprompter-android/discussions/9).
@@ -77,7 +77,7 @@ Most of this needs no code. The full list of open tasks is in [issue #39](https:
 - **Lock mode:** touches pass through the window to the camera's own buttons.
 - **Landscape:** the window moves next to the lens and turns the text, even when the camera app keeps the screen in portrait.
 - **Quick Settings tile:** starts the prompter over whatever app is open.
-- **Aa in the window:** text size, lines, background and speed, changed right over the camera.
+- **Aa in the window:** text size, lines, background, speed and mirrored text for teleprompter glass, changed right over the camera.
 
 **Remotes and scrolling**
 - Volume keys, Bluetooth selfie remotes, rings, clickers and keyboards. Each key can be assigned in Settings.
@@ -127,7 +127,7 @@ The details are in [PRIVACY.md](PRIVACY.md).
    - On Android 13 and newer, apps installed from a file can't use accessibility at first, and the switch is greyed out. Go to **Settings → Apps → Suflyor → ⋮ → Allow restricted settings**, then turn the service on again.
 4. On a script, choose Instagram, TikTok or Camera under the **Over the camera** button, tap the button and start reading.
 
-**Language:** the app follows your phone's language; on Android 13 and newer you can pick English, Russian, Turkish or Brazilian Portuguese just for Suflyor in **Settings → About → App language**. The speech language is separate: Auto picks it for each script from its letters; pick it for one script with the **Speech** button on the script screen, or change the default in **Settings → Voice following**.
+**Language:** the app follows your phone's language; on Android 13 and newer you can pick any of these languages just for Suflyor in **Settings → About → App language**. The speech language is separate: Auto picks it for each script from its letters; pick it for one script with the **Speech** button on the script screen, or change the default in **Settings → Voice following**.
 
 **Updates:** new versions install over the old one. With [Obtainium](https://github.com/ImranR98/Obtainium) you get them automatically from this repository.
 
@@ -258,7 +258,7 @@ It works fully offline. The app has no internet permission, so it can't send any
 <details>
 <summary><b>Which languages does it understand?</b></summary>
 
-English, Russian and Turkish speech are built in. Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean, Chinese and Arabic (Egyptian) come as speech packs you download once in Settings → Voice following. The language is picked automatically from the script or set in Settings. The interface is in English, Russian, Turkish and Brazilian Portuguese.
+English, Russian and Turkish speech are built in. Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean, Chinese and Arabic (Egyptian) come as speech packs you download once in Settings → Voice following. The language is picked automatically from the script or set in Settings. The interface is in English, Russian, Turkish, Brazilian Portuguese, Korean, Spanish, German, French, Italian, Swedish, Polish and Simplified Chinese.
 </details>
 
 <details>
@@ -293,7 +293,7 @@ Starring the repository and telling other creators about it helps too.
 
 Bug reports from different phones are the most valuable help. Attach the in-app log: **Settings → About → Log → Share**.
 
-The interface needs translators. Suflyor follows speech in Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Arabic, Korean and Chinese, and people who record in these languages see the menus in English. These ten languages, Ukrainian and Polish each have an [open issue](https://github.com/olerast67/voice-teleprompter-android/labels/translation), and a translation can be done in the browser. Smaller code and documentation tasks have the [good first issue](https://github.com/olerast67/voice-teleprompter-android/labels/good%20first%20issue) label.
+The interface needs translators. Suflyor follows speech in Dutch, Hebrew and Arabic, and people who record in these languages see the menus in English. These three languages and Ukrainian each have an [open issue](https://github.com/olerast67/voice-teleprompter-android/labels/translation), and a translation can be done in the browser. Smaller code and documentation tasks have the [good first issue](https://github.com/olerast67/voice-teleprompter-android/labels/good%20first%20issue) label.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to take a task, build the app, translate it and add a speech language. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 

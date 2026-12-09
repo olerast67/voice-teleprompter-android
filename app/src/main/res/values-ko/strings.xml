@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: 플로팅 창과 음성</string>
+    <string name="a11y_description">다른 앱이 동영상을 녹화하는 동안에도 Suflyor가 사용자의 목소리를 듣고, 카메라 화면 위에 원고를 표시할 수 있게 합니다. Suflyor 세션 중에만 작동합니다. 화면에 어떤 앱이 떠 있는지(로그 기록용)만 확인하고, 설정에서 지정한 볼륨 버튼, 블루투스 리모컨, 키보드 버튼 입력을 받습니다. 화면 내용은 읽지 않습니다. 앱에 인터넷 접근 권한이 없어 어떤 정보도 휴대폰 밖으로 나가지 않습니다.</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cd_back">뒤로</string>
+    <string name="common_cd_restart">처음으로</string>
+    <string name="common_cd_line_back">이전 줄</string>
+    <string name="common_cd_line_forward">다음 줄</string>
+    <string name="common_cd_pause">일시정지</string>
+    <string name="common_cd_resume">계속</string>
+    <string name="common_cd_scroll_mode">스크롤 방식: 음성, 속도 또는 소리</string>
+    <string name="common_cancel">취소</string>
+    <string name="common_delete">삭제</string>
+    <string name="common_untitled">제목 없음</string>
+
+    <plurals name="words_count">
+        <item quantity="other">%d단어</item>
+    </plurals>
+
+    <string name="format_typed">텍스트</string>
+    <string name="format_sample">기본 제공</string>
+
+    <string name="key_action_pause">일시정지 / 계속</string>
+    <string name="key_action_back">이전 줄</string>
+    <string name="key_action_forward">다음 줄</string>
+    <string name="key_action_restart">처음으로</string>
+
+    <string name="camera_target_camera">카메라</string>
+    <string name="camera_target_window_only">창만 표시</string>
+
+    <string name="start_problem_no_host">Suflyor 접근성 서비스를 켜거나 다른 앱 위에 표시를 허용하세요</string>
+    <string name="start_problem_window_failed">Suflyor 창을 표시하지 못했습니다. Suflyor 접근성 서비스를 확인하세요.</string>
+
+    <string name="speech_lang_auto">자동</string>
+</resources>

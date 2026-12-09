@@ -5,6 +5,7 @@
     <string name="library_title">Senaryolar</string>
     <string name="library_search_hint">Ara</string>
     <string name="library_search_empty">Hiçbir şey bulunamadı</string>
+    <string name="library_empty">Henüz senaryo yok.</string>
     <string name="library_cd_add">Senaryo ekle</string>
     <string name="library_add_title">Yeni senaryo</string>
     <string name="library_add_file">Dosya aç</string>

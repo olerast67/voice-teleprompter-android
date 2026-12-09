@@ -30,11 +30,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -121,6 +123,7 @@ fun SettingsScreen(
 @Composable
 private fun SettingsHome(readiness: Readiness, onOpen: (SettingsPage) -> Unit) {
     val s = App.instance.settings
+    val mirror by s.mirrorMode.collectAsState()
     val ready = readiness.doneCount == readiness.total
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SettingsPage.entries.forEach { p ->
@@ -132,7 +135,7 @@ private fun SettingsHome(readiness: Readiness, onOpen: (SettingsPage) -> Unit) {
                 }
                 SettingsPage.OVERLAY -> stringResource(R.string.settings_sum_overlay, s.overlayLines, s.fontSp, s.overlayAlpha)
                 SettingsPage.FULLSCREEN ->
-                    stringResource(R.string.settings_sum_fullscreen, s.fullScreenFontSp, stringResource(MirrorMode.of(s).label))
+                    stringResource(R.string.settings_sum_fullscreen, s.fullScreenFontSp, stringResource(mirror.label))
                 SettingsPage.VOICE -> stringResource(R.string.settings_sum_voice, SpeechLang.fromCode(s.speechLang)?.label ?: stringResource(R.string.speech_lang_auto))
                 SettingsPage.TIMED -> stringResource(
                     R.string.settings_sum_timed,
@@ -301,7 +304,7 @@ private fun OverlayPage() {
 private fun FullScreenPage() {
     val s = App.instance.settings
     var font by remember { mutableIntStateOf(s.fullScreenFontSp) }
-    var mirror by remember { mutableStateOf(MirrorMode.of(s)) }
+    val mirror by s.mirrorMode.collectAsState()
     Hint(stringResource(R.string.settings_fullscreen_page_hint))
     StepperRow(
         stringResource(R.string.settings_font_title), "$font", null,
@@ -312,10 +315,7 @@ private fun FullScreenPage() {
         Text(stringResource(R.string.settings_mirror_title), style = MaterialTheme.typography.bodyLarge)
         Text(stringResource(R.string.settings_mirror_pick_hint), style = MaterialTheme.typography.bodyMedium, color = Palette.TextMuted)
         Spacer(Modifier.height(8.dp))
-        MirrorPicker(mirror) {
-            mirror = it
-            it.save(s)
-        }
+        MirrorPicker(mirror, s::setMirrorMode)
     }
 }
 
@@ -340,7 +340,7 @@ private fun VoicePage(onInstallSpeechPack: () -> Unit) {
     }
     @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
     androidx.compose.foundation.layout.FlowRow(
-        Modifier.padding(horizontal = 20.dp).padding(bottom = 6.dp),
+        Modifier.padding(horizontal = 20.dp).padding(bottom = 6.dp).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -449,7 +449,7 @@ private fun KeysPage() {
                     color = if (learning) Palette.Accent else Palette.TextMuted,
                 )
             }
-            Pill(stringResource(if (learning) R.string.common_cancel else R.string.settings_key_assign), learning) {
+            ActionPill(stringResource(if (learning) R.string.common_cancel else R.string.settings_key_assign), highlighted = learning) {
                 KeyLearning.action = if (KeyLearning.action == action) null else action
             }
         }
@@ -484,7 +484,7 @@ private fun AdvancedPage() {
         style = MaterialTheme.typography.bodyLarge,
         modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
     )
-    Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.padding(horizontal = 20.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(
             MediaRecorder.AudioSource.VOICE_RECOGNITION to R.string.settings_source_speech,
             MediaRecorder.AudioSource.MIC to R.string.settings_source_standard,
@@ -501,7 +501,7 @@ private fun AdvancedPage() {
         style = MaterialTheme.typography.bodyLarge,
         modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
     )
-    Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.padding(horizontal = 20.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(48000, 16000).forEach { value ->
             Pill(stringResource(R.string.settings_rate_khz, value / 1000), rate == value) {
                 rate = value

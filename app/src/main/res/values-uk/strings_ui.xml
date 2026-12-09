@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">Сценарії</string>
+    <string name="library_search_hint">Пошук</string>
+    <string name="library_search_empty">Нічого не знайдено</string>
+    <string name="library_empty">Сценаріїв ще немає.</string>
+    <string name="library_cd_add">Додати сценарій</string>
+    <string name="library_add_title">Новий сценарій</string>
+    <string name="library_add_file">Відкрити файл</string>
+    <string name="library_add_paste">Вставити з буфера обміну</string>
+    <string name="library_add_paste_hint">Текст, скопійований у будь-якому застосунку</string>
+    <string name="library_add_write">Написати</string>
+    <string name="library_add_write_hint">Наберіть або вставте текст самі</string>
+    <string name="library_setup_title">Налаштуйте запис поверх камери</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">Виконано %1$d з %2$d: потрібні мікрофон і служба Suflyor</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">Новий сценарій</string>
+    <string name="editor_title_edit">Редагування сценарію</string>
+    <string name="editor_action_done">Готово</string>
+    <string name="editor_hint_title">Назва</string>
+    <string name="editor_hint_text">Вставте або наберіть текст. Кожен абзац починайте з нового рядка.</string>
+    <string name="editor_syntax_help">**жирний** — акцент · # заголовок · [нотатка] — видно, але не читається вголос</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">запуск…</string>
+    <string name="rehearsal_status_idle">не слухаю</string>
+    <string name="rehearsal_status_paused">пауза</string>
+    <string name="rehearsal_status_auto">швидкість · %1$d сл/хв</string>
+    <string name="rehearsal_status_mic_busy">мікрофон зайнятий іншим застосунком</string>
+    <string name="rehearsal_status_fallback">не чую вас — прокручую самостійно</string>
+    <string name="rehearsal_status_listening">слухаю</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">Журнал</string>
+    <string name="journal_clip_label">Журнал Suflyor</string>
+    <string name="journal_toast_copied">Журнал скопійовано</string>
+    <string name="journal_cd_copy">Копіювати</string>
+    <string name="journal_share_title">Надіслати журнал</string>
+    <string name="journal_cd_share">Поділитися</string>
+    <string name="journal_cd_clear">Очистити</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">Зменшити: %1$s</string>
+    <string name="stepper_cd_increase">Збільшити: %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Налаштування</string>
+    <string name="settings_action_allow">Дозволити</string>
+    <string name="settings_action_open">Відкрити</string>
+
+    <string name="settings_section_readiness">Готовність до запису поверх камери</string>
+    <string name="settings_mic_title">Мікрофон</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">Найкраще вибрати «Під час використання додатка»</string>
+    <string name="settings_a11y_title">Служба спеціальних можливостей Suflyor</string>
+    <string name="settings_a11y_not_running">Увімкнена, але не працює — вимкніть і ввімкніть знову</string>
+    <string name="settings_a11y_hint">Без неї Android вимикає мікрофон, поки інший застосунок записує відео</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">Якщо перемикач неактивний: Налаштування → Додатки → %1$s → ⋮ → «Дозволити обмежені налаштування».</string>
+    <string name="settings_app_info">Про застосунок</string>
+    <string name="settings_notifications_title">Сповіщення</string>
+    <string name="settings_notifications_hint">Значок на панелі сповіщень, поки Suflyor слухає, з кнопкою «Зупинити»</string>
+
+    <string name="settings_section_voice">Стеження за голосом</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">«Авто» визначає мову за текстом сценарію — зараз: %1$s</string>
+    <string name="settings_speech_lang_name_ru">російська</string>
+    <string name="settings_speech_lang_name_en">англійська</string>
+    <string name="settings_speech_lang_name_tr">турецька</string>
+    <string name="settings_lead_title">Випередження</string>
+    <plurals name="settings_lead_value">
+        <item quantity="one">%d слово</item>
+        <item quantity="few">%d слова</item>
+        <item quantity="many">%d слів</item>
+        <item quantity="other">%d слова</item>
+    </plurals>
+    <string name="settings_lead_hint">Наскільки текст забігає наперед розпізнаного, поки ви говорите</string>
+    <string name="settings_highlight_title">Підсвічувати наступне слово</string>
+    <string name="settings_highlight_hint">Інакше позначається лише поточний рядок</string>
+    <string name="settings_hotwords_title">Пріоритет слів зі сценарію</string>
+    <string name="settings_hotwords_hint">Краще розпізнає рідкісні слова. Діє після наступного запуску застосунку</string>
+
+    <string name="settings_section_text">Текст</string>
+    <string name="settings_phrase_title">Одна фраза на рядок</string>
+    <string name="settings_phrase_hint">Ділити текст на фрази, які можна вимовити на одному подиху</string>
+    <string name="settings_max_words_title">Слів у рядку</string>
+    <string name="settings_max_words_value">до %1$d</string>
+    <string name="settings_font_title">Розмір тексту</string>
+
+    <string name="settings_section_tile">Плитка швидких налаштувань</string>
+    <string name="settings_tile_hint">Опустіть шторку й торкніться «Suflyor» — поверх відкритого застосунку з’явиться вікно з поточним сценарієм. Торкніться ще раз, щоб зупинити.</string>
+    <string name="settings_tile_add">Додати плитку до швидких налаштувань</string>
+    <string name="settings_tile_manual">Опустіть шторку повністю → ✎ (редагувати) → перетягніть плитку «Suflyor» угору.</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">Плитку додано до швидких налаштувань</string>
+    <string name="settings_tile_already_added">Плитка вже є у швидких налаштуваннях</string>
+
+    <string name="settings_section_keys">Пульт і кнопки</string>
+    <string name="settings_keys_title">Керування кнопками</string>
+    <string name="settings_keys_hint">Гучність, Bluetooth-пульт, кільце, клавіатура: у вікні поверх камери та в повноекранному суфлері</string>
+    <string name="settings_volume_keys_title">Також кнопки гучності</string>
+    <string name="settings_volume_keys_hint">Вимкніть, якщо ваш пульт запускає запис камери кнопкою гучності</string>
+    <string name="settings_key_waiting">Натисніть кнопку на пульті…</string>
+    <string name="settings_key_none">не призначено</string>
+    <string name="settings_key_assign">Призначити</string>
+    <string name="settings_keys_reset">Скинути кнопки до типових</string>
+
+    <string name="settings_section_overlay">Вікно поверх камери</string>
+    <string name="settings_rotate_title">Повертати для горизонтального запису</string>
+    <string name="settings_rotate_hint">Телефон на боці — текст переміщується до об’єктива й повертається</string>
+    <string name="settings_lines_title">Рядків у вікні</string>
+    <string name="settings_side_width_title">Ширина вікна на боці</string>
+    <string name="settings_margin_start_title">Лівий відступ тексту</string>
+    <string name="settings_margin_end_title">Правий відступ тексту</string>
+    <string name="settings_opacity_title">Непрозорість тла</string>
+    <string name="settings_opacity_hint">Що менше значення, то краще видно себе крізь вікно</string>
+    <string name="settings_diag_title">Діагностика у вікні</string>
+    <string name="settings_diag_hint">Що чує Suflyor і хто ще записує звук</string>
+
+    <string name="settings_section_autoscroll">Прокручування без голосу</string>
+    <string name="settings_wpm_title">Швидкість</string>
+    <string name="settings_wpm_hint">Слів за хвилину: для автопрокручування та оцінки тривалості</string>
+    <string name="settings_countdown_title">Відлік перед стартом</string>
+    <string name="settings_countdown_off">вимкнено</string>
+    <string name="settings_countdown_value">%1$d с</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">3-2-1 перед початком автопрокручування</string>
+
+    <string name="settings_section_mic">Мікрофон</string>
+    <string name="settings_audio_source">Джерело звуку</string>
+    <string name="settings_source_speech">Мовлення</string>
+    <string name="settings_source_standard">Стандартне</string>
+    <string name="settings_source_raw">Без обробки</string>
+    <string name="settings_sample_rate">Частота дискретизації</string>
+    <string name="settings_rate_khz">%1$d кГц</string>
+
+    <string name="settings_section_help">Допомогти проєкту</string>
+    <string name="settings_sum_help">Опитування, тест на телефоні, переклад, завдання</string>
+    <string name="settings_section_about">Про застосунок</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">Мова застосунку</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">Українська</string>
+    <string name="settings_log_hint">Що відбувалося з мікрофоном і розпізнаванням</string>
+    <string name="settings_about_version">Suflyor %1$s · розпізнавання мовлення: sherpa-onnx; моделі: alphacep (російська), icefall LibriSpeech (англійська), Apache-2.0</string>
+    <string name="rehearsal_status_error">помилка, див. нижче</string>
+    <string name="rehearsal_status_sound">поки говорите · %1$d сл/хв</string>
+    <string name="library_save_failed">Не вдалося зберегти сценарій: %1$s</string>
+    <string name="script_copy_title">%1$s (копія)</string>
+    <string name="script_cd_share">Поділитися текстом</string>
+    <string name="script_cd_duplicate">Дублювати</string>
+    <string name="script_share_title">Надіслати сценарій</string>
+    <string name="backup_saved">Збережено сценаріїв в архів: %1$d</string>
+    <string name="backup_failed">Не вдалося зберегти архів: %1$s</string>
+    <string name="backup_restored">Відновлено сценаріїв: %1$d.</string>
+    <string name="backup_skipped">Пропущено (порожні або задовгі): %1$d.</string>
+    <string name="backup_duplicates">Пропущено дублікатів: %1$d.</string>
+    <string name="backup_write_failed">Не вдалося зберегти: %1$d.</string>
+    <string name="settings_section_fullscreen">Повноекранний суфлер</string>
+    <string name="settings_mirror_title">Дзеркальний текст</string>
+    <string name="settings_section_scripts">Сценарії</string>
+    <string name="settings_backup_title">Зберегти всі сценарії</string>
+    <string name="settings_backup_hint">Zip із Markdown-файлом на кожен сценарій: для нового телефона чи перевстановлення</string>
+    <string name="settings_restore_title">Відновити з архіву</string>
+    <string name="settings_restore_hint">Додає сценарії з такого zip; наявні залишаються</string>
+    <string name="settings_link_site">Вебсайт</string>
+    <string name="settings_link_code">Вихідний код</string>
+    <string name="settings_link_issue">Повідомити про проблему</string>
+    <string name="settings_link_issue_hint">На GitHub; додайте журнал: Налаштування, Про застосунок, Журнал, Поділитися</string>
+    <string name="settings_link_poll">Чи потрібен Suflyor доступ до інтернету?</string>
+    <string name="settings_link_poll_hint">Опитування на GitHub: оновлення й мовні пакети в один дотик чи без інтернету, як зараз</string>
+    <string name="settings_link_phone_report">Розкажіть, як працює на вашому телефоні</string>
+    <string name="settings_link_phone_report_hint">Форма на GitHub із заповненими моделлю телефона та версією Android</string>
+    <string name="settings_link_translate">Перекласти Suflyor</string>
+    <string name="settings_link_translate_hint">Своєю мовою на GitHub; рядки можна редагувати в браузері</string>
+    <string name="settings_link_tasks">Допомогти з кодом</string>
+    <string name="settings_link_tasks_hint">Завдання для нових учасників на GitHub</string>
+    <string name="settings_link_donate">Підтримати проєкт</string>
+    <string name="settings_link_donate_hint">Boosty, криптовалюта: пожертви йдуть на нові мови й тестові телефони</string>
+    <string name="settings_about_license">Вільне програмне забезпечення за ліцензією GPL-3.0, без жодних гарантій.</string>
+    <string name="editor_stats">%1$s · ≈%2$s зі швидкістю %3$d сл/хв</string>
+    <string name="journal_crash_title">Минулий запуск завершився збоєм</string>
+    <string name="journal_crash_hint">Звіт зберігається на цьому телефоні. У ньому немає розпізнаного мовлення, назв застосунків і сценаріїв.</string>
+    <string name="journal_crash_share">Поділитися звітом</string>
+    <string name="settings_section_advanced">Для досвідчених користувачів</string>
+    <string name="settings_sum_ready_all">Усе налаштовано</string>
+    <string name="settings_sum_ready_part">Виконано %1$d з %2$d: торкніться, щоб завершити</string>
+    <string name="settings_sum_overlay">Рядків: %1$d · текст %2$d · тло %3$d%%</string>
+    <string name="settings_sum_fullscreen">Текст %1$d · дзеркало: %2$s</string>
+    <string name="settings_sum_voice">Мова мовлення: %1$s</string>
+    <string name="settings_sum_timed">%1$d сл/хв · відлік: %2$s</string>
+    <string name="settings_sum_text_phrases">Фрази довжиною до %1$d слів</string>
+    <string name="settings_sum_text_paragraphs">Абзаци, як у тексті</string>
+    <string name="settings_sum_keys_on">Увімкнено</string>
+    <string name="settings_sum_keys_off">Вимкнено</string>
+    <string name="settings_sum_scripts">Зберегти все в архів або відновити</string>
+    <string name="settings_sum_advanced">Джерело й частота мікрофона, рядок діагностики</string>
+    <string name="settings_sum_about">Версія %1$s · журнал · посилання</string>
+    <string name="settings_overlay_page_hint">Те саме можна змінити прямо поверх камери кнопкою Aa у вікні.</string>
+    <string name="settings_fullscreen_page_hint">Екран репетиції: для тренування або для телефона під склом телесуфлера. Те саме є в меню «Вигляд» на екрані репетиції.</string>
+    <string name="settings_mirror_pick_hint">Виберіть варіант, за якого текст у склі читається правильно.</string>
+    <string name="settings_speech_lang_default_title">Типова мова мовлення</string>
+    <string name="settings_speech_lang_default_hint">Для сценаріїв, де мову не вибрано на екрані сценарію.</string>
+    <string name="settings_timed_page_hint">Для режимів «Швидкість» і «Звук» та оцінки тривалості. Швидкість також змінюється на екрані сценарію та у вікні.</string>
+    <string name="settings_scripts_page_hint">Те саме є в меню ⋮ списку сценаріїв.</string>
+    <string name="mirror_off">Вимкнено</string>
+    <string name="mirror_horizontal">По горизонталі</string>
+    <string name="mirror_vertical">По вертикалі</string>
+    <string name="mirror_both">Обидва</string>
+    <string name="speed_value">%1$d сл/хв</string>
+    <string name="script_lang_chip">Мовлення: %1$s</string>
+    <string name="script_lang_sheet_title">Мова мовлення цього сценарію</string>
+    <string name="script_lang_sheet_hint">Слухає мовна модель цієї мови, а слова зіставляються й рахуються за її правилами.</string>
+    <string name="script_lang_follow">Як у налаштуваннях (зараз: %1$s)</string>
+    <string name="script_speed_sheet_title">Швидкість без голосу</string>
+    <string name="script_speed_sheet_hint">Для режимів «Швидкість» і «Звук» та оцінки тривалості.</string>
+    <string name="library_cd_menu">Ще</string>
+    <string name="library_add_archive">З резервної копії</string>
+    <string name="library_add_archive_hint">Zip, збережений через «Зберегти всі сценарії»</string>
+    <string name="rehearsal_view">Вигляд</string>
+    <string name="rehearsal_hide_controls">Сховати керування</string>
+    <string name="rehearsal_show_controls">Показати керування</string>
+    <string name="scroll_mode_voice">Голос</string>
+    <string name="scroll_mode_auto">Швидкість</string>
+    <string name="scroll_mode_sound">Звук</string>
+    <string name="speed_unit">слів за хвилину</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">Мови мовлення</string>
+    <string name="settings_packs_hint">Російська, англійська й турецька вбудовані. Інші мови завантажуються один раз: браузер зберігає пакет, після чого торкніться «Установити завантажений пакет» і виберіть файл або відкрийте його із завантажень за допомогою Suflyor. Сам Suflyor не має доступу до інтернету.</string>
+    <string name="settings_pack_installed">Установлено · %1$s</string>
+    <string name="settings_pack_not_installed">Не встановлено · завантаження %1$s</string>
+    <string name="settings_pack_update">Нова версія · завантаження %1$s</string>
+    <string name="settings_pack_download">Завантажити</string>
+    <string name="settings_pack_delete">Видалити</string>
+    <string name="settings_pack_install_file">Установити завантажений пакет</string>
+    <string name="settings_pack_installing">Установлення пакета… %1$s</string>
+    <string name="script_lang_pack_missing">потрібно завантажити</string>
+    <string name="pack_installed">Установлено: %1$s</string>
+    <string name="pack_unknown_file">Цей файл не є мовним пакетом Suflyor або завантажений не повністю. Завантажте його знову.</string>
+    <string name="pack_no_space">Бракує місця: пакету потрібно %1$s</string>
+    <string name="pack_failed">Не вдалося встановити пакет: %1$s</string>
+    <string name="pack_deleted">Видалено: %1$s</string>
+    <string name="settings_packs_hint_lite">У цій полегшеній версії немає вбудованих мовних моделей. Один раз завантажте пакет мови, якою читаєте: браузер збереже його, після чого торкніться «Установити завантажений пакет» і виберіть файл або відкрийте його із завантажень за допомогою Suflyor. Сам Suflyor не має доступу до інтернету.</string>
+    <string name="settings_ready_pack_hint">Полегшеній версії потрібен мовний пакет вашої мови</string>
+    <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">Виконано %1$d з %2$d: потрібні мікрофон, служба Suflyor і мовний пакет</string>
+</resources>

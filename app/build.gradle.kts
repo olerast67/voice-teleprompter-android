@@ -29,8 +29,8 @@ android {
         applicationId = "com.olerast.suflyor"
         minSdk = 29
         targetSdk = 36
-        versionCode = 14
-        versionName = "0.14"
+        versionCode = 18
+        versionName = "0.18"
         ndk {
             abiFilters += "arm64-v8a"
         }
@@ -89,7 +89,7 @@ android {
         // The speech model is read straight from assets; keep it uncompressed so loading is fast.
         noCompress += listOf("onnx")
         // Only the app's own languages: library strings (Compose, Material) otherwise show up in a third language.
-        localeFilters += listOf("en", "ru", "tr", "pt-rBR")
+        localeFilters += listOf("en", "ru", "tr", "pt-rBR", "ko", "es", "sv", "de", "it", "pl", "fr", "zh-rCN", "uk")
     }
 
     packaging {

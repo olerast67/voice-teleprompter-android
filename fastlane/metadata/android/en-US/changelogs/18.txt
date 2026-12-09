@@ -1,0 +1,1 @@
+Interface in Simplified Chinese. TalkBack says which option is selected in the choice groups of Settings and the script screen.

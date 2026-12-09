@@ -50,7 +50,7 @@ class PrompterTileService : TileService() {
         val running = app.engine.state.mode == SessionEngine.Mode.OVERLAY
         tile.state = if (running) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.label = getString(R.string.tile_label)
-        if (Build.VERSION.SDK_INT >= 29) tile.subtitle = if (running) getString(R.string.tile_subtitle_listening) else app.scripts.document.title
+        tile.subtitle = if (running) getString(R.string.tile_subtitle_listening) else app.scripts.document.title
         tile.updateTile()
     }
 

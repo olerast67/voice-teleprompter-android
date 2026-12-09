@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simplified Chinese translation. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor：悬浮窗和语音</string>
+    <string name="a11y_description">让 Suflyor 在其他应用录制视频时听到你的声音，并在相机画面上显示你的文稿。仅在 Suflyor 会话期间工作：它会查看当前屏幕上的应用（用于日志），并接收在设置中配置的音量键、蓝牙遥控器和键盘按键。它不会读取屏幕内容。所有数据都不会离开你的手机——该应用没有网络访问权限。</string>
+</resources>

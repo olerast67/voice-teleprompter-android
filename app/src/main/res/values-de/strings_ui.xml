@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">Skripte</string>
+    <string name="library_search_hint">Suchen</string>
+    <string name="library_search_empty">Keine Treffer</string>
+    <string name="library_empty">Noch keine Skripte vorhanden.</string>
+    <string name="library_cd_add">Skript hinzufügen</string>
+    <string name="library_add_title">Neues Skript</string>
+    <string name="library_add_file">Datei öffnen</string>
+    <string name="library_add_paste">Aus der Zwischenablage einfügen</string>
+    <string name="library_add_paste_hint">Text, den du in einer beliebigen App kopiert hast</string>
+    <string name="library_add_write">Schreiben</string>
+    <string name="library_add_write_hint">Text selbst eingeben oder einfügen</string>
+    <string name="library_setup_title">Aufnahme mit Texteinblendung einrichten</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d von %2$d Schritten erledigt. Mikrofon und Suflyor-Dienst erforderlich.</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">Neues Skript</string>
+    <string name="editor_title_edit">Skript bearbeiten</string>
+    <string name="editor_action_done">Fertig</string>
+    <string name="editor_hint_title">Titel</string>
+    <string name="editor_hint_text">Füge deinen Text ein oder schreibe ihn direkt hier. Beginne jeden Absatz in einer neuen Zeile.</string>
+    <string name="editor_syntax_help">**Fettdruck** · # Überschrift · [Notiz] – wird angezeigt, aber nicht vorgelesen</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">startet…</string>
+    <string name="rehearsal_status_idle">hört nicht zu</string>
+    <string name="rehearsal_status_paused">pausiert</string>
+    <string name="rehearsal_status_auto">Tempo · %1$d Wörter/min</string>
+    <string name="rehearsal_status_mic_busy">eine andere App verwendet das Mikrofon</string>
+    <string name="rehearsal_status_fallback">keine Stimme erkannt · scrollt automatisch</string>
+    <string name="rehearsal_status_listening">hört zu</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">Protokoll</string>
+    <string name="journal_clip_label">Suflyor-Protokoll</string>
+    <string name="journal_toast_copied">Protokoll kopiert</string>
+    <string name="journal_cd_copy">Kopieren</string>
+    <string name="journal_share_title">Protokoll senden</string>
+    <string name="journal_cd_share">Teilen</string>
+    <string name="journal_cd_clear">Leeren</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">%1$s verringern</string>
+    <string name="stepper_cd_increase">%1$s erhöhen</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_action_allow">Zulassen</string>
+    <string name="settings_action_open">Öffnen</string>
+
+    <string name="settings_section_readiness">Aufnahme mit Texteinblendung vorbereiten</string>
+    <string name="settings_mic_title">Mikrofon</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">Empfohlen: „Bei Nutzung der App“</string>
+    <string name="settings_a11y_title">Bedienungshilfedienst von Suflyor</string>
+    <string name="settings_a11y_not_running">Der Dienst ist aktiviert, läuft aber nicht. Schalte ihn aus und wieder ein.</string>
+    <string name="settings_a11y_hint">Ohne diesen Dienst schaltet Android das Mikrofon stumm, wenn eine andere App ein Video aufnimmt</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">Wenn der Schalter ausgegraut ist: Einstellungen → Apps → %1$s → ⋮ → „Eingeschränkte Einstellungen zulassen“.</string>
+    <string name="settings_app_info">App-Info</string>
+    <string name="settings_notifications_title">Benachrichtigungen</string>
+    <string name="settings_notifications_hint">Während Suflyor zuhört, erscheint ein Symbol im Benachrichtigungsbereich. Dort kannst du Suflyor stoppen.</string>
+
+    <string name="settings_section_voice">Sprachgesteuertes Scrollen</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">Die Sprache wird aus dem Skripttext ermittelt. Aktuell: %1$s</string>
+    <string name="settings_speech_lang_name_ru">Russisch</string>
+    <string name="settings_speech_lang_name_en">Englisch</string>
+    <string name="settings_speech_lang_name_tr">Türkisch</string>
+    <string name="settings_lead_title">Textvorlauf</string>
+    <plurals name="settings_lead_value">
+        <item quantity="one">%d Wort</item>
+        <item quantity="other">%d Wörter</item>
+    </plurals>
+    <string name="settings_lead_hint">Legt fest, wie viele Wörter der Text beim Sprechen vorauseilt</string>
+    <string name="settings_highlight_title">Nächstes Wort hervorheben</string>
+    <string name="settings_highlight_hint">Wenn diese Option aus ist, wird nur die aktuelle Zeile markiert</string>
+    <string name="settings_hotwords_title">Wörter aus dem Skript bevorzugen</string>
+    <string name="settings_hotwords_hint">Verbessert die Erkennung seltener Wörter. Wird beim nächsten Start der App wirksam.</string>
+
+    <string name="settings_section_text">Text</string>
+    <string name="settings_phrase_title">Eine Wortgruppe pro Zeile</string>
+    <string name="settings_phrase_hint">Teilt den Text in Wortgruppen auf, die du in einem Atemzug sprechen kannst</string>
+    <string name="settings_max_words_title">Wörter pro Zeile</string>
+    <string name="settings_max_words_value">bis zu %1$d</string>
+    <string name="settings_font_title">Textgröße</string>
+
+    <string name="settings_section_tile">Kachel in den Schnelleinstellungen</string>
+    <string name="settings_tile_hint">Ziehe den Benachrichtigungsbereich nach unten und tippe auf „Suflyor“. Über der geöffneten App erscheint ein Fenster mit dem aktuellen Skript. Tippe erneut, um es zu schließen.</string>
+    <string name="settings_tile_add">Kachel zu den Schnelleinstellungen hinzufügen</string>
+    <string name="settings_tile_manual">Ziehe den Bereich ganz nach unten → ✎ (Bearbeiten) → ziehe die Kachel „Suflyor“ nach oben.</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">Kachel zu den Schnelleinstellungen hinzugefügt</string>
+    <string name="settings_tile_already_added">Die Kachel ist bereits in den Schnelleinstellungen</string>
+
+    <string name="settings_section_keys">Fernbedienung und Tasten</string>
+    <string name="settings_keys_title">Steuerung per Taste</string>
+    <string name="settings_keys_hint">Nutze Lautstärketasten, eine Bluetooth-Fernbedienung, einen Steuerring oder eine Tastatur im Fenster über dem Kamerabild und im Vollbild-Teleprompter</string>
+    <string name="settings_volume_keys_title">Auch Lautstärketasten verwenden</string>
+    <string name="settings_volume_keys_hint">Deaktiviere diese Option, wenn deine Fernbedienung die Kameraaufnahme mit einer Lautstärketaste startet</string>
+    <string name="settings_key_waiting">Drücke eine Taste auf der Fernbedienung…</string>
+    <string name="settings_key_none">nicht zugewiesen</string>
+    <string name="settings_key_assign">Zuweisen</string>
+    <string name="settings_keys_reset">Tastenbelegung zurücksetzen</string>
+
+    <string name="settings_section_overlay">Fenster über dem Kamerabild</string>
+    <string name="settings_rotate_title">Bei Aufnahmen im Querformat drehen</string>
+    <string name="settings_rotate_hint">Wenn du das Smartphone seitlich hältst, wird der Text gedreht und neben das Objektiv verschoben</string>
+    <string name="settings_lines_title">Zeilen im Fenster</string>
+    <string name="settings_side_width_title">Fensterbreite im Querformat</string>
+    <string name="settings_margin_start_title">Linker Textrand</string>
+    <string name="settings_margin_end_title">Rechter Textrand</string>
+    <string name="settings_opacity_title">Deckkraft des Hintergrunds</string>
+    <string name="settings_opacity_hint">Verringere die Deckkraft, um dich durch das Fenster zu sehen</string>
+    <string name="settings_diag_title">Diagnose im Fenster</string>
+    <string name="settings_diag_hint">Zeigt, was Suflyor hört und welche anderen Apps gerade Ton aufnehmen</string>
+
+    <string name="settings_section_autoscroll">Scrollen ohne Stimme</string>
+    <string name="settings_wpm_title">Tempo</string>
+    <string name="settings_wpm_hint">Wörter pro Minute für das automatische Scrollen und die geschätzte Lesedauer</string>
+    <string name="settings_countdown_title">Countdown vor dem Start</string>
+    <string name="settings_countdown_off">aus</string>
+    <string name="settings_countdown_value">%1$d s</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">3-2-1, bevor das automatische Scrollen beginnt</string>
+
+    <string name="settings_section_mic">Mikrofon</string>
+    <string name="settings_audio_source">Audioquelle</string>
+    <string name="settings_source_speech">Sprache</string>
+    <string name="settings_source_standard">Standard</string>
+    <string name="settings_source_raw">Unverarbeitet</string>
+    <string name="settings_sample_rate">Abtastrate</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">Beim Projekt mithelfen</string>
+    <string name="settings_sum_help">Umfrage, Gerätetest, Übersetzung und Aufgaben</string>
+    <string name="settings_section_about">Über die App</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">App-Sprache</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">Deutsch</string>
+    <string name="settings_log_hint">Aktivitäten von Mikrofon und Spracherkennung</string>
+    <string name="settings_about_version">Suflyor %1$s · Spracherkennung: sherpa-onnx · Modelle: alphacep (Russisch), icefall LibriSpeech (Englisch), Apache-2.0</string>
+    <string name="rehearsal_status_error">Fehler, siehe unten</string>
+    <string name="rehearsal_status_sound">während du sprichst · %1$d Wörter/min</string>
+    <string name="library_save_failed">Das Skript konnte nicht gespeichert werden: %1$s</string>
+    <string name="script_copy_title">%1$s (Kopie)</string>
+    <string name="script_cd_share">Text teilen</string>
+    <string name="script_cd_duplicate">Duplizieren</string>
+    <string name="script_share_title">Skript senden</string>
+    <string name="backup_saved">Im Archiv gespeicherte Skripte: %1$d</string>
+    <string name="backup_failed">Das Archiv konnte nicht gespeichert werden: %1$s</string>
+    <string name="backup_restored">Wiederhergestellte Skripte: %1$d.</string>
+    <string name="backup_skipped">Übersprungen (leer oder zu lang): %1$d.</string>
+    <string name="backup_duplicates">Übersprungene Duplikate: %1$d.</string>
+    <string name="backup_write_failed">Skripte, die nicht gespeichert werden konnten: %1$d.</string>
+    <string name="settings_section_fullscreen">Vollbild-Teleprompter</string>
+    <string name="settings_mirror_title">Text spiegeln</string>
+    <string name="settings_section_scripts">Skripte</string>
+    <string name="settings_backup_title">Alle Skripte sichern</string>
+    <string name="settings_backup_hint">Ein ZIP-Archiv mit einer Markdown-Datei pro Skript, etwa für ein neues Smartphone oder eine Neuinstallation</string>
+    <string name="settings_restore_title">Aus einem Archiv wiederherstellen</string>
+    <string name="settings_restore_hint">Fügt die Skripte aus dem ZIP-Archiv hinzu und behält vorhandene Skripte bei</string>
+    <string name="settings_link_site">Website</string>
+    <string name="settings_link_code">Quellcode</string>
+    <string name="settings_link_issue">Problem melden</string>
+    <string name="settings_link_issue_hint">Auf GitHub. Hänge das Protokoll an. Du findest es unter Einstellungen → Über die App → Protokoll → Teilen.</string>
+    <string name="settings_link_poll">Soll Suflyor Internetzugriff erhalten?</string>
+    <string name="settings_link_poll_hint">Umfrage auf GitHub zu Updates und Sprachpaketen per Fingertipp oder zum Weiterbetrieb ohne Internetzugriff</string>
+    <string name="settings_link_phone_report">Berichten, wie die App auf deinem Gerät läuft</string>
+    <string name="settings_link_phone_report_hint">Ein GitHub-Formular, in dem das Gerätemodell und die Android-Version bereits eingetragen sind</string>
+    <string name="settings_link_translate">Suflyor übersetzen</string>
+    <string name="settings_link_translate_hint">Übersetze Suflyor auf GitHub in deine Sprache. Du kannst die Texte direkt im Browser bearbeiten.</string>
+    <string name="settings_link_tasks">Beim Programmieren helfen</string>
+    <string name="settings_link_tasks_hint">Aufgaben für neue Mitwirkende auf GitHub</string>
+    <string name="settings_link_donate">Projekt unterstützen</string>
+    <string name="settings_link_donate_hint">Spenden über Boosty oder in Kryptowährung finanzieren neue Sprachen und Testgeräte</string>
+    <string name="settings_about_license">Freie Software unter der GPL-3.0, ohne Gewähr.</string>
+    <string name="editor_stats">%1$s · ≈%2$s bei %3$d Wörter/min</string>
+    <string name="journal_crash_title">Die App ist beim letzten Start abgestürzt</string>
+    <string name="journal_crash_hint">Der Bericht bleibt auf diesem Gerät. Er enthält weder erkannte Sprache noch App-Namen oder Skripttitel.</string>
+    <string name="journal_crash_share">Bericht teilen</string>
+    <string name="settings_section_advanced">Erweiterte Einstellungen</string>
+    <string name="settings_sum_ready_all">Alles ist eingerichtet</string>
+    <string name="settings_sum_ready_part">%1$d von %2$d Schritten erledigt. Tippe, um die Einrichtung abzuschließen.</string>
+    <string name="settings_sum_overlay">Zeilen: %1$d · Text: %2$d · Hintergrund: %3$d %%</string>
+    <string name="settings_sum_fullscreen">Text: %1$d · Spiegelung: %2$s</string>
+    <string name="settings_sum_voice">Erkennungssprache: %1$s</string>
+    <string name="settings_sum_timed">%1$d Wörter/min · Countdown: %2$s</string>
+    <string name="settings_sum_text_phrases">Wortgruppen mit bis zu %1$d Wörtern</string>
+    <string name="settings_sum_text_paragraphs">Absätze wie im Originaltext</string>
+    <string name="settings_sum_keys_on">An</string>
+    <string name="settings_sum_keys_off">Aus</string>
+    <string name="settings_sum_scripts">Alle Skripte in einem Archiv sichern oder wiederherstellen</string>
+    <string name="settings_sum_advanced">Audioquelle, Abtastrate und Diagnosezeile</string>
+    <string name="settings_sum_about">Version %1$s · Protokoll · Links</string>
+    <string name="settings_overlay_page_hint">Über die Schaltfläche Aa im Fenster kannst du diese Einstellungen auch direkt über dem Kamerabild ändern.</string>
+    <string name="settings_fullscreen_page_hint">Die Übungsansicht ist zum Proben oder für ein Smartphone unter dem Teleprompterglas gedacht. Dort findest du dieselben Einstellungen unter „Ansicht“.</string>
+    <string name="settings_mirror_pick_hint">Wähle die Einstellung, bei der du den Text im Glas richtig lesen kannst.</string>
+    <string name="settings_speech_lang_default_title">Standardsprache für die Spracherkennung</string>
+    <string name="settings_speech_lang_default_hint">Gilt für Skripte, für die in der Skriptansicht keine Sprache ausgewählt wurde.</string>
+    <string name="settings_timed_page_hint">Gilt für die Modi Tempo und Ton sowie für die geschätzte Lesedauer. Das Tempo lässt sich auch in der Skriptansicht und im Fenster ändern.</string>
+    <string name="settings_scripts_page_hint">Diese Optionen findest du auch im Menü ⋮ der Skriptliste.</string>
+    <string name="mirror_off">Aus</string>
+    <string name="mirror_horizontal">Horizontal</string>
+    <string name="mirror_vertical">Vertikal</string>
+    <string name="mirror_both">Beides</string>
+    <string name="speed_value">%1$d Wörter/min</string>
+    <string name="script_lang_chip">Sprache: %1$s</string>
+    <string name="script_lang_sheet_title">Erkennungssprache für dieses Skript</string>
+    <string name="script_lang_sheet_hint">Die App verwendet das passende Spracherkennungsmodell und gleicht Wörter nach den Regeln dieser Sprache ab. Auch die Wortzahl wird nach diesen Regeln ermittelt.</string>
+    <string name="script_lang_follow">Wie in den Einstellungen (aktuell: %1$s)</string>
+    <string name="script_speed_sheet_title">Tempo ohne Stimme</string>
+    <string name="script_speed_sheet_hint">Gilt für die Modi Tempo und Ton sowie für die geschätzte Lesedauer.</string>
+    <string name="library_cd_menu">Weitere Optionen</string>
+    <string name="library_add_archive">Aus einer Sicherung</string>
+    <string name="library_add_archive_hint">Ein ZIP-Archiv, das mit „Alle Skripte sichern“ erstellt wurde</string>
+    <string name="rehearsal_view">Ansicht</string>
+    <string name="rehearsal_hide_controls">Bedienelemente ausblenden</string>
+    <string name="rehearsal_show_controls">Bedienelemente einblenden</string>
+    <string name="scroll_mode_voice">Stimme</string>
+    <string name="scroll_mode_auto">Tempo</string>
+    <string name="scroll_mode_sound">Ton</string>
+    <string name="speed_unit">Wörter pro Minute</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">Sprachen für die Spracherkennung</string>
+    <string name="settings_packs_hint">Russisch, Englisch und Türkisch sind enthalten. Andere Sprachen musst du nur einmal herunterladen. Der Browser speichert das Paket. Tippe anschließend auf „Heruntergeladenes Paket installieren“ und wähle die Datei aus, oder öffne sie aus den Downloads mit Suflyor. Suflyor selbst hat keinen Internetzugriff.</string>
+    <string name="settings_pack_installed">Installiert · %1$s</string>
+    <string name="settings_pack_not_installed">Nicht installiert · %1$s Downloadgröße</string>
+    <string name="settings_pack_update">Neue Version · %1$s Downloadgröße</string>
+    <string name="settings_pack_download">Herunterladen</string>
+    <string name="settings_pack_delete">Löschen</string>
+    <string name="settings_pack_install_file">Heruntergeladenes Paket installieren</string>
+    <string name="settings_pack_installing">Sprachpaket wird installiert… %1$s</string>
+    <string name="script_lang_pack_missing">Download erforderlich</string>
+    <string name="pack_installed">Sprachpaket für %1$s installiert</string>
+    <string name="pack_unknown_file">Die Datei ist kein Suflyor-Sprachpaket oder der Download ist unvollständig. Lade die Datei erneut herunter.</string>
+    <string name="pack_no_space">Nicht genügend Speicherplatz. Das Paket benötigt %1$s.</string>
+    <string name="pack_failed">Das Sprachpaket konnte nicht installiert werden: %1$s</string>
+    <string name="pack_deleted">Sprachpaket für %1$s entfernt</string>
+    <string name="settings_packs_hint_lite">Diese Lite-Version enthält keine Spracherkennungsmodelle. Lade das Sprachpaket für die Sprache, in der du liest, einmal herunter. Der Browser speichert das Paket. Tippe anschließend auf „Heruntergeladenes Paket installieren“ und wähle die Datei aus, oder öffne sie aus den Downloads mit Suflyor. Suflyor selbst hat keinen Internetzugriff.</string>
+    <string name="settings_ready_pack_hint">Die Lite-Version benötigt das Paket für deine Sprache</string>
+    <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%1$d von %2$d Schritten erledigt. Mikrofon, Suflyor-Dienst und ein Sprachpaket erforderlich.</string>
+</resources>

@@ -29,6 +29,7 @@
     <string name="session_error_record_start">Não foi possível iniciar a gravação: %1$s</string>
     <string name="session_error_mic_busy">O Android não iniciou a gravação: outro app está usando o microfone</string>
     <string name="session_error_mic_read">Erro de leitura do microfone: %1$d</string>
+    <string name="session_error_audio_failed">O processamento de áudio parou: %1$s</string>
 
     <string name="key_name_volume_up">Volume +</string>
     <string name="key_name_volume_down">Volume −</string>

@@ -1,0 +1,1 @@
+Interface in Spanish, German, French, Italian, Swedish and Polish. Mirrored text in the window over the camera for teleprompter glass: Aa, then Mirrored text. Each switch in Settings is one TalkBack stop. A recognition result that arrives just before a remote key press no longer undoes the key's move.

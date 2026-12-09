@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -36,6 +39,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -43,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
+import com.olerast.suflyor.overlay.MirrorMode
 import com.olerast.suflyor.overlay.PrompterView
 import com.olerast.suflyor.script.ScriptModel
 import com.olerast.suflyor.session.SessionEngine
@@ -119,18 +124,28 @@ fun ActionButton(
 
 @Composable
 fun Pill(text: String, selected: Boolean, onClick: () -> Unit) {
+    PillContent(text, selected, Modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onClick))
+}
+
+@Composable
+fun ActionPill(text: String, highlighted: Boolean = false, onClick: () -> Unit) {
+    PillContent(text, highlighted, Modifier.clickable(role = Role.Button, onClick = onClick))
+}
+
+@Composable
+private fun PillContent(text: String, highlighted: Boolean, interaction: Modifier) {
     val shape = RoundedCornerShape(14.dp)
     Box(
         Modifier.clip(shape)
             // SurfaceHigh, not Surface: pills also sit on bottom sheets, whose background is Surface.
-            .background(if (selected) Palette.AccentSoft else Palette.SurfaceHigh)
-            .clickable(onClick = onClick)
+            .background(if (highlighted) Palette.AccentSoft else Palette.SurfaceHigh)
+            .then(interaction)
             .padding(horizontal = 14.dp, vertical = 9.dp),
     ) {
         Text(
             text,
             style = MaterialTheme.typography.labelMedium,
-            color = if (selected) Palette.Accent else Palette.TextSecondary,
+            color = if (highlighted) Palette.Accent else Palette.TextSecondary,
         )
     }
 }
@@ -181,7 +196,9 @@ fun RoundIcon(
 @Composable
 fun ToggleRow(title: String, subtitle: String? = null, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable { onChange(!checked) }.padding(horizontal = 20.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth()
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .padding(horizontal = 20.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -191,7 +208,7 @@ fun ToggleRow(title: String, subtitle: String? = null, checked: Boolean, onChang
         }
         Switch(
             checked = checked,
-            onCheckedChange = onChange,
+            onCheckedChange = null,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Palette.OnAccent,
                 checkedTrackColor = Palette.Accent,
@@ -271,29 +288,12 @@ fun LevelMeter(db: Float, muted: Boolean, modifier: Modifier = Modifier) {
 
 fun formatDuration(seconds: Int): String = "%d:%02d".format(seconds / 60, seconds % 60)
 
-/** How the full-screen prompter is flipped for teleprompter glass; rigs differ, so both axes can be chosen. */
-enum class MirrorMode(val x: Boolean, val y: Boolean, @androidx.annotation.StringRes val label: Int) {
-    OFF(false, false, R.string.mirror_off),
-    HORIZONTAL(true, false, R.string.mirror_horizontal),
-    VERTICAL(false, true, R.string.mirror_vertical),
-    BOTH(true, true, R.string.mirror_both),
-    ;
-
-    fun save(s: com.olerast.suflyor.Settings) {
-        s.mirror = x
-        s.mirrorVertical = y
-    }
-
-    companion object {
-        fun of(s: com.olerast.suflyor.Settings): MirrorMode = entries.first { it.x == s.mirror && it.y == s.mirrorVertical }
-    }
-}
-
 /** Wraps to a second line on narrow screens: every choice stays visible. */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun MirrorPicker(mode: MirrorMode, onChange: (MirrorMode) -> Unit) {
     androidx.compose.foundation.layout.FlowRow(
+        modifier = Modifier.selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {

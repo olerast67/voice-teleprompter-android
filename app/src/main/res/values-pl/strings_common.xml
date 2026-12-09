@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">Wstecz</string>
+    <string name="common_cd_restart">Wróć do początku</string>
+    <string name="common_cd_line_back">Poprzedni wiersz</string>
+    <string name="common_cd_line_forward">Następny wiersz</string>
+    <string name="common_cd_pause">Wstrzymaj</string>
+    <string name="common_cd_resume">Wznów</string>
+    <string name="common_cd_scroll_mode">Tryb przewijania: głos, tempo lub dźwięk</string>
+    <string name="common_cancel">Anuluj</string>
+    <string name="common_delete">Usuń</string>
+    <string name="common_untitled">Bez tytułu</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d słowo</item>
+        <item quantity="few">%d słowa</item>
+        <item quantity="many">%d słów</item>
+        <item quantity="other">%d słowa</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">tekst</string>
+    <string name="format_sample">wbudowany</string>
+
+    <string name="key_action_pause">Wstrzymaj lub wznów</string>
+    <string name="key_action_back">Poprzedni wiersz</string>
+    <string name="key_action_forward">Następny wiersz</string>
+    <string name="key_action_restart">Wróć do początku</string>
+
+    <string name="camera_target_camera">Aparat</string>
+    <string name="camera_target_window_only">Tylko okno</string>
+
+    <string name="start_problem_no_host">Włącz usługę ułatwień dostępu Suflyor lub zezwól na wyświetlanie nad innymi aplikacjami</string>
+    <string name="start_problem_window_failed">Nie udało się wyświetlić okna Suflyor. Sprawdź usługę ułatwień dostępu Suflyor.</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">Automatycznie</string>
+</resources>
