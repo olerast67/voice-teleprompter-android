@@ -2,6 +2,11 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.19 — 2026-12-10
+
+- **Ukrainian interface** (#32, contributed by @weeartsore). On Android 13 and newer it can be picked for Suflyor alone in Settings → About → App language.
+- Code cleanup with the Android KTX helpers `toUri`, `isVisible` and `withSave` (#35, @gitaetherlumine-ai).
+
 ## 0.18 — 2026-12-08
 
 - **Interface in Simplified Chinese** (#31, contributed by @bananomonkey). Chinese speech already had a speech pack; now the menus can be in Chinese too. On Android 13 and newer it can be picked for Suflyor alone in Settings → About → App language.
