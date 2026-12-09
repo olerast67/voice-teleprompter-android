@@ -9,10 +9,52 @@ import com.olerast.suflyor.script.Token
 import com.olerast.suflyor.track.ScriptTracker
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
+import java.util.Locale
 import java.util.Random
+import kotlin.math.abs
 
 /** Words of the recognizer's output for one spoken token (its script text is [surface]); draws one number from the random. */
 typealias Hearing = (rnd: Random, token: Token, surface: String) -> List<String>
+
+/** Spoken-word counts for transitions that landed on track within the window, plus how many missed it. */
+data class CatchUpStats(val words: List<Int>, val missed: Int) {
+    val total: Int get() = words.size + missed
+    val mean: Double get() = if (words.isEmpty()) Double.NaN else words.average()
+
+    fun format(): String = when {
+        total == 0 -> "-"
+        words.isEmpty() -> "- ($missed/$total missed)"
+        else -> String.format(Locale.US, "%.2f (%d/%d missed)", mean, missed, total)
+    }
+}
+
+/**
+ * Summary of the 200 simulated reading sessions in [TrackerSimulation.measure].
+ * A position counts as on track when it is within one spoken word of the reader (`abs(position - expected) <= 1`).
+ */
+data class SessionMetrics(
+    val offTrack: Int,
+    val segments: Int,
+    val skipCatchUp: CatchUpStats,
+    val returnCatchUp: CatchUpStats,
+    /** Spoken words across following segments of the same session after an off-track segment end until back on track. */
+    val recovery: CatchUpStats,
+    /** Off-track runs that began on a session's last segment, leaving no following words to measure recovery. */
+    val offTrackAtSessionEnd: Int,
+    /** Updates where the tracker was on track, moved, and landed more than one spoken word away. */
+    val wrongJumps: Int,
+) {
+    fun formatOffTrack(): String {
+        val pct = if (segments == 0) 0.0 else offTrack * 100.0 / segments
+        return String.format(Locale.US, "%d/%d (%.2f%%)", offTrack, segments, pct)
+    }
+
+    fun formatRecovery(): String {
+        val base = recovery.format()
+        return if (offTrackAtSessionEnd == 0) base else "$base, $offTrackAtSessionEnd at end"
+    }
+}
 
 /**
  * Simulated reading sessions, the same for every language: the seeds and the segment logic of the Russian
@@ -29,40 +71,120 @@ class TrackerSimulation(val lang: SpeechLang, lines: List<String>, private val o
         }
     }
 
+    private enum class Move { CONTINUE, SKIP, RETURN, OFF_TALK }
+
     /**
      * 200 sessions of 6 segments each: keep reading, skip ahead, go back, or talk off script; after every 8-word
-     * segment the tracker must be where the reader is. Returns (segments off track, segments).
+     * segment the tracker is checked against the reader's position, and catch-up and recovery distances are recorded
+     * in spoken script words.
      */
-    fun offTrack(hear: Hearing): Pair<Int, Int> {
+    fun measure(hear: Hearing): SessionMetrics {
         val spoken = model.tokens.filter { it.spoken }
         val rnd = Random(42)
         var off = 0
         var checks = 0
         val len = 8
+        val skipWords = mutableListOf<Int>()
+        var skipMissed = 0
+        val returnWords = mutableListOf<Int>()
+        var returnMissed = 0
+        val recoveryWordsList = mutableListOf<Int>()
+        var recoveryMissed = 0
+        var offAtSessionEnd = 0
+        var wrongJumps = 0
         repeat(200) {
             val t = ScriptTracker(model.tokens, lang)
             val history = mutableListOf<String>()
             var truePos = 0
+            var recovering = false
+            var recoveryWords = 0
             repeat(6) {
                 val r = rnd.nextInt(100)
-                when {
-                    r < 55 -> Unit
-                    r < 72 -> truePos += 5 + rnd.nextInt(36)
-                    r < 90 -> truePos -= 3 + rnd.nextInt(28)
-                    else -> read(t, offTalk, history)
+                val prevPos = truePos
+                val move = when {
+                    r < 55 -> Move.CONTINUE
+                    r < 72 -> {
+                        truePos += 5 + rnd.nextInt(36)
+                        Move.SKIP
+                    }
+                    r < 90 -> {
+                        truePos -= 3 + rnd.nextInt(28)
+                        Move.RETURN
+                    }
+                    else -> {
+                        val before = t.position
+                        val wasOnTrack = abs(before - truePos) <= 1
+                        read(t, offTalk, history)
+                        if (wasOnTrack && t.position != before && abs(t.position - truePos) > 1) wrongJumps++
+                        Move.OFF_TALK
+                    }
                 }
                 truePos = truePos.coerceIn(0, spoken.size - len)
-                val heard = spoken.subList(truePos, truePos + len).flatMap { tok ->
+                // Ignore jumps erased by clamping to the script bounds so no-op segments do not skew catch-up averages.
+                val effectiveMove = when {
+                    move == Move.SKIP && truePos <= prevPos -> Move.CONTINUE
+                    move == Move.RETURN && truePos >= prevPos -> Move.CONTINUE
+                    else -> move
+                }
+                // Draw noise for the whole segment upfront so RNG consumption matches the original flatMap loop.
+                val heardPerToken = spoken.subList(truePos, truePos + len).map { tok ->
                     hear(rnd, tok, model.displayText.substring(tok.start, tok.end))
                 }
-                read(t, heard, history)
+                val needCatchUp = (effectiveMove == Move.SKIP || effectiveMove == Move.RETURN) && abs(t.position - truePos) > 1
+                var caughtAt = -1
+                for (k in 0 until len) {
+                    val expected = truePos + k + 1
+                    val before = t.position
+                    val wasOnTrack = abs(before - (truePos + k)) <= 1
+                    read(t, heardPerToken[k], history)
+                    val onTrack = abs(t.position - expected) <= 1
+                    if (wasOnTrack && t.position != before && !onTrack) wrongJumps++
+                    if (needCatchUp && caughtAt < 0 && onTrack) caughtAt = k + 1
+                    if (recovering) {
+                        recoveryWords++
+                        if (onTrack) {
+                            recoveryWordsList += recoveryWords
+                            recovering = false
+                        }
+                    }
+                }
+                if (needCatchUp) {
+                    if (effectiveMove == Move.SKIP) {
+                        if (caughtAt > 0) skipWords += caughtAt else skipMissed++
+                    } else {
+                        if (caughtAt > 0) returnWords += caughtAt else returnMissed++
+                    }
+                }
                 truePos += len
                 checks++
-                if (kotlin.math.abs(t.position - truePos) > 1) off++
+                if (abs(t.position - truePos) > 1) {
+                    off++
+                    if (!recovering) {
+                        recovering = true
+                        recoveryWords = 0
+                    }
+                }
+            }
+            if (recovering) {
+                if (recoveryWords > 0) recoveryMissed++ else offAtSessionEnd++
             }
         }
-        return off to checks
+        return SessionMetrics(
+            offTrack = off,
+            segments = checks,
+            skipCatchUp = CatchUpStats(skipWords, skipMissed),
+            returnCatchUp = CatchUpStats(returnWords, returnMissed),
+            recovery = CatchUpStats(recoveryWordsList, recoveryMissed),
+            offTrackAtSessionEnd = offAtSessionEnd,
+            wrongJumps = wrongJumps,
+        )
     }
+
+    /**
+     * 200 sessions of 6 segments each: keep reading, skip ahead, go back, or talk off script; after every 8-word
+     * segment the tracker must be where the reader is. Returns (segments off track, segments).
+     */
+    fun offTrack(hear: Hearing): Pair<Int, Int> = measure(hear).let { it.offTrack to it.segments }
 
     /**
      * Reader is mid-line and starts a line up to two lines above or below; counts words until the tracker is there.
@@ -166,6 +288,103 @@ class TrackerSimulation(val lang: SpeechLang, lines: List<String>, private val o
             لو لسه بتبدأ، هات الموديل الأول ووفر باقي الفلوس عشان تشتري بطاريات إضافية.
             وفي الآخر: قبل ما تطير في أي بلد، راجع دايماً قوانين التصوير هناك عشان متعملش لنفسك مشكلة.
         """.trimIndent().lines()
+        val RU_OFF_TALK = listOf("так", "сейчас", "секунду")
+
+        // Every word has a 12% chance to be lost and a 15% chance to get a wrong ending.
+        val RU_NOISE: Hearing = { rnd, token, _ ->
+            val x = rnd.nextInt(100)
+            val w = token.norm
+            when {
+                x < 12 -> emptyList()
+                x < 27 && w.length > 4 -> listOf(w.dropLast(1) + "ы")
+                else -> listOf(w)
+            }
+        }
+
+        val EN_CLEAN: Hearing = { rnd, _, surface ->
+            rnd.nextInt(100)
+            listOf(asrForm(surface))
+        }
+
+        private val EN_EXPAND = mapOf(
+            "DON'T" to "DO NOT",
+            "I'LL" to "I WILL",
+            "IT'S" to "IT IS",
+            "LET'S" to "LET US",
+            "YOU'RE" to "YOU ARE",
+        )
+        private val EN_FUNCTION = listOf("THE", "A", "IN", "AND", "TO", "OF")
+
+        // Function words swapped, contractions expanded, "THE"/"UH" inserted.
+        val EN_HARSH_NOISE: Hearing = { rnd, token, surface ->
+            var w = asrForm(surface)
+            val x = rnd.nextInt(100)
+            if (x < 10) {
+                emptyList()
+            } else {
+                if (x < 22 && surface.length > 4) {
+                    w = wrongForm(w)
+                } else if (x < 27 && token.weight == 0.2f) {
+                    w = EN_FUNCTION[rnd.nextInt(EN_FUNCTION.size)]
+                }
+                val out = EN_EXPAND[w]?.takeIf { rnd.nextInt(2) == 0 }?.split(" ")?.toMutableList() ?: mutableListOf(w)
+                if (rnd.nextInt(100) < 4) out += listOf("THE", "UH")[rnd.nextInt(2)]
+                out
+            }
+        }
+
+        // Numbers are never lost to a wrong ending, but may be lost altogether.
+        val EN_DIGITS_NOISE: Hearing = { rnd, _, surface ->
+            val x = rnd.nextInt(100)
+            val w = asrForm(surface)
+            val spelled = SPELL[w]
+            when {
+                x < 12 -> emptyList()
+                spelled != null -> spelled.split(" ")
+                x < 27 && surface.length > 4 -> listOf(wrongForm(w))
+                else -> listOf(w)
+            }
+        }
+
+        val EN_DIGITS_CLEAN: Hearing = { rnd, _, surface ->
+            rnd.nextInt(100)
+            val w = asrForm(surface)
+            SPELL[w]?.split(" ") ?: listOf(w)
+        }
+
+        val AR_OFF_TALK = listOf("ثانيه", "واحده", "معلش")
+
+        // 12% chance a word is dropped, 15% chance a word > 4 letters gets an Arabic suffix/orthographic mutation.
+        val AR_NOISE: Hearing = { rnd, token, _ ->
+            val x = rnd.nextInt(100)
+            val w = token.norm
+            when {
+                x < 12 -> emptyList()
+                x < 27 && w.length > 4 -> listOf(w.dropLast(1) + "ه")
+                else -> listOf(w)
+            }
+        }
+
+        fun formatNeighbour(needed: List<Int>): String =
+            CatchUpStats(needed.filter { it < 99 }, needed.count { it == 99 }).format()
+
+        fun formatTable(rows: List<Triple<String, SessionMetrics, List<Int>>>): String = buildString {
+            append(
+                "| Suite | Off-track segments | Skip catch-up (words) | Return catch-up (words) " +
+                    "| Recovery after off-track (words) | Wrong jumps | Neighbouring line (words) |\n",
+            )
+            append("|---|---|---|---|---|---:|---|\n")
+            for ((name, m, neighbour) in rows) {
+                append("| ")
+                append(name).append(" | ")
+                append(m.formatOffTrack()).append(" | ")
+                append(m.skipCatchUp.format()).append(" | ")
+                append(m.returnCatchUp.format()).append(" | ")
+                append(m.formatRecovery()).append(" | ")
+                append(m.wrongJumps).append(" | ")
+                append(formatNeighbour(neighbour)).append(" |\n")
+            }
+        }
     }
 }
 
@@ -180,9 +399,13 @@ abstract class TrackerStressTest {
 
     @Test
     fun randomSessionsStayOnTrack() {
-        val (off, checks) = sim.offTrack(noise)
-        println("$label random sessions: off track after $off of $checks segments")
-        assertTrue("off track after $off of $checks segments", off <= checks * maxOffTrackPercent / 100)
+        val m = sim.measure(noise)
+        println(
+            "$label random sessions: off track ${m.formatOffTrack()}, " +
+                "skip ${m.skipCatchUp.format()}, return ${m.returnCatchUp.format()}, " +
+                "recovery ${m.formatRecovery()}, wrong jumps ${m.wrongJumps}",
+        )
+        assertTrue("off track after ${m.offTrack} of ${m.segments} segments", m.offTrack <= m.segments * maxOffTrackPercent / 100)
     }
 
     @Test
@@ -190,25 +413,24 @@ abstract class TrackerStressTest {
         val needed = sim.neighbouringLine()
         val avg = needed.filter { it < 99 }.average()
         val lost = needed.count { it == 99 }
-        println("$label neighbouring line: %.2f words on average, not found within 6 words: %d of %d".format(avg, lost, needed.size))
+        println(
+            String.format(
+                Locale.US,
+                "%s neighbouring line: %.2f words on average, not found within 6 words: %d of %d",
+                label,
+                avg,
+                lost,
+                needed.size,
+            ),
+        )
         assertTrue("average $avg", avg <= maxNeighbourWords)
         assertTrue("lost $lost", lost <= needed.size / 20)
     }
 }
 
 class RussianStressTest : TrackerStressTest() {
-    override val sim = TrackerSimulation(SpeechLang.RU, TrackerSimulation.RU_SCRIPT, listOf("так", "сейчас", "секунду"))
-
-    // Every word has a 12% chance to be lost and a 15% chance to get a wrong ending.
-    override val noise: Hearing = { rnd, token, _ ->
-        val x = rnd.nextInt(100)
-        val w = token.norm
-        when {
-            x < 12 -> emptyList()
-            x < 27 && w.length > 4 -> listOf(w.dropLast(1) + "ы")
-            else -> listOf(w)
-        }
-    }
+    override val sim = TrackerSimulation(SpeechLang.RU, TrackerSimulation.RU_SCRIPT, TrackerSimulation.RU_OFF_TALK)
+    override val noise = TrackerSimulation.RU_NOISE
 }
 
 class EnglishStressTest : TrackerStressTest() {
@@ -218,39 +440,26 @@ class EnglishStressTest : TrackerStressTest() {
 
     @Test
     fun cleanSessionsStayOnTrack() {
-        val (off, checks) = sim.offTrack { rnd, _, surface ->
-            rnd.nextInt(100)
-            listOf(TrackerSimulation.asrForm(surface))
-        }
-        println("EN clean random sessions: off track after $off of $checks segments")
-        assertTrue("off track after $off of $checks segments", off == 0)
+        val m = sim.measure(TrackerSimulation.EN_CLEAN)
+        println(
+            "EN clean random sessions: off track ${m.formatOffTrack()}, " +
+                "skip ${m.skipCatchUp.format()}, return ${m.returnCatchUp.format()}, " +
+                "recovery ${m.formatRecovery()}, wrong jumps ${m.wrongJumps}",
+        )
+        assertTrue("off track after ${m.offTrack} of ${m.segments} segments", m.offTrack == 0)
     }
 
     @Test
     fun harshNoiseReport() {
-        // Function words swapped, contractions expanded, "THE"/"UH" inserted. Mostly reported: about 5.5% of segments
-        // end off track in every tracker variant tried, and most of that is lag after jumps (the jump policy, not the
-        // language). The bound only catches a collapse.
-        val expand = mapOf("DON'T" to "DO NOT", "I'LL" to "I WILL", "IT'S" to "IT IS", "LET'S" to "LET US", "YOU'RE" to "YOU ARE")
-        val function = listOf("THE", "A", "IN", "AND", "TO", "OF")
-        val (off, checks) = sim.offTrack { rnd, token, surface ->
-            var w = TrackerSimulation.asrForm(surface)
-            val x = rnd.nextInt(100)
-            if (x < 10) {
-                emptyList()
-            } else {
-                if (x < 22 && surface.length > 4) {
-                    w = TrackerSimulation.wrongForm(w)
-                } else if (x < 27 && token.weight == 0.2f) {
-                    w = function[rnd.nextInt(function.size)]
-                }
-                val out = expand[w]?.takeIf { rnd.nextInt(2) == 0 }?.split(" ")?.toMutableList() ?: mutableListOf(w)
-                if (rnd.nextInt(100) < 4) out += listOf("THE", "UH")[rnd.nextInt(2)]
-                out
-            }
-        }
-        println("EN harsh noise: off track after $off of $checks segments")
-        assertTrue("off track after $off of $checks segments", off <= checks / 10)
+        // Mostly reported: about 5.5% of segments end off track in every tracker variant tried, and most of that is
+        // lag after jumps (the jump policy, not the language). The bound only catches a collapse.
+        val m = sim.measure(TrackerSimulation.EN_HARSH_NOISE)
+        println(
+            "EN harsh noise: off track ${m.formatOffTrack()}, " +
+                "skip ${m.skipCatchUp.format()}, return ${m.returnCatchUp.format()}, " +
+                "recovery ${m.formatRecovery()}, wrong jumps ${m.wrongJumps}",
+        )
+        assertTrue("off track after ${m.offTrack} of ${m.segments} segments", m.offTrack <= m.segments / 10)
     }
 }
 
@@ -258,44 +467,49 @@ class EnglishStressTest : TrackerStressTest() {
 class EnglishDigitsStressTest : TrackerStressTest() {
     override val sim = TrackerSimulation(SpeechLang.EN, TrackerSimulation.EN_SCRIPT_DIGITS, TrackerSimulation.EN_OFF_TALK)
     override val maxNeighbourWords = 2.8
-
-    // Numbers are never lost to a wrong ending, but may be lost altogether.
-    override val noise: Hearing = { rnd, _, surface ->
-        val x = rnd.nextInt(100)
-        val w = TrackerSimulation.asrForm(surface)
-        val spelled = TrackerSimulation.SPELL[w]
-        when {
-            x < 12 -> emptyList()
-            spelled != null -> spelled.split(" ")
-            x < 27 && surface.length > 4 -> listOf(TrackerSimulation.wrongForm(w))
-            else -> listOf(w)
-        }
-    }
+    override val noise = TrackerSimulation.EN_DIGITS_NOISE
 
     @Test
     fun cleanSessionsStayOnTrack() {
-        val (off, checks) = sim.offTrack { rnd, _, surface ->
-            rnd.nextInt(100)
-            val w = TrackerSimulation.asrForm(surface)
-            TrackerSimulation.SPELL[w]?.split(" ") ?: listOf(w)
-        }
-        println("EN digits clean random sessions: off track after $off of $checks segments")
-        assertTrue("off track after $off of $checks segments", off <= checks / 100)
+        val m = sim.measure(TrackerSimulation.EN_DIGITS_CLEAN)
+        println(
+            "EN digits clean random sessions: off track ${m.formatOffTrack()}, " +
+                "skip ${m.skipCatchUp.format()}, return ${m.returnCatchUp.format()}, " +
+                "recovery ${m.formatRecovery()}, wrong jumps ${m.wrongJumps}",
+        )
+        assertTrue("off track after ${m.offTrack} of ${m.segments} segments", m.offTrack <= m.segments / 100)
     }
 }
 
 class EgyptianArabicStressTest : TrackerStressTest() {
-    override val sim = TrackerSimulation(SpeechLang.AR, TrackerSimulation.AR_SCRIPT, listOf("ثانيه", "واحده", "معلش"))
+    override val sim = TrackerSimulation(SpeechLang.AR, TrackerSimulation.AR_SCRIPT, TrackerSimulation.AR_OFF_TALK)
     override val maxNeighbourWords = 2.8
+    override val noise = TrackerSimulation.AR_NOISE
+}
 
-    // 12% chance a word is dropped, 15% chance a word > 4 letters gets an Arabic suffix/orthographic mutation.
-    override val noise: Hearing = { rnd, token, _ ->
-        val x = rnd.nextInt(100)
-        val w = token.norm
-        when {
-            x < 12 -> emptyList()
-            x < 27 && w.length > 4 -> listOf(w.dropLast(1) + "ه")
-            else -> listOf(w)
-        }
+/** Prints one combined Markdown table for every stress suite and saves it to app/build/reports/tracker-metrics.md. */
+class TrackerMetricsReportTest {
+    @Test
+    fun writesMetricsTable() {
+        val ru = TrackerSimulation(SpeechLang.RU, TrackerSimulation.RU_SCRIPT, TrackerSimulation.RU_OFF_TALK)
+        val en = TrackerSimulation(SpeechLang.EN, TrackerSimulation.EN_SCRIPT, TrackerSimulation.EN_OFF_TALK)
+        val enDigits = TrackerSimulation(SpeechLang.EN, TrackerSimulation.EN_SCRIPT_DIGITS, TrackerSimulation.EN_OFF_TALK)
+        val ar = TrackerSimulation(SpeechLang.AR, TrackerSimulation.AR_SCRIPT, TrackerSimulation.AR_OFF_TALK)
+        val enNeighbour = en.neighbouringLine()
+        val enDigitsNeighbour = enDigits.neighbouringLine()
+        val rows = listOf(
+            Triple("RU (noise)", ru.measure(TrackerSimulation.RU_NOISE), ru.neighbouringLine()),
+            Triple("EN (noise)", en.measure(TrackerSimulation.EN_NOISE), enNeighbour),
+            Triple("EN (clean)", en.measure(TrackerSimulation.EN_CLEAN), enNeighbour),
+            Triple("EN (harsh noise)", en.measure(TrackerSimulation.EN_HARSH_NOISE), enNeighbour),
+            Triple("EN digits (noise)", enDigits.measure(TrackerSimulation.EN_DIGITS_NOISE), enDigitsNeighbour),
+            Triple("EN digits (clean)", enDigits.measure(TrackerSimulation.EN_DIGITS_CLEAN), enDigitsNeighbour),
+            Triple("AR Egyptian (noise)", ar.measure(TrackerSimulation.AR_NOISE), ar.neighbouringLine()),
+        )
+        val table = TrackerSimulation.formatTable(rows)
+        println(table)
+        val out = File("build/reports/tracker-metrics.md")
+        out.absoluteFile.parentFile?.mkdirs()
+        out.writeText("# Tracker simulation metrics\n\n$table", Charsets.UTF_8)
     }
 }
