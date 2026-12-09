@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">Файл порожній</string>
+    <string name="import_error_file_too_big">Файл більший за %1$d МБ — це точно сценарій?</string>
+    <string name="import_error_text_file_too_big">Цей текстовий файл завеликий для сценарію</string>
+    <string name="import_error_legacy_doc">Старий формат .doc (Word 97–2003) не підтримується. Збережіть файл як .docx або .pdf.</string>
+    <string name="import_error_encrypted">Документ захищено паролем. Зніміть пароль і відкрийте його знову.</string>
+    <string name="import_error_unknown_zip">Це архів, але не файл DOCX чи ODT</string>
+    <string name="import_error_no_text">У файлі не знайдено тексту</string>
+    <string name="import_error_not_text">Це не текстовий файл</string>
+    <string name="import_error_pasted_too_long">Текст задовгий для сценарію</string>
+    <string name="import_error_text_too_long_count">Текст задовгий: %1$d тис. символів. Suflyor приймає до %2$d тис.</string>
+    <string name="import_error_text_too_long_max">Текст задовгий: Suflyor приймає до %1$d тис. символів.</string>
+    <string name="import_error_not_rtf">Це не файл RTF</string>
+    <string name="import_error_zip_too_many_files">В архіві забагато файлів</string>
+    <string name="import_error_zip_too_large">Після розпакування архів займає забагато місця</string>
+    <string name="import_error_unsafe">Документ пошкоджений або небезпечний</string>
+    <string name="import_error_not_docx">Усередині немає word/document.xml — це не документ Word</string>
+    <string name="import_error_not_odt">Усередині немає content.xml — це не документ ODT</string>
+    <string name="import_error_pdf_unsupported">Ця версія Android ще не вміє читати текст із PDF. Відкрийте натомість файл DOCX або TXT.</string>
+    <string name="import_error_pdf_password">PDF захищено паролем</string>
+    <string name="import_error_pdf_scan">У цьому PDF немає текстового шару — схоже, це скан. Підтримка сканів з’явиться пізніше.</string>
+    <string name="import_error_open_failed">Не вдалося відкрити файл</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">Не вдалося прочитати файл: %1$s</string>
+    <string name="import_error_generic">Не вдалося імпортувати</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">Абзаци відновлено з рядків PDF — перевірте, як поділено текст.</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">У документі %1$d таблиця: клітинки показано по черзі звичайним текстом.</item>
+        <item quantity="few">У документі %1$d таблиці: їхні клітинки показано по черзі звичайним текстом.</item>
+        <item quantity="many">У документі %1$d таблиць: їхні клітинки показано по черзі звичайним текстом.</item>
+        <item quantity="other">У документі %1$d таблиці: їхні клітинки показано по черзі звичайним текстом.</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">Надісланий текст</string>
+    <string name="import_title_clipboard">З буфера обміну</string>
+
+    <string name="import_opening">Відкриття…</string>
+    <string name="import_nothing">Нічого імпортувати</string>
+    <string name="import_clipboard_empty">У буфері обміну немає тексту</string>
+
+    <string name="main_mic_blocked">Мікрофон заблоковано — увімкніть його в дозволах застосунку</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">Не вдалося відкрити %1$s</string>
+    <string name="main_no_words">У тексті немає слів</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">Редагувати</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
+    <string name="script_setup_mic">Дозвольте доступ до мікрофона, щоб Suflyor міг вас чути</string>
+    <string name="script_setup_a11y">Увімкніть службу Suflyor у спеціальних можливостях — інакше Suflyor не чутиме вас під час запису</string>
+    <string name="script_action_overlay">Поверх камери</string>
+    <string name="script_action_rehearse">Репетиція</string>
+    <string name="script_delete_title">Видалити сценарій?</string>
+    <string name="script_delete_message">«%1$s» буде видалено з бібліотеки. Оригінальний файл залишиться на телефоні.</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">Приклад</string>
+    <string name="sample_script"># Приклад сценарію\n\nПривіт! Сьогодні я покажу, як цей телесуфлер стежить за вашим голосом і сам прокручує текст, тож вам не доведеться його наздоганяти.\n\n**Прочитайте кілька рядків**, подивіться в камеру, а потім знову на текст. Якщо ви зіб’єтеся й почнете речення спочатку, текст повернеться до початку цього речення.\n\n[Пауза, усмішка] А якщо ви замовкнете, текст просто зачекає на вас.\n\nТепер спробуйте прочитати цей абзац поверх камери, Instagram чи TikTok — суфлер слухає вас навіть під час запису.</string>
+</resources>
