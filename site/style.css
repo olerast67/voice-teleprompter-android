@@ -61,7 +61,8 @@ h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 0 0 18px; let
 .meta { color: var(--dim); font-size: 14px; margin: 0; }
 .phone {
   justify-self: center; width: min(320px, 80vw); border-radius: 34px; border: 2px solid var(--line);
-  box-shadow: 0 30px 80px rgba(255, 176, 32, .12), 0 10px 30px rgba(0, 0, 0, .6);
+  /* The amber glow sits around the centre of the screenshot; only the dark shadow drops below it. */
+  box-shadow: 0 0 90px rgba(255, 176, 32, .13), 0 10px 30px rgba(0, 0, 0, .6);
 }
 
 /* ---- sections ---- */
@@ -73,6 +74,9 @@ h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; margin: 0 0 12px; l
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
 .card h3 { margin: 0 0 8px; font-size: 18px; }
 .card p { margin: 0; color: var(--muted); font-size: 16px; }
+.versions .card { display: flex; flex-direction: column; }
+.versions .card .btn { margin-top: auto; align-self: flex-start; }
+.versions .card p { margin-bottom: 18px; }
 svg.i { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .icon {
   display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 14px;
