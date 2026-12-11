@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="overlay_cd_lock">Kilitle: dokunmalar kameraya iletilir</string>
+    <string name="overlay_cd_lock">Kilitle: dokunmalar alttaki uygulamaya iletilir</string>
     <string name="overlay_cd_close">Kapat</string>
     <string name="overlay_cd_unlock">Pencere kilidini aç</string>
 

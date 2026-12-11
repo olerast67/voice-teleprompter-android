@@ -52,7 +52,8 @@
     <string name="script_stats">≈ %1$s，%2$s，%3$s</string>
     <string name="script_setup_mic">允许使用麦克风，让 Suflyor 听到你的声音</string>
     <string name="script_setup_a11y">在无障碍设置中开启 Suflyor 服务——否则录音时 Suflyor 无法听到你的声音</string>
-    <string name="script_action_overlay">相机上层</string>
+    <string name="script_action_overlay">在应用上层显示 Suflyor</string>
+    <string name="script_launch_other">其他</string>
     <string name="script_action_rehearse">排练</string>
     <string name="script_delete_title">删除文稿？</string>
     <string name="script_delete_message">“%1$s”将从文稿库中移除。原始文件仍保留在你的手机上。</string>

@@ -55,7 +55,8 @@
     <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
     <string name="script_setup_mic">Zezwól na dostęp do mikrofonu, aby Suflyor mógł Cię słyszeć</string>
     <string name="script_setup_a11y">Włącz usługę Suflyor w ustawieniach ułatwień dostępu, aby aplikacja mogła Cię słyszeć podczas nagrywania</string>
-    <string name="script_action_overlay">Wyświetl nad obrazem z kamery</string>
+    <string name="script_action_overlay">Suflyor nad aplikacją</string>
+    <string name="script_launch_other">Inna</string>
     <string name="script_action_rehearse">Przećwicz</string>
     <string name="script_delete_title">Usunąć scenariusz?</string>
     <string name="script_delete_message">Scenariusz „%1$s” zostanie usunięty z biblioteki. Oryginalny plik pozostanie na telefonie.</string>

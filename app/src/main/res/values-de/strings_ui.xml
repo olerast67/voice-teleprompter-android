@@ -13,7 +13,7 @@
     <string name="library_add_paste_hint">Text, den du in einer beliebigen App kopiert hast</string>
     <string name="library_add_write">Schreiben</string>
     <string name="library_add_write_hint">Text selbst eingeben oder einfügen</string>
-    <string name="library_setup_title">Aufnahme mit Texteinblendung einrichten</string>
+    <string name="library_setup_title">Aufnahme über anderen Apps einrichten</string>
     <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d von %2$d Schritten erledigt. Mikrofon und Suflyor-Dienst erforderlich.</string>
 
     <!-- Editor -->
@@ -51,7 +51,7 @@
     <string name="settings_action_allow">Zulassen</string>
     <string name="settings_action_open">Öffnen</string>
 
-    <string name="settings_section_readiness">Aufnahme mit Texteinblendung vorbereiten</string>
+    <string name="settings_section_readiness">Aufnahme über anderen Apps vorbereiten</string>
     <string name="settings_mic_title">Mikrofon</string>
     <!-- Quotes the choice in Android's own permission dialog. -->
     <string name="settings_mic_hint">Empfohlen: „Bei Nutzung der App“</string>
@@ -98,7 +98,7 @@
 
     <string name="settings_section_keys">Fernbedienung und Tasten</string>
     <string name="settings_keys_title">Steuerung per Taste</string>
-    <string name="settings_keys_hint">Nutze Lautstärketasten, eine Bluetooth-Fernbedienung, einen Steuerring oder eine Tastatur im Fenster über dem Kamerabild und im Vollbild-Teleprompter</string>
+    <string name="settings_keys_hint">Nutze Lautstärketasten, eine Bluetooth-Fernbedienung, einen Steuerring oder eine Tastatur im schwebenden Fenster und im Vollbild-Teleprompter</string>
     <string name="settings_volume_keys_title">Auch Lautstärketasten verwenden</string>
     <string name="settings_volume_keys_hint">Deaktiviere diese Option, wenn deine Fernbedienung die Kameraaufnahme mit einer Lautstärketaste startet</string>
     <string name="settings_key_waiting">Drücke eine Taste auf der Fernbedienung…</string>
@@ -106,7 +106,7 @@
     <string name="settings_key_assign">Zuweisen</string>
     <string name="settings_keys_reset">Tastenbelegung zurücksetzen</string>
 
-    <string name="settings_section_overlay">Fenster über dem Kamerabild</string>
+    <string name="settings_section_overlay">Schwebendes Fenster</string>
     <string name="settings_rotate_title">Bei Aufnahmen im Querformat drehen</string>
     <string name="settings_rotate_hint">Wenn du das Smartphone seitlich hältst, wird der Text gedreht und neben das Objektiv verschoben</string>
     <string name="settings_lines_title">Zeilen im Fenster</string>
@@ -197,7 +197,7 @@
     <string name="settings_sum_scripts">Alle Skripte in einem Archiv sichern oder wiederherstellen</string>
     <string name="settings_sum_advanced">Audioquelle, Abtastrate und Diagnosezeile</string>
     <string name="settings_sum_about">Version %1$s, Protokoll, Links</string>
-    <string name="settings_overlay_page_hint">Über die Schaltfläche Aa im Fenster kannst du diese Einstellungen auch direkt über dem Kamerabild ändern.</string>
+    <string name="settings_overlay_page_hint">Über die Schaltfläche Aa kannst du diese Einstellungen auch direkt im Fenster ändern.</string>
     <string name="settings_fullscreen_page_hint">Die Übungsansicht ist zum Proben oder für ein Smartphone unter dem Teleprompterglas gedacht. Dort findest du dieselben Einstellungen unter „Ansicht“.</string>
     <string name="settings_mirror_pick_hint">Wähle die Einstellung, bei der du den Text im Glas richtig lesen kannst.</string>
     <string name="settings_speech_lang_default_title">Standardsprache für die Spracherkennung</string>

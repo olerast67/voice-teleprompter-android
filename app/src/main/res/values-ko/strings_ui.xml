@@ -13,7 +13,7 @@
     <string name="library_add_paste_hint">다른 앱에서 복사한 텍스트</string>
     <string name="library_add_write">직접 쓰기</string>
     <string name="library_add_write_hint">텍스트를 직접 입력하거나 붙여 넣기</string>
-    <string name="library_setup_title">카메라 위 녹화 설정하기</string>
+    <string name="library_setup_title">다른 앱 위 녹화 설정하기</string>
     <string name="library_setup_progress" tools:ignore="PluralsCandidate">%2$d단계 중 %1$d단계 완료: 마이크와 Suflyor 서비스가 필요합니다</string>
 
     <!-- Editor -->
@@ -50,7 +50,7 @@
     <string name="settings_action_allow">허용</string>
     <string name="settings_action_open">열기</string>
 
-    <string name="settings_section_readiness">카메라 위 녹화 준비</string>
+    <string name="settings_section_readiness">다른 앱 위 작업 준비</string>
     <string name="settings_mic_title">마이크</string>
     <string name="settings_mic_hint">권장: “앱 사용 중에만 허용”</string>
     <string name="settings_a11y_title">Suflyor 접근성 서비스</string>
@@ -92,7 +92,7 @@
 
     <string name="settings_section_keys">리모컨과 버튼</string>
     <string name="settings_keys_title">버튼으로 조작</string>
-    <string name="settings_keys_hint">볼륨 버튼, 블루투스 리모컨, 반지형 리모컨, 키보드: 카메라 위 창과 전체 화면 프롬프터에서 사용</string>
+    <string name="settings_keys_hint">볼륨 버튼, 블루투스 리모컨, 반지형 리모컨, 키보드: 떠 있는 창과 전체 화면 프롬프터에서 사용</string>
     <string name="settings_volume_keys_title">볼륨 버튼도 사용</string>
     <string name="settings_volume_keys_hint">리모컨이 볼륨 버튼으로 카메라 녹화를 시작한다면 끄세요</string>
     <string name="settings_key_waiting">리모컨 버튼을 누르세요…</string>
@@ -100,7 +100,7 @@
     <string name="settings_key_assign">지정</string>
     <string name="settings_keys_reset">버튼을 기본값으로 초기화</string>
 
-    <string name="settings_section_overlay">카메라 위 창</string>
+    <string name="settings_section_overlay">떠 있는 창</string>
     <string name="settings_rotate_title">가로 녹화 시 회전</string>
     <string name="settings_rotate_hint">휴대폰을 옆으로 눕히면 텍스트가 렌즈 옆으로 옮겨지고 회전합니다</string>
     <string name="settings_lines_title">창의 줄 수</string>
@@ -189,7 +189,7 @@
     <string name="settings_sum_scripts">전체를 압축 파일로 저장하거나 복원</string>
     <string name="settings_sum_advanced">마이크 소스와 샘플링 레이트, 진단 정보 줄</string>
     <string name="settings_sum_about">버전 %1$s, 로그, 링크</string>
-    <string name="settings_overlay_page_hint">카메라 화면 위의 창에서 Aa 버튼으로도 같은 설정을 바로 바꿀 수 있습니다.</string>
+    <string name="settings_overlay_page_hint">창의 Aa 버튼으로도 같은 설정을 바로 바꿀 수 있습니다.</string>
     <string name="settings_fullscreen_page_hint">연습 화면: 연습할 때나 프롬프터 유리 아래에 휴대폰을 둘 때 사용합니다. 연습 화면의 보기 메뉴에도 같은 설정이 있습니다.</string>
     <string name="settings_mirror_pick_hint">유리에 비친 텍스트가 바르게 읽히는 것을 고르세요.</string>
     <string name="settings_speech_lang_default_title">기본 음성 언어</string>

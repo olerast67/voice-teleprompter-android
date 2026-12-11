@@ -125,7 +125,7 @@ The details are in [PRIVACY.md](PRIVACY.md).
 2. Open Suflyor and allow the **microphone**.
 3. Turn on the accessibility service **“Suflyor: floating window and voice”** (on a Russian phone: «Суфлёр: окно поверх и голос»). The app takes you to the right screen.
    - On Android 13 and newer, apps installed from a file can't use accessibility at first, and the switch is greyed out. Go to **Settings → Apps → Suflyor → ⋮ → Allow restricted settings**, then turn the service on again.
-4. On a script, choose Instagram, TikTok or Camera under the **Over the camera** button, tap the button and start reading.
+4. On a script, under **Suflyor over an app**, tap Instagram, TikTok, Camera or any app from **Other**. The prompter window appears over it; start reading.
 
 **Language:** the app follows your phone's language; on Android 13 and newer you can pick any of these languages just for Suflyor in **Settings → About → App language**. The speech language is separate: Auto picks it for each script from its letters; pick it for one script with the **Speech** button on the script screen, or change the default in **Settings → Voice following**.
 

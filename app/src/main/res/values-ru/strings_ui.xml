@@ -12,7 +12,7 @@
     <string name="library_add_paste_hint">Текст, скопированный в любом приложении</string>
     <string name="library_add_write">Написать</string>
     <string name="library_add_write_hint">Набрать или вставить текст вручную</string>
-    <string name="library_setup_title">Настрой работу поверх камеры</string>
+    <string name="library_setup_title">Настрой работу поверх приложений</string>
     <string name="library_setup_progress" tools:ignore="PluralsCandidate">Готово %1$d из %2$d: нужны микрофон и служба «Суфлёр»</string>
 
     <!-- Editor -->
@@ -50,7 +50,7 @@
     <string name="settings_action_allow">Разрешить</string>
     <string name="settings_action_open">Открыть</string>
 
-    <string name="settings_section_readiness">Готовность к работе поверх камеры</string>
+    <string name="settings_section_readiness">Готовность к работе поверх приложений</string>
     <string name="settings_mic_title">Микрофон</string>
     <string name="settings_mic_hint">Лучше выбрать «Только во время использования»</string>
     <string name="settings_a11y_title">Служба «Суфлёр» в спецвозможностях</string>
@@ -95,7 +95,7 @@
 
     <string name="settings_section_keys">Пульт и кнопки</string>
     <string name="settings_keys_title">Управлять кнопками</string>
-    <string name="settings_keys_hint">Громкость, Bluetooth-пульт, кольцо, клавиатура: в окне поверх камеры и на суфлёре во весь экран</string>
+    <string name="settings_keys_hint">Громкость, Bluetooth-пульт, кольцо, клавиатура: в окне поверх приложений и на суфлёре во весь экран</string>
     <string name="settings_volume_keys_title">Кнопки громкости тоже</string>
     <string name="settings_volume_keys_hint">Выключи, если пульт кнопкой громкости включает запись в камере</string>
     <string name="settings_key_waiting">Нажми кнопку на пульте…</string>
@@ -103,7 +103,7 @@
     <string name="settings_key_assign">Назначить</string>
     <string name="settings_keys_reset">Вернуть кнопки по умолчанию</string>
 
-    <string name="settings_section_overlay">Окно поверх камеры</string>
+    <string name="settings_section_overlay">Окно поверх приложений</string>
     <string name="settings_rotate_title">Поворачивать для горизонтальной съёмки</string>
     <string name="settings_rotate_hint">Телефон боком — текст встаёт у объектива и поворачивается</string>
     <string name="settings_lines_title">Строк в окне</string>
@@ -192,7 +192,7 @@
     <string name="settings_sum_scripts">Сохранить все в архив или восстановить</string>
     <string name="settings_sum_advanced">Источник и частота микрофона, строка диагностики</string>
     <string name="settings_sum_about">Версия %1$s, журнал, ссылки</string>
-    <string name="settings_overlay_page_hint">То же самое можно менять прямо над камерой кнопкой «Aa» в окне.</string>
+    <string name="settings_overlay_page_hint">То же самое можно менять прямо в окне кнопкой «Aa».</string>
     <string name="settings_fullscreen_page_hint">Экран репетиции: для тренировки или для телефона под стеклом телесуфлёра. То же самое есть под кнопкой «Вид» на экране репетиции.</string>
     <string name="settings_mirror_pick_hint">Выбери вариант, при котором текст в стекле читается правильно.</string>
     <string name="settings_speech_lang_default_title">Язык речи по умолчанию</string>

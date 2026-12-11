@@ -13,7 +13,7 @@
     <string name="library_add_paste_hint">Text som har kopierats i valfri app</string>
     <string name="library_add_write">Skriv</string>
     <string name="library_add_write_hint">Skriv eller klistra in texten själv</string>
-    <string name="library_setup_title">Ställ in inspelning med manus över kameran</string>
+    <string name="library_setup_title">Ställ in inspelning över andra appar</string>
     <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d av %2$d steg klara. Mikrofonen och Suflyors tjänst behövs.</string>
 
     <!-- Editor -->
@@ -51,7 +51,7 @@
     <string name="settings_action_allow">Tillåt</string>
     <string name="settings_action_open">Öppna</string>
 
-    <string name="settings_section_readiness">Förbered inspelning med manus över kameran</string>
+    <string name="settings_section_readiness">Förbered arbete över andra appar</string>
     <string name="settings_mic_title">Mikrofon</string>
     <!-- Quotes the choice in Android's own permission dialog. -->
     <string name="settings_mic_hint">Rekommenderat val: ”När appen används”</string>
@@ -98,7 +98,7 @@
 
     <string name="settings_section_keys">Fjärrkontroll och knappar</string>
     <string name="settings_keys_title">Styr med knappar</string>
-    <string name="settings_keys_hint">Använd volymknappar, Bluetooth-fjärrkontroll, ring eller tangentbord i fönstret över kameran och telepromptern i helskärm</string>
+    <string name="settings_keys_hint">Använd volymknappar, Bluetooth-fjärrkontroll, ring eller tangentbord i det flytande fönstret och telepromptern i helskärm</string>
     <string name="settings_volume_keys_title">Använd även volymknapparna</string>
     <string name="settings_volume_keys_hint">Stäng av om fjärrkontrollen använder en volymknapp för att starta kamerainspelningen</string>
     <string name="settings_key_waiting">Tryck på en knapp på fjärrkontrollen…</string>
@@ -106,7 +106,7 @@
     <string name="settings_key_assign">Tilldela</string>
     <string name="settings_keys_reset">Återställ knapparnas standardinställningar</string>
 
-    <string name="settings_section_overlay">Fönster över kameran</string>
+    <string name="settings_section_overlay">Flytande fönster</string>
     <string name="settings_rotate_title">Rotera vid inspelning i liggande läge</string>
     <string name="settings_rotate_hint">När du håller telefonen på sidan flyttas texten intill linsen och vrids</string>
     <string name="settings_lines_title">Rader i fönstret</string>
@@ -197,7 +197,7 @@
     <string name="settings_sum_scripts">Spara alla manus i ett arkiv eller återställ dem</string>
     <string name="settings_sum_advanced">Mikrofonkälla, samplingsfrekvens och diagnostikrad</string>
     <string name="settings_sum_about">Version %1$s, logg, länkar</string>
-    <string name="settings_overlay_page_hint">Du kan också ändra de här inställningarna över kameran med knappen Aa i fönstret.</string>
+    <string name="settings_overlay_page_hint">Du kan också ändra de här inställningarna i fönstret med knappen Aa.</string>
     <string name="settings_fullscreen_page_hint">Övningsskärmen används när du övar eller när telefonen ligger under teleprompterns glas. Du hittar samma inställningar under Visning på övningsskärmen.</string>
     <string name="settings_mirror_pick_hint">Välj det alternativ som gör att texten går att läsa åt rätt håll i glaset.</string>
     <string name="settings_speech_lang_default_title">Standardspråk för taligenkänning</string>

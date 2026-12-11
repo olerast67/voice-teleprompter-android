@@ -2,6 +2,13 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.22 — 2026-12-12
+
+- **One tap opens the prompter over an app.** The script screen shows the apps themselves, with their icons: tap one, and it opens with the prompter window on top. Before, you picked an app and then pressed a separate button.
+- **Any app, not only Instagram, TikTok and the camera.** **Other** lists every app on the phone. The last four you used stay on the script screen, the latest first. **Window only** is a button of its own.
+- The script preview fades out at the top; it used to show the cut-off lower halves of the letters of the line above.
+- Settings and hints say "over other apps" where they said "over the camera".
+
 ## 0.21 — 2026-12-12
 
 - **The lite version downloads speech packs and updates itself.** After the [poll](https://github.com/olerast67/voice-teleprompter-android/discussions/9) the two APKs differ in network access. The full APK keeps the models inside and still has no internet permission. The lite APK gets `INTERNET` and `REQUEST_INSTALL_PACKAGES`: **Download** next to a speech pack installs it in one tap, and **Settings → About → Check for updates** downloads the new lite APK, checks its SHA-256 against the release's `SHA256SUMS.txt` and opens Android's install screen. It connects only to GitHub over HTTPS and only on a tap. The release workflow fails if the full APK requests either permission or the lite one requests anything else. See [PRIVACY.md](PRIVACY.md).

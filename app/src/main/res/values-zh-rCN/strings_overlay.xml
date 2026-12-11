@@ -2,7 +2,7 @@
 <!-- 悬浮窗、快捷设置图块、会话通知、麦克风错误、按键名称。 -->
 <resources>
     <!-- 悬浮窗按钮（由 TalkBack 朗读）。A−/A+ 按钮将其标签显示为文字。 -->
-    <string name="overlay_cd_lock">锁定：点击将穿透到相机</string>
+    <string name="overlay_cd_lock">锁定：点击将穿透到下方应用</string>
     <string name="overlay_cd_close">关闭</string>
     <string name="overlay_cd_unlock">解锁窗口</string>
 

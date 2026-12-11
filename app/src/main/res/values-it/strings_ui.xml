@@ -13,7 +13,7 @@
     <string name="library_add_paste_hint">Testo copiato da qualsiasi app</string>
     <string name="library_add_write">Scrivi</string>
     <string name="library_add_write_hint">Digita o incolla il testo</string>
-    <string name="library_setup_title">Configura la registrazione con il testo in sovrimpressione</string>
+    <string name="library_setup_title">Configura la registrazione sopra altre app</string>
     <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d passaggi su %2$d completati. Servono il microfono e il servizio di Suflyor.</string>
 
     <!-- Editor -->
@@ -51,7 +51,7 @@
     <string name="settings_action_allow">Consenti</string>
     <string name="settings_action_open">Apri</string>
 
-    <string name="settings_section_readiness">Prepara la registrazione con il testo in sovrimpressione</string>
+    <string name="settings_section_readiness">Prepara il lavoro sopra altre app</string>
     <string name="settings_mic_title">Microfono</string>
     <!-- Quotes the choice in Android's own permission dialog. -->
     <string name="settings_mic_hint">Scelta consigliata: «Mentre usi l\'app»</string>
@@ -99,7 +99,7 @@
 
     <string name="settings_section_keys">Telecomando e tasti</string>
     <string name="settings_keys_title">Controllo tramite tasti</string>
-    <string name="settings_keys_hint">Usa i tasti del volume, un telecomando Bluetooth, un anello di controllo o una tastiera nella finestra sulla fotocamera e nel teleprompter a schermo intero</string>
+    <string name="settings_keys_hint">Usa i tasti del volume, un telecomando Bluetooth, un anello di controllo o una tastiera nella finestra mobile e nel teleprompter a schermo intero</string>
     <string name="settings_volume_keys_title">Usa anche i tasti del volume</string>
     <string name="settings_volume_keys_hint">Disattiva se il telecomando usa un tasto del volume per avviare la registrazione della fotocamera</string>
     <string name="settings_key_waiting">Premi un tasto sul telecomando…</string>
@@ -107,7 +107,7 @@
     <string name="settings_key_assign">Assegna</string>
     <string name="settings_keys_reset">Ripristina i tasti predefiniti</string>
 
-    <string name="settings_section_overlay">Finestra sulla fotocamera</string>
+    <string name="settings_section_overlay">Finestra mobile</string>
     <string name="settings_rotate_title">Ruota per registrare in orizzontale</string>
     <string name="settings_rotate_hint">Quando metti il telefono in orizzontale, il testo ruota e si sposta accanto all\'obiettivo</string>
     <string name="settings_lines_title">Righe nella finestra</string>
@@ -198,7 +198,7 @@
     <string name="settings_sum_scripts">Salva tutti i copioni in un archivio o ripristinali</string>
     <string name="settings_sum_advanced">Sorgente del microfono, frequenza di campionamento e riga di diagnostica</string>
     <string name="settings_sum_about">Versione %1$s, registro, link</string>
-    <string name="settings_overlay_page_hint">Puoi modificare queste impostazioni anche dalla finestra sulla fotocamera con il pulsante Aa.</string>
+    <string name="settings_overlay_page_hint">Puoi modificare queste impostazioni anche dalla finestra con il pulsante Aa.</string>
     <string name="settings_fullscreen_page_hint">La schermata di prova serve per esercitarti o per usare il telefono sotto il vetro del teleprompter. Le stesse opzioni si trovano sotto «Visualizzazione» nella schermata di prova.</string>
     <string name="settings_mirror_pick_hint">Scegli l\'opzione che ti permette di leggere il testo nel verso giusto sul vetro.</string>
     <string name="settings_speech_lang_default_title">Lingua predefinita del riconoscimento vocale</string>

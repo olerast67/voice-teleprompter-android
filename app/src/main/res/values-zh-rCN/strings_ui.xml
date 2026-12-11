@@ -13,7 +13,7 @@
     <string name="library_add_paste_hint">从任意应用复制的文本</string>
     <string name="library_add_write">撰写</string>
     <string name="library_add_write_hint">自己输入或粘贴文本</string>
-    <string name="library_setup_title">设置相机上方的录制</string>
+    <string name="library_setup_title">设置在其他应用上方录制</string>
     <string name="library_setup_progress" tools:ignore="PluralsCandidate">已完成 %1$d/%2$d：需要麦克风和 Suflyor 服务</string>
 
     <!-- 编辑器 -->
@@ -51,7 +51,7 @@
     <string name="settings_action_allow">允许</string>
     <string name="settings_action_open">打开</string>
 
-    <string name="settings_section_readiness">准备在相机上方录制</string>
+    <string name="settings_section_readiness">准备在其他应用上方使用</string>
     <string name="settings_mic_title">麦克风</string>
     <!-- 引用 Android 自带权限对话框中的选项。 -->
     <string name="settings_mic_hint">最佳选择：“仅在使用该应用时”</string>
@@ -97,7 +97,7 @@
 
     <string name="settings_section_keys">遥控器和按键</string>
     <string name="settings_keys_title">用按键控制</string>
-    <string name="settings_keys_hint">音量键、蓝牙遥控器、戒指、键盘：在相机上方的窗口和全屏提词器中</string>
+    <string name="settings_keys_hint">音量键、蓝牙遥控器、戒指、键盘：在悬浮窗和全屏提词器中</string>
     <string name="settings_volume_keys_title">也使用音量键</string>
     <string name="settings_volume_keys_hint">如果你的遥控器用音量键开始相机录制，请关闭</string>
     <string name="settings_key_waiting">请按下遥控器上的按键…</string>
@@ -105,7 +105,7 @@
     <string name="settings_key_assign">分配</string>
     <string name="settings_keys_reset">将按键重置为默认值</string>
 
-    <string name="settings_section_overlay">相机上方的窗口</string>
+    <string name="settings_section_overlay">悬浮窗</string>
     <string name="settings_rotate_title">横屏录制时旋转</string>
     <string name="settings_rotate_hint">手机横放——文本会移到镜头旁并旋转</string>
     <string name="settings_lines_title">窗口中的行数</string>
@@ -196,7 +196,7 @@
     <string name="settings_sum_scripts">全部保存到归档或恢复</string>
     <string name="settings_sum_advanced">麦克风源和采样率、诊断信息行</string>
     <string name="settings_sum_about">版本 %1$s，日志，链接</string>
-    <string name="settings_overlay_page_hint">也可以在窗口中用 Aa 按钮在相机上方直接更改。</string>
+    <string name="settings_overlay_page_hint">也可以直接在悬浮窗中用 Aa 按钮更改。</string>
     <string name="settings_fullscreen_page_hint">排练屏幕：用于练习，或将手机放在提词器玻璃下。排练屏幕上的“视图”中也有相同选项。</string>
     <string name="settings_mirror_pick_hint">选择在玻璃中文字方向正确的那一项。</string>
     <string name="settings_speech_lang_default_title">默认语音语言</string>

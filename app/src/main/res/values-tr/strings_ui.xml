@@ -13,7 +13,7 @@
     <string name="library_add_paste_hint">Herhangi bir uygulamadan kopyalanan metin</string>
     <string name="library_add_write">Yaz</string>
     <string name="library_add_write_hint">Metni kendiniz yazın veya yapıştırın</string>
-    <string name="library_setup_title">Kamera üzerinde kaydı ayarlayın</string>
+    <string name="library_setup_title">Diğer uygulamaların üzerinde kaydı ayarlayın</string>
     <string name="library_setup_progress" tools:ignore="PluralsCandidate">%2$d adımdan %1$d tanesi tamamlandı: mikrofon ve Suflyor hizmeti gerekiyor</string>
 
     <!-- Editor -->
@@ -51,7 +51,7 @@
     <string name="settings_action_allow">İzin ver</string>
     <string name="settings_action_open">Aç</string>
 
-    <string name="settings_section_readiness">Kamera üzerinde kayda hazırlık</string>
+    <string name="settings_section_readiness">Diğer uygulamaların üzerinde çalışmaya hazırlık</string>
     <string name="settings_mic_title">Mikrofon</string>
     <string name="settings_mic_hint">En iyi seçenek: “Uygulamayı kullanırken”</string>
     <string name="settings_a11y_title">Suflyor erişilebilirlik hizmeti</string>
@@ -94,7 +94,7 @@
 
     <string name="settings_section_keys">Kumanda ve düğmeler</string>
     <string name="settings_keys_title">Düğmelerle kontrol</string>
-    <string name="settings_keys_hint">Ses seviyesi, Bluetooth kumanda, akıllı yüzük, klavye: kamera üzerindeki pencerede ve tam ekran prompterda çalışır</string>
+    <string name="settings_keys_hint">Ses seviyesi, Bluetooth kumanda, akıllı yüzük, klavye: kayan pencerede ve tam ekran prompterda çalışır</string>
     <string name="settings_volume_keys_title">Ses düğmelerini de kullan</string>
     <string name="settings_volume_keys_hint">Kumandanız kamera kaydını ses düğmesiyle başlatıyorsa bunu kapatın</string>
     <string name="settings_key_waiting">Kumandadaki bir düğmeye basın…</string>
@@ -102,7 +102,7 @@
     <string name="settings_key_assign">Ata</string>
     <string name="settings_keys_reset">Düğmeleri varsayılana sıfırla</string>
 
-    <string name="settings_section_overlay">Kamera üzerindeki pencere</string>
+    <string name="settings_section_overlay">Kayan pencere</string>
     <string name="settings_rotate_title">Yatay çekim için döndür</string>
     <string name="settings_rotate_hint">Telefon yan tutulduğunda metin lensin yanına taşınır ve döner</string>
     <string name="settings_lines_title">Penceredeki satır sayısı</string>
@@ -191,7 +191,7 @@
     <string name="settings_sum_scripts">Tümünü arşive kaydet veya geri yükle</string>
     <string name="settings_sum_advanced">Mikrofon kaynağı ve frekansı, tanılama satırı</string>
     <string name="settings_sum_about">Sürüm %1$s, günlük, bağlantılar</string>
-    <string name="settings_overlay_page_hint">Aynısı, penceredeki Aa düğmesiyle doğrudan kamera üzerinde de değiştirilebilir.</string>
+    <string name="settings_overlay_page_hint">Aynısı, penceredeki Aa düğmesiyle doğrudan değiştirilebilir.</string>
     <string name="settings_fullscreen_page_hint">Prova ekranı: pratik yapmak için veya teleprompter camı altındaki telefon için. Aynısı prova ekranındaki Görünüm altındadır.</string>
     <string name="settings_mirror_pick_hint">Metnin camda doğru yönde okunmasını sağlayan seçeneği belirleyin.</string>
     <string name="settings_speech_lang_default_title">Varsayılan konuşma dili</string>

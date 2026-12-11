@@ -1,0 +1,1 @@
+One tap opens the prompter over an app: the script screen shows the apps with their icons. Other lists every app on the phone, and the last four you used stay on the screen.

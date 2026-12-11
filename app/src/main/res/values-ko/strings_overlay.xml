@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="overlay_cd_lock">잠금: 터치가 카메라로 전달됩니다</string>
+    <string name="overlay_cd_lock">잠금: 터치가 아래 앱으로 전달됩니다</string>
     <string name="overlay_cd_close">닫기</string>
     <string name="overlay_cd_unlock">창 잠금 해제</string>
 

@@ -14,7 +14,7 @@
     <string name="library_add_paste_hint">Text copied in any app</string>
     <string name="library_add_write">Write</string>
     <string name="library_add_write_hint">Type or paste the text yourself</string>
-    <string name="library_setup_title">Set up recording over the camera</string>
+    <string name="library_setup_title">Set up recording over other apps</string>
     <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d of %2$d done: needs the microphone and the Suflyor service</string>
 
     <!-- Editor -->
@@ -52,7 +52,7 @@
     <string name="settings_action_allow">Allow</string>
     <string name="settings_action_open">Open</string>
 
-    <string name="settings_section_readiness">Ready to record over the camera</string>
+    <string name="settings_section_readiness">Ready to work over other apps</string>
     <string name="settings_mic_title">Microphone</string>
     <!-- Quotes the choice in Android's own permission dialog. -->
     <string name="settings_mic_hint">Best choice: “While using the app”</string>
@@ -99,7 +99,7 @@
 
     <string name="settings_section_keys">Remote and buttons</string>
     <string name="settings_keys_title">Control with buttons</string>
-    <string name="settings_keys_hint">Volume, Bluetooth remote, ring, keyboard: in the window over the camera and on the full-screen prompter</string>
+    <string name="settings_keys_hint">Volume, Bluetooth remote, ring, keyboard: in the floating window and on the full-screen prompter</string>
     <string name="settings_volume_keys_title">Volume buttons too</string>
     <string name="settings_volume_keys_hint">Turn off if your remote starts camera recording with a volume button</string>
     <string name="settings_key_waiting">Press a button on the remote…</string>
@@ -107,7 +107,7 @@
     <string name="settings_key_assign">Assign</string>
     <string name="settings_keys_reset">Reset buttons to defaults</string>
 
-    <string name="settings_section_overlay">Window over the camera</string>
+    <string name="settings_section_overlay">Floating window</string>
     <string name="settings_rotate_title">Rotate for landscape recording</string>
     <string name="settings_rotate_hint">Phone on its side — the text moves next to the lens and turns</string>
     <string name="settings_lines_title">Lines in the window</string>
@@ -200,7 +200,7 @@
     <string name="settings_sum_scripts">Save all to an archive or restore</string>
     <string name="settings_sum_advanced">Microphone source and rate, diagnostics line</string>
     <string name="settings_sum_about">Version %1$s, log, links</string>
-    <string name="settings_overlay_page_hint">The same can be changed right over the camera with the Aa button in the window.</string>
+    <string name="settings_overlay_page_hint">The same can be changed right in the floating window with the Aa button.</string>
     <string name="settings_fullscreen_page_hint">The rehearsal screen: for practice, or for the phone under teleprompter glass. The same is under View on the rehearsal screen.</string>
     <string name="settings_mirror_pick_hint">Pick the one in which the text reads the right way in the glass.</string>
     <string name="settings_speech_lang_default_title">Default speech language</string>
