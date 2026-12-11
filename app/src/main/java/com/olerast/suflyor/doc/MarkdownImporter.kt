@@ -20,7 +20,7 @@ object MarkdownImporter {
     private val CODE = Regex("`+([^`]*)`+")
     private val AUTOLINK = Regex("<(https?://|mailto:)[^<>\\s]+>")
     private val HTML_TAG = Regex("</?[a-zA-Z][^<>]*>")
-    private val ESCAPE = Regex("\\\\([\\\\`*_{}\\[\\]()#+\\-.!=~|>])")
+    private val ESCAPE = Regex("\\\\([\\\\`*_{}\\[\\]()#+\\-.!=~|<>%])")
 
     /** Linear: an opener without a partner means no later delimiter of its kind exists, so it fails only once. */
     private val STRONG = Regex("(\\*\\*|__|==)(.+?)\\1")
@@ -116,7 +116,12 @@ object MarkdownImporter {
 
     /** Converts inline markdown of one paragraph to text with emphasis ranges. */
     fun inline(raw: String, kind: Paragraph.Kind): Paragraph? {
-        var s = raw
+        // Protect escaped characters first, so no other rule reads them as markup; restored at the end.
+        val escapes = mutableListOf<String>()
+        var s = ESCAPE.replace(raw) { m ->
+            escapes += m.groupValues[1]
+            "\uE000${escapes.size - 1}\uE001"
+        }
         s = IMAGE.replace(s, "")
         s = WIKI.replace(s) { m -> m.groupValues[2].ifEmpty { m.groupValues[1] } }
         s = LINK.replace(s) { m -> m.groupValues[1] }
@@ -124,13 +129,6 @@ object MarkdownImporter {
         s = CODE.replace(s) { m -> m.groupValues[1] }
         s = stripDelimited(s, "~~", "~~")
         s = HTML_TAG.replace(s, "")
-        // Protect escaped characters from being read as markup, restore them at the end.
-        val escapes = mutableListOf<String>()
-        s = ESCAPE.replace(s) { m ->
-            escapes += m.groupValues[1]
-            "${escapes.size - 1}"
-        }
-
         val pb = ParagraphBuilder()
         var last = 0
         for (m in STRONG.findAll(s)) {
@@ -231,6 +229,70 @@ object MarkdownImporter {
         }
         out.append(s, copied, s.length)
         return out.toString()
+    }
+
+    /**
+     * The document as editor text that [parse] reads back into the same paragraphs: headings as "# ", emphasis as
+     * "**", and a backslash before every character [parse] would otherwise take for markup. Only those characters are
+     * escaped, so ordinary text stays readable in the editor ("1\. Intro", not "1\.\ Intro\.").
+     */
+    fun toMarkdown(doc: ScriptDocument): String = doc.paragraphs.joinToString("\n\n") { p ->
+        when (p.kind) {
+            Paragraph.Kind.HEADING -> "# " + escapeHeadingEnd(escapeInline(p.text))
+            Paragraph.Kind.BODY -> escapeLineStart(buildString {
+                var last = 0
+                for (r in p.emphasis.sortedBy { it.first }) {
+                    if (r.first < last || r.last >= p.text.length) continue
+                    append(escapeInline(p.text.substring(last, r.first)))
+                    append("**").append(escapeInline(p.text.substring(r.first, r.last + 1))).append("**")
+                    last = r.last + 1
+                }
+                append(escapeInline(p.text.substring(last)))
+            })
+        }
+    }
+
+    private const val ESCAPABLE = "\\`*_{}[]()#+-.!=~|<>%"
+
+    private fun escapeInline(t: String): String = buildString(t.length + 8) {
+        for (i in t.indices) {
+            val c = t[i]
+            val prev = if (i > 0) t[i - 1] else ' '
+            val next = if (i + 1 < t.length) t[i + 1] else ' '
+            val escape = when (c) {
+                // A backslash at the end could pair with the "**" that follows it.
+                '\\' -> next in ESCAPABLE || i + 1 == t.length
+                '*', '_', '`' -> true
+                '=', '~' -> next == c // ==mark==, ~~strike~~
+                // %%comment%% is cut from the whole text before escapes are read, so the pair itself must be broken.
+                '%' -> prev == '%'
+                '[' -> prev == '!' || prev == '[' // ![image], [[wiki]]
+                '(' -> prev == ']' // [link](target)
+                '<' -> next.isLetter() || next == '/' || next == '!' // <tag>, </tag>, <!-- comment -->, <https://…>
+                '!' -> prev == '<'
+                else -> false
+            }
+            if (escape) append('\\')
+            append(c)
+        }
+    }
+
+    /** Line-start markers of [parse]: headings, quotes, tables, lists, rules and code fences. */
+    private fun escapeLineStart(line: String): String {
+        val first = line.firstOrNull() ?: return line
+        if (first in "#>|+-~") return "\\" + line
+        val digits = line.takeWhile { it.isDigit() }.length
+        if (digits in 1..3 && digits < line.length && line[digits] in ".)" && line.getOrElse(digits + 1) { ' ' }.isWhitespace()) {
+            return line.substring(0, digits) + "\\" + line.substring(digits)
+        }
+        return line
+    }
+
+    /** "# Part #" would lose its last "#" as a closing run of the heading. */
+    private fun escapeHeadingEnd(text: String): String {
+        val hashes = text.length - text.trimEnd('#').length
+        if (hashes == 0 || (hashes < text.length && !text[text.length - hashes - 1].isWhitespace())) return text
+        return text.dropLast(hashes) + "\\#".repeat(hashes)
     }
 
     private fun restore(s: String, escapes: List<String>): String =

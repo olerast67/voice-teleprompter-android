@@ -94,8 +94,8 @@ private fun PackRow(pack: SpeechPack, installedVersion: Int?, context: Context) 
     }
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            // "Português · Portuguese"; just "Русский" when the app speaks that language already.
-            val title = if (name.equals(pack.lang.label, ignoreCase = true)) pack.lang.label else "${pack.lang.label} · $name"
+            // "Português (Portuguese)"; just "Русский" when the app speaks that language already.
+            val title = if (name.equals(pack.lang.label, ignoreCase = true)) pack.lang.label else "${pack.lang.label} ($name)"
             Text(title, style = MaterialTheme.typography.bodyLarge)
             Text(status, style = MaterialTheme.typography.bodyMedium, color = Palette.TextMuted)
         }

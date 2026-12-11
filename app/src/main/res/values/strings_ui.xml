@@ -23,13 +23,13 @@
     <string name="editor_action_done">Done</string>
     <string name="editor_hint_title">Title</string>
     <string name="editor_hint_text">Paste or type your text. Start each paragraph on a new line.</string>
-    <string name="editor_syntax_help">**bold** — emphasis · # heading · [note] — shown, not read aloud</string>
+    <string name="editor_syntax_help">**bold**: emphasis, # heading, [note]: shown, not read aloud</string>
 
     <!-- Rehearsal: status next to the level meter -->
     <string name="rehearsal_status_starting">starting…</string>
     <string name="rehearsal_status_idle">not listening</string>
     <string name="rehearsal_status_paused">paused</string>
-    <string name="rehearsal_status_auto">speed · %1$d wpm</string>
+    <string name="rehearsal_status_auto">speed %1$d wpm</string>
     <string name="rehearsal_status_mic_busy">another app is using the mic</string>
     <string name="rehearsal_status_fallback">can\'t hear you — scrolling on my own</string>
     <string name="rehearsal_status_listening">listening</string>
@@ -145,9 +145,9 @@
     <!-- The language this file is in: shows which translation the app uses now. -->
     <string name="settings_language_value">English</string>
     <string name="settings_log_hint">What happened with the microphone and recognition</string>
-    <string name="settings_about_version">Suflyor %1$s · speech recognition: sherpa-onnx; models: alphacep (Russian), icefall LibriSpeech (English), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, speech recognition: sherpa-onnx; models: alphacep (Russian), icefall LibriSpeech (English), Apache-2.0</string>
     <string name="rehearsal_status_error">error, see below</string>
-    <string name="rehearsal_status_sound">while you talk · %1$d wpm</string>
+    <string name="rehearsal_status_sound">while you talk, %1$d wpm</string>
     <string name="library_save_failed">Couldn\'t save the script: %1$s</string>
     <string name="script_copy_title">%1$s (copy)</string>
     <string name="script_cd_share">Share text</string>
@@ -181,24 +181,24 @@
     <string name="settings_link_donate">Support the project</string>
     <string name="settings_link_donate_hint">Boosty, crypto: donations pay for new languages and test phones</string>
     <string name="settings_about_license">Free software under GPL-3.0, provided without warranty.</string>
-    <string name="editor_stats">%1$s · ≈%2$s at %3$d wpm</string>
+    <string name="editor_stats">%1$s, ≈%2$s at %3$d wpm</string>
     <string name="journal_crash_title">The last run ended with a crash</string>
     <string name="journal_crash_hint">The report is kept on this phone. Recognized speech, app names and script titles are not in it.</string>
     <string name="journal_crash_share">Share report</string>
     <string name="settings_section_advanced">For advanced users</string>
     <string name="settings_sum_ready_all">Everything is set</string>
     <string name="settings_sum_ready_part">Done %1$d of %2$d: tap to finish</string>
-    <string name="settings_sum_overlay">Lines: %1$d · text %2$d · background %3$d%%</string>
-    <string name="settings_sum_fullscreen">Text %1$d · mirror: %2$s</string>
+    <string name="settings_sum_overlay">Lines: %1$d, text %2$d, background %3$d%%</string>
+    <string name="settings_sum_fullscreen">Text %1$d, mirror: %2$s</string>
     <string name="settings_sum_voice">Speech language: %1$s</string>
-    <string name="settings_sum_timed">%1$d wpm · countdown: %2$s</string>
+    <string name="settings_sum_timed">%1$d wpm, countdown: %2$s</string>
     <string name="settings_sum_text_phrases">Phrases of up to %1$d words</string>
     <string name="settings_sum_text_paragraphs">Paragraphs as in the text</string>
     <string name="settings_sum_keys_on">On</string>
     <string name="settings_sum_keys_off">Off</string>
     <string name="settings_sum_scripts">Save all to an archive or restore</string>
     <string name="settings_sum_advanced">Microphone source and rate, diagnostics line</string>
-    <string name="settings_sum_about">Version %1$s · log · links</string>
+    <string name="settings_sum_about">Version %1$s, log, links</string>
     <string name="settings_overlay_page_hint">The same can be changed right over the camera with the Aa button in the window.</string>
     <string name="settings_fullscreen_page_hint">The rehearsal screen: for practice, or for the phone under teleprompter glass. The same is under View on the rehearsal screen.</string>
     <string name="settings_mirror_pick_hint">Pick the one in which the text reads the right way in the glass.</string>
@@ -231,9 +231,9 @@
     <!-- Speech packs -->
     <string name="settings_packs_title">Speech languages</string>
     <string name="settings_packs_hint">Russian, English and Turkish are built in. Other languages are a one-time download: the browser saves the pack, then tap “Install downloaded pack” and pick the file, or open it with Suflyor from the downloads. Suflyor itself has no internet access.</string>
-    <string name="settings_pack_installed">Installed · %1$s</string>
-    <string name="settings_pack_not_installed">Not installed · %1$s download</string>
-    <string name="settings_pack_update">New version · %1$s download</string>
+    <string name="settings_pack_installed">Installed, %1$s</string>
+    <string name="settings_pack_not_installed">Not installed, %1$s download</string>
+    <string name="settings_pack_update">New version, %1$s download</string>
     <string name="settings_pack_download">Download</string>
     <string name="settings_pack_delete">Delete</string>
     <string name="settings_pack_install_file">Install downloaded pack</string>

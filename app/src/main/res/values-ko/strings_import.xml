@@ -41,7 +41,7 @@
     <string name="main_no_words">텍스트에 단어가 없습니다</string>
 
     <string name="script_cd_edit">편집</string>
-    <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
     <string name="script_setup_mic">Suflyor가 목소리를 들을 수 있도록 마이크를 허용하세요</string>
     <string name="script_setup_a11y">접근성 설정에서 Suflyor 서비스를 켜세요. 켜지 않으면 녹화 중에는 Suflyor가 목소리를 듣지 못합니다</string>
     <string name="script_action_overlay">카메라 위에 표시</string>

@@ -51,7 +51,7 @@
     <!-- Script screen. -->
     <string name="script_cd_edit">Modifica</string>
     <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
-    <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
     <string name="script_setup_mic">Consenti l\'accesso al microfono per permettere a Suflyor di sentirti</string>
     <string name="script_setup_a11y">Attiva il servizio di Suflyor in Accessibilità perché possa sentirti durante la registrazione</string>
     <string name="script_action_overlay">Sovrapponi alla fotocamera</string>

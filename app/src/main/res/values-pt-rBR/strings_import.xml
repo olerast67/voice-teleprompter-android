@@ -42,7 +42,7 @@
     <string name="main_no_words">Não há palavras no texto</string>
 
     <string name="script_cd_edit">Editar</string>
-    <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
     <string name="script_setup_mic">Permita o microfone para o Suflyor ouvir você</string>
     <string name="script_setup_a11y">Ative o serviço do Suflyor em Acessibilidade, senão o Suflyor não ouve você durante a gravação</string>
     <string name="script_action_overlay">Sobre a câmera</string>

@@ -22,13 +22,13 @@
     <string name="editor_action_done">Bitti</string>
     <string name="editor_hint_title">Başlık</string>
     <string name="editor_hint_text">Metninizi yapıştırın veya yazın. Her paragrafa yeni bir satırda başlayın.</string>
-    <string name="editor_syntax_help">**kalın** — vurgu · # başlık · [not] — gösterilir, sesli okunmaz</string>
+    <string name="editor_syntax_help">**kalın**: vurgu, # başlık, [not]: gösterilir, sesli okunmaz</string>
 
     <!-- Rehearsal: status next to the level meter -->
     <string name="rehearsal_status_starting">başlıyor…</string>
     <string name="rehearsal_status_idle">dinlemiyor</string>
     <string name="rehearsal_status_paused">duraklatıldı</string>
-    <string name="rehearsal_status_auto">hız · %1$d kelime/dk</string>
+    <string name="rehearsal_status_auto">hız %1$d kelime/dk</string>
     <string name="rehearsal_status_mic_busy">başka bir uygulama mikrofonu kullanıyor</string>
     <string name="rehearsal_status_fallback">sizi duyamıyor — kendi kendine kaydırıyor</string>
     <string name="rehearsal_status_listening">dinliyor</string>
@@ -136,9 +136,9 @@
     <string name="settings_language_title">Uygulama dili</string>
     <string name="settings_language_value">Türkçe</string>
     <string name="settings_log_hint">Mikrofon ve konuşma tanımada ne olduğu</string>
-    <string name="settings_about_version">Suflyor %1$s · konuşma tanıma: sherpa-onnx; modeller: alphacep (Rusça), icefall LibriSpeech (İngilizce), seda-v0.2-tiny (Türkçe)</string>
+    <string name="settings_about_version">Suflyor %1$s, konuşma tanıma: sherpa-onnx; modeller: alphacep (Rusça), icefall LibriSpeech (İngilizce), seda-v0.2-tiny (Türkçe)</string>
     <string name="rehearsal_status_error">hata, aşağıya bakın</string>
-    <string name="rehearsal_status_sound">siz konuşurken · %1$d kelime/dk</string>
+    <string name="rehearsal_status_sound">siz konuşurken, %1$d kelime/dk</string>
     <string name="library_save_failed">Senaryo kaydedilemedi: %1$s</string>
     <string name="script_copy_title">%1$s (kopya)</string>
     <string name="script_cd_share">Metni paylaş</string>
@@ -172,24 +172,24 @@
     <string name="settings_link_donate">Projeyi destekle</string>
     <string name="settings_link_donate_hint">Bağışlar yeni diller ve test telefonları için kullanılır</string>
     <string name="settings_about_license">GPL-3.0 lisansı altında özgür yazılımdır, herhangi bir garanti verilmeksizin sunulur.</string>
-    <string name="editor_stats">%1$s · %3$d kelime/dk ile ≈%2$s</string>
+    <string name="editor_stats">%1$s, %3$d kelime/dk ile ≈%2$s</string>
     <string name="journal_crash_title">Son çalışma bir çökmeyle sonlandı</string>
     <string name="journal_crash_hint">Rapor bu telefonda tutulur. Tanınan konuşmalar, uygulama adları ve senaryo başlıkları raporda yer almaz.</string>
     <string name="journal_crash_share">Raporu paylaş</string>
     <string name="settings_section_advanced">İleri düzey kullanıcılar için</string>
     <string name="settings_sum_ready_all">Her şey hazır</string>
     <string name="settings_sum_ready_part">%2$d adımdan %1$d tanesi tamamlandı: bitirmek için dokunun</string>
-    <string name="settings_sum_overlay">Satır: %1$d · metin %2$d · arka plan %%%3$d</string>
-    <string name="settings_sum_fullscreen">Metin %1$d · ayna: %2$s</string>
+    <string name="settings_sum_overlay">Satır: %1$d, metin %2$d, arka plan %%%3$d</string>
+    <string name="settings_sum_fullscreen">Metin %1$d, ayna: %2$s</string>
     <string name="settings_sum_voice">Konuşma dili: %1$s</string>
-    <string name="settings_sum_timed">%1$d kelime/dk · geri sayım: %2$s</string>
+    <string name="settings_sum_timed">%1$d kelime/dk, geri sayım: %2$s</string>
     <string name="settings_sum_text_phrases">En fazla %1$d kelimelik ifadeler</string>
     <string name="settings_sum_text_paragraphs">Metindeki gibi paragraflar</string>
     <string name="settings_sum_keys_on">Açık</string>
     <string name="settings_sum_keys_off">Kapalı</string>
     <string name="settings_sum_scripts">Tümünü arşive kaydet veya geri yükle</string>
     <string name="settings_sum_advanced">Mikrofon kaynağı ve frekansı, tanılama satırı</string>
-    <string name="settings_sum_about">Sürüm %1$s · günlük · bağlantılar</string>
+    <string name="settings_sum_about">Sürüm %1$s, günlük, bağlantılar</string>
     <string name="settings_overlay_page_hint">Aynısı, penceredeki Aa düğmesiyle doğrudan kamera üzerinde de değiştirilebilir.</string>
     <string name="settings_fullscreen_page_hint">Prova ekranı: pratik yapmak için veya teleprompter camı altındaki telefon için. Aynısı prova ekranındaki Görünüm altındadır.</string>
     <string name="settings_mirror_pick_hint">Metnin camda doğru yönde okunmasını sağlayan seçeneği belirleyin.</string>
@@ -222,9 +222,9 @@
     <!-- Speech packs -->
     <string name="settings_packs_title">Konuşma dilleri</string>
     <string name="settings_packs_hint">Rusça, İngilizce ve Türkçe yerleşiktir. Diğer diller bir kez indirilir: tarayıcı paketi kaydeder, sonra “İndirilen paketi yükle”ye dokunup dosyayı seçin veya indirilenlerden Suflyor ile açın. Suflyor\'un kendisi internete bağlanmaz.</string>
-    <string name="settings_pack_installed">Yüklü · %1$s</string>
-    <string name="settings_pack_not_installed">Yüklü değil · %1$s indirme</string>
-    <string name="settings_pack_update">Yeni sürüm · %1$s indirme</string>
+    <string name="settings_pack_installed">Yüklü, %1$s</string>
+    <string name="settings_pack_not_installed">Yüklü değil, %1$s indirme</string>
+    <string name="settings_pack_update">Yeni sürüm, %1$s indirme</string>
     <string name="settings_pack_download">İndir</string>
     <string name="settings_pack_delete">Sil</string>
     <string name="settings_pack_install_file">İndirilen paketi yükle</string>

@@ -22,13 +22,13 @@
     <string name="editor_action_done">完成</string>
     <string name="editor_hint_title">标题</string>
     <string name="editor_hint_text">粘贴或输入你的文本。每个段落另起一行。</string>
-    <string name="editor_syntax_help">**粗体** — 强调 · # 标题 · [注释] — 显示但不朗读</string>
+    <string name="editor_syntax_help">**粗体**：强调，# 标题，[注释]：显示但不朗读</string>
 
     <!-- 排练：电平表旁的状态 -->
     <string name="rehearsal_status_starting">正在启动…</string>
     <string name="rehearsal_status_idle">未在聆听</string>
     <string name="rehearsal_status_paused">已暂停</string>
-    <string name="rehearsal_status_auto">速度 · %1$d 词/分钟</string>
+    <string name="rehearsal_status_auto">速度 %1$d 词/分钟</string>
     <string name="rehearsal_status_mic_busy">另一个应用正在使用麦克风</string>
     <string name="rehearsal_status_fallback">听不到你——正在自动滚动</string>
     <string name="rehearsal_status_listening">正在聆听</string>
@@ -141,9 +141,9 @@
     <!-- 此文件所用的语言：显示应用当前使用的翻译。 -->
     <string name="settings_language_value">简体中文</string>
     <string name="settings_log_hint">麦克风和识别发生了什么</string>
-    <string name="settings_about_version">Suflyor %1$s · 语音识别：sherpa-onnx；模型：alphacep（俄语）、icefall LibriSpeech（英语）、Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s，语音识别：sherpa-onnx；模型：alphacep（俄语）、icefall LibriSpeech（英语）、Apache-2.0</string>
     <string name="rehearsal_status_error">错误，见下方</string>
-    <string name="rehearsal_status_sound">说话时 · %1$d 词/分钟</string>
+    <string name="rehearsal_status_sound">说话时，%1$d 词/分钟</string>
     <string name="library_save_failed">无法保存文稿：%1$s</string>
     <string name="script_copy_title">%1$s（副本）</string>
     <string name="script_cd_share">分享文本</string>
@@ -177,24 +177,24 @@
     <string name="settings_link_donate">支持项目</string>
     <string name="settings_link_donate_hint">Boosty、加密货币：捐款用于新语言和测试手机</string>
     <string name="settings_about_license">基于 GPL-3.0 的自由软件，不提供任何担保。</string>
-    <string name="editor_stats">%1$s · 以 %3$d 词/分钟约为 %2$s</string>
+    <string name="editor_stats">%1$s，以 %3$d 词/分钟约为 %2$s</string>
     <string name="journal_crash_title">上次运行以崩溃结束</string>
     <string name="journal_crash_hint">报告保存在此手机上。其中不包含识别出的语音、应用名称和文稿标题。</string>
     <string name="journal_crash_share">分享报告</string>
     <string name="settings_section_advanced">高级用户</string>
     <string name="settings_sum_ready_all">一切就绪</string>
     <string name="settings_sum_ready_part">已完成 %1$d/%2$d：点按完成</string>
-    <string name="settings_sum_overlay">行数：%1$d · 文字 %2$d · 背景 %3$d%%</string>
-    <string name="settings_sum_fullscreen">文字 %1$d · 镜像：%2$s</string>
+    <string name="settings_sum_overlay">行数：%1$d，文字 %2$d，背景 %3$d%%</string>
+    <string name="settings_sum_fullscreen">文字 %1$d，镜像：%2$s</string>
     <string name="settings_sum_voice">语音语言：%1$s</string>
-    <string name="settings_sum_timed">%1$d 词/分钟 · 倒计时：%2$s</string>
+    <string name="settings_sum_timed">%1$d 词/分钟，倒计时：%2$s</string>
     <string name="settings_sum_text_phrases">每句最多 %1$d 个词</string>
     <string name="settings_sum_text_paragraphs">按文本原样分段</string>
     <string name="settings_sum_keys_on">开</string>
     <string name="settings_sum_keys_off">关</string>
     <string name="settings_sum_scripts">全部保存到归档或恢复</string>
     <string name="settings_sum_advanced">麦克风源和采样率、诊断信息行</string>
-    <string name="settings_sum_about">版本 %1$s · 日志 · 链接</string>
+    <string name="settings_sum_about">版本 %1$s，日志，链接</string>
     <string name="settings_overlay_page_hint">也可以在窗口中用 Aa 按钮在相机上方直接更改。</string>
     <string name="settings_fullscreen_page_hint">排练屏幕：用于练习，或将手机放在提词器玻璃下。排练屏幕上的“视图”中也有相同选项。</string>
     <string name="settings_mirror_pick_hint">选择在玻璃中文字方向正确的那一项。</string>
@@ -227,9 +227,9 @@
     <!-- 语音包 -->
     <string name="settings_packs_title">语音语言</string>
     <string name="settings_packs_hint">内置俄语、英语和土耳其语。其他语言需要一次性下载：浏览器会保存语音包，然后点按“安装已下载的语音包”并选择文件，或从下载内容中用 Suflyor 打开。Suflyor 本身没有网络访问权限。</string>
-    <string name="settings_pack_installed">已安装 · %1$s</string>
-    <string name="settings_pack_not_installed">未安装 · %1$s 下载</string>
-    <string name="settings_pack_update">新版本 · %1$s 下载</string>
+    <string name="settings_pack_installed">已安装，%1$s</string>
+    <string name="settings_pack_not_installed">未安装，%1$s 下载</string>
+    <string name="settings_pack_update">新版本，%1$s 下载</string>
     <string name="settings_pack_download">下载</string>
     <string name="settings_pack_delete">删除</string>
     <string name="settings_pack_install_file">安装已下载的语音包</string>

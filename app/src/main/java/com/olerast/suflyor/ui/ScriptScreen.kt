@@ -219,7 +219,7 @@ fun ScriptScreen(
                 (listOf(null to stringResource(R.string.script_lang_follow, speechLangDisplayName(defaultLang))) +
                     SpeechLang.entries.map { l ->
                         val missing = SpeechPacks.needsPack(l) && !remember(packsVersion, l) { SpeechPacks.isInstalled(context, l) }
-                        l.code to (if (missing) "${l.label} · ${stringResource(R.string.script_lang_pack_missing)}" else l.label)
+                        l.code to (if (missing) "${l.label} (${stringResource(R.string.script_lang_pack_missing)})" else l.label)
                     }
                 ).forEach { (code, label) ->
                     Row(

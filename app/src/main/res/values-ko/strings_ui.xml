@@ -22,13 +22,13 @@
     <string name="editor_action_done">완료</string>
     <string name="editor_hint_title">제목</string>
     <string name="editor_hint_text">텍스트를 붙여 넣거나 입력하세요. 문단마다 새 줄에서 시작하세요.</string>
-    <string name="editor_syntax_help">**굵게** — 강조 · # 제목 · [메모] — 표시만 되고 읽지 않음</string>
+    <string name="editor_syntax_help">**굵게**: 강조, # 제목, [메모]: 표시만 되고 읽지 않음</string>
 
     <!-- Rehearsal -->
     <string name="rehearsal_status_starting">시작 중…</string>
     <string name="rehearsal_status_idle">듣지 않는 중</string>
     <string name="rehearsal_status_paused">일시정지</string>
-    <string name="rehearsal_status_auto">속도 · 분당 %1$d단어</string>
+    <string name="rehearsal_status_auto">속도 분당 %1$d단어</string>
     <string name="rehearsal_status_mic_busy">다른 앱이 마이크를 사용 중</string>
     <string name="rehearsal_status_fallback">목소리가 들리지 않아 자동으로 스크롤합니다</string>
     <string name="rehearsal_status_listening">듣는 중</string>
@@ -134,9 +134,9 @@
     <string name="settings_language_title">앱 언어</string>
     <string name="settings_language_value">한국어</string>
     <string name="settings_log_hint">마이크와 음성 인식에서 일어난 일</string>
-    <string name="settings_about_version">Suflyor %1$s · 음성 인식: sherpa-onnx, 모델: alphacep(러시아어), icefall LibriSpeech(영어), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, 음성 인식: sherpa-onnx, 모델: alphacep(러시아어), icefall LibriSpeech(영어), Apache-2.0</string>
     <string name="rehearsal_status_error">오류, 아래 내용을 확인하세요</string>
-    <string name="rehearsal_status_sound">말하는 동안 · 분당 %1$d단어</string>
+    <string name="rehearsal_status_sound">말하는 동안, 분당 %1$d단어</string>
     <string name="library_save_failed">원고를 저장하지 못했습니다: %1$s</string>
     <string name="script_copy_title">%1$s (사본)</string>
     <string name="script_cd_share">텍스트 공유</string>
@@ -170,24 +170,24 @@
     <string name="settings_link_donate">프로젝트 후원</string>
     <string name="settings_link_donate_hint">Boosty, 암호화폐: 후원금은 새 언어 추가와 테스트용 휴대폰 구입에 쓰입니다</string>
     <string name="settings_about_license">GPL-3.0에 따른 자유 소프트웨어이며, 어떠한 보증도 제공하지 않습니다.</string>
-    <string name="editor_stats">%1$s · 분당 %3$d단어 기준 ≈%2$s</string>
+    <string name="editor_stats">%1$s, 분당 %3$d단어 기준 ≈%2$s</string>
     <string name="journal_crash_title">마지막 실행이 비정상 종료되었습니다</string>
     <string name="journal_crash_hint">보고서는 이 휴대폰에만 보관됩니다. 인식된 음성, 앱 이름, 원고 제목은 포함되지 않습니다.</string>
     <string name="journal_crash_share">보고서 공유</string>
     <string name="settings_section_advanced">고급 사용자용</string>
     <string name="settings_sum_ready_all">모두 설정되었습니다</string>
     <string name="settings_sum_ready_part">%2$d개 중 %1$d개 완료: 눌러서 마무리하세요</string>
-    <string name="settings_sum_overlay">줄 수: %1$d · 글자 %2$d · 배경 %3$d%%</string>
-    <string name="settings_sum_fullscreen">글자 %1$d · 반전: %2$s</string>
+    <string name="settings_sum_overlay">줄 수: %1$d, 글자 %2$d, 배경 %3$d%%</string>
+    <string name="settings_sum_fullscreen">글자 %1$d, 반전: %2$s</string>
     <string name="settings_sum_voice">음성 언어: %1$s</string>
-    <string name="settings_sum_timed">분당 %1$d단어 · 카운트다운: %2$s</string>
+    <string name="settings_sum_timed">분당 %1$d단어, 카운트다운: %2$s</string>
     <string name="settings_sum_text_phrases">최대 %1$d단어씩 구절로</string>
     <string name="settings_sum_text_paragraphs">원문 문단 그대로</string>
     <string name="settings_sum_keys_on">켬</string>
     <string name="settings_sum_keys_off">끔</string>
     <string name="settings_sum_scripts">전체를 압축 파일로 저장하거나 복원</string>
     <string name="settings_sum_advanced">마이크 소스와 샘플링 레이트, 진단 정보 줄</string>
-    <string name="settings_sum_about">버전 %1$s · 로그 · 링크</string>
+    <string name="settings_sum_about">버전 %1$s, 로그, 링크</string>
     <string name="settings_overlay_page_hint">카메라 화면 위의 창에서 Aa 버튼으로도 같은 설정을 바로 바꿀 수 있습니다.</string>
     <string name="settings_fullscreen_page_hint">연습 화면: 연습할 때나 프롬프터 유리 아래에 휴대폰을 둘 때 사용합니다. 연습 화면의 보기 메뉴에도 같은 설정이 있습니다.</string>
     <string name="settings_mirror_pick_hint">유리에 비친 텍스트가 바르게 읽히는 것을 고르세요.</string>
@@ -220,9 +220,9 @@
     <!-- Speech packs -->
     <string name="settings_packs_title">음성 언어</string>
     <string name="settings_packs_hint">러시아어, 영어, 튀르키예어는 기본으로 들어 있습니다. 다른 언어는 한 번만 내려받으면 됩니다. 브라우저로 팩을 저장한 뒤 “내려받은 팩 설치”를 눌러 파일을 고르거나, 다운로드 폴더에서 Suflyor로 여세요. Suflyor 자체는 인터넷에 접근하지 않습니다.</string>
-    <string name="settings_pack_installed">설치됨 · %1$s</string>
-    <string name="settings_pack_not_installed">설치 안 됨 · %1$s 다운로드</string>
-    <string name="settings_pack_update">새 버전 · %1$s 다운로드</string>
+    <string name="settings_pack_installed">설치됨, %1$s</string>
+    <string name="settings_pack_not_installed">설치 안 됨, %1$s 다운로드</string>
+    <string name="settings_pack_update">새 버전, %1$s 다운로드</string>
     <string name="settings_pack_download">다운로드</string>
     <string name="settings_pack_delete">삭제</string>
     <string name="settings_pack_install_file">내려받은 팩 설치</string>

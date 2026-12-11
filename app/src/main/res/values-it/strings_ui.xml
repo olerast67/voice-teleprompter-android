@@ -22,15 +22,15 @@
     <string name="editor_action_done">Fatto</string>
     <string name="editor_hint_title">Titolo</string>
     <string name="editor_hint_text">Incolla o digita il testo. Inizia ogni paragrafo su una nuova riga.</string>
-    <string name="editor_syntax_help">**grassetto** · # intestazione · [nota] – visibile, da non leggere ad alta voce</string>
+    <string name="editor_syntax_help">**grassetto**, # intestazione, [nota] – visibile, da non leggere ad alta voce</string>
 
     <!-- Rehearsal: status next to the level meter -->
     <string name="rehearsal_status_starting">avvio…</string>
     <string name="rehearsal_status_idle">non in ascolto</string>
     <string name="rehearsal_status_paused">in pausa</string>
-    <string name="rehearsal_status_auto">velocità · %1$d parole/min</string>
+    <string name="rehearsal_status_auto">velocità %1$d parole/min</string>
     <string name="rehearsal_status_mic_busy">il microfono è in uso in un\'altra app</string>
-    <string name="rehearsal_status_fallback">non ti sento · scorrimento automatico</string>
+    <string name="rehearsal_status_fallback">non ti sento, scorrimento automatico</string>
     <string name="rehearsal_status_listening">in ascolto</string>
 
     <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
@@ -143,9 +143,9 @@
     <!-- The language this file is in: shows which translation the app uses now. -->
     <string name="settings_language_value">Italiano</string>
     <string name="settings_log_hint">Attività del microfono e del riconoscimento vocale</string>
-    <string name="settings_about_version">Suflyor %1$s · riconoscimento vocale: sherpa-onnx · modelli: alphacep (russo), icefall LibriSpeech (inglese), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, riconoscimento vocale: sherpa-onnx, modelli: alphacep (russo), icefall LibriSpeech (inglese), Apache-2.0</string>
     <string name="rehearsal_status_error">errore, vedi sotto</string>
-    <string name="rehearsal_status_sound">mentre parli · %1$d parole/min</string>
+    <string name="rehearsal_status_sound">mentre parli, %1$d parole/min</string>
     <string name="library_save_failed">Impossibile salvare il copione: %1$s</string>
     <string name="script_copy_title">%1$s (copia)</string>
     <string name="script_cd_share">Condividi testo</string>
@@ -179,24 +179,24 @@
     <string name="settings_link_donate">Sostieni il progetto</string>
     <string name="settings_link_donate_hint">Le donazioni tramite Boosty o in criptovalute finanziano nuove lingue e telefoni di prova</string>
     <string name="settings_about_license">Software libero con licenza GPL-3.0, fornito senza garanzia.</string>
-    <string name="editor_stats">%1$s · ≈%2$s a %3$d parole/min</string>
+    <string name="editor_stats">%1$s, ≈%2$s a %3$d parole/min</string>
     <string name="journal_crash_title">L\'app si è chiusa in modo imprevisto durante l\'ultimo utilizzo</string>
     <string name="journal_crash_hint">Il rapporto rimane sul telefono. Non contiene le parole riconosciute, i nomi delle app né i titoli dei copioni.</string>
     <string name="journal_crash_share">Condividi rapporto</string>
     <string name="settings_section_advanced">Impostazioni avanzate</string>
     <string name="settings_sum_ready_all">È tutto pronto</string>
     <string name="settings_sum_ready_part">%1$d passaggi su %2$d completati. Tocca per finire.</string>
-    <string name="settings_sum_overlay">Righe: %1$d · testo: %2$d · sfondo: %3$d%%</string>
-    <string name="settings_sum_fullscreen">Testo: %1$d · specchio: %2$s</string>
+    <string name="settings_sum_overlay">Righe: %1$d, testo: %2$d, sfondo: %3$d%%</string>
+    <string name="settings_sum_fullscreen">Testo: %1$d, specchio: %2$s</string>
     <string name="settings_sum_voice">Lingua del riconoscimento vocale: %1$s</string>
-    <string name="settings_sum_timed">%1$d parole/min · conto alla rovescia: %2$s</string>
+    <string name="settings_sum_timed">%1$d parole/min, conto alla rovescia: %2$s</string>
     <string name="settings_sum_text_phrases">Frasi di massimo %1$d parole</string>
     <string name="settings_sum_text_paragraphs">Paragrafi come nel testo originale</string>
     <string name="settings_sum_keys_on">Attivo</string>
     <string name="settings_sum_keys_off">Disattivato</string>
     <string name="settings_sum_scripts">Salva tutti i copioni in un archivio o ripristinali</string>
     <string name="settings_sum_advanced">Sorgente del microfono, frequenza di campionamento e riga di diagnostica</string>
-    <string name="settings_sum_about">Versione %1$s · registro · link</string>
+    <string name="settings_sum_about">Versione %1$s, registro, link</string>
     <string name="settings_overlay_page_hint">Puoi modificare queste impostazioni anche dalla finestra sulla fotocamera con il pulsante Aa.</string>
     <string name="settings_fullscreen_page_hint">La schermata di prova serve per esercitarti o per usare il telefono sotto il vetro del teleprompter. Le stesse opzioni si trovano sotto «Visualizzazione» nella schermata di prova.</string>
     <string name="settings_mirror_pick_hint">Scegli l\'opzione che ti permette di leggere il testo nel verso giusto sul vetro.</string>
@@ -229,9 +229,9 @@
     <!-- Speech packs -->
     <string name="settings_packs_title">Lingue per il riconoscimento vocale</string>
     <string name="settings_packs_hint">Russo, inglese e turco sono già inclusi. Per le altre lingue basta scaricare una volta il pacchetto vocale. Il browser salva il file. Poi tocca «Installa pacchetto scaricato» e seleziona il file, oppure aprilo con Suflyor dalla cartella dei download. Suflyor non ha accesso a Internet.</string>
-    <string name="settings_pack_installed">Installato · %1$s</string>
-    <string name="settings_pack_not_installed">Non installato · %1$s da scaricare</string>
-    <string name="settings_pack_update">Nuova versione · %1$s da scaricare</string>
+    <string name="settings_pack_installed">Installato, %1$s</string>
+    <string name="settings_pack_not_installed">Non installato, %1$s da scaricare</string>
+    <string name="settings_pack_update">Nuova versione, %1$s da scaricare</string>
     <string name="settings_pack_download">Scarica</string>
     <string name="settings_pack_delete">Elimina</string>
     <string name="settings_pack_install_file">Installa pacchetto scaricato</string>

@@ -49,7 +49,7 @@
     <!-- 文稿屏幕。 -->
     <string name="script_cd_edit">编辑</string>
     <!-- %1$s 时长，%2$s 词数（words_count），%3$s 格式（DOCX、PDF、文本…）。速度在单独的按钮上。 -->
-    <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
+    <string name="script_stats">≈ %1$s，%2$s，%3$s</string>
     <string name="script_setup_mic">允许使用麦克风，让 Suflyor 听到你的声音</string>
     <string name="script_setup_a11y">在无障碍设置中开启 Suflyor 服务——否则录音时 Suflyor 无法听到你的声音</string>
     <string name="script_action_overlay">相机上层</string>

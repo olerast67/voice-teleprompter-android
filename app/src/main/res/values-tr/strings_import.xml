@@ -42,7 +42,7 @@
     <string name="main_no_words">Metinde hiç kelime yok</string>
 
     <string name="script_cd_edit">Düzenle</string>
-    <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
     <string name="script_setup_mic">Suflyor\'un sizi duyabilmesi için mikrofona izin verin</string>
     <string name="script_setup_a11y">Erişilebilirlik ayarlarında Suflyor hizmetini açın — aksi takdirde kayıt sırasında Suflyor sizi duyamaz</string>
     <string name="script_action_overlay">Kamera üzerinde</string>

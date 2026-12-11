@@ -22,15 +22,15 @@
     <string name="editor_action_done">Gotowe</string>
     <string name="editor_hint_title">Tytuł</string>
     <string name="editor_hint_text">Wklej lub wpisz tekst. Każdy akapit zacznij od nowego wiersza.</string>
-    <string name="editor_syntax_help">**pogrubienie** · # nagłówek · [notatka] – widoczna, bez odczytywania na głos</string>
+    <string name="editor_syntax_help">**pogrubienie**, # nagłówek, [notatka] – widoczna, bez odczytywania na głos</string>
 
     <!-- Rehearsal: status next to the level meter -->
     <string name="rehearsal_status_starting">uruchamianie…</string>
     <string name="rehearsal_status_idle">nasłuch wyłączony</string>
     <string name="rehearsal_status_paused">wstrzymano</string>
-    <string name="rehearsal_status_auto">tempo · %1$d sł./min</string>
+    <string name="rehearsal_status_auto">tempo %1$d sł./min</string>
     <string name="rehearsal_status_mic_busy">inna aplikacja używa mikrofonu</string>
-    <string name="rehearsal_status_fallback">nie słychać głosu · przewijanie automatyczne</string>
+    <string name="rehearsal_status_fallback">nie słychać głosu, przewijanie automatyczne</string>
     <string name="rehearsal_status_listening">nasłuchiwanie</string>
 
     <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
@@ -144,9 +144,9 @@
     <!-- The language this file is in: shows which translation the app uses now. -->
     <string name="settings_language_value">Polski</string>
     <string name="settings_log_hint">Działanie mikrofonu i rozpoznawania mowy</string>
-    <string name="settings_about_version">Suflyor %1$s · rozpoznawanie mowy: sherpa-onnx · modele: alphacep (rosyjski), icefall LibriSpeech (angielski), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, rozpoznawanie mowy: sherpa-onnx, modele: alphacep (rosyjski), icefall LibriSpeech (angielski), Apache-2.0</string>
     <string name="rehearsal_status_error">błąd, zobacz poniżej</string>
-    <string name="rehearsal_status_sound">podczas mówienia · %1$d sł./min</string>
+    <string name="rehearsal_status_sound">podczas mówienia, %1$d sł./min</string>
     <string name="library_save_failed">Nie udało się zapisać scenariusza: %1$s</string>
     <string name="script_copy_title">%1$s (kopia)</string>
     <string name="script_cd_share">Udostępnij tekst</string>
@@ -180,24 +180,24 @@
     <string name="settings_link_donate">Wesprzyj projekt</string>
     <string name="settings_link_donate_hint">Wpłaty przez Boosty lub w kryptowalutach finansują nowe języki i telefony do testów</string>
     <string name="settings_about_license">Wolne oprogramowanie na licencji GPL-3.0, udostępniane bez gwarancji.</string>
-    <string name="editor_stats">%1$s · ≈%2$s przy %3$d sł./min</string>
+    <string name="editor_stats">%1$s, ≈%2$s przy %3$d sł./min</string>
     <string name="journal_crash_title">Ostatnie uruchomienie zakończyło się awarią</string>
     <string name="journal_crash_hint">Raport jest zapisany na tym telefonie. Nie zawiera rozpoznanej mowy, nazw aplikacji ani tytułów scenariuszy.</string>
     <string name="journal_crash_share">Udostępnij raport</string>
     <string name="settings_section_advanced">Ustawienia zaawansowane</string>
     <string name="settings_sum_ready_all">Wszystko gotowe</string>
     <string name="settings_sum_ready_part">Ukończono %1$d z %2$d kroków. Dotknij, aby dokończyć.</string>
-    <string name="settings_sum_overlay">Wiersze: %1$d · tekst: %2$d · tło: %3$d%%</string>
-    <string name="settings_sum_fullscreen">Tekst: %1$d · odbicie: %2$s</string>
+    <string name="settings_sum_overlay">Wiersze: %1$d, tekst: %2$d, tło: %3$d%%</string>
+    <string name="settings_sum_fullscreen">Tekst: %1$d, odbicie: %2$s</string>
     <string name="settings_sum_voice">Język rozpoznawania mowy: %1$s</string>
-    <string name="settings_sum_timed">%1$d sł./min · odliczanie: %2$s</string>
+    <string name="settings_sum_timed">%1$d sł./min, odliczanie: %2$s</string>
     <string name="settings_sum_text_phrases">Frazy mają najwyżej %1$d słów</string>
     <string name="settings_sum_text_paragraphs">Akapity jak w oryginalnym tekście</string>
     <string name="settings_sum_keys_on">Włączone</string>
     <string name="settings_sum_keys_off">Wyłączone</string>
     <string name="settings_sum_scripts">Zapisz wszystkie scenariusze w archiwum lub je przywróć</string>
     <string name="settings_sum_advanced">Źródło dźwięku, częstotliwość próbkowania i wiersz diagnostyki</string>
-    <string name="settings_sum_about">Wersja %1$s · dziennik · odnośniki</string>
+    <string name="settings_sum_about">Wersja %1$s, dziennik, odnośniki</string>
     <string name="settings_overlay_page_hint">Te ustawienia możesz zmienić także przyciskiem Aa w oknie nad obrazem z kamery.</string>
     <string name="settings_fullscreen_page_hint">Ekran próby służy do ćwiczenia lub do używania telefonu pod szybą telepromptera. Te same ustawienia są dostępne z menu „Widok” na ekranie próby.</string>
     <string name="settings_mirror_pick_hint">Wybierz opcję, dzięki której tekst w odbiciu da się odczytać.</string>
@@ -230,9 +230,9 @@
     <!-- Speech packs -->
     <string name="settings_packs_title">Języki rozpoznawania mowy</string>
     <string name="settings_packs_hint">Rosyjski, angielski i turecki są wbudowane. Pakiety pozostałych języków wystarczy pobrać raz. Przeglądarka zapisze pakiet. Następnie dotknij „Zainstaluj pobrany pakiet” i wybierz plik albo otwórz go w Suflyor z pobranych plików. Suflyor nie ma dostępu do internetu.</string>
-    <string name="settings_pack_installed">Zainstalowano · %1$s</string>
-    <string name="settings_pack_not_installed">Nie zainstalowano · do pobrania: %1$s</string>
-    <string name="settings_pack_update">Nowa wersja · do pobrania: %1$s</string>
+    <string name="settings_pack_installed">Zainstalowano, %1$s</string>
+    <string name="settings_pack_not_installed">Nie zainstalowano, do pobrania: %1$s</string>
+    <string name="settings_pack_update">Nowa wersja, do pobrania: %1$s</string>
     <string name="settings_pack_download">Pobierz</string>
     <string name="settings_pack_delete">Usuń</string>
     <string name="settings_pack_install_file">Zainstaluj pobrany pakiet</string>

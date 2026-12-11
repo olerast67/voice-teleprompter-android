@@ -22,15 +22,15 @@
     <string name="editor_action_done">Fertig</string>
     <string name="editor_hint_title">Titel</string>
     <string name="editor_hint_text">Füge deinen Text ein oder schreibe ihn direkt hier. Beginne jeden Absatz in einer neuen Zeile.</string>
-    <string name="editor_syntax_help">**Fettdruck** · # Überschrift · [Notiz] – wird angezeigt, aber nicht vorgelesen</string>
+    <string name="editor_syntax_help">**Fettdruck**, # Überschrift, [Notiz] – wird angezeigt, aber nicht vorgelesen</string>
 
     <!-- Rehearsal: status next to the level meter -->
     <string name="rehearsal_status_starting">startet…</string>
     <string name="rehearsal_status_idle">hört nicht zu</string>
     <string name="rehearsal_status_paused">pausiert</string>
-    <string name="rehearsal_status_auto">Tempo · %1$d Wörter/min</string>
+    <string name="rehearsal_status_auto">Tempo %1$d Wörter/min</string>
     <string name="rehearsal_status_mic_busy">eine andere App verwendet das Mikrofon</string>
-    <string name="rehearsal_status_fallback">keine Stimme erkannt · scrollt automatisch</string>
+    <string name="rehearsal_status_fallback">keine Stimme erkannt, scrollt automatisch</string>
     <string name="rehearsal_status_listening">hört zu</string>
 
     <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
@@ -142,9 +142,9 @@
     <!-- The language this file is in: shows which translation the app uses now. -->
     <string name="settings_language_value">Deutsch</string>
     <string name="settings_log_hint">Aktivitäten von Mikrofon und Spracherkennung</string>
-    <string name="settings_about_version">Suflyor %1$s · Spracherkennung: sherpa-onnx · Modelle: alphacep (Russisch), icefall LibriSpeech (Englisch), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, Spracherkennung: sherpa-onnx, Modelle: alphacep (Russisch), icefall LibriSpeech (Englisch), Apache-2.0</string>
     <string name="rehearsal_status_error">Fehler, siehe unten</string>
-    <string name="rehearsal_status_sound">während du sprichst · %1$d Wörter/min</string>
+    <string name="rehearsal_status_sound">während du sprichst, %1$d Wörter/min</string>
     <string name="library_save_failed">Das Skript konnte nicht gespeichert werden: %1$s</string>
     <string name="script_copy_title">%1$s (Kopie)</string>
     <string name="script_cd_share">Text teilen</string>
@@ -178,24 +178,24 @@
     <string name="settings_link_donate">Projekt unterstützen</string>
     <string name="settings_link_donate_hint">Spenden über Boosty oder in Kryptowährung finanzieren neue Sprachen und Testgeräte</string>
     <string name="settings_about_license">Freie Software unter der GPL-3.0, ohne Gewähr.</string>
-    <string name="editor_stats">%1$s · ≈%2$s bei %3$d Wörter/min</string>
+    <string name="editor_stats">%1$s, ≈%2$s bei %3$d Wörter/min</string>
     <string name="journal_crash_title">Die App ist beim letzten Start abgestürzt</string>
     <string name="journal_crash_hint">Der Bericht bleibt auf diesem Gerät. Er enthält weder erkannte Sprache noch App-Namen oder Skripttitel.</string>
     <string name="journal_crash_share">Bericht teilen</string>
     <string name="settings_section_advanced">Erweiterte Einstellungen</string>
     <string name="settings_sum_ready_all">Alles ist eingerichtet</string>
     <string name="settings_sum_ready_part">%1$d von %2$d Schritten erledigt. Tippe, um die Einrichtung abzuschließen.</string>
-    <string name="settings_sum_overlay">Zeilen: %1$d · Text: %2$d · Hintergrund: %3$d %%</string>
-    <string name="settings_sum_fullscreen">Text: %1$d · Spiegelung: %2$s</string>
+    <string name="settings_sum_overlay">Zeilen: %1$d, Text: %2$d, Hintergrund: %3$d %%</string>
+    <string name="settings_sum_fullscreen">Text: %1$d, Spiegelung: %2$s</string>
     <string name="settings_sum_voice">Erkennungssprache: %1$s</string>
-    <string name="settings_sum_timed">%1$d Wörter/min · Countdown: %2$s</string>
+    <string name="settings_sum_timed">%1$d Wörter/min, Countdown: %2$s</string>
     <string name="settings_sum_text_phrases">Wortgruppen mit bis zu %1$d Wörtern</string>
     <string name="settings_sum_text_paragraphs">Absätze wie im Originaltext</string>
     <string name="settings_sum_keys_on">An</string>
     <string name="settings_sum_keys_off">Aus</string>
     <string name="settings_sum_scripts">Alle Skripte in einem Archiv sichern oder wiederherstellen</string>
     <string name="settings_sum_advanced">Audioquelle, Abtastrate und Diagnosezeile</string>
-    <string name="settings_sum_about">Version %1$s · Protokoll · Links</string>
+    <string name="settings_sum_about">Version %1$s, Protokoll, Links</string>
     <string name="settings_overlay_page_hint">Über die Schaltfläche Aa im Fenster kannst du diese Einstellungen auch direkt über dem Kamerabild ändern.</string>
     <string name="settings_fullscreen_page_hint">Die Übungsansicht ist zum Proben oder für ein Smartphone unter dem Teleprompterglas gedacht. Dort findest du dieselben Einstellungen unter „Ansicht“.</string>
     <string name="settings_mirror_pick_hint">Wähle die Einstellung, bei der du den Text im Glas richtig lesen kannst.</string>
@@ -228,9 +228,9 @@
     <!-- Speech packs -->
     <string name="settings_packs_title">Sprachen für die Spracherkennung</string>
     <string name="settings_packs_hint">Russisch, Englisch und Türkisch sind enthalten. Andere Sprachen musst du nur einmal herunterladen. Der Browser speichert das Paket. Tippe anschließend auf „Heruntergeladenes Paket installieren“ und wähle die Datei aus, oder öffne sie aus den Downloads mit Suflyor. Suflyor selbst hat keinen Internetzugriff.</string>
-    <string name="settings_pack_installed">Installiert · %1$s</string>
-    <string name="settings_pack_not_installed">Nicht installiert · %1$s Downloadgröße</string>
-    <string name="settings_pack_update">Neue Version · %1$s Downloadgröße</string>
+    <string name="settings_pack_installed">Installiert, %1$s</string>
+    <string name="settings_pack_not_installed">Nicht installiert, %1$s Downloadgröße</string>
+    <string name="settings_pack_update">Neue Version, %1$s Downloadgröße</string>
     <string name="settings_pack_download">Herunterladen</string>
     <string name="settings_pack_delete">Löschen</string>
     <string name="settings_pack_install_file">Heruntergeladenes Paket installieren</string>
