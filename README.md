@@ -222,6 +222,7 @@ Whether the voice keeps being heard while a camera app records depends on the ph
 | Phone | Android | Instagram | Samsung Camera | TikTok |
 |---|---|---|---|---|
 | Samsung Galaxy S24 FE, One UI 6.1.1 | 14 | works | works | not checked |
+| Samsung Galaxy S24 Ultra, One UI 9.0 | 17 | works | works | works |
 
 Tried it on another phone? Fill in the [phone report](https://github.com/olerast67/voice-teleprompter-android/issues/new?template=phone_report.yml): the model, the Android version, which apps you recorded in and whether the text followed you. "Everything works" is a useful report too. If you can, add the row to this table yourself in a pull request, as described in [#38](https://github.com/olerast67/voice-teleprompter-android/issues/38).
 

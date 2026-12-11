@@ -202,6 +202,7 @@ cd suflyor
 | Телефон | Android | Instagram | Samsung Camera | TikTok |
 |---|---|---|---|---|
 | Samsung Galaxy S24 FE, One UI 6.1.1 | 14 | работает | работает | не проверено |
+| Samsung Galaxy S24 Ultra, One UI 9.0 | 17 | работает | работает | работает |
 
 Попробовал на другом телефоне? Заполни [отчёт о телефоне](https://github.com/olerast67/voice-teleprompter-android/issues/new?template=phone_report.yml): модель, версию Android, в каких приложениях записывал и шёл ли текст за голосом. Сообщение «всё работает» тоже полезно. Если получится, добавь строку в эту таблицу сам через pull request, как описано в [#38](https://github.com/olerast67/voice-teleprompter-android/issues/38).
 
