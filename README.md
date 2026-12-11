@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Suflyor — voice-following teleprompter app for Android" width="100%">
+  <img src="docs/images/banner.png" alt="Suflyor: voice-following teleprompter app for Android" width="100%">
 </p>
 
 <h1 align="center">Suflyor — voice-following teleprompter for Android</h1>

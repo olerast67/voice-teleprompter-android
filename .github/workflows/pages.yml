@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p _site/images/screens
           cp -r site/. _site/
-          cp docs/images/banner.png docs/images/screens.png docs/images/screens-ru.png _site/images/
+          cp docs/images/banner.png docs/images/banner-ru.png docs/images/screens.png docs/images/screens-ru.png _site/images/
           cp -r docs/images/screens/en docs/images/screens/ru _site/images/screens/
           find _site -type f | sort
 
