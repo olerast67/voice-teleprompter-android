@@ -11,6 +11,7 @@ import android.media.MediaRecorder
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.text.format.Formatter
 import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -36,8 +37,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -53,13 +54,17 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.olerast.suflyor.App
 import com.olerast.suflyor.BuildConfig
-import com.olerast.suflyor.diag.ContributeLinks
 import com.olerast.suflyor.R
+import com.olerast.suflyor.diag.ContributeLinks
 import com.olerast.suflyor.overlay.KeyAction
 import com.olerast.suflyor.overlay.KeyBindings
 import com.olerast.suflyor.overlay.OverlayController
 import com.olerast.suflyor.overlay.PrompterTileService
 import com.olerast.suflyor.script.SpeechLang
+import com.olerast.suflyor.speech.SpeechPack
+import com.olerast.suflyor.update.AppUpdate
+import com.olerast.suflyor.update.UpdateState
+import com.olerast.suflyor.update.Updater
 
 /**
  * Settings hold defaults and rarely changed things, one page per topic. What is changed while filming lives where
@@ -96,6 +101,7 @@ fun SettingsScreen(
     onBackup: () -> Unit,
     onRestore: () -> Unit,
     onInstallSpeechPack: () -> Unit,
+    onDownloadSpeechPack: (SpeechPack) -> Unit,
 ) {
     Column(Modifier.fillMaxSize().background(Palette.Bg).statusBarsPadding().navigationBarsPadding()) {
         TopBar(stringResource(page?.title ?: R.string.settings_title), onBack)
@@ -105,7 +111,7 @@ fun SettingsScreen(
                 SettingsPage.READINESS -> ReadinessPage(readiness, onRequestPermissions) { onOpen(SettingsPage.VOICE) }
                 SettingsPage.OVERLAY -> OverlayPage()
                 SettingsPage.FULLSCREEN -> FullScreenPage()
-                SettingsPage.VOICE -> VoicePage(onInstallSpeechPack)
+                SettingsPage.VOICE -> VoicePage(onInstallSpeechPack, onDownloadSpeechPack)
                 SettingsPage.TIMED -> TimedPage()
                 SettingsPage.TEXT -> TextPage()
                 SettingsPage.KEYS -> KeysPage()
@@ -320,7 +326,7 @@ private fun FullScreenPage() {
 }
 
 @Composable
-private fun VoicePage(onInstallSpeechPack: () -> Unit) {
+private fun VoicePage(onInstallSpeechPack: () -> Unit, onDownloadSpeechPack: (SpeechPack) -> Unit) {
     val app = App.instance
     val s = app.settings
     var speechLang by remember { mutableStateOf(s.speechLang) }
@@ -375,7 +381,7 @@ private fun VoicePage(onInstallSpeechPack: () -> Unit) {
         // The model is built with or without hints: reload it now, not at the next language change.
         app.engine.onRecognizerSettingChanged()
     }
-    SpeechPacksSection(onInstallSpeechPack)
+    SpeechPacksSection(onInstallSpeechPack, onDownloadSpeechPack)
 }
 
 @Composable
@@ -519,10 +525,7 @@ private fun AdvancedPage() {
 @Composable
 private fun HelpPage() {
     val context = LocalContext.current
-    // Links open in the browser: the app itself has no internet permission.
-    LinkRow(stringResource(R.string.settings_link_poll), stringResource(R.string.settings_link_poll_hint)) {
-        openUrl(context, ContributeLinks.INTERNET_POLL)
-    }
+    // Links open in the browser, in both builds.
     LinkRow(stringResource(R.string.settings_link_phone_report), stringResource(R.string.settings_link_phone_report_hint)) {
         openUrl(
             context,
@@ -550,7 +553,8 @@ private fun AboutPage(onJournal: () -> Unit) {
         }
     }
     LinkRow(stringResource(R.string.journal_title), stringResource(R.string.settings_log_hint), onJournal)
-    // Links open in the browser: the app itself has no internet permission.
+    if (BuildConfig.NETWORK) UpdateRow()
+    // Links open in the browser, in both builds.
     LinkRow(stringResource(R.string.settings_link_site), SITE_URL) { openUrl(context, SITE_URL) }
     LinkRow(stringResource(R.string.settings_link_code), REPO_URL) { openUrl(context, REPO_URL) }
     LinkRow(stringResource(R.string.settings_link_issue), stringResource(R.string.settings_link_issue_hint)) {
@@ -563,6 +567,40 @@ private fun AboutPage(onJournal: () -> Unit) {
     Hint(stringResource(R.string.settings_about_version, BuildConfig.VERSION_NAME))
     // The lite build has no models inside; the licenses of the packs it downloads are behind the Licenses link.
     if (BuildConfig.BUNDLED_MODELS) Hint(stringResource(R.string.settings_about_models))
+}
+
+/**
+ * Lite build only: checks GitHub for a newer lite release on a tap, then downloads and installs it on the next tap.
+ * The full build has no internet permission and gets updates from Obtainium or the browser.
+ */
+@Composable
+private fun UpdateRow() {
+    val context = LocalContext.current
+    val current = AppUpdate.currentVersion(BuildConfig.VERSION_NAME)
+    when (val s = Updater.state) {
+        is UpdateState.Available -> LinkRow(
+            stringResource(R.string.settings_update_to, s.release.version),
+            stringResource(R.string.settings_update_size, Formatter.formatShortFileSize(context, s.release.apkBytes)),
+        ) { Updater.install(context, s.release) }
+        is UpdateState.Downloading -> LinkRow(
+            stringResource(R.string.settings_update_to, s.release.version),
+            stringResource(
+                R.string.settings_pack_downloading,
+                Formatter.formatShortFileSize(context, s.read),
+                Formatter.formatShortFileSize(context, s.release.apkBytes),
+            ),
+        ) {}
+        else -> {
+            val subtitle = when (s) {
+                UpdateState.Checking -> stringResource(R.string.settings_update_checking)
+                UpdateState.UpToDate -> stringResource(R.string.settings_update_latest, current)
+                UpdateState.Installing -> stringResource(R.string.settings_update_installing)
+                is UpdateState.Failed -> stringResource(R.string.settings_update_failed, s.detail)
+                else -> stringResource(R.string.settings_update_installed, current)
+            }
+            LinkRow(stringResource(R.string.settings_update_title), subtitle) { Updater.check() }
+        }
+    }
 }
 
 // ---- pieces ------------------------------------------------------------------------------------------------------

@@ -3,5 +3,5 @@
 <resources>
     <string name="app_name">Suflyor</string>
     <string name="a11y_label">Suflyor: floating window and voice</string>
-    <string name="a11y_description">Lets Suflyor hear your voice while another app records video, and show your text over the camera. Works only during a Suflyor session: it sees which app is on screen (for the log) and receives the volume, Bluetooth-remote and keyboard buttons set up in Settings. It doesn\'t read screen content. Nothing leaves your phone — the app has no internet access.</string>
+    <string name="a11y_description">Lets Suflyor hear your voice while another app records video, and show your text over the camera. Works only during a Suflyor session: it sees which app is on screen (for the log) and receives the volume, Bluetooth-remote and keyboard buttons set up in Settings. It doesn\'t read screen content. It sends nothing anywhere: what it sees and hears stays on your phone.</string>
 </resources>

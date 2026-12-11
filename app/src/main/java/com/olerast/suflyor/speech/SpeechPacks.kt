@@ -29,8 +29,9 @@ data class SpeechPack(
 class SpeechPackMissing(val lang: SpeechLang) : IllegalStateException("speech pack ${lang.code} is not installed")
 
 /**
- * Speech packs: the app has no internet permission, so the browser downloads a pack from GitHub Releases and the user
- * picks the file (or opens it with Suflyor). The file is accepted only if its SHA-256 is in [catalog], which ships
+ * Speech packs from GitHub Releases. The full build has no internet permission, so the browser downloads a pack and
+ * the user picks the file (or opens it with Suflyor); the lite build downloads it itself on a tap (net/Http.kt).
+ * Either way the file is accepted only if its SHA-256 is in [catalog], which ships
  * inside the signed APK: a pack can't be swapped on the way, and any other file is refused before it is unpacked.
  * Installed packs live in filesDir/speech/<code>/ with the manifest.json of the zip.
  */

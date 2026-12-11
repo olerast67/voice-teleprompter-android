@@ -137,7 +137,7 @@
     <string name="settings_rate_khz">%1$d кГц</string>
 
     <string name="settings_section_help">Допомогти проєкту</string>
-    <string name="settings_sum_help">Опитування, тест на телефоні, переклад, завдання</string>
+    <string name="settings_sum_help">Тест на телефоні, переклад, завдання</string>
     <string name="settings_section_about">Про застосунок</string>
     <!-- Android 13+ only: opens the system per-app language screen. -->
     <string name="settings_language_title">Мова застосунку</string>
@@ -172,8 +172,6 @@
     <string name="settings_link_licenses_hint">Розпізнавання мовлення, моделі та бібліотеки</string>
     <string name="settings_link_issue">Повідомити про проблему</string>
     <string name="settings_link_issue_hint">На GitHub; додайте журнал: Налаштування, Про застосунок, Журнал, Поділитися</string>
-    <string name="settings_link_poll">Чи потрібен Suflyor доступ до інтернету?</string>
-    <string name="settings_link_poll_hint">Опитування на GitHub: оновлення й мовні пакети в один дотик чи без інтернету, як зараз</string>
     <string name="settings_link_phone_report">Розкажіть, як працює на вашому телефоні</string>
     <string name="settings_link_phone_report_hint">Форма на GitHub із заповненими моделлю телефона та версією Android</string>
     <string name="settings_link_translate">Перекласти Suflyor</string>
@@ -240,13 +238,22 @@
     <string name="settings_pack_delete">Видалити</string>
     <string name="settings_pack_install_file">Установити завантажений пакет</string>
     <string name="settings_pack_installing">Установлення пакета… %1$s</string>
+    <string name="settings_pack_downloading">Завантаження… %1$s з %2$s</string>
+    <string name="settings_update_title">Перевірити оновлення</string>
+    <string name="settings_update_installed">Установлено версію %1$s</string>
+    <string name="settings_update_checking">Перевірка на GitHub…</string>
+    <string name="settings_update_latest">%1$s: це остання версія</string>
+    <string name="settings_update_to">Оновити до %1$s</string>
+    <string name="settings_update_size">%1$s, з GitHub</string>
+    <string name="settings_update_installing">Установлення…</string>
+    <string name="settings_update_failed">Не вдалося: %1$s</string>
     <string name="script_lang_pack_missing">потрібно завантажити</string>
     <string name="pack_installed">Установлено: %1$s</string>
     <string name="pack_unknown_file">Цей файл не є мовним пакетом Suflyor або завантажений не повністю. Завантажте його знову.</string>
     <string name="pack_no_space">Бракує місця: пакету потрібно %1$s</string>
     <string name="pack_failed">Не вдалося встановити пакет: %1$s</string>
     <string name="pack_deleted">Видалено: %1$s</string>
-    <string name="settings_packs_hint_lite">У цій полегшеній версії немає вбудованих мовних моделей. Один раз завантажте пакет мови, якою читаєте: браузер збереже його, після чого торкніться «Установити завантажений пакет» і виберіть файл або відкрийте його із завантажень за допомогою Suflyor. Сам Suflyor не має доступу до інтернету.</string>
+    <string name="settings_packs_hint_lite">У цій полегшеній версії немає вбудованих мовних моделей. Один раз завантажте пакет мови, якою читаєте: він надійде з релізів Suflyor на GitHub і встановиться, лише якщо збігається з контрольною сумою, записаною в застосунку.</string>
     <string name="settings_ready_pack_hint">Полегшеній версії потрібен мовний пакет вашої мови</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">Виконано %1$d з %2$d: потрібні мікрофон, служба Suflyor і мовний пакет</string>
 </resources>

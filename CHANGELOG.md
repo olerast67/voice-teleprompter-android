@@ -2,6 +2,11 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.21 — 2026-12-12
+
+- **The lite version downloads speech packs and updates itself.** After the [poll](https://github.com/olerast67/voice-teleprompter-android/discussions/9) the two APKs differ in network access. The full APK keeps the models inside and still has no internet permission. The lite APK gets `INTERNET` and `REQUEST_INSTALL_PACKAGES`: **Download** next to a speech pack installs it in one tap, and **Settings → About → Check for updates** downloads the new lite APK, checks its SHA-256 against the release's `SHA256SUMS.txt` and opens Android's install screen. It connects only to GitHub over HTTPS and only on a tap. The release workflow fails if the full APK requests either permission or the lite one requests anything else. See [PRIVACY.md](PRIVACY.md).
+- The settings no longer link to the internet poll.
+
 ## 0.20 — 2026-12-12
 
 - **Editing a script no longer changes its text** (#118). A paragraph that started with "1. " or "- " lost the marker after Edit, then Done, a paragraph starting with "# " became a heading, and text such as `<b>`, `[a](b)` or `%%x%%` was cut. Restoring a backup had the same problem. The editor now shows a backslash before the few characters that would be read as markup.

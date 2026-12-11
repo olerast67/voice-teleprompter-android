@@ -1,9 +1,5 @@
 package com.olerast.suflyor
 
-import androidx.core.net.toUri
-import com.olerast.suflyor.ui.SpeechPackUi
-import com.olerast.suflyor.speech.SpeechPacks
-import android.text.format.Formatter
 import android.Manifest
 import android.content.ClipboardManager
 import android.content.ContentResolver
@@ -13,6 +9,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.OpenableColumns
 import android.provider.Settings
+import android.text.format.Formatter
 import android.view.KeyEvent
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -27,18 +24,24 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.net.toUri
 import com.olerast.suflyor.diag.DiagLog
 import com.olerast.suflyor.doc.DocumentImporter
 import com.olerast.suflyor.doc.ImportError
 import com.olerast.suflyor.doc.ImportException
 import com.olerast.suflyor.doc.MarkdownImporter
 import com.olerast.suflyor.doc.PdfTextExtractor
+import com.olerast.suflyor.doc.ScriptArchive
 import com.olerast.suflyor.doc.ScriptDocument
+import com.olerast.suflyor.net.Http
 import com.olerast.suflyor.overlay.CameraTarget
 import com.olerast.suflyor.overlay.KeyBindings
 import com.olerast.suflyor.overlay.OverlayHost
 import com.olerast.suflyor.overlay.PrompterAccessibilityService
+import com.olerast.suflyor.script.SpeechLang
 import com.olerast.suflyor.session.SessionEngine
+import com.olerast.suflyor.speech.SpeechPack
+import com.olerast.suflyor.speech.SpeechPacks
 import com.olerast.suflyor.ui.EditorScreen
 import com.olerast.suflyor.ui.JournalScreen
 import com.olerast.suflyor.ui.KeyLearning
@@ -48,12 +51,12 @@ import com.olerast.suflyor.ui.RehearsalScreen
 import com.olerast.suflyor.ui.ScriptScreen
 import com.olerast.suflyor.ui.SettingsPage
 import com.olerast.suflyor.ui.SettingsScreen
+import com.olerast.suflyor.ui.SpeechPackUi
 import com.olerast.suflyor.ui.SuflyorTheme
 import com.olerast.suflyor.ui.text
 import com.olerast.suflyor.ui.toEditableText
-import com.olerast.suflyor.doc.ScriptArchive
-import com.olerast.suflyor.script.SpeechLang
 import java.io.ByteArrayOutputStream
+import java.io.InputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -315,6 +318,7 @@ class MainActivity : ComponentActivity() {
                     onBackup = { saveArchive.launch(archiveName()) },
                     onRestore = ::pickArchive,
                     onInstallSpeechPack = { pickSpeechPack.launch(arrayOf("application/zip", "application/octet-stream")) },
+                    onDownloadSpeechPack = ::downloadSpeechPack,
                 )
                 Screen.Journal -> JournalScreen(onBack = ::pop)
             }
@@ -538,13 +542,34 @@ class MainActivity : ComponentActivity() {
             toast(ImportError.CannotOpen.text(this))
             return
         }
+        installSpeechPackFrom({ read -> getString(R.string.settings_pack_installing, Formatter.formatShortFileSize(this, read)) }) {
+            contentResolver.openInputStream(uri)
+        }
+    }
+
+    /**
+     * Lite build only: the pack comes straight from GitHub Releases into the same check as a picked file, so the hash
+     * in the APK's catalog still decides what gets installed.
+     */
+    private fun downloadSpeechPack(pack: SpeechPack) {
+        if (!BuildConfig.NETWORK) return
+        DiagLog.i("Speech pack ${pack.lang.code}: downloading")
+        val total = Formatter.formatShortFileSize(this, pack.bytes)
+        installSpeechPackFrom({ read -> getString(R.string.settings_pack_downloading, Formatter.formatShortFileSize(this, read), total) }) {
+            // Never more than the catalog's size: a longer answer is cut off, and its hash wouldn't match anyway.
+            Http.open(SpeechPacks.downloadUrl(pack), maxBytes = pack.bytes).stream
+        }
+    }
+
+    /** Runs [open] and the install off the main thread; [progress] turns the bytes read into the button's text. */
+    private fun installSpeechPackFrom(progress: (Long) -> String, open: () -> InputStream?) {
         if (SpeechPackUi.installing != null) return
-        SpeechPackUi.installing = Formatter.formatShortFileSize(this, 0)
+        SpeechPackUi.installing = progress(0)
         Thread {
             val result = runCatching {
-                contentResolver.openInputStream(uri)?.use { input ->
+                open()?.use { input ->
                     SpeechPacks.install(this, input) { read ->
-                        runOnUiThread { SpeechPackUi.installing = Formatter.formatShortFileSize(this, read) }
+                        runOnUiThread { SpeechPackUi.installing = progress(read) }
                     }
                 } ?: SpeechPacks.InstallResult.Failed("can't open the file")
             }.getOrElse { SpeechPacks.InstallResult.Failed(it.message ?: it.javaClass.simpleName) }

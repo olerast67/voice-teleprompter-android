@@ -41,7 +41,7 @@ object SpeechPackUi {
     /** Bumped after an install or delete: the screens re-read what is on disk. */
     var version by mutableIntStateOf(0)
 
-    /** "45 MB" while a pack is being copied and checked, null otherwise. */
+    /** The button's text while a pack is downloaded, copied or checked ("Downloading… 45 MB of 150 MB"), null otherwise. */
     var installing by mutableStateOf<String?>(null)
 }
 
@@ -58,7 +58,7 @@ fun speechLangDisplayName(lang: SpeechLang): String {
 
 /** Settings → Voice following: the downloadable languages, their state, and the install button. */
 @Composable
-fun SpeechPacksSection(onInstallFile: () -> Unit) {
+fun SpeechPacksSection(onInstallFile: () -> Unit, onDownload: (SpeechPack) -> Unit) {
     val context = LocalContext.current
     val version = SpeechPackUi.version
     SectionTitle(stringResource(R.string.settings_packs_title))
@@ -70,11 +70,11 @@ fun SpeechPacksSection(onInstallFile: () -> Unit) {
     )
     SpeechPacks.offered.forEach { pack ->
         val installedVersion = remember(version, pack) { SpeechPacks.installedVersion(context, pack.lang) }
-        PackRow(pack, installedVersion, context)
+        PackRow(pack, installedVersion, context, onDownload)
     }
     val installing = SpeechPackUi.installing
     Text(
-        if (installing != null) stringResource(R.string.settings_pack_installing, installing) else stringResource(R.string.settings_pack_install_file),
+        installing ?: stringResource(R.string.settings_pack_install_file),
         style = MaterialTheme.typography.labelLarge,
         color = if (installing != null) Palette.TextMuted else Palette.OnAccent,
         modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp).clip(RoundedCornerShape(14.dp))
@@ -84,7 +84,7 @@ fun SpeechPacksSection(onInstallFile: () -> Unit) {
 }
 
 @Composable
-private fun PackRow(pack: SpeechPack, installedVersion: Int?, context: Context) {
+private fun PackRow(pack: SpeechPack, installedVersion: Int?, context: Context, onDownload: (SpeechPack) -> Unit) {
     val size = Formatter.formatShortFileSize(context, pack.bytes)
     val name = speechLangDisplayName(pack.lang)
     val status = when {
@@ -101,8 +101,13 @@ private fun PackRow(pack: SpeechPack, installedVersion: Int?, context: Context) 
         }
         if (installedVersion == null || installedVersion < pack.version) {
             SmallButton(stringResource(R.string.settings_pack_download), Palette.AccentSoft, Palette.Accent) {
-                DiagLog.i("Speech pack ${pack.lang.code}: opening the download in the browser")
-                openInBrowser(context, SpeechPacks.downloadUrl(pack))
+                if (com.olerast.suflyor.BuildConfig.NETWORK) {
+                    // While another pack is on its way the tap does nothing: the button below shows the progress.
+                    if (SpeechPackUi.installing == null) onDownload(pack)
+                } else {
+                    DiagLog.i("Speech pack ${pack.lang.code}: opening the download in the browser")
+                    openInBrowser(context, SpeechPacks.downloadUrl(pack))
+                }
             }
         } else {
             SmallButton(stringResource(R.string.settings_pack_delete), Palette.SurfaceHigh, Palette.Text) {
@@ -127,7 +132,7 @@ private fun SmallButton(text: String, background: Color, foreground: Color, onCl
     )
 }
 
-/** The browser downloads the pack: Suflyor has no internet permission and never connects anywhere itself. */
+/** The full build has no internet permission: the browser downloads the pack, and the user picks the file. */
 private fun openInBrowser(context: Context, url: String) {
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
         .onFailure { Toast.makeText(context, url, Toast.LENGTH_LONG).show() }

@@ -138,7 +138,7 @@
     <string name="settings_rate_khz">%1$d kHz</string>
 
     <string name="settings_section_help">Help the project</string>
-    <string name="settings_sum_help">Poll, phone test, translation, tasks</string>
+    <string name="settings_sum_help">Phone test, translation, tasks</string>
     <string name="settings_section_about">About</string>
     <!-- Android 13+ only: opens the system per-app language screen. -->
     <string name="settings_language_title">App language</string>
@@ -173,8 +173,6 @@
     <string name="settings_link_licenses_hint">Speech recognition, models and libraries</string>
     <string name="settings_link_issue">Report a problem</string>
     <string name="settings_link_issue_hint">On GitHub; attach the log from Settings, About, Log, Share</string>
-    <string name="settings_link_poll">Should Suflyor get internet access?</string>
-    <string name="settings_link_poll_hint">A poll on GitHub: one-tap updates and speech packs, or no internet as now</string>
     <string name="settings_link_phone_report">Report how it works on your phone</string>
     <string name="settings_link_phone_report_hint">A GitHub form with this phone\'s model and Android version filled in</string>
     <string name="settings_link_translate">Translate Suflyor</string>
@@ -241,13 +239,22 @@
     <string name="settings_pack_delete">Delete</string>
     <string name="settings_pack_install_file">Install downloaded pack</string>
     <string name="settings_pack_installing">Installing the pack… %1$s</string>
+    <string name="settings_pack_downloading">Downloading… %1$s of %2$s</string>
+    <string name="settings_update_title">Check for updates</string>
+    <string name="settings_update_installed">Installed: %1$s</string>
+    <string name="settings_update_checking">Checking GitHub…</string>
+    <string name="settings_update_latest">%1$s is the latest version</string>
+    <string name="settings_update_to">Update to %1$s</string>
+    <string name="settings_update_size">%1$s, from GitHub</string>
+    <string name="settings_update_installing">Installing…</string>
+    <string name="settings_update_failed">Didn\'t work: %1$s</string>
     <string name="script_lang_pack_missing">needs a download</string>
     <string name="pack_installed">%1$s installed</string>
     <string name="pack_unknown_file">This file is not a Suflyor speech pack, or the download is incomplete. Download it again.</string>
     <string name="pack_no_space">Not enough space: the pack needs %1$s</string>
     <string name="pack_failed">Couldn\'t install the pack: %1$s</string>
     <string name="pack_deleted">%1$s removed</string>
-    <string name="settings_packs_hint_lite">This lite version has no speech models inside. Download the pack of the language you read in, once: the browser saves it, then tap “Install downloaded pack” and pick the file, or open it with Suflyor from the downloads. Suflyor itself has no internet access.</string>
+    <string name="settings_packs_hint_lite">This lite version has no speech models inside. Download the pack of the language you read in, once: it comes from Suflyor\'s releases on GitHub and is installed only if it matches the checksum built into the app.</string>
     <string name="settings_ready_pack_hint">The lite version needs the speech pack of your language</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%1$d of %2$d done: needs the microphone, the Suflyor service and a speech pack</string>
 </resources>

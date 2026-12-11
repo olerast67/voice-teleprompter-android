@@ -3,5 +3,5 @@
 <resources>
     <string name="app_name">Suflyor</string>
     <string name="a11y_label">Suflyor: finestra mobile e voce</string>
-    <string name="a11y_description">Consente a Suflyor di sentire la tua voce mentre un\'altra app registra un video e di mostrare il testo sopra l\'inquadratura. Il servizio funziona solo durante una sessione di Suflyor. Rileva quale app è sullo schermo (per il registro) e riceve i comandi dei tasti del volume, del telecomando Bluetooth e della tastiera configurati nelle impostazioni. Non legge il contenuto dello schermo. Nessun dato lascia il telefono perché l\'app non ha accesso a Internet.</string>
+    <string name="a11y_description">Consente a Suflyor di sentire la tua voce mentre un\'altra app registra un video e di mostrare il testo sopra l\'inquadratura. Il servizio funziona solo durante una sessione di Suflyor. Rileva quale app è sullo schermo (per il registro) e riceve i comandi dei tasti del volume, del telecomando Bluetooth e della tastiera configurati nelle impostazioni. Non legge il contenuto dello schermo. Non invia nulla: ciò che vede e sente resta sul telefono.</string>
 </resources>

@@ -136,7 +136,7 @@
     <string name="settings_rate_khz">%1$d kHz</string>
 
     <string name="settings_section_help">Aider le projet</string>
-    <string name="settings_sum_help">Sondage, test sur téléphone, traduction et tâches</string>
+    <string name="settings_sum_help">Test sur téléphone, traduction et tâches</string>
     <string name="settings_section_about">À propos</string>
     <!-- Android 13+ only: opens the system per-app language screen. -->
     <string name="settings_language_title">Langue de l\'application</string>
@@ -171,8 +171,6 @@
     <string name="settings_link_licenses_hint">Reconnaissance vocale, modèles et bibliothèques</string>
     <string name="settings_link_issue">Signaler un problème</string>
     <string name="settings_link_issue_hint">Sur GitHub. Joignez le journal depuis Paramètres → À propos → Journal → Partager.</string>
-    <string name="settings_link_poll">Suflyor devrait-il avoir accès à Internet ?</string>
-    <string name="settings_link_poll_hint">Sondage sur GitHub : mises à jour et packs vocaux en un geste, ou maintien du fonctionnement sans accès à Internet</string>
     <string name="settings_link_phone_report">Indiquer comment l\'application fonctionne sur votre téléphone</string>
     <string name="settings_link_phone_report_hint">Un formulaire GitHub prérempli avec le modèle du téléphone et la version d\'Android</string>
     <string name="settings_link_translate">Traduire Suflyor</string>
@@ -239,13 +237,22 @@
     <string name="settings_pack_delete">Supprimer</string>
     <string name="settings_pack_install_file">Installer le pack téléchargé</string>
     <string name="settings_pack_installing">Installation du pack… %1$s</string>
+    <string name="settings_pack_downloading">Téléchargement… %1$s sur %2$s</string>
+    <string name="settings_update_title">Rechercher une mise à jour</string>
+    <string name="settings_update_installed">Installée : %1$s</string>
+    <string name="settings_update_checking">Vérification sur GitHub…</string>
+    <string name="settings_update_latest">%1$s est la dernière version</string>
+    <string name="settings_update_to">Mettre à jour vers %1$s</string>
+    <string name="settings_update_size">%1$s, depuis GitHub</string>
+    <string name="settings_update_installing">Installation…</string>
+    <string name="settings_update_failed">Échec : %1$s</string>
     <string name="script_lang_pack_missing">téléchargement nécessaire</string>
     <string name="pack_installed">Pack vocal installé (%1$s)</string>
     <string name="pack_unknown_file">Ce fichier n\'est pas un pack vocal de Suflyor ou le téléchargement est incomplet. Téléchargez-le à nouveau.</string>
     <string name="pack_no_space">Espace insuffisant. Le pack nécessite %1$s.</string>
     <string name="pack_failed">Impossible d\'installer le pack : %1$s</string>
     <string name="pack_deleted">Pack vocal supprimé (%1$s)</string>
-    <string name="settings_packs_hint_lite">La version Lite ne contient aucun modèle vocal. Téléchargez une fois le pack correspondant à la langue dans laquelle vous lisez. Le navigateur enregistre le fichier. Touchez ensuite « Installer le pack téléchargé » et sélectionnez le fichier, ou ouvrez-le avec Suflyor depuis les téléchargements. Suflyor n\'a pas accès à Internet.</string>
+    <string name="settings_packs_hint_lite">Cette version allégée ne contient aucun modèle vocal. Téléchargez une fois le pack de la langue dans laquelle vous lisez : il vient des versions de Suflyor sur GitHub et n\'est installé que s\'il correspond à la somme de contrôle intégrée à l\'app.</string>
     <string name="settings_ready_pack_hint">La version Lite nécessite un pack vocal dans votre langue</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%1$d étapes sur %2$d terminées. Le microphone, le service Suflyor et un pack vocal sont nécessaires.</string>
 </resources>

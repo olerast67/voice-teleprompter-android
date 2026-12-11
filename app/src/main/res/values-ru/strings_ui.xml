@@ -132,7 +132,7 @@
     <string name="settings_rate_khz">%1$d кГц</string>
 
     <string name="settings_section_help">Помочь проекту</string>
-    <string name="settings_sum_help">Опрос, проверка телефона, перевод, задачи</string>
+    <string name="settings_sum_help">Проверка телефона, перевод, задачи</string>
     <string name="settings_section_about">О приложении</string>
     <string name="settings_language_title">Язык приложения</string>
     <string name="settings_language_value">Русский</string>
@@ -165,8 +165,6 @@
     <string name="settings_link_licenses_hint">Распознавание речи, модели и библиотеки</string>
     <string name="settings_link_issue">Сообщить о проблеме</string>
     <string name="settings_link_issue_hint">На GitHub; приложи журнал: Настройки, О приложении, Журнал, Поделиться</string>
-    <string name="settings_link_poll">Дать ли Суфлёру интернет?</string>
-    <string name="settings_link_poll_hint">Опрос на GitHub: обновления и пакеты речи в одно касание или без интернета, как сейчас</string>
     <string name="settings_link_phone_report">Рассказать, как работает на твоём телефоне</string>
     <string name="settings_link_phone_report_hint">Форма на GitHub, модель и версия Android этого телефона уже вписаны</string>
     <string name="settings_link_translate">Перевести Суфлёр</string>
@@ -233,13 +231,22 @@
     <string name="settings_pack_delete">Удалить</string>
     <string name="settings_pack_install_file">Установить скачанный пакет</string>
     <string name="settings_pack_installing">Устанавливаю пакет… %1$s</string>
+    <string name="settings_pack_downloading">Скачиваю… %1$s из %2$s</string>
+    <string name="settings_update_title">Проверить обновление</string>
+    <string name="settings_update_installed">Установлена версия %1$s</string>
+    <string name="settings_update_checking">Смотрю на GitHub…</string>
+    <string name="settings_update_latest">%1$s: это последняя версия</string>
+    <string name="settings_update_to">Обновить до %1$s</string>
+    <string name="settings_update_size">%1$s, с GitHub</string>
+    <string name="settings_update_installing">Устанавливаю…</string>
+    <string name="settings_update_failed">Не получилось: %1$s</string>
     <string name="script_lang_pack_missing">нужно скачать</string>
     <string name="pack_installed">%1$s: пакет установлен</string>
     <string name="pack_unknown_file">Это не пакет речи Суфлёра, или файл скачался не до конца. Скачай его ещё раз.</string>
     <string name="pack_no_space">Не хватает места: пакету нужно %1$s</string>
     <string name="pack_failed">Не удалось установить пакет: %1$s</string>
     <string name="pack_deleted">%1$s: пакет удалён</string>
-    <string name="settings_packs_hint_lite">В лёгкой версии моделей речи внутри нет. Один раз скачай пакет языка, на котором читаешь: браузер сохранит его, потом нажми «Установить скачанный пакет» и выбери файл или открой его Суфлёром из загрузок. Сам Суфлёр в интернет не ходит.</string>
+    <string name="settings_packs_hint_lite">В лёгкой версии моделей речи внутри нет. Один раз скачай пакет языка, на котором читаешь: он придёт из релизов Суфлёра на GitHub и установится, только если совпадёт с контрольной суммой, записанной в приложении.</string>
     <string name="settings_ready_pack_hint">Лёгкой версии нужен пакет речи твоего языка</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">Готово %1$d из %2$d: нужны микрофон, служба «Суфлёр» и пакет речи</string>
 </resources>

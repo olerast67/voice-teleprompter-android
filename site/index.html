@@ -34,11 +34,11 @@
       "@type": "SoftwareApplication",
       "name": "Suflyor",
       "alternateName": ["Суфлёр", "Suflyor voice teleprompter"],
-      "description": "A free, open-source teleprompter app for Android that follows your voice and floats over Instagram, TikTok and the camera. Speech recognition runs on the phone; the app has no internet permission.",
+      "description": "A free, open-source teleprompter app for Android that follows your voice and floats over Instagram, TikTok and the camera. Speech recognition runs on the phone; the full APK has no internet permission.",
       "applicationCategory": "MultimediaApplication",
       "applicationSubCategory": "Teleprompter",
       "operatingSystem": "Android 10+",
-      "softwareVersion": "0.20",
+      "softwareVersion": "0.21",
       "datePublished": "2026-09-26",
       "inLanguage": ["en", "ru"],
       "isAccessibleForFree": true,
@@ -59,7 +59,7 @@
         "Handles retakes and skipped lines",
         "Bluetooth remotes, volume keys and timed scrolling",
         "Imports TXT, Markdown, DOCX, ODT, RTF, HTML and PDF",
-        "Works offline, no internet permission"
+        "Works offline; the full APK has no internet permission"
       ],
       "author": { "@type": "Person", "name": "olerast67", "url": "https://github.com/olerast67" },
       "sameAs": ["https://github.com/olerast67/voice-teleprompter-android"]
@@ -72,7 +72,7 @@
         { "@type": "Question", "name": "Can I use a teleprompter while recording in Instagram, TikTok or the camera app?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. Suflyor floats over any app, with the text right under the front camera. Its accessibility service lets it keep hearing you while the camera app records, and your video still gets its sound." } },
         { "@type": "Question", "name": "Does it work offline? Is my voice sent anywhere?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It works fully offline. The app has no internet permission, so it cannot send anything; audio is never recorded or stored." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "It works fully offline: speech is recognized on the phone, and audio is never recorded or stored. The full APK has no internet permission. The lite APK connects only to GitHub, only when you tap to download a speech pack or an update." } },
         { "@type": "Question", "name": "Which languages does it understand?",
           "acceptedAnswer": { "@type": "Answer", "text": "English, Russian and Turkish speech are built in. Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean, Chinese and Arabic (Egyptian) come as speech packs you download once in Settings. The language is picked automatically from the script or set in Settings. The interface is in English, Russian, Turkish, Brazilian Portuguese, Korean, Spanish, German, French, Italian, Swedish, Polish, Simplified Chinese and Ukrainian." } },
         { "@type": "Question", "name": "Does it work with a Bluetooth remote?",
@@ -111,7 +111,7 @@
         <a class="btn primary" href="https://github.com/olerast67/voice-teleprompter-android/releases/latest"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Download APK</a>
         <a class="btn" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/olerast67/voice-teleprompter-android">Get it on Obtainium</a>
       </div>
-      <p class="meta">Version 0.20 for Android 10 and newer: 133 MB, or 28 MB for the lite version, with 14 speech languages. <a href="https://github.com/olerast67/voice-teleprompter-android">Open source</a>, built with <a href="https://github.com/olerast67/voice-teleprompter-android/graphs/contributors">14 outside contributors</a>.</p>
+      <p class="meta">Version 0.21 for Android 10 and newer: 133 MB, or 28 MB for the lite version, with 14 speech languages. <a href="https://github.com/olerast67/voice-teleprompter-android">Open source</a>, built with <a href="https://github.com/olerast67/voice-teleprompter-android/graphs/contributors">14 outside contributors</a>.</p>
     </div>
     <img class="phone" src="images/screens/en/2-script.png" width="1080" height="2113" alt="Suflyor script screen with the teleprompter text and the Over the camera button" fetchpriority="high">
   </div>
@@ -150,7 +150,7 @@
     <h2>Private by design</h2>
     <p class="sub">Your voice and your scripts never leave the phone.</p>
     <ul class="checks">
-      <li><b>No internet permission.</b> Android doesn't let the app connect anywhere. You can check it in the app's full permission list: Permissions → ⋮ → All permissions.</li>
+      <li><b>No internet permission in the full APK.</b> Android doesn't let it connect anywhere. You can check it in the app's full permission list: Permissions → ⋮ → All permissions. The lite APK goes online only when you tap Download next to a speech pack or Check for updates, and only to GitHub.</li>
       <li><b>Audio is never recorded or stored.</b> It is turned into words on the phone while a session runs.</li>
       <li><b>The accessibility service can't read your screen.</b> It only keeps the microphone working while another app records, and works only during a session.</li>
       <li><b>No ads, no analytics, no accounts.</b> The code is open (GPL-3.0), and releases are reproducible: the APK on GitHub is byte-identical to one built from the source.</li>
@@ -162,7 +162,7 @@
   <div class="wrap">
     <h2>Install</h2>
     <ol class="install">
-      <li>Download <b>Suflyor-0.20.apk</b> from <a href="https://github.com/olerast67/voice-teleprompter-android/releases/latest">GitHub Releases</a> and open it. The lite version (28 MB, every language as a speech pack) is the pre-release “Suflyor 0.20 lite” on the <a href="https://github.com/olerast67/voice-teleprompter-android/releases">releases page</a>. For automatic updates use <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>.</li>
+      <li>Download <b>Suflyor-0.21.apk</b> from <a href="https://github.com/olerast67/voice-teleprompter-android/releases/latest">GitHub Releases</a> and open it. The lite version (28 MB, every language as a speech pack downloaded with one tap, updates itself from Settings) is the pre-release “Suflyor 0.21 lite” on the <a href="https://github.com/olerast67/voice-teleprompter-android/releases">releases page</a>. For automatic updates use <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>.</li>
       <li>Allow the <b>microphone</b> when the app asks.</li>
       <li>Turn on the accessibility service <b>“Suflyor: floating window and voice”</b>. On Android 13+ first open Settings → Apps → Suflyor → ⋮ → <b>Allow restricted settings</b>.</li>
       <li>Open a script, pick the camera app and tap <b>Over the camera</b>.</li>
@@ -176,8 +176,8 @@
     <h2>FAQ</h2>
     <details><summary>Is there a teleprompter app for Android that follows your voice?</summary><p>Yes: Suflyor listens through the microphone and scrolls to the words you are saying. It is free and open source, and the speech recognition runs on the phone.</p></details>
     <details><summary>Can I use a teleprompter while recording in Instagram, TikTok or the camera app?</summary><p>Yes. Suflyor floats over any app, with the text right under the front camera. Android normally takes the microphone away from other apps while a camera app records; Suflyor's accessibility service lets it keep listening, and your video still gets its sound.</p></details>
-    <details><summary>Does it work offline? Is my voice sent anywhere?</summary><p>It works fully offline. The app has no internet permission, so it can't send anything anywhere; audio is never recorded or stored. Should it get internet access for one-tap updates and speech pack downloads? <a href="https://github.com/olerast67/voice-teleprompter-android/discussions/9">Vote in the poll</a>.</p></details>
-    <details><summary>Which languages does it understand?</summary><p>English, Russian and Turkish speech are built in. Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean, Chinese and Arabic (Egyptian) come as speech packs: download one once in Settings → Voice following → Speech languages (27 to 253 MB). The browser downloads the file, so the app still has no internet permission. The language is picked automatically from the script or set in Settings. The interface is in English, Russian, Turkish, Brazilian Portuguese, Korean, Spanish, German, French, Italian, Swedish, Polish, Simplified Chinese and Ukrainian.</p></details>
+    <details><summary>Does it work offline? Is my voice sent anywhere?</summary><p>It works fully offline: speech is recognized on the phone, and audio is never recorded or stored. There are two versions. The full APK has no internet permission, so it can't send anything anywhere. The lite APK connects only to GitHub and only when you tap: to download a speech pack or an update. Your voice and scripts never leave the phone.</p></details>
+    <details><summary>Which languages does it understand?</summary><p>English, Russian and Turkish speech are built in. Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean, Chinese and Arabic (Egyptian) come as speech packs: download one once in Settings → Voice following → Speech languages (27 to 253 MB). The lite version downloads the pack itself; in the full version, which has no internet permission, the browser downloads the file. The language is picked automatically from the script or set in Settings. The interface is in English, Russian, Turkish, Brazilian Portuguese, Korean, Spanish, German, French, Italian, Swedish, Polish, Simplified Chinese and Ukrainian.</p></details>
     <details><summary>Does it work with a Bluetooth remote?</summary><p>Yes: volume keys, Bluetooth selfie remotes, rings, presentation clickers and keyboards can pause and move the text line by line. Keys can be reassigned.</p></details>
     <details><summary>Is it free? Is there a Pro version?</summary><p>Free: no ads, no accounts, no paid features. The code is GPL-3.0. If it helps you, you can support it below.</p></details>
     <details><summary>Is there an iPhone version?</summary><p>No: iOS doesn't let an app float a window over other apps the way Suflyor needs. It needs Android 10 or newer on a 64-bit ARM phone.</p></details>
@@ -193,7 +193,6 @@
       <a class="btn" href="https://github.com/olerast67/voice-teleprompter-android/labels/translation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Translate the app</a>
       <a class="btn" href="https://github.com/olerast67/voice-teleprompter-android/issues/39"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6.5h10M10 12h10M10 17.5h10M3.5 6.5l1.5 1.5 2.5-2.5M3.5 12l1.5 1.5 2.5-2.5M3.5 17.5 5 19l2.5-2.5"/></svg>Take a task</a>
       <a class="btn" href="https://github.com/olerast67/voice-teleprompter-android/issues/new?template=bug_report.yml"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 11v9M7 12H3.5M20.5 12H17M7 17H4M20 17h-3M9.5 7.5 8 4.5M14.5 7.5l1.5-3"/></svg>Report a bug</a>
-      <a class="btn" href="https://github.com/olerast67/voice-teleprompter-android/discussions/9"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5 9.5 17 19 7.5"/></svg>Vote: internet access?</a>
     </div>
   </div>
 </section>

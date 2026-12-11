@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Only the lite build connects, and only when the user taps: "Download" next to a speech pack, or "Check for updates".
+  It talks to GitHub and nothing else (see net/Http.kt); the full build has none of this (see PRIVACY.md).
+  The release workflow fails if the lite APK asks for any permission beyond these two and the main manifest's.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Installing a downloaded update of Suflyor itself; Android asks the user once to allow it. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application android:networkSecurityConfig="@xml/network_security_config">
+        <!-- The system reports here how the update install went; only the system's installer can send it. -->
+        <receiver
+            android:name=".update.UpdateInstallReceiver"
+            android:exported="false" />
+    </application>
+</manifest>

@@ -1,0 +1,1 @@
+The lite version downloads speech packs with one tap and installs its own updates from Settings, About. It connects only to GitHub and only on a tap. The full version still has no internet permission.

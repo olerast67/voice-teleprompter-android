@@ -135,7 +135,7 @@
     <string name="settings_rate_khz">%1$d kHz</string>
 
     <string name="settings_section_help">Beim Projekt mithelfen</string>
-    <string name="settings_sum_help">Umfrage, Gerätetest, Übersetzung und Aufgaben</string>
+    <string name="settings_sum_help">Gerätetest, Übersetzung und Aufgaben</string>
     <string name="settings_section_about">Über die App</string>
     <!-- Android 13+ only: opens the system per-app language screen. -->
     <string name="settings_language_title">App-Sprache</string>
@@ -170,8 +170,6 @@
     <string name="settings_link_licenses_hint">Spracherkennung, Modelle und Bibliotheken</string>
     <string name="settings_link_issue">Problem melden</string>
     <string name="settings_link_issue_hint">Auf GitHub. Hänge das Protokoll an. Du findest es unter Einstellungen → Über die App → Protokoll → Teilen.</string>
-    <string name="settings_link_poll">Soll Suflyor Internetzugriff erhalten?</string>
-    <string name="settings_link_poll_hint">Umfrage auf GitHub zu Updates und Sprachpaketen per Fingertipp oder zum Weiterbetrieb ohne Internetzugriff</string>
     <string name="settings_link_phone_report">Berichten, wie die App auf deinem Gerät läuft</string>
     <string name="settings_link_phone_report_hint">Ein GitHub-Formular, in dem das Gerätemodell und die Android-Version bereits eingetragen sind</string>
     <string name="settings_link_translate">Suflyor übersetzen</string>
@@ -238,13 +236,22 @@
     <string name="settings_pack_delete">Löschen</string>
     <string name="settings_pack_install_file">Heruntergeladenes Paket installieren</string>
     <string name="settings_pack_installing">Sprachpaket wird installiert… %1$s</string>
+    <string name="settings_pack_downloading">Wird heruntergeladen… %1$s von %2$s</string>
+    <string name="settings_update_title">Nach Updates suchen</string>
+    <string name="settings_update_installed">Installiert: %1$s</string>
+    <string name="settings_update_checking">GitHub wird geprüft…</string>
+    <string name="settings_update_latest">%1$s ist die neueste Version</string>
+    <string name="settings_update_to">Auf %1$s aktualisieren</string>
+    <string name="settings_update_size">%1$s, von GitHub</string>
+    <string name="settings_update_installing">Wird installiert…</string>
+    <string name="settings_update_failed">Hat nicht geklappt: %1$s</string>
     <string name="script_lang_pack_missing">Download erforderlich</string>
     <string name="pack_installed">Sprachpaket für %1$s installiert</string>
     <string name="pack_unknown_file">Die Datei ist kein Suflyor-Sprachpaket oder der Download ist unvollständig. Lade die Datei erneut herunter.</string>
     <string name="pack_no_space">Nicht genügend Speicherplatz. Das Paket benötigt %1$s.</string>
     <string name="pack_failed">Das Sprachpaket konnte nicht installiert werden: %1$s</string>
     <string name="pack_deleted">Sprachpaket für %1$s entfernt</string>
-    <string name="settings_packs_hint_lite">Diese Lite-Version enthält keine Spracherkennungsmodelle. Lade das Sprachpaket für die Sprache, in der du liest, einmal herunter. Der Browser speichert das Paket. Tippe anschließend auf „Heruntergeladenes Paket installieren“ und wähle die Datei aus, oder öffne sie aus den Downloads mit Suflyor. Suflyor selbst hat keinen Internetzugriff.</string>
+    <string name="settings_packs_hint_lite">Diese Lite-Version enthält keine Spracherkennungsmodelle. Lade das Sprachpaket für die Sprache, in der du liest, einmal herunter: Es kommt aus den Suflyor-Releases auf GitHub und wird nur installiert, wenn es zur Prüfsumme in der App passt.</string>
     <string name="settings_ready_pack_hint">Die Lite-Version benötigt das Paket für deine Sprache</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%1$d von %2$d Schritten erledigt. Mikrofon, Suflyor-Dienst und ein Sprachpaket erforderlich.</string>
 </resources>

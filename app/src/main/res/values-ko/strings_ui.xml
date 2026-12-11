@@ -129,7 +129,7 @@
     <string name="settings_rate_khz">%1$dkHz</string>
 
     <string name="settings_section_help">프로젝트 돕기</string>
-    <string name="settings_sum_help">설문, 휴대폰 테스트, 번역, 작업</string>
+    <string name="settings_sum_help">휴대폰 테스트, 번역, 작업</string>
     <string name="settings_section_about">정보</string>
     <string name="settings_language_title">앱 언어</string>
     <string name="settings_language_value">한국어</string>
@@ -162,8 +162,6 @@
     <string name="settings_link_licenses_hint">음성 인식, 모델, 라이브러리</string>
     <string name="settings_link_issue">문제 신고</string>
     <string name="settings_link_issue_hint">GitHub에서 신고합니다. 설정 → 정보 → 로그 → 공유에서 로그를 첨부하세요</string>
-    <string name="settings_link_poll">Suflyor에 인터넷 접근을 추가할까요?</string>
-    <string name="settings_link_poll_hint">GitHub 설문: 한 번에 받는 업데이트와 음성 팩, 또는 지금처럼 인터넷 없이</string>
     <string name="settings_link_phone_report">내 휴대폰에서 작동 상태 알리기</string>
     <string name="settings_link_phone_report_hint">이 휴대폰의 모델과 Android 버전이 채워진 GitHub 양식</string>
     <string name="settings_link_translate">Suflyor 번역하기</string>
@@ -230,13 +228,22 @@
     <string name="settings_pack_delete">삭제</string>
     <string name="settings_pack_install_file">내려받은 팩 설치</string>
     <string name="settings_pack_installing">팩 설치 중… %1$s</string>
+    <string name="settings_pack_downloading">다운로드 중… %1$s / %2$s</string>
+    <string name="settings_update_title">업데이트 확인</string>
+    <string name="settings_update_installed">설치된 버전: %1$s</string>
+    <string name="settings_update_checking">GitHub 확인 중…</string>
+    <string name="settings_update_latest">%1$s이(가) 최신 버전입니다</string>
+    <string name="settings_update_to">%1$s(으)로 업데이트</string>
+    <string name="settings_update_size">%1$s, GitHub에서</string>
+    <string name="settings_update_installing">설치 중…</string>
+    <string name="settings_update_failed">실패: %1$s</string>
     <string name="script_lang_pack_missing">다운로드 필요</string>
     <string name="pack_installed">%1$s 설치 완료</string>
     <string name="pack_unknown_file">Suflyor 음성 팩 파일이 아니거나 다운로드가 완료되지 않았습니다. 다시 내려받으세요.</string>
     <string name="pack_no_space">공간이 부족합니다. 팩에 %1$s이 필요합니다</string>
     <string name="pack_failed">팩을 설치하지 못했습니다: %1$s</string>
     <string name="pack_deleted">%1$s 삭제됨</string>
-    <string name="settings_packs_hint_lite">이 라이트 버전에는 음성 모델이 들어 있지 않습니다. 원고를 읽을 언어의 팩을 한 번만 내려받으세요. 브라우저로 저장한 뒤 “내려받은 팩 설치”를 눌러 파일을 고르거나, 다운로드 폴더에서 Suflyor로 여세요. Suflyor 자체는 인터넷에 접근하지 않습니다.</string>
+    <string name="settings_packs_hint_lite">이 라이트 버전에는 음성 모델이 들어 있지 않습니다. 읽는 언어의 팩을 한 번 내려받으세요. 팩은 GitHub의 Suflyor 릴리스에서 받으며, 앱에 들어 있는 체크섬과 일치할 때만 설치됩니다.</string>
     <string name="settings_ready_pack_hint">라이트 버전에는 사용하는 언어의 음성 팩이 필요합니다</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%2$d단계 중 %1$d단계 완료: 마이크, Suflyor 서비스, 음성 팩이 필요합니다</string>
 </resources>
