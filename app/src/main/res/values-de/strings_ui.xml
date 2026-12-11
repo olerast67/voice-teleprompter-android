@@ -142,7 +142,8 @@
     <!-- The language this file is in: shows which translation the app uses now. -->
     <string name="settings_language_value">Deutsch</string>
     <string name="settings_log_hint">Aktivitäten von Mikrofon und Spracherkennung</string>
-    <string name="settings_about_version">Suflyor %1$s, Spracherkennung: sherpa-onnx, Modelle: alphacep (Russisch), icefall LibriSpeech (Englisch), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, Spracherkennung: sherpa-onnx</string>
+    <string name="settings_about_models">Eingebaute Sprachmodelle: alphacep (Russisch) und icefall LibriSpeech (Englisch) unter Apache-2.0, seda-v0.2-tiny von atasoglu (Türkisch) unter CC BY-SA 4.0.</string>
     <string name="rehearsal_status_error">Fehler, siehe unten</string>
     <string name="rehearsal_status_sound">während du sprichst, %1$d Wörter/min</string>
     <string name="library_save_failed">Das Skript konnte nicht gespeichert werden: %1$s</string>
@@ -165,6 +166,8 @@
     <string name="settings_restore_hint">Fügt die Skripte aus dem ZIP-Archiv hinzu und behält vorhandene Skripte bei</string>
     <string name="settings_link_site">Website</string>
     <string name="settings_link_code">Quellcode</string>
+    <string name="settings_link_licenses">Lizenzen</string>
+    <string name="settings_link_licenses_hint">Spracherkennung, Modelle und Bibliotheken</string>
     <string name="settings_link_issue">Problem melden</string>
     <string name="settings_link_issue_hint">Auf GitHub. Hänge das Protokoll an. Du findest es unter Einstellungen → Über die App → Protokoll → Teilen.</string>
     <string name="settings_link_poll">Soll Suflyor Internetzugriff erhalten?</string>

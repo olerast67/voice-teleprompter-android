@@ -142,7 +142,8 @@
     <!-- The language this file is in: shows which translation the app uses now. -->
     <string name="settings_language_value">Svenska</string>
     <string name="settings_log_hint">Händelser för mikrofonen och taligenkänningen</string>
-    <string name="settings_about_version">Suflyor %1$s, taligenkänning: sherpa-onnx, modeller: alphacep (ryska), icefall LibriSpeech (engelska), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, taligenkänning: sherpa-onnx</string>
+    <string name="settings_about_models">Inbyggda talmodeller: alphacep (ryska) och icefall LibriSpeech (engelska) under Apache-2.0, seda-v0.2-tiny av atasoglu (turkiska) under CC BY-SA 4.0.</string>
     <string name="rehearsal_status_error">fel, se nedan</string>
     <string name="rehearsal_status_sound">medan du pratar, %1$d ord/min</string>
     <string name="library_save_failed">Det gick inte att spara manuset: %1$s</string>
@@ -165,6 +166,8 @@
     <string name="settings_restore_hint">Lägger till manus från ZIP-filen och behåller dem du redan har</string>
     <string name="settings_link_site">Webbplats</string>
     <string name="settings_link_code">Källkod</string>
+    <string name="settings_link_licenses">Licenser</string>
+    <string name="settings_link_licenses_hint">Taligenkänning, modeller och bibliotek</string>
     <string name="settings_link_issue">Rapportera ett problem</string>
     <string name="settings_link_issue_hint">På GitHub. Bifoga loggen via Inställningar → Om appen → Logg → Dela.</string>
     <string name="settings_link_poll">Ska Suflyor få internetåtkomst?</string>

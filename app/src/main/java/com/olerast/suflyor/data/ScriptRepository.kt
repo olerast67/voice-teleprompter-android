@@ -120,13 +120,19 @@ class ScriptRepository(context: Context, private val settings: Settings) {
         return add(doc.copy(title = copyTitle(doc.title)))
     }
 
-    fun update(id: String, doc: ScriptDocument) {
+    /**
+     * Saves an edited script. @return false when it couldn't be written (the user is told): the library and the
+     * current script then keep the saved version, so nothing looks saved that would be gone after a restart.
+     */
+    fun update(id: String, doc: ScriptDocument): Boolean {
         val created = runCatching { JSONObject(readText(file(id))).optLong("createdAt") }.getOrDefault(System.currentTimeMillis())
-        write(id, doc, created)?.let { items = LibraryIndex.put(items, it, Meta::id, Meta::updatedAt) }
+        val meta = write(id, doc, created) ?: return false
+        items = LibraryIndex.put(items, meta, Meta::id, Meta::updatedAt)
         if (id == currentId) {
             document = doc
             relayout()
         }
+        return true
     }
 
     fun delete(id: String) {

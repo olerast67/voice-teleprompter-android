@@ -143,7 +143,8 @@
     <!-- The language this file is in: shows which translation the app uses now. -->
     <string name="settings_language_value">Español</string>
     <string name="settings_log_hint">Actividad del micrófono y del reconocimiento de voz</string>
-    <string name="settings_about_version">Suflyor %1$s, reconocimiento de voz: sherpa-onnx; modelos: alphacep (ruso), icefall LibriSpeech (inglés), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, reconocimiento de voz: sherpa-onnx</string>
+    <string name="settings_about_models">Modelos de voz incluidos: alphacep (ruso) e icefall LibriSpeech (inglés) bajo Apache-2.0, seda-v0.2-tiny de atasoglu (turco) bajo CC BY-SA 4.0.</string>
     <string name="rehearsal_status_error">error, consulta el mensaje de abajo</string>
     <string name="rehearsal_status_sound">mientras hablas, %1$d ppm</string>
     <string name="library_save_failed">No se pudo guardar el guion: %1$s</string>
@@ -166,6 +167,8 @@
     <string name="settings_restore_hint">Añade los guiones del archivo ZIP y conserva los que ya tienes</string>
     <string name="settings_link_site">Sitio web</string>
     <string name="settings_link_code">Código fuente</string>
+    <string name="settings_link_licenses">Licencias</string>
+    <string name="settings_link_licenses_hint">Reconocimiento de voz, modelos y bibliotecas</string>
     <string name="settings_link_issue">Informar de un problema</string>
     <string name="settings_link_issue_hint">En GitHub. Adjunta el registro desde Ajustes → Acerca de → Registro → Compartir.</string>
     <string name="settings_link_poll">¿Debería Suflyor tener acceso a Internet?</string>

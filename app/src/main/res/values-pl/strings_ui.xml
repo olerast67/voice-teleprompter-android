@@ -144,7 +144,8 @@
     <!-- The language this file is in: shows which translation the app uses now. -->
     <string name="settings_language_value">Polski</string>
     <string name="settings_log_hint">Działanie mikrofonu i rozpoznawania mowy</string>
-    <string name="settings_about_version">Suflyor %1$s, rozpoznawanie mowy: sherpa-onnx, modele: alphacep (rosyjski), icefall LibriSpeech (angielski), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, rozpoznawanie mowy: sherpa-onnx</string>
+    <string name="settings_about_models">Wbudowane modele mowy: alphacep (rosyjski) i icefall LibriSpeech (angielski) na licencji Apache-2.0, seda-v0.2-tiny autorstwa atasoglu (turecki) na licencji CC BY-SA 4.0.</string>
     <string name="rehearsal_status_error">błąd, zobacz poniżej</string>
     <string name="rehearsal_status_sound">podczas mówienia, %1$d sł./min</string>
     <string name="library_save_failed">Nie udało się zapisać scenariusza: %1$s</string>
@@ -167,6 +168,8 @@
     <string name="settings_restore_hint">Dodaje scenariusze z archiwum ZIP i zachowuje te, które już masz</string>
     <string name="settings_link_site">Strona internetowa</string>
     <string name="settings_link_code">Kod źródłowy</string>
+    <string name="settings_link_licenses">Licencje</string>
+    <string name="settings_link_licenses_hint">Rozpoznawanie mowy, modele i biblioteki</string>
     <string name="settings_link_issue">Zgłoś problem</string>
     <string name="settings_link_issue_hint">Zgłoś problem na GitHubie. Dołącz dziennik z menu Ustawienia → O aplikacji → Dziennik → Udostępnij.</string>
     <string name="settings_link_poll">Czy Suflyor powinien mieć dostęp do internetu?</string>
