@@ -71,7 +71,7 @@ jobs:
         run: |
           chmod +x ./gradlew
           # AGP 9 creates unit tests only for the tested build type (debug); they cover the same code.
-          # assembleLite: the same app without the speech models inside (Suflyor-<version>-lite.apk).
+          # assembleLite: the same app without the speech models inside and with internet for packs and updates (Suflyor-<version>-lite.apk).
           ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleRelease assembleLite
 
       - name: Delete the signing key
@@ -87,12 +87,24 @@ jobs:
               echo "::error::$apk is not signed with the release key"
               exit 1
             fi
-            "$tools/aapt2" dump permissions "$apk" | tee permissions.txt
-            if grep -q "android.permission.INTERNET" permissions.txt; then
-              echo "::error::$apk requests INTERNET; the privacy statement promises it never does"
-              exit 1
-            fi
           done
+          # The full APK never connects: no INTERNET, no installing of other APKs (PRIVACY.md). The lite APK asks for
+          # exactly the full one's permissions plus INTERNET and REQUEST_INSTALL_PACKAGES (speech packs and its own
+          # updates, on a tap) and nothing else.
+          perms() { "$tools/aapt2" dump permissions "$1" | grep -o "uses-permission: name='[^']*'" | sed "s/.*name='//; s/'//" | sort -u; }
+          perms app/build/outputs/apk/release/app-release.apk | tee full-perms.txt
+          perms app/build/outputs/apk/lite/app-lite.apk | tee lite-perms.txt
+          # An empty list would pass every check below: the microphone permission proves aapt2's output was read.
+          grep -qx android.permission.RECORD_AUDIO full-perms.txt || { echo "::error::couldn't read the APK permissions"; exit 1; }
+          if grep -qx -e android.permission.INTERNET -e android.permission.REQUEST_INSTALL_PACKAGES full-perms.txt; then
+            echo "::error::the full APK requests INTERNET or REQUEST_INSTALL_PACKAGES; the privacy statement promises it never does"
+            exit 1
+          fi
+          printf '%s\n' android.permission.INTERNET android.permission.REQUEST_INSTALL_PACKAGES | cat - full-perms.txt | sort -u > lite-expected.txt
+          if ! diff -u lite-expected.txt lite-perms.txt; then
+            echo "::error::the lite APK's permissions differ from the full APK's plus INTERNET and REQUEST_INSTALL_PACKAGES"
+            exit 1
+          fi
 
       - name: Package
         run: |
@@ -125,7 +137,7 @@ jobs:
           # The lite APK gets its own pre-release: one APK per release keeps Obtainium from asking which file to
           # install, and Obtainium skips pre-releases unless asked.
           cat > notes-lite.md <<NOTES
-          The lite build of [Suflyor $VERSION](https://github.com/$GITHUB_REPOSITORY/releases/tag/v$VERSION): the same app without speech models inside, about 30 MB instead of 133 MB. Every language, Russian, English and Turkish too, is a speech pack you download once in Settings → Voice following → Speech languages. It installs over the full app and keeps your scripts.
+          The lite build of [Suflyor $VERSION](https://github.com/$GITHUB_REPOSITORY/releases/tag/v$VERSION): the same app without speech models inside, about 30 MB instead of 133 MB. Every language, Russian, English and Turkish too, is a speech pack you download with one tap in Settings → Voice following → Speech languages, and Settings → About → Check for updates installs new versions. For that, and only when you tap, this build connects to GitHub; the full APK has no internet permission. Both install over each other and keep your scripts.
 
           **Verify:** signed with the same certificate as the full APK (\`SHA-256 77:F3:94:…:A9:06\`); \`gh attestation verify Suflyor-$VERSION-lite.apk --repo $GITHUB_REPOSITORY\`.
           NOTES

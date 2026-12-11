@@ -135,7 +135,7 @@
     <string name="settings_rate_khz">%1$d kHz</string>
 
     <string name="settings_section_help">Hjälp projektet</string>
-    <string name="settings_sum_help">Omröstning, telefontest, översättning och uppgifter</string>
+    <string name="settings_sum_help">Telefontest, översättning och uppgifter</string>
     <string name="settings_section_about">Om appen</string>
     <!-- Android 13+ only: opens the system per-app language screen. -->
     <string name="settings_language_title">Appspråk</string>
@@ -170,8 +170,6 @@
     <string name="settings_link_licenses_hint">Taligenkänning, modeller och bibliotek</string>
     <string name="settings_link_issue">Rapportera ett problem</string>
     <string name="settings_link_issue_hint">På GitHub. Bifoga loggen via Inställningar → Om appen → Logg → Dela.</string>
-    <string name="settings_link_poll">Ska Suflyor få internetåtkomst?</string>
-    <string name="settings_link_poll_hint">En omröstning på GitHub om uppdateringar och språkpaket med ett tryck eller fortsatt användning utan internetåtkomst</string>
     <string name="settings_link_phone_report">Berätta hur appen fungerar på din telefon</string>
     <string name="settings_link_phone_report_hint">Ett formulär på GitHub där telefonmodell och Android-version redan har fyllts i</string>
     <string name="settings_link_translate">Översätt Suflyor</string>
@@ -238,13 +236,22 @@
     <string name="settings_pack_delete">Ta bort</string>
     <string name="settings_pack_install_file">Installera nedladdat paket</string>
     <string name="settings_pack_installing">Installerar paketet… %1$s</string>
+    <string name="settings_pack_downloading">Laddar ner… %1$s av %2$s</string>
+    <string name="settings_update_title">Sök efter uppdateringar</string>
+    <string name="settings_update_installed">Installerad: %1$s</string>
+    <string name="settings_update_checking">Kollar GitHub…</string>
+    <string name="settings_update_latest">%1$s är den senaste versionen</string>
+    <string name="settings_update_to">Uppdatera till %1$s</string>
+    <string name="settings_update_size">%1$s, från GitHub</string>
+    <string name="settings_update_installing">Installerar…</string>
+    <string name="settings_update_failed">Det gick inte: %1$s</string>
     <string name="script_lang_pack_missing">behöver laddas ned</string>
     <string name="pack_installed">Språkpaketet för %1$s installerades</string>
     <string name="pack_unknown_file">Filen är inget Suflyor-språkpaket eller så slutfördes inte nedladdningen. Ladda ned filen igen.</string>
     <string name="pack_no_space">Det finns inte tillräckligt med utrymme. Paketet kräver %1$s.</string>
     <string name="pack_failed">Det gick inte att installera paketet: %1$s</string>
     <string name="pack_deleted">Språkpaketet för %1$s togs bort</string>
-    <string name="settings_packs_hint_lite">Lite-versionen innehåller inga talmodeller. Ladda ned språkpaketet för språket du läser på. Du behöver bara göra det en gång. Webbläsaren sparar paketet. Tryck sedan på ”Installera nedladdat paket” och välj filen, eller öppna den med Suflyor från dina nedladdningar. Suflyor har ingen internetåtkomst.</string>
+    <string name="settings_packs_hint_lite">Den här lätta versionen har inga talmodeller. Ladda ner paketet för språket du läser på en gång: det kommer från Suflyors releaser på GitHub och installeras bara om det stämmer med kontrollsumman i appen.</string>
     <string name="settings_ready_pack_hint">Lite-versionen behöver ett språkpaket för ditt språk</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%1$d av %2$d steg klara. Mikrofonen, Suflyors tjänst och ett språkpaket behövs.</string>
 </resources>

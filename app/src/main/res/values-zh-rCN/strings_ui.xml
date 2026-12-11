@@ -134,7 +134,7 @@
     <string name="settings_rate_khz">%1$d kHz</string>
 
     <string name="settings_section_help">帮助项目</string>
-    <string name="settings_sum_help">投票、手机测试、翻译、任务</string>
+    <string name="settings_sum_help">手机测试、翻译、任务</string>
     <string name="settings_section_about">关于</string>
     <!-- 仅 Android 13+：打开系统的按应用语言屏幕。 -->
     <string name="settings_language_title">应用语言</string>
@@ -169,8 +169,6 @@
     <string name="settings_link_licenses_hint">语音识别、模型和库</string>
     <string name="settings_link_issue">报告问题</string>
     <string name="settings_link_issue_hint">在 GitHub 上；请附上设置 → 关于 → 日志 → 分享中的日志</string>
-    <string name="settings_link_poll">Suflyor 是否应该获得网络访问权限？</string>
-    <string name="settings_link_poll_hint">GitHub 上的投票：一键更新和语音包，还是像现在一样不联网</string>
     <string name="settings_link_phone_report">报告在你的手机上运行的情况</string>
     <string name="settings_link_phone_report_hint">一个已填好此手机型号和 Android 版本的 GitHub 表单</string>
     <string name="settings_link_translate">翻译 Suflyor</string>
@@ -237,13 +235,22 @@
     <string name="settings_pack_delete">删除</string>
     <string name="settings_pack_install_file">安装已下载的语音包</string>
     <string name="settings_pack_installing">正在安装语音包… %1$s</string>
+    <string name="settings_pack_downloading">正在下载… %1$s / %2$s</string>
+    <string name="settings_update_title">检查更新</string>
+    <string name="settings_update_installed">已安装版本：%1$s</string>
+    <string name="settings_update_checking">正在检查 GitHub…</string>
+    <string name="settings_update_latest">%1$s 已是最新版本</string>
+    <string name="settings_update_to">更新到 %1$s</string>
+    <string name="settings_update_size">%1$s，来自 GitHub</string>
+    <string name="settings_update_installing">正在安装…</string>
+    <string name="settings_update_failed">未成功：%1$s</string>
     <string name="script_lang_pack_missing">需要下载</string>
     <string name="pack_installed">%1$s 已安装</string>
     <string name="pack_unknown_file">此文件不是 Suflyor 语音包，或下载不完整。请重新下载。</string>
     <string name="pack_no_space">空间不足：语音包需要 %1$s</string>
     <string name="pack_failed">无法安装语音包：%1$s</string>
     <string name="pack_deleted">%1$s 已移除</string>
-    <string name="settings_packs_hint_lite">此精简版不包含语音模型。请一次性下载你阅读所用语言的语音包：浏览器会保存它，然后点按“安装已下载的语音包”并选择文件，或从下载内容中用 Suflyor 打开。Suflyor 本身没有网络访问权限。</string>
+    <string name="settings_packs_hint_lite">此精简版不含语音模型。请为你朗读的语言下载一次语音包：语音包来自 GitHub 上的 Suflyor 发布页面，只有与应用内置的校验和一致时才会安装。</string>
     <string name="settings_ready_pack_hint">精简版需要你所用语言的语音包</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">已完成 %1$d/%2$d：需要麦克风、Suflyor 服务和语音包</string>
 </resources>

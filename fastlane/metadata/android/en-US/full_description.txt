@@ -16,6 +16,6 @@
 
 <p><b>Imports almost anything</b>: TXT, Markdown, DOCX, ODT, RTF, HTML and PDF.</p>
 
-<p><b>Private</b>: the app has no internet permission. Audio never leaves the phone. The accessibility service works only during a session and cannot read screen content.</p>
+<p><b>Private</b>: speech is recognized on the phone, and audio never leaves it. The full APK has no internet permission; the lite APK connects only to GitHub, only when you tap to download a speech pack or an update. The accessibility service works only during a session and cannot read screen content.</p>
 
 <p>Follows speech in 14 languages: English, Russian and Turkish are built in; Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean, Chinese and Arabic (Egyptian) are speech packs you download once. The speech language is picked from your script. The interface is in English, Russian, Turkish, Brazilian Portuguese, Korean, Spanish, German, French, Italian, Swedish, Polish, Simplified Chinese and Ukrainian, and follows your phone's language.</p>

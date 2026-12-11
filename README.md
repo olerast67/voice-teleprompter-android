@@ -10,7 +10,7 @@
   <a href="https://github.com/olerast67/voice-teleprompter-android/actions/workflows/ci.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/olerast67/voice-teleprompter-android/ci.yml?branch=main&style=flat-square&label=build"></a>
   <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square"></a>
   <img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android&logoColor=white">
-  <a href="PRIVACY.md"><img alt="No internet permission" src="https://img.shields.io/badge/network-none-9F7AEA?style=flat-square"></a>
+  <a href="PRIVACY.md"><img alt="Full APK: no internet permission" src="https://img.shields.io/badge/network-none%20in%20the%20full%20APK-9F7AEA?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -19,15 +19,11 @@
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/olerast67/voice-teleprompter-android"><img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="42"></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/olerast67/voice-teleprompter-android/discussions/9"><img alt="Poll: should Suflyor get internet access? Vote" src="https://img.shields.io/badge/Poll-Should%20Suflyor%20get%20internet%20access%3F%20Vote-9F7AEA?style=for-the-badge&logo=githubdiscussions&logoColor=white" height="36"></a>
-</p>
-
 <p align="center"><b>English</b>, <a href="README.ru.md">Русский</a>, <a href="https://olerast67.github.io/voice-teleprompter-android/">Website</a></p>
 
 ---
 
-**Suflyor** (Russian *суфлёр*, "prompter") is a free, open-source **teleprompter app for Android that follows your voice**. It floats over Instagram, TikTok or the camera app and scrolls the script as you speak, so you never chase the text: a voice-activated teleprompter for Reels, Shorts and TikToks. It works fully offline, and the app has no internet permission at all.
+**Suflyor** (Russian *суфлёр*, "prompter") is a free, open-source **teleprompter app for Android that follows your voice**. It floats over Instagram, TikTok or the camera app and scrolls the script as you speak, so you never chase the text: a voice-activated teleprompter for Reels, Shorts and TikToks. Speech is recognized on the phone and works without the internet. The full APK has no internet permission at all.
 
 It is made for creators who hold the phone, read a couple of lines to the lens, look back at the text and carry on. If you stumble and start a sentence again, the text goes back with you. If you skip a paragraph, it catches up.
 
@@ -35,7 +31,11 @@ It is made for creators who hold the phone, read a couple of lines to the lens, 
 > **Follows your voice in 14 languages.** English, Russian and Turkish are built in; Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean, Chinese and Arabic (Egyptian) are [speech packs](#speech-packs) you download once. Suflyor picks the language from your script's text, or you set it in Settings. The interface is in English, Russian, Turkish, Brazilian Portuguese, Korean, Spanish, German, French, Italian, Swedish, Polish, Simplified Chinese and Ukrainian and follows your phone's language.
 
 > [!IMPORTANT]
-> **Should Suflyor get internet access?** It would bring updates and speech pack downloads in one tap; today the app has no internet permission. [Vote in the poll](https://github.com/olerast67/voice-teleprompter-android/discussions/9).
+> **Two versions from 0.21, after the [poll](https://github.com/olerast67/voice-teleprompter-android/discussions/9).**
+> - **Full APK, 133 MB:** Russian, English and Turkish models inside and no internet permission, as before.
+> - **Lite APK, about 30 MB:** downloads speech packs with one tap and installs its own updates (Settings → About → Check for updates). It connects only to GitHub and only when you tap.
+>
+> Both install over each other and keep your scripts, so you can switch at any time.
 
 ## Help the project
 
@@ -108,7 +108,7 @@ The tracker aligns the last few recognized words against the entire script. It k
 
 ## Privacy
 
-**Everything stays on your phone.** The app does not have the `INTERNET` permission, so Android won't let it connect anywhere, and you can check this yourself.
+**Everything stays on your phone.** The full APK does not have the `INTERNET` permission, so Android won't let it connect anywhere, and you can check this yourself. The lite APK has it for two things you start with a tap: downloading a speech pack and checking for an update. It talks only to GitHub, and your voice, scripts and log never leave the phone.
 
 - Audio is used only while a prompter session is running. It is never recorded, stored or sent.
 - The accessibility service is active only during a session. It **cannot read screen content**. It keeps the microphone working while other apps record, shows the floating window, and handles volume and remote-control keys (on by default with a preset set of keys; you can turn this off or reassign the keys in Settings).
@@ -121,7 +121,7 @@ The details are in [PRIVACY.md](PRIVACY.md).
 **Requirements:** Android 10 or newer on a 64-bit ARM phone (almost every phone since 2017), about 135 MB of space: the speech models are inside the app. Tested on a Samsung Galaxy S24 FE with One UI 6.1.1 (Android 14), see [tested phones](#tested-phones).
 
 1. Download `Suflyor-<version>.apk` from [Releases](https://github.com/olerast67/voice-teleprompter-android/releases/latest) and open it. Allow your browser or file manager to install apps when asked.
-   - **Lite version:** `Suflyor-<version>-lite.apk` (about 30 MB) has no speech models inside; you then download the pack of your language once, Russian, English and Turkish too (see [Speech packs](#speech-packs)). It is published as a separate pre-release "Suflyor <version> lite" next to each version, so Obtainium keeps installing the full APK. Both install over each other and keep your scripts.
+   - **Lite version:** `Suflyor-<version>-lite.apk` (about 30 MB) has no speech models inside; you then download the pack of your language once, with one tap, Russian, English and Turkish too (see [Speech packs](#speech-packs)). This version has the internet permission, for speech packs and its own updates. It is published as a separate pre-release "Suflyor <version> lite" next to each version, so Obtainium keeps installing the full APK. Both install over each other and keep your scripts.
 2. Open Suflyor and allow the **microphone**.
 3. Turn on the accessibility service **“Suflyor: floating window and voice”** (on a Russian phone: «Суфлёр: окно поверх и голос»). The app takes you to the right screen.
    - On Android 13 and newer, apps installed from a file can't use accessibility at first, and the switch is greyed out. Go to **Settings → Apps → Suflyor → ⋮ → Allow restricted settings**, then turn the service on again.
@@ -129,7 +129,7 @@ The details are in [PRIVACY.md](PRIVACY.md).
 
 **Language:** the app follows your phone's language; on Android 13 and newer you can pick any of these languages just for Suflyor in **Settings → About → App language**. The speech language is separate: Auto picks it for each script from its letters; pick it for one script with the **Speech** button on the script screen, or change the default in **Settings → Voice following**.
 
-**Updates:** new versions install over the old one. With [Obtainium](https://github.com/ImranR98/Obtainium) you get them automatically from this repository.
+**Updates:** new versions install over the old one. With [Obtainium](https://github.com/ImranR98/Obtainium) you get them automatically from this repository. The lite version also updates itself: **Settings → About → Check for updates** downloads the new lite APK from GitHub, checks its SHA-256 and opens Android's install screen.
 
 ### If Android says the developer isn't verified
 
@@ -159,12 +159,12 @@ After the install, turn on the accessibility service as in step 3 above.
 
 Russian, English and Turkish models are inside the full app (in the lite version they are packs too: Russian 23 MB, English 60 MB, Turkish 6 MB). Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean, Chinese and Arabic (Egyptian) are separate downloads of 27 to 253 MB each, so the app stays small for everyone else.
 
-1. Open **Settings → Voice following → Speech languages** and tap **Download** next to the language. Your browser downloads `suflyor-speech-<language>-1.zip` from this repository's [speech-packs releases](https://github.com/olerast67/voice-teleprompter-android/releases?q=speech-packs&expanded=true).
-2. Tap **Install downloaded pack** and pick the file, or open the file from your browser's downloads with Suflyor.
+Open **Settings → Voice following → Speech languages** and tap **Download** next to the language. The packs are `suflyor-speech-<language>-1.zip` files in this repository's [speech-packs releases](https://github.com/olerast67/voice-teleprompter-android/releases?q=speech-packs&expanded=true).
 
-Suflyor itself still has no internet permission: the browser downloads the file, and the app only reads what you give it. A pack is installed only if its SHA-256 matches the list inside the signed APK, so a changed or broken file is refused. You can delete the zip after the install.
+- **Lite version:** Suflyor downloads and installs the pack itself.
+- **Full version:** it has no internet permission, so your browser downloads the file. Then tap **Install downloaded pack** and pick it, or open it from your browser's downloads with Suflyor. You can delete the zip after the install.
 
-Would you rather have one-tap downloads and updates inside the app, at the cost of an internet permission? [Vote in the poll](https://github.com/olerast67/voice-teleprompter-android/discussions/9).
+Either way a pack is installed only if its SHA-256 matches the list inside the signed APK, so a changed or broken file is refused.
 
 Most packs are [Kroko](https://huggingface.co/Banafo/Kroko-ASR) community models (CC BY-SA); Korean, Chinese and Arabic (Egyptian) are streaming Zipformer models (Apache-2.0). Kroko recognizes speech in steps of 1.28 s, so with those packs the text follows about a second later than with the built-in languages; Korean, Chinese and Arabic step every 0.32 s. Measured on audiobook clips from Multilingual LibriSpeech (Swedish: FLEURS): about 5% wrong words in Spanish, 8% in Portuguese and German, 10% in French, 11% in Swedish, 13% in Dutch, 19% in Italian and 32% in Hebrew (FLEURS, read Wikipedia sentences full of names). Chinese and Korean recognizers print no spaces, so Suflyor follows them character by character and matches characters that sound alike: 18% wrong characters in Chinese, 26% wrong syllables in Korean. On a Galaxy S24 FE a pack loads in about 2 s, and the tracker followed every test text to the end.
 
@@ -231,7 +231,7 @@ Tried it on another phone? Fill in the [phone report](https://github.com/olerast
 
 - **One large pack for many languages:** NVIDIA's Nemotron streaming model covers 35 languages (Japanese, Hindi, Ukrainian, Polish, Vietnamese and others). It keeps up with speech on a Galaxy S24 FE, but it is 680 MB and needs six times the computing of the current packs, so it waits for a test on a mid-range phone. The measurements are in [docs/speech-models.md](docs/speech-models.md).
 
-Ideas are welcome in [Issues](https://github.com/olerast67/voice-teleprompter-android/issues). Should the app get internet access for one-tap downloads and updates? [Vote in the poll](https://github.com/olerast67/voice-teleprompter-android/discussions/9).
+Ideas are welcome in [Issues](https://github.com/olerast67/voice-teleprompter-android/issues).
 
 Found a bug? Open an [issue](https://github.com/olerast67/voice-teleprompter-android/issues) or use the form on olerast.com: [Report a bug](https://olerast.com/security?project=teleprompter). The form is in Russian and needs no GitHub account.
 
@@ -252,7 +252,7 @@ Yes. Suflyor floats over any app, and its text starts right under the front came
 <details>
 <summary><b>Does it work offline? Is my voice sent anywhere?</b></summary>
 
-It works fully offline. The app has no internet permission, so it can't send anything anywhere; audio is never recorded or stored. See [PRIVACY.md](PRIVACY.md).
+It works fully offline: speech is recognized on the phone, and audio is never recorded or stored. The full APK has no internet permission, so it can't send anything anywhere. The lite APK goes online only when you tap Download next to a speech pack or Check for updates, and only to GitHub. See [PRIVACY.md](PRIVACY.md).
 </details>
 
 <details>

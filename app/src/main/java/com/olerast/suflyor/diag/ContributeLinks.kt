@@ -3,14 +3,13 @@ package com.olerast.suflyor.diag
 import java.net.URLEncoder
 
 /**
- * GitHub links for people who want to help. They open in the browser: the app itself has no internet permission,
- * and nothing is sent until the person presses Submit on GitHub.
+ * GitHub links for people who want to help. They open in the browser, and nothing is sent until the person presses
+ * Submit on GitHub.
  */
 object ContributeLinks {
     const val REPO = "https://github.com/olerast67/voice-teleprompter-android"
     const val TRANSLATIONS = "$REPO/labels/translation"
     const val TASKS = "$REPO/issues/39"
-    const val INTERNET_POLL = "$REPO/discussions/9"
 
     /**
      * A new issue from the Phone report form (.github/ISSUE_TEMPLATE/phone_report.yml) with the phone, Android and

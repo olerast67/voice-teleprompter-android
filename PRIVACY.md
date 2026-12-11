@@ -1,9 +1,15 @@
 # Privacy
 
-**Suflyor works entirely on your phone. It has no internet access at all.**
+**Suflyor works entirely on your phone.** There are two versions, and they differ only in network access:
 
-- **Speech packs** for more languages are downloaded by your browser, not by Suflyor. The app only reads the file you pick and checks it against a list of SHA-256 hashes inside the APK.
-- **No network.** The app does not request the `INTERNET` permission, so Android does not let it connect anywhere. You can check this in the app's full permission list (Permissions → ⋮ → All permissions), or with `aapt2 dump permissions Suflyor-<version>.apk`.
+- **Full APK (`Suflyor-<version>.apk`): no network.** It does not request the `INTERNET` permission, so Android does not let it connect anywhere. Speech packs for more languages are downloaded by your browser; the app only reads the file you pick. You can check the permissions in the app's full permission list (Permissions → ⋮ → All permissions), or with `aapt2 dump permissions Suflyor-<version>.apk`.
+- **Lite APK (`Suflyor-<version>-lite.apk`): network only on your tap.** It has two more permissions, `INTERNET` and `REQUEST_INSTALL_PACKAGES`, for two things:
+  - **Download** next to a speech pack fetches the pack from this project's GitHub releases;
+  - **Settings → About → Check for updates** reads the list of releases from GitHub's API and, when you tap the update, downloads the new lite APK and hands it to Android's installer, which asks you to confirm.
+
+  Nothing happens in the background or at start. The app connects only to `github.com`, `api.github.com` and GitHub's two download hosts (`objects.githubusercontent.com`, `release-assets.githubusercontent.com`) over HTTPS and refuses any other address, plain HTTP and certificates added by the user or other apps. It downloads files only from this repository's releases and stops a download that is larger than expected. The requests carry no account and no identifiers; GitHub sees your IP address and the app version, as with any download. Your voice, scripts and log are never sent.
+- **Checked downloads, in both versions.** A speech pack is installed only if its SHA-256 is in the list inside the signed APK. An update is installed only if its SHA-256 matches the release's `SHA256SUMS.txt` and the APK is Suflyor itself, newer than the installed version and signed with the same certificate; Android checks the signature once more when it installs.
+- **The release workflow checks this on every version:** it fails if the full APK requests `INTERNET` or `REQUEST_INSTALL_PACKAGES`, or if the lite APK requests any permission beyond the full one's and these two.
 - **Microphone.** Audio is used only while the prompter listens: during a session over another app or a rehearsal inside the app. During a session over another app, a notification is shown (on Android 13 and newer only if you allowed notifications; otherwise the session is listed among active apps in Quick Settings). On Android 12 and newer the system also shows its microphone indicator. The speech model built into the app turns the sound into words. Audio is never recorded to a file, stored or sent anywhere.
 - **Accessibility service.** It is used only during a prompter session over another app:
   - Android keeps giving the prompter the microphone while another app (Instagram, TikTok, the camera) records video;
@@ -23,17 +29,24 @@ Questions: open an issue on GitHub.
 
 # Конфиденциальность
 
-**Суфлёр работает целиком на телефоне. Доступа в интернет у него нет вообще.**
+**Суфлёр работает целиком на телефоне.** Версий две, и отличаются они только доступом в сеть:
 
-- **Сеть.** Приложение не запрашивает разрешение `INTERNET`, поэтому Android не даёт ему никуда подключаться.
-- **Микрофон** работает только тогда, когда суфлёр слушает: во время сессии поверх другого приложения или репетиции внутри приложения. Во время сессии поверх другого приложения видно уведомление (на Android 13 и новее — если уведомления разрешены; иначе сессия видна в списке активных приложений в шторке). На Android 12 и новее система вдобавок показывает свой индикатор микрофона. Звук превращается в слова встроенной моделью прямо на телефоне. Он не записывается в файлы, не хранится и никуда не отправляется.
+- **Полная (`Suflyor-<версия>.apk`): сети нет.** Она не запрашивает разрешение `INTERNET`, поэтому Android не даёт ей никуда подключаться. Пакеты речи для других языков скачивает браузер, а приложение читает только выбранный тобой файл.
+- **Лёгкая (`Suflyor-<версия>-lite.apk`): сеть только по нажатию.** У неё есть ещё два разрешения, `INTERNET` и `REQUEST_INSTALL_PACKAGES`, для двух действий:
+  - кнопка **«Скачать»** у пакета речи скачивает пакет из релизов проекта на GitHub;
+  - **Настройки → О приложении → Проверить обновление** читает список релизов через API GitHub, а когда ты нажимаешь обновление, скачивает новый lite APK и передаёт его системному установщику, который спрашивает подтверждение.
+
+  В фоне и при запуске ничего не происходит. Приложение подключается только к `github.com`, `api.github.com` и двум серверам загрузок GitHub (`objects.githubusercontent.com`, `release-assets.githubusercontent.com`) по HTTPS и отказывается от любых других адресов, от обычного HTTP и от сертификатов, добавленных пользователем или другими приложениями. Файлы скачиваются только из релизов этого репозитория, а загрузка больше ожидаемого размера обрывается. В запросах нет аккаунта и идентификаторов; GitHub видит IP-адрес и версию приложения, как при любом скачивании. Голос, сценарии и журнал не отправляются никогда.
+- **Проверка скачанного в обеих версиях.** Пакет речи ставится, только если его SHA-256 есть в списке внутри подписанного APK. Обновление ставится, только если его SHA-256 совпадает с `SHA256SUMS.txt` релиза, а сам APK оказался Суфлёром новее установленного и подписан тем же сертификатом; при установке Android проверяет подпись ещё раз.
+- **Сборка релиза проверяет это в каждой версии:** она падает, если полный APK запрашивает `INTERNET` или `REQUEST_INSTALL_PACKAGES` или если лёгкий запрашивает что-то сверх разрешений полного и этих двух.
+- **Микрофон** работает только тогда, когда суфлёр слушает: во время сессии поверх другого приложения или репетиции внутри приложения. Во время сессии поверх другого приложения видно уведомление (на Android 13 и новее, если уведомления разрешены; иначе сессия видна в списке активных приложений в шторке). На Android 12 и новее система вдобавок показывает свой индикатор микрофона. Звук превращается в слова встроенной моделью прямо на телефоне. Он не записывается в файлы, не хранится и никуда не отправляется.
 - **Служба специальных возможностей** работает только во время сессии поверх другого приложения. Она нужна для трёх вещей:
   - чтобы Android не отнимал микрофон, пока другое приложение снимает видео;
   - чтобы показывать окно поверх других приложений;
   - чтобы кнопки громкости и пульта управляли текстом. Это включено по умолчанию для стандартного набора кнопок; выключить или переназначить их можно в Настройках → «Пульт и кнопки».
 
   **Содержимое экрана она читать не может.** Она видит только название приложения на экране и пишет его в журнал. Между сессиями она не получает нажатий и не обрабатывает события окон.
-- **Показ поверх других окон** (по желанию) — запасной способ показать окно суфлёра, если служба специальных возможностей выключена. Доступа к содержимому экрана это разрешение не даёт.
+- **Показ поверх других окон** (по желанию): запасной способ показать окно суфлёра, если служба специальных возможностей выключена. Доступа к содержимому экрана это разрешение не даёт.
 - **Сценарии** хранятся в закрытой папке приложения и не попадают в облачную резервную копию. Телефон они покидают, только если ты сам ими поделишься или перенесёшь приложения на новый телефон штатным переносом Android.
 - **Журнал** хранится в памяти, в том числе распознанные фразы, пока процесс приложения не завершится или пока ты не нажмёшь «Очистить». Из приложения он уходит, только если ты сам нажмёшь «Поделиться» или «Скопировать». Релизная сборка не копирует журнал в системный лог. Встроенная библиотека распознавания может писать туда технические предупреждения, например о пересчёте частоты звука, но не твои слова.
 - **Отчёт о сбое.** Если приложение упало или зависло, оно сохраняет в своей закрытой папке один отчёт: ошибку и последние строки журнала, без распознанных фраз, названий приложений и сценариев. Отчёт виден на экране журнала; с телефона он уходит, только если ты нажмёшь «Отправить отчёт», а «Удалить» его стирает.

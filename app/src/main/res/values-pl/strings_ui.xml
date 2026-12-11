@@ -137,7 +137,7 @@
     <string name="settings_rate_khz">%1$d kHz</string>
 
     <string name="settings_section_help">Pomóż w rozwoju projektu</string>
-    <string name="settings_sum_help">Ankieta, test na telefonie, tłumaczenie i zadania</string>
+    <string name="settings_sum_help">Test na telefonie, tłumaczenie i zadania</string>
     <string name="settings_section_about">O aplikacji</string>
     <!-- Android 13+ only: opens the system per-app language screen. -->
     <string name="settings_language_title">Język aplikacji</string>
@@ -172,8 +172,6 @@
     <string name="settings_link_licenses_hint">Rozpoznawanie mowy, modele i biblioteki</string>
     <string name="settings_link_issue">Zgłoś problem</string>
     <string name="settings_link_issue_hint">Zgłoś problem na GitHubie. Dołącz dziennik z menu Ustawienia → O aplikacji → Dziennik → Udostępnij.</string>
-    <string name="settings_link_poll">Czy Suflyor powinien mieć dostęp do internetu?</string>
-    <string name="settings_link_poll_hint">Ankieta na GitHubie o aktualizacjach i pakietach mowy dostępnych jednym dotknięciem lub o dalszym działaniu bez internetu</string>
     <string name="settings_link_phone_report">Napisz, jak aplikacja działa na Twoim telefonie</string>
     <string name="settings_link_phone_report_hint">Formularz na GitHubie z uzupełnionym modelem telefonu i wersją Androida</string>
     <string name="settings_link_translate">Przetłumacz Suflyor</string>
@@ -240,13 +238,22 @@
     <string name="settings_pack_delete">Usuń</string>
     <string name="settings_pack_install_file">Zainstaluj pobrany pakiet</string>
     <string name="settings_pack_installing">Instalowanie pakietu… %1$s</string>
+    <string name="settings_pack_downloading">Pobieranie… %1$s z %2$s</string>
+    <string name="settings_update_title">Sprawdź aktualizacje</string>
+    <string name="settings_update_installed">Zainstalowana: %1$s</string>
+    <string name="settings_update_checking">Sprawdzanie GitHuba…</string>
+    <string name="settings_update_latest">%1$s to najnowsza wersja</string>
+    <string name="settings_update_to">Aktualizuj do %1$s</string>
+    <string name="settings_update_size">%1$s, z GitHuba</string>
+    <string name="settings_update_installing">Instalowanie…</string>
+    <string name="settings_update_failed">Nie udało się: %1$s</string>
     <string name="script_lang_pack_missing">wymaga pobrania</string>
     <string name="pack_installed">Zainstalowano pakiet mowy (%1$s)</string>
     <string name="pack_unknown_file">Plik nie jest pakietem mowy dla Suflyor albo pobieranie nie zostało ukończone. Pobierz go ponownie.</string>
     <string name="pack_no_space">Za mało miejsca. Pakiet wymaga %1$s.</string>
     <string name="pack_failed">Nie udało się zainstalować pakietu: %1$s</string>
     <string name="pack_deleted">Usunięto pakiet mowy (%1$s)</string>
-    <string name="settings_packs_hint_lite">Wersja Lite nie zawiera modeli mowy. Wystarczy raz pobrać pakiet języka, w którym czytasz. Przeglądarka zapisze pakiet. Następnie dotknij „Zainstaluj pobrany pakiet” i wybierz plik albo otwórz go w Suflyor z pobranych plików. Suflyor nie ma dostępu do internetu.</string>
+    <string name="settings_packs_hint_lite">Ta lekka wersja nie zawiera modeli mowy. Pobierz raz pakiet języka, w którym czytasz: pochodzi z wydań Suflyor na GitHubie i instaluje się tylko wtedy, gdy zgadza się z sumą kontrolną zapisaną w aplikacji.</string>
     <string name="settings_ready_pack_hint">Wersja Lite wymaga pakietu mowy w Twoim języku</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">Ukończono %1$d z %2$d kroków. Potrzebne są mikrofon, usługa Suflyor i pakiet mowy.</string>
 </resources>

@@ -29,13 +29,15 @@ android {
         applicationId = "com.olerast.suflyor"
         minSdk = 29
         targetSdk = 36
-        versionCode = 20
-        versionName = "0.20"
+        versionCode = 21
+        versionName = "0.21"
         ndk {
             abiFilters += "arm64-v8a"
         }
         // Russian, English and Turkish models are inside the APK; the lite build leaves them out (see below).
         buildConfigField("boolean", "BUNDLED_MODELS", "true")
+        // Only the lite build may connect (speech packs and app updates, on a tap); see src/lite/AndroidManifest.xml.
+        buildConfigField("boolean", "NETWORK", "false")
     }
 
     signingConfigs {
@@ -65,13 +67,15 @@ android {
             signingConfig = signingConfigs.findByName("release")
         }
         // Suflyor-<version>-lite.apk: the release build without speech models (about 100 MB smaller). Every language,
-        // Russian, English and Turkish too, is a speech pack installed from Settings. Same package and key as the full
-        // APK, so either installs over the other and keeps the scripts.
+        // Russian, English and Turkish too, is a speech pack downloaded from Settings with one tap, and the app checks
+        // for its own updates when asked: this build has the internet permission (src/lite/AndroidManifest.xml), the
+        // full one doesn't. Same package and key as the full APK, so either installs over the other and keeps the scripts.
         create("lite") {
             initWith(getByName("release"))
             matchingFallbacks += "release"
             versionNameSuffix = "-lite"
             buildConfigField("boolean", "BUNDLED_MODELS", "false")
+            buildConfigField("boolean", "NETWORK", "true")
         }
     }
 
@@ -131,6 +135,8 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.13.0")
 
     testImplementation("junit:junit:4.13.2")
+    // The real org.json for JVM tests: android.jar only has stubs that throw.
+    testImplementation("org.json:json:20260814")
 }
 
 // ---- Speech engine, Russian, English and Turkish models -------------------------------------------------------

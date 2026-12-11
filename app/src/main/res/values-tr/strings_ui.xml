@@ -131,7 +131,7 @@
     <string name="settings_rate_khz">%1$d kHz</string>
 
     <string name="settings_section_help">Projeye yardım et</string>
-    <string name="settings_sum_help">Anket, telefon testi, çeviri, görevler</string>
+    <string name="settings_sum_help">Telefon testi, çeviri, görevler</string>
     <string name="settings_section_about">Hakkında</string>
     <string name="settings_language_title">Uygulama dili</string>
     <string name="settings_language_value">Türkçe</string>
@@ -164,8 +164,6 @@
     <string name="settings_link_licenses_hint">Konuşma tanıma, modeller ve kütüphaneler</string>
     <string name="settings_link_issue">Sorun bildir</string>
     <string name="settings_link_issue_hint">GitHub üzerinde; Ayarlar, Hakkında, Günlük, Paylaş bölümünden günlüğü ekleyin</string>
-    <string name="settings_link_poll">Suflyor internete erişebilmeli mi?</string>
-    <string name="settings_link_poll_hint">GitHub\'da anket: tek dokunuşla güncellemeler ve konuşma paketleri ya da şimdiki gibi internetsiz</string>
     <string name="settings_link_phone_report">Telefonunuzda nasıl çalıştığını bildirin</string>
     <string name="settings_link_phone_report_hint">Bu telefonun modeli ve Android sürümü doldurulmuş bir GitHub formu</string>
     <string name="settings_link_translate">Suflyor\'u çevirin</string>
@@ -232,13 +230,22 @@
     <string name="settings_pack_delete">Sil</string>
     <string name="settings_pack_install_file">İndirilen paketi yükle</string>
     <string name="settings_pack_installing">Paket yükleniyor… %1$s</string>
+    <string name="settings_pack_downloading">İndiriliyor… %1$s / %2$s</string>
+    <string name="settings_update_title">Güncellemeleri denetle</string>
+    <string name="settings_update_installed">Yüklü sürüm: %1$s</string>
+    <string name="settings_update_checking">GitHub denetleniyor…</string>
+    <string name="settings_update_latest">%1$s en son sürüm</string>
+    <string name="settings_update_to">%1$s sürümüne güncelle</string>
+    <string name="settings_update_size">%1$s, GitHub\'dan</string>
+    <string name="settings_update_installing">Kuruluyor…</string>
+    <string name="settings_update_failed">Olmadı: %1$s</string>
     <string name="script_lang_pack_missing">indirilmesi gerekiyor</string>
     <string name="pack_installed">%1$s yüklendi</string>
     <string name="pack_unknown_file">Bu dosya bir Suflyor konuşma paketi değil veya indirme tamamlanmamış. Yeniden indirin.</string>
     <string name="pack_no_space">Yer yetersiz: paketin %1$s alana ihtiyacı var</string>
     <string name="pack_failed">Paket yüklenemedi: %1$s</string>
     <string name="pack_deleted">%1$s kaldırıldı</string>
-    <string name="settings_packs_hint_lite">Bu hafif sürümde konuşma modeli yoktur. Okuduğunuz dilin paketini bir kez indirin: tarayıcı kaydeder, sonra “İndirilen paketi yükle” düğmesine dokunup dosyayı seçin veya indirilenlerden Suflyor ile açın. Suflyor\'un kendisi internete bağlanmaz.</string>
+    <string name="settings_packs_hint_lite">Bu hafif sürümde konuşma modeli yok. Okuduğun dilin paketini bir kez indir: paket, Suflyor\'un GitHub sürümlerinden gelir ve yalnızca uygulamadaki sağlama toplamıyla eşleşirse kurulur.</string>
     <string name="settings_ready_pack_hint">Hafif sürüm, dilinizin konuşma paketine ihtiyaç duyar</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%2$d adımdan %1$d tanesi tamamlandı: mikrofon, Suflyor hizmeti ve bir konuşma paketi gerekiyor</string>
 </resources>

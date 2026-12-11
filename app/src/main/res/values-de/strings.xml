@@ -3,5 +3,5 @@
 <resources>
     <string name="app_name">Suflyor</string>
     <string name="a11y_label">Suflyor: schwebendes Fenster und Sprache</string>
-    <string name="a11y_description">Damit kann Suflyor deine Stimme hören, während eine andere App ein Video aufnimmt, und dein Skript über dem Kamerabild einblenden. Der Dienst arbeitet nur während einer Suflyor-Sitzung. Er erfasst, welche App gerade angezeigt wird (für das Protokoll), und empfängt die in den Einstellungen festgelegten Tastendrücke von Lautstärketasten, Bluetooth-Fernbedienung und Tastatur. Er liest keine Bildschirminhalte. Nichts verlässt dein Smartphone, da die App keinen Internetzugriff hat.</string>
+    <string name="a11y_description">Damit kann Suflyor deine Stimme hören, während eine andere App ein Video aufnimmt, und dein Skript über dem Kamerabild einblenden. Der Dienst arbeitet nur während einer Suflyor-Sitzung. Er erfasst, welche App gerade angezeigt wird (für das Protokoll), und empfängt die in den Einstellungen festgelegten Tastendrücke von Lautstärketasten, Bluetooth-Fernbedienung und Tastatur. Er liest keine Bildschirminhalte. Er sendet nichts: Was er sieht und hört, bleibt auf deinem Smartphone.</string>
 </resources>

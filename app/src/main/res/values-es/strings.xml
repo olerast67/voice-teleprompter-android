@@ -3,5 +3,5 @@
 <resources>
     <string name="app_name">Suflyor</string>
     <string name="a11y_label">Suflyor: ventana flotante y voz</string>
-    <string name="a11y_description">Permite que Suflyor escuche tu voz mientras otra aplicación graba vídeo y muestre tu texto sobre la cámara. Solo funciona durante una sesión de Suflyor: detecta qué aplicación está en pantalla (para el registro) y recibe las pulsaciones de los botones de volumen, del mando Bluetooth y del teclado que configures en Ajustes. No lee el contenido de la pantalla. Nada sale de tu teléfono: la aplicación no tiene acceso a Internet.</string>
+    <string name="a11y_description">Permite que Suflyor escuche tu voz mientras otra aplicación graba vídeo y muestre tu texto sobre la cámara. Solo funciona durante una sesión de Suflyor: detecta qué aplicación está en pantalla (para el registro) y recibe las pulsaciones de los botones de volumen, del mando Bluetooth y del teclado que configures en Ajustes. No lee el contenido de la pantalla. No envía nada: lo que ve y oye se queda en tu teléfono.</string>
 </resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The lite build connects to GitHub over HTTPS only. Plain HTTP is refused, and only the system's certificate
+  authorities are trusted: a certificate a user or another app added can't be used to read or change the downloads.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
