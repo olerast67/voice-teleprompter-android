@@ -55,7 +55,8 @@
     <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
     <string name="script_setup_mic">Дозвольте доступ до мікрофона, щоб Suflyor міг вас чути</string>
     <string name="script_setup_a11y">Увімкніть службу Suflyor у спеціальних можливостях — інакше Suflyor не чутиме вас під час запису</string>
-    <string name="script_action_overlay">Поверх камери</string>
+    <string name="script_action_overlay">Suflyor поверх застосунку</string>
+    <string name="script_launch_other">Інше</string>
     <string name="script_action_rehearse">Репетиція</string>
     <string name="script_delete_title">Видалити сценарій?</string>
     <string name="script_delete_message">«%1$s» буде видалено з бібліотеки. Оригінальний файл залишиться на телефоні.</string>

@@ -13,7 +13,7 @@
     <string name="library_add_paste_hint">Tekst skopiowany w dowolnej aplikacji</string>
     <string name="library_add_write">Napisz</string>
     <string name="library_add_write_hint">Wpisz lub wklej tekst</string>
-    <string name="library_setup_title">Skonfiguruj nagrywanie z nakładką tekstową</string>
+    <string name="library_setup_title">Skonfiguruj nagrywanie nad innymi aplikacjami</string>
     <string name="library_setup_progress" tools:ignore="PluralsCandidate">Ukończono %1$d z %2$d kroków. Potrzebne są mikrofon i usługa Suflyor.</string>
 
     <!-- Editor -->
@@ -51,7 +51,7 @@
     <string name="settings_action_allow">Zezwól</string>
     <string name="settings_action_open">Otwórz</string>
 
-    <string name="settings_section_readiness">Przygotuj nagrywanie z nakładką tekstową</string>
+    <string name="settings_section_readiness">Przygotuj pracę nad innymi aplikacjami</string>
     <string name="settings_mic_title">Mikrofon</string>
     <!-- Quotes the choice in Android's own permission dialog. -->
     <string name="settings_mic_hint">Zalecana opcja: „Podczas używania aplikacji”</string>
@@ -100,7 +100,7 @@
 
     <string name="settings_section_keys">Pilot i przyciski</string>
     <string name="settings_keys_title">Sterowanie przyciskami</string>
-    <string name="settings_keys_hint">Przycisków głośności, pilota Bluetooth, pierścienia sterującego lub klawiatury możesz używać w oknie nad obrazem z kamery i w teleprompterze pełnoekranowym</string>
+    <string name="settings_keys_hint">Przycisków głośności, pilota Bluetooth, pierścienia sterującego lub klawiatury możesz używać w pływającym oknie i w teleprompterze pełnoekranowym</string>
     <string name="settings_volume_keys_title">Używaj też przycisków głośności</string>
     <string name="settings_volume_keys_hint">Wyłącz tę opcję, jeśli pilot uruchamia nagrywanie za pomocą przycisku głośności</string>
     <string name="settings_key_waiting">Naciśnij przycisk na pilocie…</string>
@@ -108,7 +108,7 @@
     <string name="settings_key_assign">Przypisz</string>
     <string name="settings_keys_reset">Przywróć domyślne przypisania przycisków</string>
 
-    <string name="settings_section_overlay">Okno nad obrazem z kamery</string>
+    <string name="settings_section_overlay">Pływające okno</string>
     <string name="settings_rotate_title">Obracaj tekst podczas nagrywania w poziomie</string>
     <string name="settings_rotate_hint">Po obróceniu telefonu tekst obraca się i przesuwa w pobliże obiektywu</string>
     <string name="settings_lines_title">Wiersze w oknie</string>
@@ -199,7 +199,7 @@
     <string name="settings_sum_scripts">Zapisz wszystkie scenariusze w archiwum lub je przywróć</string>
     <string name="settings_sum_advanced">Źródło dźwięku, częstotliwość próbkowania i wiersz diagnostyki</string>
     <string name="settings_sum_about">Wersja %1$s, dziennik, odnośniki</string>
-    <string name="settings_overlay_page_hint">Te ustawienia możesz zmienić także przyciskiem Aa w oknie nad obrazem z kamery.</string>
+    <string name="settings_overlay_page_hint">Te ustawienia możesz zmienić także przyciskiem Aa w samym oknie.</string>
     <string name="settings_fullscreen_page_hint">Ekran próby służy do ćwiczenia lub do używania telefonu pod szybą telepromptera. Te same ustawienia są dostępne z menu „Widok” na ekranie próby.</string>
     <string name="settings_mirror_pick_hint">Wybierz opcję, dzięki której tekst w odbiciu da się odczytać.</string>
     <string name="settings_speech_lang_default_title">Domyślny język rozpoznawania mowy</string>

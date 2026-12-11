@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="overlay_cd_lock">Закрепить: нажатия пойдут в камеру</string>
+    <string name="overlay_cd_lock">Закрепить: нажатия пойдут в приложение под окном</string>
     <string name="overlay_cd_close">Закрыть</string>
     <string name="overlay_cd_unlock">Открепить окно</string>
 

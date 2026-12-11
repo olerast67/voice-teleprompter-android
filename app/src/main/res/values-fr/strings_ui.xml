@@ -13,7 +13,7 @@
     <string name="library_add_paste_hint">Texte copié dans n\'importe quelle application</string>
     <string name="library_add_write">Écrire</string>
     <string name="library_add_write_hint">Saisissez ou collez le texte</string>
-    <string name="library_setup_title">Configurer l\'enregistrement avec la fenêtre flottante</string>
+    <string name="library_setup_title">Configurer l\'enregistrement par-dessus d\'autres apps</string>
     <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d étapes sur %2$d terminées. Le microphone et le service Suflyor sont nécessaires.</string>
 
     <!-- Editor -->
@@ -51,7 +51,7 @@
     <string name="settings_action_allow">Autoriser</string>
     <string name="settings_action_open">Ouvrir</string>
 
-    <string name="settings_section_readiness">Préparer l\'enregistrement avec la fenêtre flottante</string>
+    <string name="settings_section_readiness">Préparer le travail par-dessus d\'autres apps</string>
     <string name="settings_mic_title">Microphone</string>
     <!-- Quotes the choice in Android's own permission dialog. -->
     <string name="settings_mic_hint">Choix recommandé : « Lorsque vous utilisez l\'application »</string>
@@ -99,7 +99,7 @@
 
     <string name="settings_section_keys">Télécommande et boutons</string>
     <string name="settings_keys_title">Commande par boutons</string>
-    <string name="settings_keys_hint">Utilisez les boutons de volume, une télécommande Bluetooth, une bague de commande ou un clavier dans la fenêtre au-dessus de la caméra et dans le téléprompteur en plein écran</string>
+    <string name="settings_keys_hint">Utilisez les boutons de volume, une télécommande Bluetooth, une bague de commande ou un clavier dans la fenêtre flottante et dans le téléprompteur en plein écran</string>
     <string name="settings_volume_keys_title">Utiliser aussi les boutons de volume</string>
     <string name="settings_volume_keys_hint">Désactivez cette option si votre télécommande lance l\'enregistrement vidéo avec un bouton de volume</string>
     <string name="settings_key_waiting">Appuyez sur un bouton de la télécommande…</string>
@@ -107,7 +107,7 @@
     <string name="settings_key_assign">Attribuer</string>
     <string name="settings_keys_reset">Rétablir les affectations par défaut</string>
 
-    <string name="settings_section_overlay">Fenêtre par-dessus la caméra</string>
+    <string name="settings_section_overlay">Fenêtre flottante</string>
     <string name="settings_rotate_title">Pivoter pour filmer en mode paysage</string>
     <string name="settings_rotate_hint">Lorsque le téléphone est à l\'horizontale, le texte pivote et se place près de l\'objectif</string>
     <string name="settings_lines_title">Lignes dans la fenêtre</string>
@@ -198,7 +198,7 @@
     <string name="settings_sum_scripts">Sauvegarder tous les scripts dans une archive ou les restaurer</string>
     <string name="settings_sum_advanced">Source du microphone, fréquence d\'échantillonnage et ligne de diagnostic</string>
     <string name="settings_sum_about">Version %1$s, journal, liens</string>
-    <string name="settings_overlay_page_hint">Vous pouvez aussi modifier ces paramètres dans la fenêtre par-dessus la caméra, avec le bouton Aa.</string>
+    <string name="settings_overlay_page_hint">Vous pouvez aussi modifier ces paramètres dans la fenêtre, avec le bouton Aa.</string>
     <string name="settings_fullscreen_page_hint">L\'écran de répétition sert à vous entraîner ou à utiliser le téléphone sous la vitre du téléprompteur. Les mêmes paramètres sont accessibles depuis « Affichage » sur cet écran.</string>
     <string name="settings_mirror_pick_hint">Sélectionnez le réglage qui permet de lire le texte dans le bon sens dans le reflet.</string>
     <string name="settings_speech_lang_default_title">Langue de reconnaissance par défaut</string>

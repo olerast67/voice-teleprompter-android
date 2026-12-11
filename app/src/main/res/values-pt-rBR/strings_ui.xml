@@ -11,7 +11,7 @@
     <string name="library_add_paste_hint">Texto copiado em qualquer app</string>
     <string name="library_add_write">Escrever</string>
     <string name="library_add_write_hint">Digite ou cole o texto você mesmo</string>
-    <string name="library_setup_title">Configure a gravação sobre a câmera</string>
+    <string name="library_setup_title">Configure a gravação sobre outros apps</string>
     <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d de %2$d concluídos: precisa do microfone e do serviço do Suflyor</string>
 
     <string name="editor_title_new">Novo roteiro</string>
@@ -44,7 +44,7 @@
     <string name="settings_action_allow">Permitir</string>
     <string name="settings_action_open">Abrir</string>
 
-    <string name="settings_section_readiness">Pronto para gravar sobre a câmera</string>
+    <string name="settings_section_readiness">Pronto para trabalhar sobre outros apps</string>
     <string name="settings_mic_title">Microfone</string>
     <string name="settings_mic_hint">Melhor opção: “Durante o uso do app”</string>
     <string name="settings_a11y_title">Serviço de acessibilidade do Suflyor</string>
@@ -87,7 +87,7 @@
 
     <string name="settings_section_keys">Controle remoto e botões</string>
     <string name="settings_keys_title">Controlar com botões</string>
-    <string name="settings_keys_hint">Volume, controle Bluetooth, anel, teclado: na janela sobre a câmera e no teleprompter em tela cheia</string>
+    <string name="settings_keys_hint">Volume, controle Bluetooth, anel, teclado: na janela flutuante e no teleprompter em tela cheia</string>
     <string name="settings_volume_keys_title">Botões de volume também</string>
     <string name="settings_volume_keys_hint">Desative se o seu controle inicia a gravação da câmera com um botão de volume</string>
     <string name="settings_key_waiting">Aperte um botão do controle…</string>
@@ -95,7 +95,7 @@
     <string name="settings_key_assign">Atribuir</string>
     <string name="settings_keys_reset">Restaurar botões padrão</string>
 
-    <string name="settings_section_overlay">Janela sobre a câmera</string>
+    <string name="settings_section_overlay">Janela flutuante</string>
     <string name="settings_rotate_title">Girar para gravar na horizontal</string>
     <string name="settings_rotate_hint">Celular deitado: o texto vai para perto da lente e gira</string>
     <string name="settings_lines_title">Linhas na janela</string>
@@ -184,7 +184,7 @@
     <string name="settings_sum_scripts">Salvar tudo em um arquivo ou restaurar</string>
     <string name="settings_sum_advanced">Fonte e taxa do microfone, linha de diagnóstico</string>
     <string name="settings_sum_about">Versão %1$s, registro, links</string>
-    <string name="settings_overlay_page_hint">Dá para mudar o mesmo direto sobre a câmera, com o botão Aa na janela.</string>
+    <string name="settings_overlay_page_hint">Dá para mudar o mesmo direto na janela, com o botão Aa.</string>
     <string name="settings_fullscreen_page_hint">A tela de ensaio: para praticar ou para o celular sob o vidro do teleprompter. O mesmo fica em Exibir, na tela de ensaio.</string>
     <string name="settings_mirror_pick_hint">Escolha a opção em que o texto fica certo no vidro.</string>
     <string name="settings_speech_lang_default_title">Idioma de fala padrão</string>

@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
@@ -41,13 +40,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
-import com.olerast.suflyor.overlay.CameraTarget
+import com.olerast.suflyor.overlay.LaunchTarget
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,7 +56,7 @@ fun ScriptScreen(
     onBack: () -> Unit,
     onEdit: () -> Unit,
     onRehearse: () -> Unit,
-    onStartOverlay: (CameraTarget) -> Unit,
+    onStartOverlay: (LaunchTarget) -> Unit,
     onFixReadiness: () -> Unit,
     onShare: () -> Unit,
     onDuplicate: () -> Unit,
@@ -68,9 +68,6 @@ fun ScriptScreen(
     val model = app.scripts.model
     val doc = app.scripts.document
     val state = rememberEngineState()
-    val context = LocalContext.current
-    val targets = remember { CameraTarget.entries.filter { it.isAvailable(context) } }
-    var target by remember { mutableStateOf(CameraTarget.from(app.settings.overlayTarget).takeIf { it in targets } ?: CameraTarget.CAMERA) }
     var confirmDelete by remember { mutableStateOf(false) }
     var showLang by remember { mutableStateOf(false) }
     var showSpeed by remember { mutableStateOf(false) }
@@ -100,6 +97,11 @@ fun ScriptScreen(
                     linesAbove = 1f,
                     modifier = Modifier.fillMaxSize(),
                     onWordTap = { app.engine.jumpToToken(it) },
+                )
+                // The line above the current one is cut by the frame; fading it out keeps half-letters off the edge.
+                Box(
+                    Modifier.fillMaxWidth().height(48.dp).align(Alignment.TopCenter)
+                        .background(Brush.verticalGradient(listOf(Color.Black, Color.Black.copy(alpha = 0f)))),
                 )
                 if (state.position > 0) {
                     Box(Modifier.align(Alignment.TopEnd).padding(10.dp)) {
@@ -164,22 +166,10 @@ fun ScriptScreen(
                         }
                     }
                 }
-                ActionButton(stringResource(R.string.script_action_overlay), R.drawable.ic_layers, primary = true) { onStartOverlay(target) }
-                // Wraps to a second line on narrow screens: a scrolling row cut the last app off with no hint it scrolls.
-                @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-                androidx.compose.foundation.layout.FlowRow(
-                    modifier = Modifier.selectableGroup(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    targets.forEach { t ->
-                        Pill(stringResource(t.label), t == target) {
-                            target = t
-                            app.settings.overlayTarget = t.name
-                        }
-                    }
+                LaunchSection(onLaunch = onStartOverlay)
+                ActionButton(stringResource(R.string.camera_target_window_only), R.drawable.ic_layers) {
+                    onStartOverlay(LaunchTarget.WindowOnly)
                 }
-                Spacer(Modifier.height(2.dp))
                 ActionButton(stringResource(R.string.script_action_rehearse), R.drawable.ic_mic, onClick = onRehearse)
             }
             Spacer(Modifier.height(8.dp))

@@ -13,7 +13,7 @@
     <string name="library_add_paste_hint">Текст, скопійований у будь-якому застосунку</string>
     <string name="library_add_write">Написати</string>
     <string name="library_add_write_hint">Наберіть або вставте текст самі</string>
-    <string name="library_setup_title">Налаштуйте запис поверх камери</string>
+    <string name="library_setup_title">Налаштуйте запис поверх застосунків</string>
     <string name="library_setup_progress" tools:ignore="PluralsCandidate">Виконано %1$d з %2$d: потрібні мікрофон і служба Suflyor</string>
 
     <!-- Editor -->
@@ -51,7 +51,7 @@
     <string name="settings_action_allow">Дозволити</string>
     <string name="settings_action_open">Відкрити</string>
 
-    <string name="settings_section_readiness">Готовність до запису поверх камери</string>
+    <string name="settings_section_readiness">Готовність до роботи поверх застосунків</string>
     <string name="settings_mic_title">Мікрофон</string>
     <!-- Quotes the choice in Android's own permission dialog. -->
     <string name="settings_mic_hint">Найкраще вибрати «Під час використання додатка»</string>
@@ -100,7 +100,7 @@
 
     <string name="settings_section_keys">Пульт і кнопки</string>
     <string name="settings_keys_title">Керування кнопками</string>
-    <string name="settings_keys_hint">Гучність, Bluetooth-пульт, кільце, клавіатура: у вікні поверх камери та в повноекранному суфлері</string>
+    <string name="settings_keys_hint">Гучність, Bluetooth-пульт, кільце, клавіатура: у вікні поверх застосунків та в повноекранному суфлері</string>
     <string name="settings_volume_keys_title">Також кнопки гучності</string>
     <string name="settings_volume_keys_hint">Вимкніть, якщо ваш пульт запускає запис камери кнопкою гучності</string>
     <string name="settings_key_waiting">Натисніть кнопку на пульті…</string>
@@ -108,7 +108,7 @@
     <string name="settings_key_assign">Призначити</string>
     <string name="settings_keys_reset">Скинути кнопки до типових</string>
 
-    <string name="settings_section_overlay">Вікно поверх камери</string>
+    <string name="settings_section_overlay">Вікно поверх застосунків</string>
     <string name="settings_rotate_title">Повертати для горизонтального запису</string>
     <string name="settings_rotate_hint">Телефон на боці — текст переміщується до об’єктива й повертається</string>
     <string name="settings_lines_title">Рядків у вікні</string>
@@ -199,7 +199,7 @@
     <string name="settings_sum_scripts">Зберегти все в архів або відновити</string>
     <string name="settings_sum_advanced">Джерело й частота мікрофона, рядок діагностики</string>
     <string name="settings_sum_about">Версія %1$s, журнал, посилання</string>
-    <string name="settings_overlay_page_hint">Те саме можна змінити прямо поверх камери кнопкою Aa у вікні.</string>
+    <string name="settings_overlay_page_hint">Те саме можна змінити прямо у вікні кнопкою Aa.</string>
     <string name="settings_fullscreen_page_hint">Екран репетиції: для тренування або для телефона під склом телесуфлера. Те саме є в меню «Вигляд» на екрані репетиції.</string>
     <string name="settings_mirror_pick_hint">Виберіть варіант, за якого текст у склі читається правильно.</string>
     <string name="settings_speech_lang_default_title">Типова мова мовлення</string>

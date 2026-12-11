@@ -70,6 +70,7 @@ class App : Application() {
 }
 
 class Settings(context: Context) {
+    private val appContext = context.applicationContext
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
     var audioSource: Int
@@ -146,10 +147,19 @@ class Settings(context: Context) {
         get() = prefs.getString("currentScriptId", null)
         set(v) = prefs.edit { putString("currentScriptId", v) }
 
-    /** Which app "Поверх камеры" opens: name of [com.olerast.suflyor.overlay.CameraTarget]. */
-    var overlayTarget: String
-        get() = prefs.getString("overlayTarget", "INSTAGRAM") ?: "INSTAGRAM"
-        set(v) = prefs.edit { putString("overlayTarget", v) }
+    /**
+     * Apps the script screen offers to open under the floating prompter, most recent first: keys of
+     * [com.olerast.suflyor.overlay.LaunchTarget]. Until the first launch, built from the 0.21 single choice.
+     */
+    var launchRecent: List<String>
+        get() = com.olerast.suflyor.overlay.LaunchTargets.recentKeys(
+            prefs.getString("launchRecent", null),
+            prefs.getString("overlayTarget", null),
+        ) { com.olerast.suflyor.overlay.LaunchTargets.isInstalled(appContext, it) }
+        set(v) = prefs.edit {
+            putString("launchRecent", v.joinToString(","))
+            remove("overlayTarget")
+        }
 
     /** Hardware keys (volume, Bluetooth remote, ring, keyboard) control the prompter during a session. */
     var keyControl: Boolean

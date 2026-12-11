@@ -54,7 +54,8 @@
     <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
     <string name="script_setup_mic">Autorisez l\'accès au microphone pour que Suflyor puisse vous entendre</string>
     <string name="script_setup_a11y">Activez le service Suflyor dans les paramètres d\'accessibilité pour que l\'application puisse vous entendre pendant l\'enregistrement</string>
-    <string name="script_action_overlay">Afficher par-dessus la caméra</string>
+    <string name="script_action_overlay">Suflyor par-dessus une app</string>
+    <string name="script_launch_other">Autre</string>
     <string name="script_action_rehearse">Répéter</string>
     <string name="script_delete_title">Supprimer le script ?</string>
     <string name="script_delete_message">« %1$s » sera supprimé de la bibliothèque. Le fichier d\'origine restera sur votre téléphone.</string>

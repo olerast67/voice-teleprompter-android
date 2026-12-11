@@ -34,8 +34,9 @@ import com.olerast.suflyor.doc.PdfTextExtractor
 import com.olerast.suflyor.doc.ScriptArchive
 import com.olerast.suflyor.doc.ScriptDocument
 import com.olerast.suflyor.net.Http
-import com.olerast.suflyor.overlay.CameraTarget
 import com.olerast.suflyor.overlay.KeyBindings
+import com.olerast.suflyor.overlay.LaunchTarget
+import com.olerast.suflyor.overlay.LaunchTargets
 import com.olerast.suflyor.overlay.OverlayHost
 import com.olerast.suflyor.overlay.PrompterAccessibilityService
 import com.olerast.suflyor.script.SpeechLang
@@ -359,7 +360,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun startOverlay(target: CameraTarget) {
+    private fun startOverlay(target: LaunchTarget) {
         if (app.engine.state.mode == SessionEngine.Mode.IN_APP) app.engine.stop()
         val problem = OverlayHost.startSession(this)
         if (problem != null) {
@@ -368,7 +369,7 @@ class MainActivity : ComponentActivity() {
             return
         }
         val launch = target.launchIntent(this) ?: return
-        runCatching { startActivity(launch) }.onFailure { toast(getString(R.string.main_open_app_failed, getString(target.label))) }
+        runCatching { startActivity(launch) }.onFailure { toast(getString(R.string.main_open_app_failed, LaunchTargets.entry(this, target)?.label.orEmpty())) }
     }
 
     private fun saveEditor(id: String?, old: ScriptDocument?, title: String, text: String) {

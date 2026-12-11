@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="overlay_cd_lock">Travar: os toques passam para a câmera</string>
+    <string name="overlay_cd_lock">Travar: os toques passam para o app de baixo</string>
     <string name="overlay_cd_close">Fechar</string>
     <string name="overlay_cd_unlock">Destravar janela</string>
 

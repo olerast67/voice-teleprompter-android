@@ -54,7 +54,8 @@
     <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
     <string name="script_setup_mic">Permite el acceso al micrófono para que Suflyor pueda escucharte</string>
     <string name="script_setup_a11y">Activa el servicio de Suflyor en Accesibilidad para que pueda escucharte durante la grabación</string>
-    <string name="script_action_overlay">Sobre la cámara</string>
+    <string name="script_action_overlay">Suflyor sobre una app</string>
+    <string name="script_launch_other">Otra</string>
     <string name="script_action_rehearse">Ensayar</string>
     <string name="script_delete_title">¿Eliminar el guion?</string>
     <string name="script_delete_message">Se eliminará «%1$s» de la biblioteca. El archivo original seguirá en tu teléfono.</string>

@@ -53,7 +53,8 @@
     <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
     <string name="script_setup_mic">Erlaube den Mikrofonzugriff, damit Suflyor dich hören kann</string>
     <string name="script_setup_a11y">Aktiviere den Suflyor-Dienst unter Bedienungshilfen, damit Suflyor dich auch während der Aufnahme hören kann</string>
-    <string name="script_action_overlay">Über dem Kamerabild</string>
+    <string name="script_action_overlay">Suflyor über einer App</string>
+    <string name="script_launch_other">Andere</string>
     <string name="script_action_rehearse">Üben</string>
     <string name="script_delete_title">Skript löschen?</string>
     <string name="script_delete_message">„%1$s“ wird aus der Bibliothek entfernt. Die Originaldatei bleibt auf deinem Smartphone.</string>

@@ -9,7 +9,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
-    <!-- "Поверх камеры" opens one of these apps right after the floating prompter appears. -->
+    <!-- The script screen opens one of these right after the floating prompter appears: Instagram and TikTok by
+         default, the camera, or any app with a launcher icon that the user picks under Other. -->
     <queries>
         <package android:name="com.instagram.android" />
         <package android:name="com.zhiliaoapp.musically" />
@@ -17,6 +18,10 @@
         <package android:name="com.ss.android.ugc.aweme" />
         <intent>
             <action android:name="android.media.action.VIDEO_CAMERA" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
         </intent>
     </queries>
 

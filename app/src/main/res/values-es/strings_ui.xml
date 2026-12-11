@@ -13,7 +13,7 @@
     <string name="library_add_paste_hint">Texto copiado en cualquier aplicación</string>
     <string name="library_add_write">Escribir</string>
     <string name="library_add_write_hint">Escribe o pega el texto directamente</string>
-    <string name="library_setup_title">Configurar la grabación sobre la cámara</string>
+    <string name="library_setup_title">Configurar la grabación sobre otras apps</string>
     <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d de %2$d pasos completados: se necesitan el micrófono y el servicio de Suflyor</string>
 
     <!-- Editor -->
@@ -51,7 +51,7 @@
     <string name="settings_action_allow">Permitir</string>
     <string name="settings_action_open">Abrir</string>
 
-    <string name="settings_section_readiness">Preparación para grabar sobre la cámara</string>
+    <string name="settings_section_readiness">Preparación para trabajar sobre otras apps</string>
     <string name="settings_mic_title">Micrófono</string>
     <!-- Quotes the choice in Android's own permission dialog. -->
     <string name="settings_mic_hint">Opción recomendada: «Mientras se usa la aplicación»</string>
@@ -99,7 +99,7 @@
 
     <string name="settings_section_keys">Mando y botones</string>
     <string name="settings_keys_title">Control con botones</string>
-    <string name="settings_keys_hint">Usa los botones de volumen, un mando Bluetooth, un anillo o un teclado en la ventana sobre la cámara y en el teleprompter a pantalla completa</string>
+    <string name="settings_keys_hint">Usa los botones de volumen, un mando Bluetooth, un anillo o un teclado en la ventana flotante y en el teleprompter a pantalla completa</string>
     <string name="settings_volume_keys_title">Usar también los botones de volumen</string>
     <string name="settings_volume_keys_hint">Desactívalo si el mando usa un botón de volumen para iniciar la grabación con la cámara</string>
     <string name="settings_key_waiting">Pulsa un botón del mando…</string>
@@ -107,7 +107,7 @@
     <string name="settings_key_assign">Asignar</string>
     <string name="settings_keys_reset">Restablecer la configuración de los botones</string>
 
-    <string name="settings_section_overlay">Ventana sobre la cámara</string>
+    <string name="settings_section_overlay">Ventana flotante</string>
     <string name="settings_rotate_title">Girar para grabar en horizontal</string>
     <string name="settings_rotate_hint">Al poner el teléfono en horizontal, el texto se gira y se coloca junto al objetivo</string>
     <string name="settings_lines_title">Líneas en la ventana</string>
@@ -198,7 +198,7 @@
     <string name="settings_sum_scripts">Guardar todos los guiones en un archivo o restaurarlos</string>
     <string name="settings_sum_advanced">Fuente del micrófono, frecuencia de muestreo y línea de diagnóstico</string>
     <string name="settings_sum_about">Versión %1$s, registro, enlaces</string>
-    <string name="settings_overlay_page_hint">También puedes cambiar estos ajustes sobre la cámara con el botón Aa de la ventana.</string>
+    <string name="settings_overlay_page_hint">También puedes cambiar estos ajustes en la propia ventana con el botón Aa.</string>
     <string name="settings_fullscreen_page_hint">La pantalla de ensayo sirve para practicar o colocar el teléfono bajo el cristal de un teleprompter. Allí también puedes cambiar estos ajustes en Vista.</string>
     <string name="settings_mirror_pick_hint">Elige la opción que te permita leer el texto correctamente en el cristal.</string>
     <string name="settings_speech_lang_default_title">Idioma de reconocimiento predeterminado</string>

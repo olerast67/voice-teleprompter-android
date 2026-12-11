@@ -45,7 +45,8 @@
     <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
     <string name="script_setup_mic">Suflyor\'un sizi duyabilmesi için mikrofona izin verin</string>
     <string name="script_setup_a11y">Erişilebilirlik ayarlarında Suflyor hizmetini açın — aksi takdirde kayıt sırasında Suflyor sizi duyamaz</string>
-    <string name="script_action_overlay">Kamera üzerinde</string>
+    <string name="script_action_overlay">Suflyor bir uygulamanın üzerinde</string>
+    <string name="script_launch_other">Diğer</string>
     <string name="script_action_rehearse">Prova yap</string>
     <string name="script_delete_title">Senaryo silinsin mi?</string>
     <string name="script_delete_message">“%1$s” kütüphaneden kaldırılacak. Orijinal dosya telefonunuzda kalacaktır.</string>
