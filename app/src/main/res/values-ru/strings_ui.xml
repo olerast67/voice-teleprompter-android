@@ -21,7 +21,7 @@
     <string name="editor_action_done">Готово</string>
     <string name="editor_hint_title">Название</string>
     <string name="editor_hint_text">Вставь или напиши текст. Каждый абзац — с новой строки.</string>
-    <string name="editor_syntax_help">**жирный** — акцент · # заголовок · [пометка] — видна, но не читается</string>
+    <string name="editor_syntax_help">**жирный**: акцент, # заголовок, [пометка]: видна, но не читается</string>
 
     <!-- Rehearsal -->
     <string name="rehearsal_status_starting">запуск…</string>
@@ -137,7 +137,7 @@
     <string name="settings_language_title">Язык приложения</string>
     <string name="settings_language_value">Русский</string>
     <string name="settings_log_hint">Что происходило с микрофоном и распознаванием</string>
-    <string name="settings_about_version">Суфлёр %1$s · распознавание sherpa-onnx; модели: alphacep (русский), icefall LibriSpeech (английский), Apache-2.0</string>
+    <string name="settings_about_version">Суфлёр %1$s, распознавание sherpa-onnx; модели: alphacep (русский), icefall LibriSpeech (английский), Apache-2.0</string>
     <string name="rehearsal_status_error">ошибка, текст ниже</string>
     <string name="rehearsal_status_sound">по звуку %1$d сл/мин</string>
     <string name="library_save_failed">Не удалось сохранить сценарий: %1$s</string>
@@ -173,24 +173,24 @@
     <string name="settings_link_donate">Поддержать проект</string>
     <string name="settings_link_donate_hint">Boosty, криптовалюта: донаты идут на новые языки и телефоны для тестов</string>
     <string name="settings_about_license">Свободная программа под лицензией GPL-3.0, без каких-либо гарантий.</string>
-    <string name="editor_stats">%1$s · ≈%2$s при %3$d сл/мин</string>
+    <string name="editor_stats">%1$s, ≈%2$s при %3$d сл/мин</string>
     <string name="journal_crash_title">Прошлый запуск завершился сбоем</string>
     <string name="journal_crash_hint">Отчёт хранится на телефоне. Распознанных фраз, названий приложений и сценариев в нём нет.</string>
     <string name="journal_crash_share">Отправить отчёт</string>
     <string name="settings_section_advanced">Для опытных</string>
     <string name="settings_sum_ready_all">Всё готово</string>
     <string name="settings_sum_ready_part">Готово %1$d из %2$d, нажми, чтобы закончить</string>
-    <string name="settings_sum_overlay">Строк: %1$d · шрифт %2$d · фон %3$d%%</string>
-    <string name="settings_sum_fullscreen">Шрифт %1$d · зеркало: %2$s</string>
+    <string name="settings_sum_overlay">Строк: %1$d, шрифт %2$d, фон %3$d%%</string>
+    <string name="settings_sum_fullscreen">Шрифт %1$d, зеркало: %2$s</string>
     <string name="settings_sum_voice">Язык речи: %1$s</string>
-    <string name="settings_sum_timed">%1$d сл/мин · отсчёт: %2$s</string>
+    <string name="settings_sum_timed">%1$d сл/мин, отсчёт: %2$s</string>
     <string name="settings_sum_text_phrases">Фразы до %1$d слов</string>
     <string name="settings_sum_text_paragraphs">Абзацы как в тексте</string>
     <string name="settings_sum_keys_on">Включены</string>
     <string name="settings_sum_keys_off">Выключены</string>
     <string name="settings_sum_scripts">Сохранить все в архив или восстановить</string>
     <string name="settings_sum_advanced">Источник и частота микрофона, строка диагностики</string>
-    <string name="settings_sum_about">Версия %1$s · журнал · ссылки</string>
+    <string name="settings_sum_about">Версия %1$s, журнал, ссылки</string>
     <string name="settings_overlay_page_hint">То же самое можно менять прямо над камерой кнопкой «Aa» в окне.</string>
     <string name="settings_fullscreen_page_hint">Экран репетиции: для тренировки или для телефона под стеклом телесуфлёра. То же самое есть под кнопкой «Вид» на экране репетиции.</string>
     <string name="settings_mirror_pick_hint">Выбери вариант, при котором текст в стекле читается правильно.</string>
@@ -223,9 +223,9 @@
     <!-- Speech packs -->
     <string name="settings_packs_title">Языки речи</string>
     <string name="settings_packs_hint">Русский, английский и турецкий встроены. Остальные языки скачиваются один раз: браузер сохранит пакет, потом нажми «Установить скачанный пакет» и выбери файл или открой его Суфлёром из загрузок. Сам Суфлёр в интернет не ходит.</string>
-    <string name="settings_pack_installed">Установлен · %1$s</string>
-    <string name="settings_pack_not_installed">Не установлен · скачать %1$s</string>
-    <string name="settings_pack_update">Новая версия · скачать %1$s</string>
+    <string name="settings_pack_installed">Установлен, %1$s</string>
+    <string name="settings_pack_not_installed">Не установлен, скачать %1$s</string>
+    <string name="settings_pack_update">Новая версия, скачать %1$s</string>
     <string name="settings_pack_download">Скачать</string>
     <string name="settings_pack_delete">Удалить</string>
     <string name="settings_pack_install_file">Установить скачанный пакет</string>

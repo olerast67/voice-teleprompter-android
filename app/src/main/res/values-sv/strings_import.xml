@@ -50,7 +50,7 @@
     <!-- Script screen. -->
     <string name="script_cd_edit">Redigera</string>
     <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
-    <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
     <string name="script_setup_mic">Ge Suflyor åtkomst till mikrofonen så att appen kan höra dig</string>
     <string name="script_setup_a11y">Aktivera Suflyors tjänst under Tillgänglighet så att appen kan höra dig när du spelar in</string>
     <string name="script_action_overlay">Över kameran</string>

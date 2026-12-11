@@ -52,7 +52,7 @@
     <!-- Script screen. -->
     <string name="script_cd_edit">Edytuj</string>
     <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
-    <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
     <string name="script_setup_mic">Zezwól na dostęp do mikrofonu, aby Suflyor mógł Cię słyszeć</string>
     <string name="script_setup_a11y">Włącz usługę Suflyor w ustawieniach ułatwień dostępu, aby aplikacja mogła Cię słyszeć podczas nagrywania</string>
     <string name="script_action_overlay">Wyświetl nad obrazem z kamery</string>

@@ -23,7 +23,7 @@
   <a href="https://github.com/olerast67/voice-teleprompter-android/discussions/9"><img alt="Опрос: дать ли Суфлёру интернет? Голосовать" src="https://img.shields.io/badge/%D0%9E%D0%BF%D1%80%D0%BE%D1%81-%D0%94%D0%B0%D1%82%D1%8C%20%D0%BB%D0%B8%20%D0%A1%D1%83%D1%84%D0%BB%D1%91%D1%80%D1%83%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82%3F%20%D0%93%D0%BE%D0%BB%D0%BE%D1%81%D1%83%D0%B9-9F7AEA?style=for-the-badge&logo=githubdiscussions&logoColor=white" height="36"></a>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <b>Русский</b> · <a href="https://olerast67.github.io/voice-teleprompter-android/ru/">Сайт</a></p>
+<p align="center"><a href="README.md">English</a>, <b>Русский</b>, <a href="https://olerast67.github.io/voice-teleprompter-android/ru/">Сайт</a></p>
 
 ---
 

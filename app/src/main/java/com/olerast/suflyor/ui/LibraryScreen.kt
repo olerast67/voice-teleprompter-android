@@ -245,7 +245,7 @@ private fun ScriptCard(meta: ScriptRepository.Meta, current: Boolean, onClick: (
                 Text(meta.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "${formatLabel(meta.format)} · ${wordsLabel(meta.words)} · ≈${formatDuration(secs)}",
+                    "${formatLabel(meta.format)}, ${wordsLabel(meta.words)}, ≈${formatDuration(secs)}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = Palette.TextSecondary,
                 )

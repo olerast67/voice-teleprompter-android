@@ -52,7 +52,7 @@
     <!-- Script screen. -->
     <string name="script_cd_edit">Редагувати</string>
     <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
-    <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
     <string name="script_setup_mic">Дозвольте доступ до мікрофона, щоб Suflyor міг вас чути</string>
     <string name="script_setup_a11y">Увімкніть службу Suflyor у спеціальних можливостях — інакше Suflyor не чутиме вас під час запису</string>
     <string name="script_action_overlay">Поверх камери</string>

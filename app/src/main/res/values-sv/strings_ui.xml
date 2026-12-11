@@ -22,15 +22,15 @@
     <string name="editor_action_done">Klar</string>
     <string name="editor_hint_title">Titel</string>
     <string name="editor_hint_text">Klistra in eller skriv texten. Börja varje stycke på en ny rad.</string>
-    <string name="editor_syntax_help">**fetstil** · # rubrik · [anteckning] – visas utan att läsas upp</string>
+    <string name="editor_syntax_help">**fetstil**, # rubrik, [anteckning] – visas utan att läsas upp</string>
 
     <!-- Rehearsal: status next to the level meter -->
     <string name="rehearsal_status_starting">startar…</string>
     <string name="rehearsal_status_idle">lyssnar inte</string>
     <string name="rehearsal_status_paused">pausad</string>
-    <string name="rehearsal_status_auto">hastighet · %1$d ord/min</string>
+    <string name="rehearsal_status_auto">hastighet %1$d ord/min</string>
     <string name="rehearsal_status_mic_busy">mikrofonen används av en annan app</string>
-    <string name="rehearsal_status_fallback">hör dig inte · rullar automatiskt</string>
+    <string name="rehearsal_status_fallback">hör dig inte, rullar automatiskt</string>
     <string name="rehearsal_status_listening">lyssnar</string>
 
     <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
@@ -142,9 +142,9 @@
     <!-- The language this file is in: shows which translation the app uses now. -->
     <string name="settings_language_value">Svenska</string>
     <string name="settings_log_hint">Händelser för mikrofonen och taligenkänningen</string>
-    <string name="settings_about_version">Suflyor %1$s · taligenkänning: sherpa-onnx · modeller: alphacep (ryska), icefall LibriSpeech (engelska), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, taligenkänning: sherpa-onnx, modeller: alphacep (ryska), icefall LibriSpeech (engelska), Apache-2.0</string>
     <string name="rehearsal_status_error">fel, se nedan</string>
-    <string name="rehearsal_status_sound">medan du pratar · %1$d ord/min</string>
+    <string name="rehearsal_status_sound">medan du pratar, %1$d ord/min</string>
     <string name="library_save_failed">Det gick inte att spara manuset: %1$s</string>
     <string name="script_copy_title">%1$s (kopia)</string>
     <string name="script_cd_share">Dela text</string>
@@ -178,24 +178,24 @@
     <string name="settings_link_donate">Stöd projektet</string>
     <string name="settings_link_donate_hint">Bidrag via Boosty eller kryptovaluta finansierar nya språk och testtelefoner</string>
     <string name="settings_about_license">Fri programvara under GPL-3.0, utan garanti.</string>
-    <string name="editor_stats">%1$s · ≈%2$s vid %3$d ord/min</string>
+    <string name="editor_stats">%1$s, ≈%2$s vid %3$d ord/min</string>
     <string name="journal_crash_title">Appen kraschade senaste gången den kördes</string>
     <string name="journal_crash_hint">Rapporten sparas på telefonen och innehåller inga igenkända ord, appnamn eller manustitlar.</string>
     <string name="journal_crash_share">Dela rapport</string>
     <string name="settings_section_advanced">Avancerade inställningar</string>
     <string name="settings_sum_ready_all">Allt är klart</string>
     <string name="settings_sum_ready_part">%1$d av %2$d steg klara. Tryck för att slutföra.</string>
-    <string name="settings_sum_overlay">Rader: %1$d · text: %2$d · bakgrund: %3$d %%</string>
-    <string name="settings_sum_fullscreen">Text: %1$d · spegelvändning: %2$s</string>
+    <string name="settings_sum_overlay">Rader: %1$d, text: %2$d, bakgrund: %3$d %%</string>
+    <string name="settings_sum_fullscreen">Text: %1$d, spegelvändning: %2$s</string>
     <string name="settings_sum_voice">Språk för taligenkänning: %1$s</string>
-    <string name="settings_sum_timed">%1$d ord/min · nedräkning: %2$s</string>
+    <string name="settings_sum_timed">%1$d ord/min, nedräkning: %2$s</string>
     <string name="settings_sum_text_phrases">Fraser med högst %1$d ord</string>
     <string name="settings_sum_text_paragraphs">Stycken som i originaltexten</string>
     <string name="settings_sum_keys_on">På</string>
     <string name="settings_sum_keys_off">Av</string>
     <string name="settings_sum_scripts">Spara alla manus i ett arkiv eller återställ dem</string>
     <string name="settings_sum_advanced">Mikrofonkälla, samplingsfrekvens och diagnostikrad</string>
-    <string name="settings_sum_about">Version %1$s · logg · länkar</string>
+    <string name="settings_sum_about">Version %1$s, logg, länkar</string>
     <string name="settings_overlay_page_hint">Du kan också ändra de här inställningarna över kameran med knappen Aa i fönstret.</string>
     <string name="settings_fullscreen_page_hint">Övningsskärmen används när du övar eller när telefonen ligger under teleprompterns glas. Du hittar samma inställningar under Visning på övningsskärmen.</string>
     <string name="settings_mirror_pick_hint">Välj det alternativ som gör att texten går att läsa åt rätt håll i glaset.</string>
@@ -228,9 +228,9 @@
     <!-- Speech packs -->
     <string name="settings_packs_title">Språk för taligenkänning</string>
     <string name="settings_packs_hint">Ryska, engelska och turkiska ingår. För andra språk behöver du bara ladda ned ett språkpaket en gång. Webbläsaren sparar paketet. Tryck sedan på ”Installera nedladdat paket” och välj filen, eller öppna den med Suflyor från dina nedladdningar. Suflyor har ingen internetåtkomst.</string>
-    <string name="settings_pack_installed">Installerat · %1$s</string>
-    <string name="settings_pack_not_installed">Inte installerat · %1$s att ladda ned</string>
-    <string name="settings_pack_update">Ny version · %1$s att ladda ned</string>
+    <string name="settings_pack_installed">Installerat, %1$s</string>
+    <string name="settings_pack_not_installed">Inte installerat, %1$s att ladda ned</string>
+    <string name="settings_pack_update">Ny version, %1$s att ladda ned</string>
     <string name="settings_pack_download">Ladda ned</string>
     <string name="settings_pack_delete">Ta bort</string>
     <string name="settings_pack_install_file">Installera nedladdat paket</string>

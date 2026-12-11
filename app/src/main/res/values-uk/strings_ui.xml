@@ -22,13 +22,13 @@
     <string name="editor_action_done">Готово</string>
     <string name="editor_hint_title">Назва</string>
     <string name="editor_hint_text">Вставте або наберіть текст. Кожен абзац починайте з нового рядка.</string>
-    <string name="editor_syntax_help">**жирний** — акцент · # заголовок · [нотатка] — видно, але не читається вголос</string>
+    <string name="editor_syntax_help">**жирний**: акцент, # заголовок, [нотатка]: видно, але не читається вголос</string>
 
     <!-- Rehearsal: status next to the level meter -->
     <string name="rehearsal_status_starting">запуск…</string>
     <string name="rehearsal_status_idle">не слухаю</string>
     <string name="rehearsal_status_paused">пауза</string>
-    <string name="rehearsal_status_auto">швидкість · %1$d сл/хв</string>
+    <string name="rehearsal_status_auto">швидкість %1$d сл/хв</string>
     <string name="rehearsal_status_mic_busy">мікрофон зайнятий іншим застосунком</string>
     <string name="rehearsal_status_fallback">не чую вас — прокручую самостійно</string>
     <string name="rehearsal_status_listening">слухаю</string>
@@ -144,9 +144,9 @@
     <!-- The language this file is in: shows which translation the app uses now. -->
     <string name="settings_language_value">Українська</string>
     <string name="settings_log_hint">Що відбувалося з мікрофоном і розпізнаванням</string>
-    <string name="settings_about_version">Suflyor %1$s · розпізнавання мовлення: sherpa-onnx; моделі: alphacep (російська), icefall LibriSpeech (англійська), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, розпізнавання мовлення: sherpa-onnx; моделі: alphacep (російська), icefall LibriSpeech (англійська), Apache-2.0</string>
     <string name="rehearsal_status_error">помилка, див. нижче</string>
-    <string name="rehearsal_status_sound">поки говорите · %1$d сл/хв</string>
+    <string name="rehearsal_status_sound">поки говорите, %1$d сл/хв</string>
     <string name="library_save_failed">Не вдалося зберегти сценарій: %1$s</string>
     <string name="script_copy_title">%1$s (копія)</string>
     <string name="script_cd_share">Поділитися текстом</string>
@@ -180,24 +180,24 @@
     <string name="settings_link_donate">Підтримати проєкт</string>
     <string name="settings_link_donate_hint">Boosty, криптовалюта: пожертви йдуть на нові мови й тестові телефони</string>
     <string name="settings_about_license">Вільне програмне забезпечення за ліцензією GPL-3.0, без жодних гарантій.</string>
-    <string name="editor_stats">%1$s · ≈%2$s зі швидкістю %3$d сл/хв</string>
+    <string name="editor_stats">%1$s, ≈%2$s зі швидкістю %3$d сл/хв</string>
     <string name="journal_crash_title">Минулий запуск завершився збоєм</string>
     <string name="journal_crash_hint">Звіт зберігається на цьому телефоні. У ньому немає розпізнаного мовлення, назв застосунків і сценаріїв.</string>
     <string name="journal_crash_share">Поділитися звітом</string>
     <string name="settings_section_advanced">Для досвідчених користувачів</string>
     <string name="settings_sum_ready_all">Усе налаштовано</string>
     <string name="settings_sum_ready_part">Виконано %1$d з %2$d: торкніться, щоб завершити</string>
-    <string name="settings_sum_overlay">Рядків: %1$d · текст %2$d · тло %3$d%%</string>
-    <string name="settings_sum_fullscreen">Текст %1$d · дзеркало: %2$s</string>
+    <string name="settings_sum_overlay">Рядків: %1$d, текст %2$d, тло %3$d%%</string>
+    <string name="settings_sum_fullscreen">Текст %1$d, дзеркало: %2$s</string>
     <string name="settings_sum_voice">Мова мовлення: %1$s</string>
-    <string name="settings_sum_timed">%1$d сл/хв · відлік: %2$s</string>
+    <string name="settings_sum_timed">%1$d сл/хв, відлік: %2$s</string>
     <string name="settings_sum_text_phrases">Фрази довжиною до %1$d слів</string>
     <string name="settings_sum_text_paragraphs">Абзаци, як у тексті</string>
     <string name="settings_sum_keys_on">Увімкнено</string>
     <string name="settings_sum_keys_off">Вимкнено</string>
     <string name="settings_sum_scripts">Зберегти все в архів або відновити</string>
     <string name="settings_sum_advanced">Джерело й частота мікрофона, рядок діагностики</string>
-    <string name="settings_sum_about">Версія %1$s · журнал · посилання</string>
+    <string name="settings_sum_about">Версія %1$s, журнал, посилання</string>
     <string name="settings_overlay_page_hint">Те саме можна змінити прямо поверх камери кнопкою Aa у вікні.</string>
     <string name="settings_fullscreen_page_hint">Екран репетиції: для тренування або для телефона під склом телесуфлера. Те саме є в меню «Вигляд» на екрані репетиції.</string>
     <string name="settings_mirror_pick_hint">Виберіть варіант, за якого текст у склі читається правильно.</string>
@@ -230,9 +230,9 @@
     <!-- Speech packs -->
     <string name="settings_packs_title">Мови мовлення</string>
     <string name="settings_packs_hint">Російська, англійська й турецька вбудовані. Інші мови завантажуються один раз: браузер зберігає пакет, після чого торкніться «Установити завантажений пакет» і виберіть файл або відкрийте його із завантажень за допомогою Suflyor. Сам Suflyor не має доступу до інтернету.</string>
-    <string name="settings_pack_installed">Установлено · %1$s</string>
-    <string name="settings_pack_not_installed">Не встановлено · завантаження %1$s</string>
-    <string name="settings_pack_update">Нова версія · завантаження %1$s</string>
+    <string name="settings_pack_installed">Установлено, %1$s</string>
+    <string name="settings_pack_not_installed">Не встановлено, завантаження %1$s</string>
+    <string name="settings_pack_update">Нова версія, завантаження %1$s</string>
     <string name="settings_pack_download">Завантажити</string>
     <string name="settings_pack_delete">Видалити</string>
     <string name="settings_pack_install_file">Установити завантажений пакет</string>
