@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Суфлёр — телесуфлёр для Android, который слышит голос" width="100%">
+  <img src="docs/images/banner-ru.png" alt="Суфлёр: телесуфлёр для Android, который слышит голос" width="100%">
 </p>
 
 <h1 align="center">Суфлёр — телесуфлёр для Android, который слышит голос</h1>

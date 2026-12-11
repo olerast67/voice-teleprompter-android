@@ -2,6 +2,14 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.20 — 2026-12-12
+
+- **Editing a script no longer changes its text** (#118). A paragraph that started with "1. " or "- " lost the marker after Edit, then Done, a paragraph starting with "# " became a heading, and text such as `<b>`, `[a](b)` or `%%x%%` was cut. Restoring a backup had the same problem. The editor now shows a backslash before the few characters that would be read as markup.
+- **A failed save keeps the editor open** (#120). When a script couldn't be written, for example on full storage, the editor closed and the edits were gone after a restart; now the text stays in the editor.
+- **About lists every built-in speech model with its license** (#130), the Turkish model included, and links to the licenses of all components.
+- Status lines, setting summaries and script stats use commas instead of " · ".
+- Tests measure how fast the tracker catches up after a skip and how often it jumps to a wrong place, with a baseline in `docs/tracker-metrics.md` (#80, contributed by @Wasler).
+
 ## 0.19 — 2026-12-10
 
 - **Ukrainian interface** (#32, contributed by @weeartsore). On Android 13 and newer it can be picked for Suflyor alone in Settings → About → App language.

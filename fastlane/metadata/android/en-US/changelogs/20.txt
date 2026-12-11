@@ -1,0 +1,1 @@
+Editing a script no longer drops list numbers or markup-like text. A failed save keeps the editor open. About lists every speech model with its license.
