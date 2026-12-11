@@ -4,7 +4,8 @@
 #   .\tools\capture-screenshots.ps1 -Locale en -Manual 5-overlay
 #                                                   saves whatever is on the screen now (e.g. the prompter over the camera)
 # Uses the debug build (package com.olerast.suflyor.debug). Its scripts and settings are wiped through run-as, which
-# keeps the permissions and the accessibility service you granted, so only the built-in sample in that language shows.
+# keeps the permissions and the accessibility service you granted, so only the built-in sample in that language shows;
+# the library is taken last, with the demo scripts of tools\demo_scripts.py added.
 # The app language is set per app (Android 13+). Status and navigation bars are cut off, so notifications and the clock
 # never end up in the pictures. Build first: .\build.ps1; afterwards: python docs\tools\render_screens.py <locale>
 param(
@@ -117,7 +118,6 @@ Adb shell cmd locale set-app-locales $package --user 0 --locales $Locale | Out-N
 Adb shell run-as $package rm -rf files/scripts files/script.json shared_prefs | Out-Null
 Restart-App
 
-Save-Screen '1-library'
 Open-Screen 'script'
 Save-Screen '2-script'
 Open-Screen 'editor'
@@ -125,5 +125,16 @@ Save-Screen '3-editor'
 Open-Screen 'settings:voice'
 Assert-Unlocked
 Save-Screen '4-voice'
-Open-Screen 'library'
+
+# The library last: the other screens show the built-in sample, and a list of one script looks empty.
+$demo = Join-Path $tmp "demo-$Locale"
+python (Join-Path $root 'tools\demo_scripts.py') $Locale $demo
+if ($LASTEXITCODE -ne 0) { throw 'Could not write the demo scripts (python is needed)' }
+Adb shell rm -rf /data/local/tmp/suflyor-demo | Out-Null
+Adb push $demo /data/local/tmp/suflyor-demo | Out-Null
+Adb shell run-as $package cp -r /data/local/tmp/suflyor-demo/. files/scripts/ | Out-Null
+Adb shell rm -rf /data/local/tmp/suflyor-demo | Out-Null
+Remove-Item -Recurse -Force $demo
+Restart-App
+Save-Screen '1-library'
 Write-Host "Done. Pictures are in $out; run: python docs\tools\render_screens.py $Locale"
