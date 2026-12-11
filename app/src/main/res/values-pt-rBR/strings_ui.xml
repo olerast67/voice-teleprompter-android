@@ -129,7 +129,8 @@
     <string name="settings_language_title">Idioma do app</string>
     <string name="settings_language_value">Português (Brasil)</string>
     <string name="settings_log_hint">O que aconteceu com o microfone e o reconhecimento</string>
-    <string name="settings_about_version">Suflyor %1$s, reconhecimento de voz: sherpa-onnx; modelos: alphacep (russo), icefall LibriSpeech (inglês), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, reconhecimento de voz: sherpa-onnx</string>
+    <string name="settings_about_models">Modelos de voz incluídos: alphacep (russo) e icefall LibriSpeech (inglês) sob Apache-2.0, seda-v0.2-tiny de atasoglu (turco) sob CC BY-SA 4.0.</string>
     <string name="rehearsal_status_error">erro, veja abaixo</string>
     <string name="rehearsal_status_sound">enquanto você fala, %1$d ppm</string>
     <string name="library_save_failed">Não foi possível salvar o roteiro: %1$s</string>
@@ -152,6 +153,8 @@
     <string name="settings_restore_hint">Adiciona os roteiros de um zip assim; os que você já tem ficam</string>
     <string name="settings_link_site">Site</string>
     <string name="settings_link_code">Código-fonte</string>
+    <string name="settings_link_licenses">Licenças</string>
+    <string name="settings_link_licenses_hint">Reconhecimento de voz, modelos e bibliotecas</string>
     <string name="settings_link_issue">Informar um problema</string>
     <string name="settings_link_issue_hint">No GitHub; anexe o registro de Configurações, Sobre, Registro, Compartilhar</string>
     <string name="settings_link_poll">O Suflyor deve ter acesso à internet?</string>

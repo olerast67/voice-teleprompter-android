@@ -384,8 +384,8 @@ class MainActivity : ComponentActivity() {
         if (id == null) {
             app.scripts.add(doc)?.let(::openScript)
         } else {
-            app.scripts.update(id, doc)
-            pop()
+            // On a failed write the editor stays open with the text, so the edits aren't lost.
+            if (app.scripts.update(id, doc)) pop()
         }
     }
 

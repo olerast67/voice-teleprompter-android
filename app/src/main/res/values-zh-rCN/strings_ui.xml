@@ -141,7 +141,8 @@
     <!-- 此文件所用的语言：显示应用当前使用的翻译。 -->
     <string name="settings_language_value">简体中文</string>
     <string name="settings_log_hint">麦克风和识别发生了什么</string>
-    <string name="settings_about_version">Suflyor %1$s，语音识别：sherpa-onnx；模型：alphacep（俄语）、icefall LibriSpeech（英语）、Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s，语音识别：sherpa-onnx</string>
+    <string name="settings_about_models">内置语音模型：alphacep（俄语）和 icefall LibriSpeech（英语）采用 Apache-2.0 许可，atasoglu 的 seda-v0.2-tiny（土耳其语）采用 CC BY-SA 4.0 许可。</string>
     <string name="rehearsal_status_error">错误，见下方</string>
     <string name="rehearsal_status_sound">说话时，%1$d 词/分钟</string>
     <string name="library_save_failed">无法保存文稿：%1$s</string>
@@ -164,6 +165,8 @@
     <string name="settings_restore_hint">添加此类 zip 中的文稿；你现有的文稿会保留</string>
     <string name="settings_link_site">网站</string>
     <string name="settings_link_code">源代码</string>
+    <string name="settings_link_licenses">许可证</string>
+    <string name="settings_link_licenses_hint">语音识别、模型和库</string>
     <string name="settings_link_issue">报告问题</string>
     <string name="settings_link_issue_hint">在 GitHub 上；请附上设置 → 关于 → 日志 → 分享中的日志</string>
     <string name="settings_link_poll">Suflyor 是否应该获得网络访问权限？</string>

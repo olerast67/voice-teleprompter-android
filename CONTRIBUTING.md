@@ -22,7 +22,7 @@ Phones differ a lot (Samsung, Xiaomi, Honor…), so "works on my phone / doesn't
 
 ## Building
 
-You need JDK 17 and the Android SDK (platform 36). On first build Gradle downloads the speech library (about 50 MB) and the Russian and English models (about 28 and 73 MB) and checks their SHA-256.
+You need JDK 17 and the Android SDK (platform 36). On first build Gradle downloads the speech library (about 50 MB) and the Russian, English and Turkish models and checks their SHA-256.
 
 ```bash
 ./gradlew assembleDebug testDebugUnitTest

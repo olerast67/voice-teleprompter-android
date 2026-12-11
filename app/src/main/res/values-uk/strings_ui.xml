@@ -144,7 +144,8 @@
     <!-- The language this file is in: shows which translation the app uses now. -->
     <string name="settings_language_value">Українська</string>
     <string name="settings_log_hint">Що відбувалося з мікрофоном і розпізнаванням</string>
-    <string name="settings_about_version">Suflyor %1$s, розпізнавання мовлення: sherpa-onnx; моделі: alphacep (російська), icefall LibriSpeech (англійська), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, розпізнавання мовлення: sherpa-onnx</string>
+    <string name="settings_about_models">Вбудовані моделі мовлення: alphacep (російська) та icefall LibriSpeech (англійська) за ліцензією Apache-2.0, seda-v0.2-tiny від atasoglu (турецька) за ліцензією CC BY-SA 4.0.</string>
     <string name="rehearsal_status_error">помилка, див. нижче</string>
     <string name="rehearsal_status_sound">поки говорите, %1$d сл/хв</string>
     <string name="library_save_failed">Не вдалося зберегти сценарій: %1$s</string>
@@ -167,6 +168,8 @@
     <string name="settings_restore_hint">Додає сценарії з такого zip; наявні залишаються</string>
     <string name="settings_link_site">Вебсайт</string>
     <string name="settings_link_code">Вихідний код</string>
+    <string name="settings_link_licenses">Ліцензії</string>
+    <string name="settings_link_licenses_hint">Розпізнавання мовлення, моделі та бібліотеки</string>
     <string name="settings_link_issue">Повідомити про проблему</string>
     <string name="settings_link_issue_hint">На GitHub; додайте журнал: Налаштування, Про застосунок, Журнал, Поділитися</string>
     <string name="settings_link_poll">Чи потрібен Suflyor доступ до інтернету?</string>

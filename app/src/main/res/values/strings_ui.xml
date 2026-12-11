@@ -145,7 +145,8 @@
     <!-- The language this file is in: shows which translation the app uses now. -->
     <string name="settings_language_value">English</string>
     <string name="settings_log_hint">What happened with the microphone and recognition</string>
-    <string name="settings_about_version">Suflyor %1$s, speech recognition: sherpa-onnx; models: alphacep (Russian), icefall LibriSpeech (English), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, speech recognition: sherpa-onnx</string>
+    <string name="settings_about_models">Built-in speech models: alphacep (Russian) and icefall LibriSpeech (English) under Apache-2.0, seda-v0.2-tiny by atasoglu (Turkish) under CC BY-SA 4.0.</string>
     <string name="rehearsal_status_error">error, see below</string>
     <string name="rehearsal_status_sound">while you talk, %1$d wpm</string>
     <string name="library_save_failed">Couldn\'t save the script: %1$s</string>
@@ -168,6 +169,8 @@
     <string name="settings_restore_hint">Adds the scripts from such a zip; the ones you have stay</string>
     <string name="settings_link_site">Website</string>
     <string name="settings_link_code">Source code</string>
+    <string name="settings_link_licenses">Licenses</string>
+    <string name="settings_link_licenses_hint">Speech recognition, models and libraries</string>
     <string name="settings_link_issue">Report a problem</string>
     <string name="settings_link_issue_hint">On GitHub; attach the log from Settings, About, Log, Share</string>
     <string name="settings_link_poll">Should Suflyor get internet access?</string>

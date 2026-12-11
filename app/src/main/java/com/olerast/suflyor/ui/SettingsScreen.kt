@@ -556,8 +556,13 @@ private fun AboutPage(onJournal: () -> Unit) {
     LinkRow(stringResource(R.string.settings_link_issue), stringResource(R.string.settings_link_issue_hint)) {
         openUrl(context, "$REPO_URL/issues/new/choose")
     }
+    LinkRow(stringResource(R.string.settings_link_licenses), stringResource(R.string.settings_link_licenses_hint)) {
+        openUrl(context, "$REPO_URL/blob/main/THIRD_PARTY_NOTICES.md")
+    }
     Hint(stringResource(R.string.settings_about_license))
     Hint(stringResource(R.string.settings_about_version, BuildConfig.VERSION_NAME))
+    // The lite build has no models inside; the licenses of the packs it downloads are behind the Licenses link.
+    if (BuildConfig.BUNDLED_MODELS) Hint(stringResource(R.string.settings_about_models))
 }
 
 // ---- pieces ------------------------------------------------------------------------------------------------------

@@ -136,7 +136,8 @@
     <string name="settings_language_title">Uygulama dili</string>
     <string name="settings_language_value">Türkçe</string>
     <string name="settings_log_hint">Mikrofon ve konuşma tanımada ne olduğu</string>
-    <string name="settings_about_version">Suflyor %1$s, konuşma tanıma: sherpa-onnx; modeller: alphacep (Rusça), icefall LibriSpeech (İngilizce), seda-v0.2-tiny (Türkçe)</string>
+    <string name="settings_about_version">Suflyor %1$s, konuşma tanıma: sherpa-onnx</string>
+    <string name="settings_about_models">Yerleşik konuşma modelleri: alphacep (Rusça) ve icefall LibriSpeech (İngilizce) Apache-2.0 lisansıyla, atasoglu tarafından seda-v0.2-tiny (Türkçe) CC BY-SA 4.0 lisansıyla.</string>
     <string name="rehearsal_status_error">hata, aşağıya bakın</string>
     <string name="rehearsal_status_sound">siz konuşurken, %1$d kelime/dk</string>
     <string name="library_save_failed">Senaryo kaydedilemedi: %1$s</string>
@@ -159,6 +160,8 @@
     <string name="settings_restore_hint">Böyle bir zip arşivindeki senaryoları ekler; mevcut olanlar korunur</string>
     <string name="settings_link_site">Web sitesi</string>
     <string name="settings_link_code">Kaynak kodu</string>
+    <string name="settings_link_licenses">Lisanslar</string>
+    <string name="settings_link_licenses_hint">Konuşma tanıma, modeller ve kütüphaneler</string>
     <string name="settings_link_issue">Sorun bildir</string>
     <string name="settings_link_issue_hint">GitHub üzerinde; Ayarlar, Hakkında, Günlük, Paylaş bölümünden günlüğü ekleyin</string>
     <string name="settings_link_poll">Suflyor internete erişebilmeli mi?</string>

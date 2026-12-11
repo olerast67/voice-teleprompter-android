@@ -143,7 +143,8 @@
     <!-- The language this file is in: shows which translation the app uses now. -->
     <string name="settings_language_value">Français</string>
     <string name="settings_log_hint">Activité du microphone et de la reconnaissance vocale</string>
-    <string name="settings_about_version">Suflyor %1$s, reconnaissance vocale : sherpa-onnx, modèles : alphacep (russe), icefall LibriSpeech (anglais), Apache-2.0</string>
+    <string name="settings_about_version">Suflyor %1$s, reconnaissance vocale : sherpa-onnx</string>
+    <string name="settings_about_models">Modèles vocaux intégrés : alphacep (russe) et icefall LibriSpeech (anglais) sous Apache-2.0, seda-v0.2-tiny par atasoglu (turc) sous CC BY-SA 4.0.</string>
     <string name="rehearsal_status_error">erreur, voir ci-dessous</string>
     <string name="rehearsal_status_sound">pendant que vous parlez, %1$d mots/min</string>
     <string name="library_save_failed">Impossible d\'enregistrer le script : %1$s</string>
@@ -166,6 +167,8 @@
     <string name="settings_restore_hint">Ajoute les scripts de l\'archive ZIP et conserve ceux que vous avez déjà</string>
     <string name="settings_link_site">Site web</string>
     <string name="settings_link_code">Code source</string>
+    <string name="settings_link_licenses">Licences</string>
+    <string name="settings_link_licenses_hint">Reconnaissance vocale, modèles et bibliothèques</string>
     <string name="settings_link_issue">Signaler un problème</string>
     <string name="settings_link_issue_hint">Sur GitHub. Joignez le journal depuis Paramètres → À propos → Journal → Partager.</string>
     <string name="settings_link_poll">Suflyor devrait-il avoir accès à Internet ?</string>
