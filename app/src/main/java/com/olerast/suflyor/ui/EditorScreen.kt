@@ -34,7 +34,6 @@ import androidx.compose.ui.res.pluralStringResource
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
 import com.olerast.suflyor.doc.MarkdownImporter
-import com.olerast.suflyor.doc.Paragraph
 import com.olerast.suflyor.doc.ScriptDocument
 import com.olerast.suflyor.script.ScriptLayout
 import kotlinx.coroutines.Dispatchers
@@ -142,18 +141,4 @@ private fun countSpokenWords(text: String, speechLang: String?): Int {
 }
 
 /** Turns a document back into the editor's Markdown-light text. */
-fun ScriptDocument.toEditableText(): String = paragraphs.joinToString("\n\n") { p ->
-    when (p.kind) {
-        Paragraph.Kind.HEADING -> "# ${p.text}"
-        Paragraph.Kind.BODY -> buildString {
-            var last = 0
-            for (r in p.emphasis.sortedBy { it.first }) {
-                if (r.first < last || r.last >= p.text.length) continue
-                append(p.text, last, r.first)
-                append("**").append(p.text, r.first, r.last + 1).append("**")
-                last = r.last + 1
-            }
-            append(p.text, last, p.text.length)
-        }
-    }
-}
+fun ScriptDocument.toEditableText(): String = MarkdownImporter.toMarkdown(this)
