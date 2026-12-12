@@ -6,6 +6,7 @@ All notable changes to Suflyor. Versions follow `versionName` in `app/build.grad
 
 - **Sections.** Headings (`# Title`, or headings from DOCX, ODT, HTML) split a script into parts. The floating window shows the part you are in; a tap on it opens the list, and a tap on a row goes there. The list is on the script screen and on the full-screen prompter too.
 - **"Filmed" marks.** A part read from its start to its end while another app records is marked by itself. The circle next to a part sets or removes the mark by hand.
+- **Filmed scripts are marked in the library.** The circle next to a script sets the mark. A script read to its end while another app records, or whose sections are all filmed, gets it by itself.
 - **Two new remote actions** in Settings → Remote and buttons: the next section, and the start of this section or the previous one. No key has them until you assign one.
 - **Choice of microphone** in Settings → Voice following, and on the script screen while a headset or a USB microphone is connected: the phone, USB, a wired or a Bluetooth headset. It can be changed during a session. If the chosen one is unplugged, Android picks another until it is back.
 - New permission `MODIFY_AUDIO_SETTINGS`, granted without a question and needed only for a Bluetooth microphone. See [PRIVACY.md](PRIVACY.md).

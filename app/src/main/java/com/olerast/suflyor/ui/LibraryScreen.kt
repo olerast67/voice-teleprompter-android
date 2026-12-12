@@ -140,7 +140,13 @@ fun LibraryScreen(
                 }
             }
             items(items, key = { it.id }) { meta ->
-                ScriptCard(meta, current = meta.id == app.scripts.currentId, onClick = { onOpen(meta.id) })
+                ScriptCard(
+                    meta,
+                    current = meta.id == app.scripts.currentId,
+                    filmed = meta.id in app.scripts.filmedScripts,
+                    onFilmed = { app.scripts.setScriptFilmed(meta.id, it) },
+                    onClick = { onOpen(meta.id) },
+                )
             }
             if (items.isEmpty() && query.isBlank()) {
                 // No scripts at all: "Nothing found" would read like a failed search, so offer the first steps instead.
@@ -236,21 +242,31 @@ fun LibraryScreen(
 }
 
 @Composable
-private fun ScriptCard(meta: ScriptRepository.Meta, current: Boolean, onClick: () -> Unit) {
+private fun ScriptCard(
+    meta: ScriptRepository.Meta,
+    current: Boolean,
+    filmed: Boolean,
+    onFilmed: (Boolean) -> Unit,
+    onClick: () -> Unit,
+) {
     val wpm = App.instance.settings.autoScrollWpm
     val secs = if (wpm > 0) (meta.words * 60 + wpm - 1) / wpm else 0
     Card(Modifier.padding(horizontal = 16.dp, vertical = 5.dp).fillMaxWidth(), onClick = onClick) {
-        Row(Modifier.padding(horizontal = 18.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(meta.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Row(Modifier.padding(start = 18.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(vertical = 16.dp)) {
+                Text(meta.title, style = MaterialTheme.typography.titleMedium, color = if (filmed) Palette.TextMuted else Palette.Text, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(4.dp))
                 Text(
                     "${formatLabel(meta.format)}, ${wordsLabel(meta.words)}, ≈${formatDuration(secs)}",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Palette.TextSecondary,
+                    color = if (filmed) Palette.TextMuted else Palette.TextSecondary,
                 )
             }
-            if (current) StatusDot(Palette.Accent)
+            if (current) {
+                Spacer(Modifier.width(10.dp))
+                StatusDot(Palette.Accent)
+            }
+            FilmedMark(filmed, onFilmed)
         }
     }
 }

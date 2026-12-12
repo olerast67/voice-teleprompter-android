@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -20,6 +21,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -92,17 +94,20 @@ fun SectionsSheet(nextToken: Int, onDismiss: () -> Unit) {
                         style = MaterialTheme.typography.bodyMedium,
                         color = Palette.TextMuted,
                     )
-                    Ic(
-                        if (filmed) R.drawable.ic_check_circle else R.drawable.ic_circle,
-                        stringResource(R.string.section_filmed),
-                        tint = if (filmed) Palette.Accent else Palette.TextMuted,
-                        size = 24.dp,
-                        modifier = Modifier
-                            .toggleable(value = filmed, role = Role.Checkbox) { scripts.setFilmed(section.key, it) }
-                            .padding(12.dp),
-                    )
+                    FilmedMark(filmed) { scripts.setFilmed(section.key, it) }
                 }
             }
         }
     }
+}
+
+/** The circle that marks a script or a section as filmed. */
+@Composable
+fun FilmedMark(filmed: Boolean, onChange: (Boolean) -> Unit) {
+    Ic(
+        if (filmed) R.drawable.ic_check_circle else R.drawable.ic_circle,
+        stringResource(R.string.section_filmed),
+        tint = if (filmed) Palette.Accent else Palette.TextMuted,
+        modifier = Modifier.clip(CircleShape).toggleable(value = filmed, role = Role.Checkbox, onValueChange = onChange).padding(12.dp),
+    )
 }

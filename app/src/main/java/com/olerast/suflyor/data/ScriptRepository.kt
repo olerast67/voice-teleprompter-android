@@ -59,14 +59,33 @@ class ScriptRepository(context: Context, private val settings: Settings) {
     var model: ScriptModel = ScriptModel.EMPTY
         private set
 
+    private val filmedPrefs = context.getSharedPreferences("filmed", Context.MODE_PRIVATE)
+
     /** Keys of the current script's sections marked as filmed. Kept apart from the script: a mark is not an edit of it. */
     var filmed by mutableStateOf<Set<String>>(emptySet())
         private set
-    private val filmedPrefs = context.getSharedPreferences("filmed", Context.MODE_PRIVATE)
+    /** Ids of the scripts marked as filmed in the library. */
+    var filmedScripts by mutableStateOf(filmedPrefs.getStringSet(KEY_FILMED_SCRIPTS, null)?.toSet().orEmpty())
+        private set
 
-    fun setFilmed(key: String, value: Boolean) = saveFilmed(if (value) filmed + key else filmed - key)
+    fun setScriptFilmed(id: String, value: Boolean) {
+        val ids = if (value) filmedScripts + id else filmedScripts - id
+        if (ids == filmedScripts) return
+        filmedScripts = ids
+        filmedPrefs.edit { putStringSet(KEY_FILMED_SCRIPTS, ids) }
+    }
 
-    fun clearFilmed() = saveFilmed(emptySet())
+    /** The script is filmed once its last section is, and no longer is when a section's mark is taken off. */
+    fun setFilmed(key: String, value: Boolean) {
+        saveFilmed(if (value) filmed + key else filmed - key)
+        val id = currentId ?: return
+        if (!value) setScriptFilmed(id, false) else if (model.sections.all { it.key in filmed }) setScriptFilmed(id, true)
+    }
+
+    fun clearFilmed() {
+        saveFilmed(emptySet())
+        currentId?.let { setScriptFilmed(it, false) }
+    }
 
     private fun saveFilmed(keys: Set<String>) {
         filmed = keys
@@ -156,6 +175,7 @@ class ScriptRepository(context: Context, private val settings: Settings) {
     fun delete(id: String) {
         AtomicFile(file(id)).delete()
         filmedPrefs.edit { remove(id) }
+        setScriptFilmed(id, false)
         items = LibraryIndex.remove(items, id, Meta::id)
         if (items.isEmpty()) add(sample())
         if (id == currentId) {
@@ -330,6 +350,9 @@ class ScriptRepository(context: Context, private val settings: Settings) {
     ).copy(format = ScriptDocument.FORMAT_SAMPLE)
 
     companion object {
+        /** In the "filmed" preferences, next to each script's own key (its id). */
+        private const val KEY_FILMED_SCRIPTS = "filmedScripts"
+
         private const val KEY_WARNING_CODES = "warningCodes"
 
         /** The script's own speech language; absent = follow the default in Settings. */

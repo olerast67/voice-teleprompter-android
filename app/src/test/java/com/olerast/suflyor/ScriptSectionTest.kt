@@ -83,6 +83,14 @@ class ScriptSectionTest {
     }
 
     @Test
+    fun aScriptWithoutHeadingsIsOneTake() {
+        val m = model("[smile] One two three four five six seven eight.")
+        val takes = SectionTakes(ScriptSection.whole(m.tokens))
+        assertEquals(1, takes.read(m.tokens.indexOfFirst { it.spoken }..m.tokens.size).size)
+        assertTrue(ScriptSection.whole(model("[only a note]").tokens).isEmpty())
+    }
+
+    @Test
     fun aJumpToTheNextSectionDoesNotFilmThisOne() {
         val long = model("# A\n\n" + "word ".repeat(40) + "\n\n# B\n\nOne two three four.")
         val takes = SectionTakes(long.sections)

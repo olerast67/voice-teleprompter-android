@@ -18,6 +18,12 @@ data class ScriptSection(
     companion object {
         private const val OPENING_WORDS = 4
 
+        /** A script without sections, read as one take. */
+        fun whole(tokens: List<Token>): List<ScriptSection> {
+            val first = tokens.indexOfFirst { it.spoken }
+            return if (first < 0) emptyList() else listOf(ScriptSection("", "", first, tokens.size, tokens.count { it.spoken }, ""))
+        }
+
         /**
          * @param headings ranges of the headings in [text], in order. A heading with nothing to read before the next
          *   one (a document title above "Intro") makes no section. Fewer than two sections are no sections at all.

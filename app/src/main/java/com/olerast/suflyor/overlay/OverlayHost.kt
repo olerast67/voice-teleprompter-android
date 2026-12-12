@@ -17,6 +17,7 @@ import com.olerast.suflyor.App
 import com.olerast.suflyor.R
 import com.olerast.suflyor.diag.DiagLog
 import com.olerast.suflyor.script.ScriptModel
+import com.olerast.suflyor.script.ScriptSection
 import com.olerast.suflyor.script.SectionTakes
 import com.olerast.suflyor.session.SessionEngine
 import com.olerast.suflyor.session.SessionError
@@ -86,17 +87,24 @@ object OverlayHost {
     private var takes = SectionTakes(emptyList())
     private var takesOf: ScriptModel? = null
 
-    /** A section read to its end while the camera app records gets its "filmed" mark by itself. */
+    /** A section, or a script without sections, read to its end while the camera app records is marked as filmed. */
     private fun markFilmed(s: SessionEngine.State) {
         val scripts = App.instance.scripts
-        if (s.mode != SessionEngine.Mode.OVERLAY || scripts.model.sections.isEmpty()) return
+        if (s.mode != SessionEngine.Mode.OVERLAY) return
         if (takesOf !== scripts.model) {
             takesOf = scripts.model
-            takes = SectionTakes(scripts.model.sections, scripts.model.lang.unitsPerWord)
+            val parts = scripts.model.sections.ifEmpty { ScriptSection.whole(scripts.model.tokens) }
+            takes = SectionTakes(parts, scripts.model.lang.unitsPerWord)
         }
         val done = takes.onProgress(s.nextToken, s.listening && s.recordings.any { it.isTake }) ?: return
-        DiagLog.i("Section ${scripts.model.sections.indexOf(done) + 1} filmed")
-        scripts.setFilmed(done.key, true)
+        val index = scripts.model.sections.indexOf(done)
+        if (index >= 0) {
+            DiagLog.i("Section ${index + 1} filmed")
+            scripts.setFilmed(done.key, true)
+        } else {
+            DiagLog.i("Script filmed")
+            scripts.currentId?.let { scripts.setScriptFilmed(it, true) }
+        }
     }
 
     fun stopSession(context: Context) {
