@@ -2,7 +2,7 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
-## Unreleased
+## 0.23 — 2026-12-12
 
 - **Sections.** Headings (`# Title`, or headings from DOCX, ODT, HTML) split a script into parts. The floating window shows the part you are in; a tap on it opens the list, and a tap on a row goes there. The list is on the script screen and on the full-screen prompter too.
 - **"Filmed" marks.** A part read from its start to its end while another app records is marked by itself. The circle next to a part sets or removes the mark by hand.
