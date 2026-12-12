@@ -119,6 +119,8 @@ jobs:
 
           ---
 
+          **Lite version with updates in the app:** [Suflyor @VERSION@ lite](https://github.com/@REPO@/releases/tag/lite-v@VERSION@), about 30 MB, published as a pre-release. Tap Settings → About → Check for updates, and it downloads the new version and opens Android's install screen. Speech packs are downloaded in the app too, so the first setup needs internet. The full APK below has no internet permission: update it by hand or with Obtainium. Both versions install over each other and keep your scripts.
+
           **Install:** download `Suflyor-@VERSION@.apk` below and open it on the phone. On Android 13+ allow restricted settings for the accessibility service (see the README).
 
           **Verify:** the APK is signed with the certificate `SHA-256 77:F3:94:32:F5:05:FB:B7:8B:85:E7:37:CD:00:21:0A:44:C0:7A:13:2C:AC:FF:81:FE:9D:9D:79:CD:E9:A9:06` and built by this repository's workflow:
