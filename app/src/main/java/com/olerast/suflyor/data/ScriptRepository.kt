@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.edit
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
 import com.olerast.suflyor.Settings
@@ -58,6 +59,21 @@ class ScriptRepository(context: Context, private val settings: Settings) {
     var model: ScriptModel = ScriptModel.EMPTY
         private set
 
+    /** Keys of the current script's sections marked as filmed. Kept apart from the script: a mark is not an edit of it. */
+    var filmed by mutableStateOf<Set<String>>(emptySet())
+        private set
+    private val filmedPrefs = context.getSharedPreferences("filmed", Context.MODE_PRIVATE)
+
+    fun setFilmed(key: String, value: Boolean) = saveFilmed(if (value) filmed + key else filmed - key)
+
+    fun clearFilmed() = saveFilmed(emptySet())
+
+    private fun saveFilmed(keys: Set<String>) {
+        filmed = keys
+        val id = currentId ?: return
+        filmedPrefs.edit { if (keys.isEmpty()) remove(id) else putStringSet(id, keys) }
+    }
+
     /** Bumped whenever [model] is rebuilt, so screens showing the current script recompose. */
     var layoutVersion by mutableIntStateOf(0)
         private set
@@ -73,6 +89,7 @@ class ScriptRepository(context: Context, private val settings: Settings) {
     /** Storage is full or broken: show the script from memory rather than crash on every start. */
     private fun showUnsaved(doc: ScriptDocument) {
         currentId = null
+        filmed = emptySet()
         document = doc
         relayout()
     }
@@ -81,6 +98,7 @@ class ScriptRepository(context: Context, private val settings: Settings) {
         val doc = read(id) ?: return
         currentId = id
         settings.currentScriptId = id
+        filmed = filmedPrefs.getStringSet(id, null)?.toSet().orEmpty()
         document = doc
         relayout()
     }
@@ -137,6 +155,7 @@ class ScriptRepository(context: Context, private val settings: Settings) {
 
     fun delete(id: String) {
         AtomicFile(file(id)).delete()
+        filmedPrefs.edit { remove(id) }
         items = LibraryIndex.remove(items, id, Meta::id)
         if (items.isEmpty()) add(sample())
         if (id == currentId) {

@@ -2,6 +2,7 @@ package com.olerast.suflyor.speech
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.media.AudioDeviceInfo
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
@@ -66,6 +67,8 @@ class AudioCapture(
     private val source: Int,
     private val sampleRate: Int,
     private val listener: Listener,
+    /** The microphone to record from; null leaves the choice to Android. */
+    private val device: () -> AudioDeviceInfo? = { null },
 ) {
     interface Listener {
         /** Called on the capture thread with ~100 ms of mono audio in [-1, 1]; [source] as in [onCaptureError]. */
@@ -106,6 +109,11 @@ class AudioCapture(
         return null
     }
 
+    /** The chosen microphone changed or was (un)plugged: the running recorder switches without a restart. */
+    fun applyDevice() {
+        synchronized(this) { runCatching { record?.setPreferredDevice(device()) } }
+    }
+
     @SuppressLint("MissingPermission")
     private fun open(): Pair<AudioRecord?, CaptureError?> {
         val minBuf = AudioRecord.getMinBufferSize(sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
@@ -129,6 +137,7 @@ class AudioCapture(
             rec.release()
             return null to CaptureError.NotInitialized
         }
+        device()?.let { if (!rec.setPreferredDevice(it)) DiagLog.i("Android refused the chosen microphone") }
         try {
             rec.startRecording()
         } catch (e: IllegalStateException) {

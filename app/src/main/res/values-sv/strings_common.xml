@@ -34,4 +34,17 @@
 
     <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
     <string name="speech_lang_auto">Automatiskt</string>
+
+    <string name="sections_title">Avsnitt</string>
+    <string name="sections_chip">Avsnitt %1$d/%2$d</string>
+    <string name="section_filmed">Inspelat</string>
+    <string name="sections_clear">Rensa markeringar</string>
+    <string name="key_action_next_section">Nästa avsnitt</string>
+    <string name="key_action_previous_section">Avsnittets början / föregående avsnitt</string>
+    <string name="mic_chip">Mikrofon: %1$s</string>
+    <string name="mic_phone">Telefon</string>
+    <string name="mic_wired">Trådat headset</string>
+    <string name="mic_usb">USB-mikrofon</string>
+    <string name="mic_bluetooth">Bluetooth-headset</string>
+    <string name="mic_not_connected">%1$s (inte ansluten)</string>
 </resources>

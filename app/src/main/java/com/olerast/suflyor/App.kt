@@ -14,6 +14,7 @@ import com.olerast.suflyor.doc.ScriptDocument
 import com.olerast.suflyor.overlay.MirrorMode
 import com.olerast.suflyor.script.SpeechLang
 import com.olerast.suflyor.session.SessionEngine
+import com.olerast.suflyor.speech.MicChoice
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
@@ -76,6 +77,14 @@ class Settings(context: Context) {
     var audioSource: Int
         get() = prefs.getInt("audioSource", MediaRecorder.AudioSource.VOICE_RECOGNITION)
         set(v) = prefs.edit { putInt("audioSource", v) }
+    /** Compose state: the script screen and Settings both show and change it. */
+    private val micState = androidx.compose.runtime.mutableStateOf(MicChoice.parse(prefs.getString("mic", null)))
+    var mic: MicChoice
+        get() = micState.value
+        set(v) {
+            micState.value = v
+            prefs.edit { putString("mic", v.key) }
+        }
     var sampleRate: Int
         get() = prefs.getInt("sampleRate", 48000)
         set(v) = prefs.edit { putInt("sampleRate", v) }

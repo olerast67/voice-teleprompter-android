@@ -31,4 +31,17 @@
     <string name="start_problem_window_failed">Suflyor penceresi gösterilemedi. Suflyor erişilebilirlik hizmetini kontrol edin.</string>
 
     <string name="speech_lang_auto">Otomatik</string>
+
+    <string name="sections_title">Bölümler</string>
+    <string name="sections_chip">Bölümler %1$d/%2$d</string>
+    <string name="section_filmed">Çekildi</string>
+    <string name="sections_clear">İşaretleri temizle</string>
+    <string name="key_action_next_section">Sonraki bölüm</string>
+    <string name="key_action_previous_section">Bölümün başı / önceki bölüm</string>
+    <string name="mic_chip">Mikrofon: %1$s</string>
+    <string name="mic_phone">Telefon</string>
+    <string name="mic_wired">Kablolu kulaklık</string>
+    <string name="mic_usb">USB mikrofon</string>
+    <string name="mic_bluetooth">Bluetooth kulaklık</string>
+    <string name="mic_not_connected">%1$s (bağlı değil)</string>
 </resources>

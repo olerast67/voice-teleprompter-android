@@ -11,6 +11,7 @@ import com.olerast.suflyor.speech.AsrEngine
 import com.olerast.suflyor.speech.AsrUpdate
 import com.olerast.suflyor.speech.AudioCapture
 import com.olerast.suflyor.speech.CaptureError
+import com.olerast.suflyor.speech.MicRouter
 import com.olerast.suflyor.track.ScriptTracker
 import java.util.Locale
 import java.util.concurrent.CopyOnWriteArrayList
@@ -115,6 +116,7 @@ class SessionEngine internal constructor(
     /** Identifies the current start(); a model load finishing for an older start does nothing. */
     private var sessionToken = 0
     private var monitor: RecordingMonitor? = null
+    private var micRouter: MicRouter? = null
 
     private val finalWords = ArrayDeque<String>()
     private var partialWords: List<String> = emptyList()
@@ -265,6 +267,28 @@ class SessionEngine internal constructor(
         moveTracker { it.jumpToToken(target) }
     }
 
+    /** Forward: the next section's start. Back: the start of this section (another take), then of the one before it. */
+    fun stepSection(delta: Int) {
+        val target = synchronized(lock) {
+            val sections = model.sections
+            if (sections.isEmpty()) return
+            val cur = tracker.nextTokenIndex()
+            val at = model.sectionAt(cur)
+            when {
+                delta > 0 -> sections.getOrNull(at + 1) ?: return
+                cur > sections[at].first -> sections[at]
+                else -> sections[(at - 1).coerceAtLeast(0)]
+            }.first
+        }
+        jumpToSection(target)
+    }
+
+    /** [first] is the section's first word; timed scrolling counts down again, like after a restart. */
+    fun jumpToSection(first: Int) {
+        jumpToToken(first)
+        if (state.scroll == Scroll.AUTO) startCountdown()
+    }
+
     private fun moveTracker(action: (ScriptTracker) -> Unit) {
         val pos: Int
         val next: Int
@@ -344,12 +368,16 @@ class SessionEngine internal constructor(
         val source = platform.audioSource
         val sampleRate = platform.sampleRate
         resetStats()
-        val cap = AudioCapture(source, sampleRate, this)
+        val router = platform.createMicRouter { capture?.applyDevice() }.also { it.start() }
+        micRouter = router
+        val cap = AudioCapture(source, sampleRate, this, router::device)
         // Current before it starts: its first chunk arrives about 100 ms later, possibly before start() returns here.
         capture = cap
         val err = cap.start()
         if (err != null) {
             capture = null
+            micRouter?.stop()
+            micRouter = null
             platform.logError(err.toString())
             update { copy(mode = Mode.IDLE, starting = false, listening = false, error = SessionError.Capture(err)) }
             // The model may have loaded before the microphone refused: free it later like after a normal stop.
@@ -375,6 +403,8 @@ class SessionEngine internal constructor(
         platform.remove(ticker)
         capture?.stop()
         capture = null
+        micRouter?.stop()
+        micRouter = null
         monitor?.stop()
         monitor = null
         if (state.mode != Mode.IDLE) platform.logInfo("Session stopped")
@@ -416,6 +446,11 @@ class SessionEngine internal constructor(
         }
         val old = synchronized(lock) { asr.also { asr = null } }
         swapRecognizer(old)
+    }
+
+    /** Another microphone was chosen: a running session switches to it at once. */
+    fun onMicChanged() {
+        micRouter?.update()
     }
 
     fun togglePause() {

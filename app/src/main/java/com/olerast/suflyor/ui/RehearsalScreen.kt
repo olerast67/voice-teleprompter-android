@@ -43,6 +43,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -71,6 +73,7 @@ fun RehearsalScreen(onBack: () -> Unit) {
     var padStart by remember { mutableIntStateOf(s.fullScreenPadStartDp) }
     var padEnd by remember { mutableIntStateOf(s.fullScreenPadEndDp) }
     var showView by remember { mutableStateOf(false) }
+    var showSections by remember { mutableStateOf(false) }
     DisposableEffect(Unit) {
         view.keepScreenOn = true
         if (app.engine.state.mode != SessionEngine.Mode.IN_APP) app.engine.start(SessionEngine.Mode.IN_APP)
@@ -92,7 +95,7 @@ fun RehearsalScreen(onBack: () -> Unit) {
         if (!hidden && !landscape) {
             Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 12.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 StatusPart(state, onBack, Modifier.weight(1f))
-                ViewPart(state, mirror, onView = { showView = true }, onHide = { setHidden(true) })
+                ViewPart(state, mirror, onView = { showView = true }, onSections = { showSections = true }, onHide = { setHidden(true) })
             }
         }
         // A failed microphone or recognizer would otherwise look like plain silence; shown with hidden controls too.
@@ -144,13 +147,15 @@ fun RehearsalScreen(onBack: () -> Unit) {
                 ) {
                     StatusPart(state, onBack, Modifier.weight(1f))
                     Transport(state, compact = true, Modifier.padding(horizontal = 12.dp))
-                    ViewPart(state, mirror, onView = { showView = true }, onHide = { setHidden(true) })
+                    ViewPart(state, mirror, onView = { showView = true }, onSections = { showSections = true }, onHide = { setHidden(true) })
                 }
             } else {
                 Transport(state, compact = false, Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 14.dp))
             }
         }
     }
+
+    if (showSections) SectionsSheet(state.nextToken) { showSections = false }
 
     if (showView) {
         ModalBottomSheet(
@@ -274,8 +279,20 @@ private fun StatusPart(state: SessionEngine.State, onBack: () -> Unit, modifier:
 
 /** One labelled button for everything about how the text looks (size, margins, mirror, speed) and hiding the controls. */
 @Composable
-private fun ViewPart(state: SessionEngine.State, mirror: MirrorMode, onView: () -> Unit, onHide: () -> Unit) {
+private fun ViewPart(state: SessionEngine.State, mirror: MirrorMode, onView: () -> Unit, onSections: () -> Unit, onHide: () -> Unit) {
     Spacer(Modifier.width(10.dp))
+    val sections = App.instance.scripts.model.sections
+    if (sections.isNotEmpty()) {
+        val title = stringResource(R.string.sections_title)
+        Text(
+            "${App.instance.scripts.model.sectionAt(state.nextToken) + 1}/${sections.size}",
+            style = MaterialTheme.typography.labelLarge,
+            modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(Palette.SurfaceHigh)
+                .clickable(onClick = onSections).semantics { contentDescription = title }
+                .padding(horizontal = 14.dp, vertical = 8.dp),
+        )
+        Spacer(Modifier.width(8.dp))
+    }
     Text(
         stringResource(R.string.rehearsal_view),
         style = MaterialTheme.typography.labelLarge,

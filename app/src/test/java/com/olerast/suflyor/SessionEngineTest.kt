@@ -1,5 +1,6 @@
 package com.olerast.suflyor
 
+import com.olerast.suflyor.doc.MarkdownImporter
 import com.olerast.suflyor.doc.Paragraph
 import com.olerast.suflyor.doc.ScriptDocument
 import com.olerast.suflyor.overlay.KeyAction
@@ -100,6 +101,28 @@ class SessionEngineTest {
         assertEquals(FIRST_LINE, session.engine.state.lastFinal)
     }
 
+    @Test
+    fun sectionKeysGoToTheNextSectionThenToThisOnesStartThenToTheOneBefore() {
+        val session = Session()
+        val model = ScriptLayout.build(
+            MarkdownImporter.parse("# A\n\nOne two three.\n\n# B\n\nFour five six.", "t"),
+            phraseMode = false,
+            lang = SpeechLang.EN,
+        )
+        session.engine.setScript(model)
+        fun next() = model.tokens[session.engine.state.nextToken].norm
+
+        KeyAction.NEXT_SECTION.perform(session.engine)
+        assertEquals("four", next())
+        KeyAction.NEXT_SECTION.perform(session.engine)
+        assertEquals("four", next())
+        session.engine.jumpToToken(session.engine.state.nextToken + 1)
+        KeyAction.PREVIOUS_SECTION.perform(session.engine)
+        assertEquals("four", next())
+        KeyAction.PREVIOUS_SECTION.perform(session.engine)
+        assertEquals("one", next())
+    }
+
     private class Session(leadWords: Int = 0) {
         val platform = TestPlatform(leadWords)
         val recognizer = ScriptedRecognizer()
@@ -181,6 +204,7 @@ class SessionEngineTest {
         override fun createRecognizer(lang: SpeechLang) = error("Unexpected recognizer creation")
         override fun createMonitor(sessionId: () -> Int, onUpdate: (List<RecordingMonitor.Rec>) -> Unit) =
             error("Unexpected recording monitor creation")
+        override fun createMicRouter(onChange: () -> Unit) = error("Unexpected microphone routing")
         override fun logInfo(message: String) = Unit
         override fun logError(message: String, error: Throwable?) { throw AssertionError(message, error) }
     }

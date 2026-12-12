@@ -33,4 +33,17 @@
     <string name="start_problem_window_failed">Не удалось показать окно суфлёра. Проверь службу спецвозможностей «Суфлёр».</string>
 
     <string name="speech_lang_auto">Авто</string>
+
+    <string name="sections_title">Разделы</string>
+    <string name="sections_chip">Разделы %1$d/%2$d</string>
+    <string name="section_filmed">Снято</string>
+    <string name="sections_clear">Снять отметки</string>
+    <string name="key_action_next_section">Следующий раздел</string>
+    <string name="key_action_previous_section">Начало раздела / предыдущий раздел</string>
+    <string name="mic_chip">Микрофон: %1$s</string>
+    <string name="mic_phone">Телефон</string>
+    <string name="mic_wired">Проводная гарнитура</string>
+    <string name="mic_usb">USB-микрофон</string>
+    <string name="mic_bluetooth">Bluetooth-гарнитура</string>
+    <string name="mic_not_connected">%1$s (не подключено)</string>
 </resources>

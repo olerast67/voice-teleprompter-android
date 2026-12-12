@@ -36,4 +36,19 @@
     <string name="speech_lang_ru" translatable="false">Русский</string>
     <string name="speech_lang_en" translatable="false">English</string>
     <string name="speech_lang_tr" translatable="false">Türkçe</string>
+
+    <!-- Script sections (by headings) and the choice of microphone. -->
+    <string name="overlay_section" translatable="false">%1$d/%2$d  %3$s</string>
+    <string name="sections_title">Sections</string>
+    <string name="sections_chip">Sections %1$d/%2$d</string>
+    <string name="section_filmed">Filmed</string>
+    <string name="sections_clear">Clear marks</string>
+    <string name="key_action_next_section">Next section</string>
+    <string name="key_action_previous_section">Section start / previous section</string>
+    <string name="mic_chip">Microphone: %1$s</string>
+    <string name="mic_phone">Phone</string>
+    <string name="mic_wired">Wired headset</string>
+    <string name="mic_usb">USB microphone</string>
+    <string name="mic_bluetooth">Bluetooth headset</string>
+    <string name="mic_not_connected">%1$s (not connected)</string>
 </resources>

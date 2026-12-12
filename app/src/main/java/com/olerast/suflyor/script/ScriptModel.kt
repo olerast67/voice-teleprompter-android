@@ -29,6 +29,8 @@ class ScriptModel(
     val notes: List<IntRange>,
     /** Language the tokens were normalized for: the tracker and the recognizer must use the same one. */
     val lang: SpeechLang = SpeechLang.RU,
+    /** Parts of the script by its headings; empty when there are fewer than two. */
+    val sections: List<ScriptSection> = emptyList(),
 ) {
     val spokenTokens: Int = tokens.count { it.spoken }
 
@@ -36,7 +38,14 @@ class ScriptModel(
     val spokenWords: Int = Math.round(spokenTokens / lang.unitsPerWord)
 
     /** Reading time at a given pace, words per minute. */
-    fun durationSeconds(wpm: Int): Int = if (wpm <= 0) 0 else (spokenWords * 60 + wpm - 1) / wpm
+    fun durationSeconds(wpm: Int): Int = seconds(spokenWords, wpm)
+
+    fun durationSeconds(section: ScriptSection, wpm: Int): Int = seconds(Math.round(section.spokenTokens / lang.unitsPerWord), wpm)
+
+    private fun seconds(words: Int, wpm: Int) = if (wpm <= 0) 0 else (words * 60 + wpm - 1) / wpm
+
+    /** Index in [sections] of the one the word [tokenIndex] belongs to; -1 without sections. */
+    fun sectionAt(tokenIndex: Int): Int = if (sections.isEmpty()) -1 else sections.indexOfLast { it.first <= tokenIndex }.coerceAtLeast(0)
 
     companion object {
         val EMPTY = ScriptModel("", "", emptyList(), emptyList(), emptyList())
@@ -87,6 +96,7 @@ object ScriptLayout {
         val sb = StringBuilder()
         val emphasis = mutableListOf<IntRange>()
         val notes = mutableListOf<IntRange>()
+        val headings = mutableListOf<IntRange>()
         for (p in doc.paragraphs) {
             if (p.text.isBlank()) continue
             if (sb.isNotEmpty()) sb.append(PARAGRAPH_SEPARATOR)
@@ -97,9 +107,10 @@ object ScriptLayout {
             }
             sb.append(chars)
             p.emphasis.forEach { emphasis += (it.first + offset)..(it.last + offset) }
-            if (p.kind == Paragraph.Kind.HEADING) notes += offset until offset + p.text.length
+            if (p.kind == Paragraph.Kind.HEADING) headings += offset until offset + p.text.length
         }
         val text = sb.toString()
+        notes += headings
         notes += bracketNotes(text)
         val noteChars = BooleanArray(text.length)
         for (r in notes) for (k in r) if (k in noteChars.indices) noteChars[k] = true
@@ -115,7 +126,9 @@ object ScriptLayout {
             )
         }.toList()
         val marked = if (lang == SpeechLang.RU) markLetterChains(text, tokens) else tokens
-        return ScriptModel(doc.title, text, marked, emphasis, notes.sortedBy { it.first }, lang)
+        return ScriptModel(
+            doc.title, text, marked, emphasis, notes.sortedBy { it.first }, lang, ScriptSection.split(text, marked, headings),
+        )
     }
 
     /** Hyphens inside a word: "-", the Unicode hyphen and the non-breaking hyphen. */

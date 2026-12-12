@@ -33,4 +33,17 @@
 
     <!-- 语音语言：使用哪个识别器。语言名称用其自身语言书写。 -->
     <string name="speech_lang_auto">自动</string>
+
+    <string name="sections_title">段落</string>
+    <string name="sections_chip">段落 %1$d/%2$d</string>
+    <string name="section_filmed">已拍摄</string>
+    <string name="sections_clear">清除标记</string>
+    <string name="key_action_next_section">下一段落</string>
+    <string name="key_action_previous_section">本段开头 / 上一段落</string>
+    <string name="mic_chip">麦克风：%1$s</string>
+    <string name="mic_phone">手机</string>
+    <string name="mic_wired">有线耳机</string>
+    <string name="mic_usb">USB 麦克风</string>
+    <string name="mic_bluetooth">蓝牙耳机</string>
+    <string name="mic_not_connected">%1$s（未连接）</string>
 </resources>

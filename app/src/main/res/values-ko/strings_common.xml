@@ -30,4 +30,17 @@
     <string name="start_problem_window_failed">Suflyor 창을 표시하지 못했습니다. Suflyor 접근성 서비스를 확인하세요.</string>
 
     <string name="speech_lang_auto">자동</string>
+
+    <string name="sections_title">섹션</string>
+    <string name="sections_chip">섹션 %1$d/%2$d</string>
+    <string name="section_filmed">촬영함</string>
+    <string name="sections_clear">표시 지우기</string>
+    <string name="key_action_next_section">다음 섹션</string>
+    <string name="key_action_previous_section">섹션 처음 / 이전 섹션</string>
+    <string name="mic_chip">마이크: %1$s</string>
+    <string name="mic_phone">휴대전화</string>
+    <string name="mic_wired">유선 헤드셋</string>
+    <string name="mic_usb">USB 마이크</string>
+    <string name="mic_bluetooth">블루투스 헤드셋</string>
+    <string name="mic_not_connected">%1$s(연결 안 됨)</string>
 </resources>
