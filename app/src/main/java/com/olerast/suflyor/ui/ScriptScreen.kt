@@ -71,6 +71,9 @@ fun ScriptScreen(
     var confirmDelete by remember { mutableStateOf(false) }
     var showLang by remember { mutableStateOf(false) }
     var showSpeed by remember { mutableStateOf(false) }
+    var showSections by remember { mutableStateOf(false) }
+    var showMic by remember { mutableStateOf(false) }
+    val mics = rememberMics()
     // Read on every composition: the floating window's Aa row may have changed it meanwhile.
     val wpm = app.settings.autoScrollWpm
     val scriptId = app.scripts.currentId
@@ -122,8 +125,10 @@ fun ScriptScreen(
                 Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp).horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                if (model.sections.isNotEmpty()) ActionPill(sectionsChip()) { showSections = true }
                 ActionPill(stringResource(R.string.script_lang_chip, speechLangDisplayName(lang))) { showLang = true }
                 ActionPill(stringResource(R.string.speed_value, wpm)) { showSpeed = true }
+                if (offersMic(mics, app.settings.mic)) ActionPill(micChip(mics)) { showMic = true }
             }
             Text(
                 stringResource(
@@ -223,6 +228,23 @@ fun ScriptScreen(
                         if (doc.speechLang == code) Ic(R.drawable.ic_check, null, tint = Palette.Accent, size = 20.dp)
                     }
                 }
+            }
+        }
+    }
+
+    if (showSections) SectionsSheet(state.nextToken) { showSections = false }
+
+    if (showMic) {
+        ModalBottomSheet(
+            onDismissRequest = { showMic = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = Palette.Surface,
+            contentColor = Palette.Text,
+        ) {
+            Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
+                Text(stringResource(R.string.settings_section_mic), style = MaterialTheme.typography.titleLarge)
+                Spacer(Modifier.height(14.dp))
+                MicPicker { showMic = false }
             }
         }
     }

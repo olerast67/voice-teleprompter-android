@@ -10,13 +10,17 @@ enum class KeyAction(@StringRes val label: Int) {
     PAUSE(R.string.key_action_pause),
     BACK(R.string.key_action_back),
     FORWARD(R.string.key_action_forward),
-    RESTART(R.string.key_action_restart);
+    RESTART(R.string.key_action_restart),
+    NEXT_SECTION(R.string.key_action_next_section),
+    PREVIOUS_SECTION(R.string.key_action_previous_section);
 
     fun perform(engine: SessionEngine) = when (this) {
         PAUSE -> engine.togglePause()
         BACK -> engine.stepLine(-1)
         FORWARD -> engine.stepLine(1)
         RESTART -> engine.restart()
+        NEXT_SECTION -> engine.stepSection(1)
+        PREVIOUS_SECTION -> engine.stepSection(-1)
     }
 }
 

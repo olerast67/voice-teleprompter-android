@@ -7,6 +7,7 @@ import com.olerast.suflyor.App
 import com.olerast.suflyor.diag.DiagLog
 import com.olerast.suflyor.script.SpeechLang
 import com.olerast.suflyor.speech.AsrEngine
+import com.olerast.suflyor.speech.MicRouter
 import com.olerast.suflyor.speech.SherpaAsr
 
 /** Android services used by the session engine. */
@@ -24,6 +25,7 @@ internal interface SessionPlatform {
     fun remove(task: Runnable)
     fun createRecognizer(lang: SpeechLang): AsrEngine
     fun createMonitor(sessionId: () -> Int, onUpdate: (List<RecordingMonitor.Rec>) -> Unit): RecordingMonitor
+    fun createMicRouter(onChange: () -> Unit): MicRouter
     fun logInfo(message: String)
     fun logError(message: String, error: Throwable? = null)
 }
@@ -57,6 +59,8 @@ internal class AndroidSessionPlatform(private val app: App) : SessionPlatform {
 
     override fun createMonitor(sessionId: () -> Int, onUpdate: (List<RecordingMonitor.Rec>) -> Unit) =
         RecordingMonitor(app, sessionId, onUpdate)
+
+    override fun createMicRouter(onChange: () -> Unit) = MicRouter(app, { app.settings.mic }, onChange)
 
     override fun logInfo(message: String) = DiagLog.i(message)
     override fun logError(message: String, error: Throwable?) = DiagLog.e(message, error)

@@ -81,6 +81,9 @@ Most of this needs no code. The full list of open tasks is in [issue #39](https:
 
 **Remotes and scrolling**
 - Volume keys, Bluetooth selfie remotes, rings, clickers and keyboards. Each key can be assigned in Settings.
+- **Sections.** Headings split a script into parts. Jump to a part from the list in the window or with a remote key; a part you read to the end while the camera records gets a "filmed" mark.
+- **Filmed scripts** are marked in the library, by a tap or by themselves once you read one to the end while the camera records.
+- **Choice of microphone:** the phone, a USB-C lavalier, a wired or Bluetooth headset. Suflyor switches back to it when you plug it in again.
 - Timed scrolling at a set speed, with a 3-2-1 countdown, when you'd rather not use your voice.
 - Scrolling by sound: the text moves at that speed while you talk and waits while you're quiet. It works for a script in any language.
 - Full-screen prompter inside the app, with text up to 80 sp, remote keys and a mirror mode for teleprompter glass.

@@ -1,0 +1,3 @@
+- Mark filmed scripts in the library with a tap. A script read to its end while the camera records gets the mark by itself.
+- Headings split a script into sections: a list in the window, a jump with a tap or a remote key, a filmed mark for each.
+- Choose the microphone: phone, USB, wired or Bluetooth headset.

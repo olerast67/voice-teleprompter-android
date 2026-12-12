@@ -35,4 +35,17 @@
 
     <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
     <string name="speech_lang_auto">Automatique</string>
+
+    <string name="sections_title">Sections</string>
+    <string name="sections_chip">Sections %1$d/%2$d</string>
+    <string name="section_filmed">Filmée</string>
+    <string name="sections_clear">Effacer les marques</string>
+    <string name="key_action_next_section">Section suivante</string>
+    <string name="key_action_previous_section">Début de la section / section précédente</string>
+    <string name="mic_chip">Microphone : %1$s</string>
+    <string name="mic_phone">Téléphone</string>
+    <string name="mic_wired">Casque filaire</string>
+    <string name="mic_usb">Micro USB</string>
+    <string name="mic_bluetooth">Casque Bluetooth</string>
+    <string name="mic_not_connected">%1$s (non connecté)</string>
 </resources>

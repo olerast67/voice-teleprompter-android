@@ -4,6 +4,7 @@ import android.content.Context
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.media.AudioRecordingConfiguration
+import android.media.MediaRecorder
 import android.os.Handler
 import android.os.Looper
 import com.olerast.suflyor.speech.AudioCapture
@@ -26,6 +27,10 @@ class RecordingMonitor(
         val channels: Int,
         val device: String?,
     ) {
+        /** Another app taking sound, as cameras do; the assistant waiting for its wake word is not a take. */
+        val isTake: Boolean
+            get() = !ours && source != MediaRecorder.AudioSource.VOICE_RECOGNITION && source !in SYSTEM_SOURCES
+
         /** English in every UI language: goes to the journal and the window's diagnostics line. */
         fun describe(): String {
             val who = if (ours) "us" else "other app"
@@ -83,5 +88,10 @@ class RecordingMonitor(
         }
         val name = d.productName?.toString()?.takeIf { it.isNotBlank() }
         return if (name != null) "$type ($name)" else type
+    }
+
+    private companion object {
+        /** Radio tuner, wake word, echo reference: hidden AudioSource constants. */
+        val SYSTEM_SOURCES = 1997..1999
     }
 }

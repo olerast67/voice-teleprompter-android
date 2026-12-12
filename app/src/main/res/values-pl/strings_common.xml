@@ -36,4 +36,17 @@
 
     <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
     <string name="speech_lang_auto">Automatycznie</string>
+
+    <string name="sections_title">Sekcje</string>
+    <string name="sections_chip">Sekcje %1$d/%2$d</string>
+    <string name="section_filmed">Nagrana</string>
+    <string name="sections_clear">Wyczyść oznaczenia</string>
+    <string name="key_action_next_section">Następna sekcja</string>
+    <string name="key_action_previous_section">Początek sekcji / poprzednia sekcja</string>
+    <string name="mic_chip">Mikrofon: %1$s</string>
+    <string name="mic_phone">Telefon</string>
+    <string name="mic_wired">Zestaw przewodowy</string>
+    <string name="mic_usb">Mikrofon USB</string>
+    <string name="mic_bluetooth">Zestaw Bluetooth</string>
+    <string name="mic_not_connected">%1$s (niepodłączony)</string>
 </resources>

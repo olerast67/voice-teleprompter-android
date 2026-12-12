@@ -36,4 +36,17 @@
 
     <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
     <string name="speech_lang_auto">Авто</string>
+
+    <string name="sections_title">Розділи</string>
+    <string name="sections_chip">Розділи %1$d/%2$d</string>
+    <string name="section_filmed">Знято</string>
+    <string name="sections_clear">Прибрати позначки</string>
+    <string name="key_action_next_section">Наступний розділ</string>
+    <string name="key_action_previous_section">Початок розділу / попередній розділ</string>
+    <string name="mic_chip">Мікрофон: %1$s</string>
+    <string name="mic_phone">Телефон</string>
+    <string name="mic_wired">Дротова гарнітура</string>
+    <string name="mic_usb">USB-мікрофон</string>
+    <string name="mic_bluetooth">Bluetooth-гарнітура</string>
+    <string name="mic_not_connected">%1$s (не підключено)</string>
 </resources>

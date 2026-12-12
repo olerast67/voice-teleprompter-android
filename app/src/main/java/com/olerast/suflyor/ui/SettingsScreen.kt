@@ -364,6 +364,12 @@ private fun VoicePage(onInstallSpeechPack: () -> Unit, onDownloadSpeechPack: (Sp
     if (speechLang == AUTO) {
         Hint(stringResource(R.string.settings_speech_lang_auto_hint, speechLangDisplayName(detected)))
     }
+    Text(
+        stringResource(R.string.settings_section_mic),
+        style = MaterialTheme.typography.bodyLarge,
+        modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
+    )
+    MicPicker(Modifier.padding(horizontal = 20.dp).padding(bottom = 6.dp))
     StepperRow(
         stringResource(R.string.settings_lead_title),
         pluralStringResource(R.plurals.settings_lead_value, lead, lead),

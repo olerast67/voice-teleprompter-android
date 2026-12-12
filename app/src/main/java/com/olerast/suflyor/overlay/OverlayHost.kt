@@ -16,6 +16,9 @@ import androidx.annotation.StringRes
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
 import com.olerast.suflyor.diag.DiagLog
+import com.olerast.suflyor.script.ScriptModel
+import com.olerast.suflyor.script.ScriptSection
+import com.olerast.suflyor.script.SectionTakes
 import com.olerast.suflyor.session.SessionEngine
 import com.olerast.suflyor.session.SessionError
 import com.olerast.suflyor.session.SessionService
@@ -56,6 +59,7 @@ object OverlayHost {
         if (!watching) {
             watching = true
             app.engine.addListener { s ->
+                markFilmed(s)
                 if (active && s.mode == SessionEngine.Mode.IDLE && !s.starting) {
                     // The microphone failed to start: say so, or the window would just vanish.
                     (s.error as? SessionError.Capture)?.let {
@@ -78,6 +82,29 @@ object OverlayHost {
         PrompterAccessibilityService.instance?.onSessionChanged(true)
         PrompterTileService.requestUpdate(appContext)
         return null
+    }
+
+    private var takes = SectionTakes(emptyList())
+    private var takesOf: ScriptModel? = null
+
+    /** A section, or a script without sections, read to its end while the camera app records is marked as filmed. */
+    private fun markFilmed(s: SessionEngine.State) {
+        val scripts = App.instance.scripts
+        if (s.mode != SessionEngine.Mode.OVERLAY) return
+        if (takesOf !== scripts.model) {
+            takesOf = scripts.model
+            val parts = scripts.model.sections.ifEmpty { ScriptSection.whole(scripts.model.tokens) }
+            takes = SectionTakes(parts, scripts.model.lang.unitsPerWord)
+        }
+        val done = takes.onProgress(s.nextToken, s.listening && s.recordings.any { it.isTake }) ?: return
+        val index = scripts.model.sections.indexOf(done)
+        if (index >= 0) {
+            DiagLog.i("Section ${index + 1} filmed")
+            scripts.setFilmed(done.key, true)
+        } else {
+            DiagLog.i("Script filmed")
+            scripts.currentId?.let { scripts.setScriptFilmed(it, true) }
+        }
     }
 
     fun stopSession(context: Context) {

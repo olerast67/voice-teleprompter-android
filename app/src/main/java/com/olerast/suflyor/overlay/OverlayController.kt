@@ -26,6 +26,7 @@ import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import androidx.annotation.StringRes
 import androidx.core.view.ViewCompat
@@ -33,7 +34,9 @@ import androidx.core.view.isVisible
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
 import com.olerast.suflyor.diag.DiagLog
+import com.olerast.suflyor.script.ScriptSection
 import com.olerast.suflyor.session.SessionEngine
+import com.olerast.suflyor.ui.label
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -90,6 +93,11 @@ class OverlayController(private val context: Context, private val windowType: In
     /** "Lines" means nothing sideways, where the text fills the window's height: there the same place holds "Width". */
     private var linesGroup: View? = null
     private var widthGroup: View? = null
+    /** "2/5 Title" with its filmed mark, only for a script with sections; a tap on the title opens their list. */
+    private lateinit var sectionBar: LinearLayout
+    private lateinit var sectionTitle: TextView
+    private lateinit var sectionMark: ImageView
+    private lateinit var sectionList: ScrollView
     private lateinit var background: GradientDrawable
 
     private var bubble: View? = null
@@ -182,6 +190,7 @@ class OverlayController(private val context: Context, private val windowType: In
             addView(icon(R.drawable.ic_lock, R.string.overlay_cd_lock) { setLocked(true) })
             addView(icon(R.drawable.ic_close, R.string.overlay_cd_close) { OverlayHost.stopSession(context) })
         }
+        buildSections()
         tuneRow = buildTuneRow()
         diag = TextView(context).apply {
             setTextColor(Color.argb(190, 170, 240, 190))
@@ -206,6 +215,8 @@ class OverlayController(private val context: Context, private val windowType: In
             addView(topSpacer, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0))
             addView(textBox, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, prompterHeight()))
             addView(controls, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(44)))
+            addView(sectionBar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(40)))
+            addView(sectionList, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
             addView(tuneRow, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
             addView(diag, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
             addView(grabber, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(18)))
@@ -445,6 +456,8 @@ class OverlayController(private val context: Context, private val windowType: In
         locked = value
         controls.visibility = if (value) View.GONE else View.VISIBLE
         if (value) tuneRow.visibility = View.GONE
+        sectionList.visibility = View.GONE
+        renderSection(app.engine.state)
         grabber.visibility = if (!value && placement == Placement.PORTRAIT) View.VISIBLE else View.GONE
         params.flags = if (value) {
             params.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
@@ -529,8 +542,10 @@ class OverlayController(private val context: Context, private val windowType: In
         if (lastScript !== app.scripts.model) {
             lastScript = app.scripts.model
             prompter.setScript(app.scripts.model)
+            sectionList.visibility = View.GONE
         }
         prompter.setProgress(s.nextToken)
+        renderSection(s)
         if (s.countdown > 0) {
             countdown.text = s.countdown.toString()
             countdown.visibility = View.VISIBLE
@@ -575,6 +590,124 @@ class OverlayController(private val context: Context, private val windowType: In
                 s.error?.let { append("\n").append(it.message(context)) }
             }
         }
+    }
+
+    // ---- sections -----------------------------------------------------------------------------------------------
+
+    private fun buildSections() {
+        sectionTitle = TextView(context).apply {
+            setTextColor(Color.WHITE)
+            textSize = 13f
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER_VERTICAL
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+            setPadding(dp(16), 0, dp(8), 0)
+            background = ripple()
+            setOnClickListener { setSectionListOpen(!sectionList.isVisible) }
+        }
+        sectionMark = filmedMark { currentSection() }
+        sectionBar = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(sectionTitle, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
+            addView(sectionMark, LinearLayout.LayoutParams(dp(50), LinearLayout.LayoutParams.MATCH_PARENT))
+            visibility = View.GONE
+        }
+        // As tall as its rows, but the camera preview stays visible under a long list.
+        sectionList = object : ScrollView(context) {
+            override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+                val rows = if (placement == Placement.PORTRAIT) 5 else 3
+                super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(dp(44) * rows + dp(22), MeasureSpec.AT_MOST))
+            }
+        }.apply { visibility = View.GONE }
+    }
+
+    private fun currentSection(): ScriptSection? =
+        app.scripts.model.let { it.sections.getOrNull(it.sectionAt(app.engine.state.nextToken)) }
+
+    private fun filmedMark(section: () -> ScriptSection?) = ImageView(context).apply {
+        scaleType = ImageView.ScaleType.CENTER_INSIDE
+        setPadding(dp(13), dp(9), dp(13), dp(9))
+        contentDescription = context.getString(R.string.section_filmed)
+        background = ripple()
+        setOnClickListener {
+            val key = section()?.key ?: return@setOnClickListener
+            app.scripts.setFilmed(key, key !in app.scripts.filmed)
+            renderSection(app.engine.state)
+            if (sectionList.isVisible) fillSectionList()
+        }
+    }
+
+    private fun showMark(view: ImageView, section: ScriptSection) {
+        val filmed = section.key in app.scripts.filmed
+        view.setImageResource(if (filmed) R.drawable.ic_check_circle else R.drawable.ic_circle)
+        view.imageTintList = ColorStateList.valueOf(if (filmed) PrompterView.ACCENT else Color.argb(150, 255, 255, 255))
+        view.isSelected = filmed
+    }
+
+    private var shownSection: ScriptSection? = null
+    private var shownFilmed: Set<String>? = null
+
+    private fun renderSection(s: SessionEngine.State) {
+        val model = app.scripts.model
+        val index = model.sectionAt(s.nextToken)
+        val section = model.sections.getOrNull(index)
+        val show = section != null && !locked
+        if (sectionBar.isVisible != show) {
+            sectionBar.isVisible = show
+            frame?.let { runCatching { wm.updateViewLayout(it, params) } }
+        }
+        // Called ten times a second: touch the views only when something changed.
+        if (section == null || (section == shownSection && app.scripts.filmed === shownFilmed)) return
+        shownSection = section
+        shownFilmed = app.scripts.filmed
+        sectionTitle.text = context.getString(R.string.overlay_section, index + 1, model.sections.size, section.label())
+        showMark(sectionMark, section)
+        if (sectionList.isVisible) fillSectionList()
+    }
+
+    private fun setSectionListOpen(open: Boolean) {
+        if (open) {
+            tuneRow.visibility = View.GONE
+            fillSectionList()
+        }
+        sectionList.isVisible = open
+        frame?.let { wm.updateViewLayout(it, params) }
+        if (open) sectionList.post {
+            val model = app.scripts.model
+            sectionList.scrollTo(0, dp(44) * (model.sectionAt(app.engine.state.nextToken) - 1).coerceAtLeast(0))
+        }
+    }
+
+    private fun fillSectionList() {
+        val model = app.scripts.model
+        val current = model.sectionAt(app.engine.state.nextToken)
+        val y = sectionList.scrollY
+        sectionList.removeAllViews()
+        sectionList.addView(LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            model.sections.forEachIndexed { i, section ->
+                addView(LinearLayout(context).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    addView(TextView(context).apply {
+                        text = section.label()
+                        setTextColor(if (i == current) PrompterView.ACCENT else Color.WHITE)
+                        textSize = 14f
+                        gravity = Gravity.CENTER_VERTICAL
+                        maxLines = 1
+                        ellipsize = TextUtils.TruncateAt.END
+                        setPadding(dp(16), 0, dp(8), 0)
+                        background = ripple()
+                        setOnClickListener {
+                            app.engine.jumpToSection(section.first)
+                            setSectionListOpen(false)
+                        }
+                    }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
+                    addView(filmedMark { section }.also { showMark(it, section) }, LinearLayout.LayoutParams(dp(50), LinearLayout.LayoutParams.MATCH_PARENT))
+                }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(44)))
+            }
+        })
+        sectionList.post { sectionList.scrollTo(0, y) }
     }
 
     private fun buildTuneRow(): View {
@@ -700,6 +833,7 @@ class OverlayController(private val context: Context, private val windowType: In
 
     private fun setTuneOpen(open: Boolean) {
         tuneRow.visibility = if (open) View.VISIBLE else View.GONE
+        if (open) sectionList.visibility = View.GONE
         tuneValues.forEach { it() }
         frame?.let { wm.updateViewLayout(it, params) }
         if (locked) positionBubble()

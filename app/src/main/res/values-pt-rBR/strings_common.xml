@@ -31,4 +31,17 @@
     <string name="start_problem_window_failed">Não foi possível mostrar a janela do Suflyor. Verifique o serviço de acessibilidade do Suflyor.</string>
 
     <string name="speech_lang_auto">Automático</string>
+
+    <string name="sections_title">Seções</string>
+    <string name="sections_chip">Seções %1$d/%2$d</string>
+    <string name="section_filmed">Gravada</string>
+    <string name="sections_clear">Limpar marcas</string>
+    <string name="key_action_next_section">Próxima seção</string>
+    <string name="key_action_previous_section">Início da seção / seção anterior</string>
+    <string name="mic_chip">Microfone: %1$s</string>
+    <string name="mic_phone">Telefone</string>
+    <string name="mic_wired">Fone com fio</string>
+    <string name="mic_usb">Microfone USB</string>
+    <string name="mic_bluetooth">Fone Bluetooth</string>
+    <string name="mic_not_connected">%1$s (não conectado)</string>
 </resources>
