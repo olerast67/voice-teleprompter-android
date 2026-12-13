@@ -3,6 +3,8 @@
 #     "беру"...) assigns the task to the person who wrote it. .github/scripts/is-claim.sh decides what is such a request;
 #   - any other comment from outside the project marks the issue "needs reply" until the maintainer answers, so no
 #     question waits unnoticed;
+#   - once a day, a task assigned 7 days ago with no pull request gets a friendly question, and after 14 days it goes
+#     back to the list (.github/scripts/stale-assignments.sh);
 #   - when CI passes on someone's first pull request, it gets a short welcome with a link to the test APK.
 # Nothing here checks out or runs code from a pull request, so the write token can't be used by it.
 # The welcome waits for CI through workflow_run: GitHub blocks pull_request_target on public repositories by default.
@@ -13,6 +15,9 @@ on:
     types: [created]
   issues:
     types: [opened]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
   workflow_run:
     workflows: [CI]
     types: [completed]
@@ -84,6 +89,25 @@ jobs:
     steps:
       - name: Mark the issue as waiting for a reply
         run: gh issue edit "$ISSUE" --add-label "needs reply"
+
+  stale-assignments:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Remind, then return tasks with no pull request
+        run: bash .github/scripts/stale-assignments.sh
 
   welcome:
     if: >-
