@@ -1,5 +1,10 @@
 # Less waiting for new contributors:
-#   - "I'll take it" (or "/take", "беру") in an open issue assigns it to the person who wrote it;
+#   - a comment asking to work on an open task ("/take", "I'll take it", "Can I work on this?", "Please assign this to me",
+#     "беру"...) assigns the task to the person who wrote it. .github/scripts/is-claim.sh decides what is such a request;
+#   - any other comment from outside the project marks the issue "needs reply" until the maintainer answers, so no
+#     question waits unnoticed;
+#   - once a day, a task assigned 7 days ago with no pull request gets a friendly question, and after 14 days it goes
+#     back to the list (.github/scripts/stale-assignments.sh);
 #   - when CI passes on someone's first pull request, it gets a short welcome with a link to the test APK.
 # Nothing here checks out or runs code from a pull request, so the write token can't be used by it.
 # The welcome waits for CI through workflow_run: GitHub blocks pull_request_target on public repositories by default.
@@ -8,6 +13,11 @@ name: Contributors
 on:
   issue_comment:
     types: [created]
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
   workflow_run:
     workflows: [CI]
     types: [completed]
@@ -20,6 +30,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
+      contents: read
       issues: write
     env:
       GH_TOKEN: ${{ github.token }}
@@ -27,27 +38,76 @@ jobs:
       ISSUE: ${{ github.event.issue.number }}
       WHO: ${{ github.event.comment.user.login }}
       USER_TYPE: ${{ github.event.comment.user.type }}
+      ROLE: ${{ github.event.comment.author_association }}
       BODY: ${{ github.event.comment.body }}
       ASSIGNEES: ${{ join(github.event.issue.assignees.*.login, ' ') }}
+      LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
     steps:
-      - name: Assign the issue
+      # The default branch's own scripts: an issue comment can't bring code of its own.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Assign the issue or mark it as waiting for a reply
         run: |
           [ "$USER_TYPE" = "User" ] || exit 0
-          # Only a short comment that is a claim, so "who will take it?" doesn't assign anyone. tr lowercases Latin only,
-          # so the Russian words are listed in both cases.
-          text=$(printf '%s' "$BODY" | tr '[:upper:]' '[:lower:]' | tr -s '[:space:]' ' ' | sed 's/^ //; s/ $//')
-          [ ${#text} -le 60 ] || exit 0
-          case "$text" in
-            "/take"*|"i'll take it"*|"i’ll take it"*|"i will take it"*|"i'll take this"*|"i’ll take this"*|"i can take it"*|"беру"*|"Беру"*|"возьму"*|"Возьму"*|"я возьму"*|"Я возьму"*|"я беру"*|"Я беру"*) ;;
-            *) exit 0 ;;
+          case "$ROLE" in
+            OWNER|MEMBER|COLLABORATOR)
+              # The maintainer answered.
+              gh issue edit "$ISSUE" --remove-label "needs reply" 2>/dev/null || true
+              exit 0 ;;
           esac
-          if [ -n "$ASSIGNEES" ]; then
-            for a in $ASSIGNEES; do [ "$a" = "$WHO" ] && exit 0; done
-            gh issue comment "$ISSUE" --body "@$WHO this issue is already assigned to @${ASSIGNEES// /, @}. The [Start here](https://github.com/$GH_REPO/issues/39) list has other open tasks."
+          # Only tasks offered to contributors are assigned: in a bug report "I'm working on a video and..." is no claim.
+          open_task=no
+          case ",$LABELS," in *",help wanted,"*|*",good first issue,"*|*",translation,"*) open_task=yes ;; esac
+          if [ "$open_task" = yes ] && printf '%s' "$BODY" | bash .github/scripts/is-claim.sh; then
+            if [ -n "$ASSIGNEES" ]; then
+              for a in $ASSIGNEES; do [ "$a" = "$WHO" ] && exit 0; done
+              gh issue comment "$ISSUE" --body "@$WHO this issue is already assigned to @${ASSIGNEES// /, @}. The [Start here](https://github.com/$GH_REPO/issues/39) list has other open tasks."
+              exit 0
+            fi
+            gh issue edit "$ISSUE" --add-assignee "$WHO" --remove-label "needs reply" 2>/dev/null || gh issue edit "$ISSUE" --add-assignee "$WHO"
+            gh issue comment "$ISSUE" --body "Assigned to @$WHO, thank you! [CONTRIBUTING.md](https://github.com/$GH_REPO/blob/main/CONTRIBUTING.md#your-first-pull-request) has the steps. Questions can go right here in the issue. If you can't finish it, write that too and the issue goes back to the list."
             exit 0
           fi
-          gh issue edit "$ISSUE" --add-assignee "$WHO"
-          gh issue comment "$ISSUE" --body "Assigned to @$WHO, thank you! [CONTRIBUTING.md](https://github.com/$GH_REPO/blob/main/CONTRIBUTING.md#your-first-pull-request) has the steps. Questions can go right here in the issue. If you can't finish it, write that too and the issue goes back to the list."
+          gh issue edit "$ISSUE" --add-label "needs reply"
+
+  new-issue:
+    # A bug report or a question from outside the project waits for the maintainer's answer.
+    if: >-
+      github.event_name == 'issues' && github.event.issue.user.type == 'User' &&
+      !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - name: Mark the issue as waiting for a reply
+        run: gh issue edit "$ISSUE" --add-label "needs reply"
+
+  stale-assignments:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Remind, then return tasks with no pull request
+        run: bash .github/scripts/stale-assignments.sh
 
   welcome:
     if: >-
