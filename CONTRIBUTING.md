@@ -6,7 +6,7 @@ Thanks for wanting to make Suflyor better! Bug reports, testing on your phone, t
 
 Open tasks for newcomers have the [good first issue](https://github.com/olerast67/voice-teleprompter-android/labels/good%20first%20issue) label. Each one names the files to change and how to check the result. Translations have the [translation](https://github.com/olerast67/voice-teleprompter-android/labels/translation) label and need no Android Studio: the strings are XML files you can edit in the browser.
 
-1. Write "I'll take it" (or "/take", or "беру") in the issue. A workflow assigns it to you right away, so two people don't do the same work. If you can't finish, write that too, and the issue goes back to the list.
+1. Write in the issue that you want it, in any words: "I'll take it", "/take", "Can I work on this?" or "беру". A workflow assigns it to you right away, so two people don't do the same work. If you can't finish, write that too, and the issue goes back to the list.
 2. Fork the repository, make a branch, change the files.
 3. Open a pull request and add `Closes #<issue number>` to its description.
 4. The CI build runs the unit tests and lint on every pull request. If it fails, the log is under **Details** next to the check. Ask in the pull request if the error is unclear.
