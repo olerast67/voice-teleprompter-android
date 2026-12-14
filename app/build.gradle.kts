@@ -32,7 +32,11 @@ android {
         versionCode = 23
         versionName = "0.23"
         ndk {
-            abiFilters += "arm64-v8a"
+            abiFilters += providers.gradleProperty("suflyor.abis")
+                .orElse("arm64-v8a")
+                .get()
+                .split(",")
+                .map { it.trim() }
         }
         // Russian, English and Turkish models are inside the APK; the lite build leaves them out (see below).
         buildConfigField("boolean", "BUNDLED_MODELS", "true")
