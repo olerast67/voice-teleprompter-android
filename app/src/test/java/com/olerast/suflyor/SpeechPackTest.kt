@@ -179,9 +179,22 @@ class SpeechPackTest {
         val slip = zip(goodFiles + ("../evil.onnx" to "x"))
         assertTrue(SpeechPacks.installInto(root, slip.inputStream(), listOf(packFor(slip))) is InstallResult.Failed)
         assertFalse(File(root.parentFile, "evil.onnx").exists())
+        assertEquals(emptySet<String>(), root.list()!!.toSet())
         // A Spanish manifest in a file the catalog lists as Portuguese.
         val wrong = zip(goodFiles + ("manifest.json" to """{"format":1,"lang":"es","version":1}"""))
         assertTrue(SpeechPacks.installInto(root, wrong.inputStream(), listOf(packFor(wrong))) is InstallResult.Failed)
-        assertFalse(File(root, "pt").exists())
+        assertEquals(emptySet<String>(), root.list()!!.toSet())
+    }
+
+    @Test
+    fun failedUpdateKeepsTheInstalledPack() {
+        val root = tmp.newFolder("speech")
+        val bytes = zip(goodFiles)
+        assertTrue(SpeechPacks.installInto(root, bytes.inputStream(), listOf(packFor(bytes))) is InstallResult.Installed)
+        val wrong = zip(goodFiles + mapOf("encoder.onnx" to "replacement", "manifest.json" to """{"lang":"es"}"""))
+        val result = SpeechPacks.installInto(root, wrong.inputStream(), listOf(packFor(wrong)))
+        assertTrue(result is InstallResult.Failed)
+        assertEquals(setOf("pt"), root.list()!!.toSet())
+        assertEquals("e", File(root, "pt/encoder.onnx").readText())
     }
 }

@@ -99,6 +99,7 @@ object SpeechPacks {
     internal fun installInto(root: File, input: InputStream, catalog: List<SpeechPack>, onProgress: (Long) -> Unit = {}): InstallResult {
         root.mkdirs()
         val incoming = File(root, "incoming.zip")
+        var fresh: File? = null
         try {
             val digest = MessageDigest.getInstance("SHA-256")
             var total = 0L
@@ -118,7 +119,7 @@ object SpeechPacks {
             // Unpacked files take about as much as the zip (onnx barely compresses).
             val need = pack.bytes + (64L shl 20)
             if (root.usableSpace < need) return InstallResult.NoSpace(need)
-            val fresh = File(root, "${pack.lang.code}.new")
+            fresh = File(root, "${pack.lang.code}.new")
             fresh.deleteRecursively()
             fresh.mkdirs()
             unzip(incoming, fresh)
@@ -139,6 +140,7 @@ object SpeechPacks {
             return InstallResult.Failed(t.message ?: t.javaClass.simpleName)
         } finally {
             incoming.delete()
+            fresh?.deleteRecursively()
         }
     }
 
