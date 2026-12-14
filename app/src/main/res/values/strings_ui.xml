@@ -9,7 +9,7 @@
     <string name="library_cd_add">Add script</string>
     <string name="library_add_title">New script</string>
     <string name="library_add_file">Open file</string>
-    <string name="library_add_file_formats" translatable="false">DOCX, PDF, TXT, Markdown, RTF, ODT, HTML</string>
+    <string name="library_add_file_formats" translatable="false">DOCX, PDF, TXT, Markdown, RTF, ODT, HTML, SRT, WebVTT</string>
     <string name="library_add_paste">Paste from clipboard</string>
     <string name="library_add_paste_hint">Text copied in any app</string>
     <string name="library_add_write">Write</string>
