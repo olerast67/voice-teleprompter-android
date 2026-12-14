@@ -11,7 +11,7 @@ text=$(tr '[:upper:]' '[:lower:]' | tr -s '[:space:]' ' ' | sed "s/^ //; s/ \$//
 [ ${#text} -le 600 ] || exit 1
 
 # Check refusals before the positive patterns: "I can't work on this" also contains "work on this".
-decline="\b(can't|cannot|won't|will not) (take|work on)\b|\b(don't|do not) assign\b|\bnot interested in\b"
+decline="\b(can't|cannot|won't|will not|(don't|do not) want to) (take|work on)\b|\b(don't|do not) assign\b|\bnot interested in\b"
 # Questions about who works on it, and declines, are not claims.
 if printf '%s' "$text" | grep -Eq "(who|anyone|somebody|someone)( is| will| can| wants)|is (anyone|someone|somebody) working|$decline|not able to|unassign|кто (возьм|делает|займ)|не (смогу|возьму|успею)|Не (смогу|возьму|успею)"; then
   exit 1
