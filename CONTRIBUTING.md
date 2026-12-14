@@ -28,6 +28,14 @@ You need JDK 17 and the Android SDK (platform 36). On first build Gradle downloa
 ./gradlew assembleDebug testDebugUnitTest
 ```
 
+By default, the APK targets `arm64-v8a`. To build for an x86-64 Android emulator, specify the ABI using the `suflyor.abis` Gradle property:
+
+```bash
+./gradlew assembleDebug -Psuflyor.abis=x86_64
+```
+
+Multiple ABIs can be specified as a comma-separated list.
+
 On Windows you can also use `.\build.ps1` and `.\install.ps1`. They read `sdk.dir` and `jdk.dir` from `local.properties`.
 
 ## Code
