@@ -658,6 +658,7 @@ class MainActivity : ComponentActivity() {
         private val MIME_TYPES: Array<String>
             get() = listOfNotNull(
                 "text/*",
+                "application/x-subrip", "text/vtt",
                 "application/pdf".takeIf { PdfTextExtractor.isSupported() },
                 "application/rtf", "application/msword",
                 "application/vnd.openxmlformats-officedocument.wordprocessingml.document",

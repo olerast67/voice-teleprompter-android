@@ -51,6 +51,58 @@ class ImportersTest {
     }
 
     @Test
+    fun srtKeepsSpokenNumbersAndJoinsLinesWithinEachCue() {
+        val srt = """
+            1
+            00:00:01,000 --> 00:00:04,000
+            <i>Count</i> to
+            three.
+
+            2
+            00:00:05,000 --> 00:00:06,000
+            123
+        """.trimIndent().replace("\n", "\r\n")
+        val doc = DocumentImporter.import(srt.toByteArray(), "count.SRT", "text/plain", "Untitled") { _, _ -> error("no PDF here") }
+        assertEquals(listOf("Count to three.", "123"), doc.paragraphs.map { it.text })
+        assertEquals("SRT", doc.format)
+    }
+
+    @Test
+    fun webVttSkipsMetadataAndCueSettings() {
+        val vtt = """
+            WEBVTT - Captions
+
+            STYLE
+            ::cue { color: lime }
+
+            NOTE unused cue
+            00:00.000 --> 00:01.000
+            Ignore this.
+
+            intro
+            00:01.000 --> 00:04.000 align:start
+            <v Sam>Welcome <00:02.000>back!</v>
+
+            00:00:05.000 --> 00:00:06.000
+            <c.green>Tea &amp; coffee</c>
+        """.trimIndent()
+        val bytes = ("\uFEFF" + vtt).toByteArray()
+        val doc = DocumentImporter.import(bytes, "notes.txt", null, "Untitled") { _, _ -> error("no PDF here") }
+        assertEquals(listOf("Welcome back!", "Tea & coffee"), doc.paragraphs.map { it.text })
+        assertEquals("VTT", doc.format)
+    }
+
+    @Test
+    fun subtitleDetectionByExtensionMimeAndHeader() {
+        val text = "WEBVTTish".toByteArray()
+        assertEquals(DocumentImporter.Kind.TXT, DocumentImporter.detect(text, "notes.txt", null))
+        assertEquals(DocumentImporter.Kind.VTT, DocumentImporter.detect("WEBVTT\n".toByteArray(), null, null))
+        assertEquals(DocumentImporter.Kind.VTT, DocumentImporter.detect(text, "clip.vtt", null))
+        assertEquals(DocumentImporter.Kind.VTT, DocumentImporter.detect(text, null, "text/vtt"))
+        assertEquals(DocumentImporter.Kind.SRT, DocumentImporter.detect(text, null, "application/x-subrip"))
+    }
+
+    @Test
     fun markdownKeepsHeadingsAndBoldDropsMarkup() {
         val md = """
             ---
@@ -280,6 +332,7 @@ class ImportersTest {
 
         assertEquals(ImportError.EmptyFile, errorOf { importFile(ByteArray(0), "a.txt") })
         assertEquals(ImportError.NoText, errorOf { importFile(" \n\n ".toByteArray(), "a.txt") })
+        assertEquals(ImportError.NoText, errorOf { importFile("WEBVTT\n\nNOTE no cues".toByteArray(), "a.vtt") })
         assertEquals(ImportError.NotText, errorOf { importFile(ByteArray(100) { 1 }, "a.bin") })
         val ole2 = byteArrayOf(0xD0.toByte(), 0xCF.toByte(), 0x11, 0xE0.toByte(), 0, 0)
         assertEquals(ImportError.LegacyDoc, errorOf { importFile(ole2, "a.doc") })

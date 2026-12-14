@@ -4,7 +4,7 @@ import java.util.Locale
 
 /** Picks an importer by file content first (magic bytes), then by extension / MIME type. */
 object DocumentImporter {
-    enum class Kind { TXT, MARKDOWN, DOCX, ODT, RTF, HTML, PDF, LEGACY_DOC, ENCRYPTED_OFFICE, UNKNOWN_ZIP }
+    enum class Kind { TXT, MARKDOWN, SRT, VTT, DOCX, ODT, RTF, HTML, PDF, LEGACY_DOC, ENCRYPTED_OFFICE, UNKNOWN_ZIP }
 
     /** Containers (PDF, DOCX, ODT) may be big because of pictures; the text inside is what is capped. */
     const val MAX_MB = 40
@@ -34,6 +34,8 @@ object DocumentImporter {
                 }
             }
             startsWith(0x7B, 0x5C, 0x72, 0x74, 0x66) -> Kind.RTF // {\rtf
+            SubtitleImporter.hasWebVttHeader(bytes) || ext == "vtt" || mime == "text/vtt" -> Kind.VTT
+            ext == "srt" || mime == "application/x-subrip" -> Kind.SRT
             ext in setOf("md", "markdown", "mdown", "mkd") || mime == "text/markdown" || mime == "text/x-markdown" -> Kind.MARKDOWN
             ext in setOf("html", "htm", "xhtml") || mime == "text/html" -> Kind.HTML
             else -> {
@@ -61,7 +63,7 @@ object DocumentImporter {
         // RTF and HTML carry pictures inline (hex, base64), so only plain text formats get the tighter limit;
         // their parsers skip the pictures in one linear pass and the extracted text is capped by MAX_CHARS.
         val limit = when (kind) {
-            Kind.TXT, Kind.MARKDOWN -> MAX_TEXT_BYTES
+            Kind.TXT, Kind.MARKDOWN, Kind.SRT, Kind.VTT -> MAX_TEXT_BYTES
             Kind.HTML -> MAX_MARKUP_BYTES
             else -> MAX_BYTES
         }
@@ -73,6 +75,7 @@ object DocumentImporter {
             Kind.RTF -> RtfImporter.parse(bytes, title)
             Kind.HTML -> HtmlImporter.parse(TextDecoding.decode(bytes), title)
             Kind.MARKDOWN -> MarkdownImporter.parse(TextDecoding.decode(bytes), title)
+            Kind.SRT, Kind.VTT -> SubtitleImporter.parse(requireText(TextDecoding.decode(bytes)), title, kind.name)
             Kind.TXT -> PlainTextImporter.parse(requireText(TextDecoding.decode(bytes)), title)
             Kind.LEGACY_DOC -> throw ImportException(ImportError.LegacyDoc)
             Kind.ENCRYPTED_OFFICE -> throw ImportException(ImportError.EncryptedOffice)
