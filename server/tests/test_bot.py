@@ -371,3 +371,26 @@ def test_english(env):
         await env.send("hi", lang="en")
         assert "Connect your phone" in env.tg.last_text()
     run(body())
+
+
+def test_ukrainian(env):
+    from suflyor_inbox import texts
+
+    assert texts.lang_of({"language_code": "uk"}) == "uk"
+    assert texts.lang_of({"language_code": "uk-UA"}) == "uk"
+    assert set(texts.T["uk"]) == set(texts.T["ru"]) == set(texts.T["en"])
+    assert texts.size("uk", 2048) == "2 КБ"
+    assert texts.size("uk", 2 * 1024 * 1024) == "2,0 МБ"
+    assert "слів" in texts.stats("uk", 5)
+
+    async def body():
+        await env.send("/start", lang="uk")
+        assert "Налаштування" in env.tg.last_text()
+        assert "Підключити" in env.tg.last_text()
+        await env.send("Мій сценарій", lang="uk")
+        assert "Спочатку підключи телефон" in env.tg.last_text()
+
+        await env.bot.setup()
+        scoped_langs = [p.get("language_code") for p in env.tg.sent("setMyCommands")]
+        assert scoped_langs == [None, "ru", "uk"]
+    run(body())

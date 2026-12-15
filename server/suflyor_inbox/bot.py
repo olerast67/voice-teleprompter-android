@@ -50,6 +50,8 @@ def title_of(text: str, lang: str) -> str:
         s = line.strip().lstrip("#").strip()
         if s:
             return shorten(s)
+    if lang == "uk":
+        return "З Телеграму"
     return "Из Телеграма" if lang == "ru" else "From Telegram"
 
 
@@ -91,7 +93,7 @@ class Bot:
         me = await self.tg.call("getMe")
         self.username = me.get("username") or self.username
         await self.tg.call("deleteWebhook")
-        for lang, scope_lang in (("en", None), ("ru", "ru")):
+        for lang, scope_lang in (("en", None), ("ru", "ru"), ("uk", "uk")):
             commands = [{"command": c, "description": d} for c, d in texts.COMMANDS[lang]]
             await self.tg.quiet("setMyCommands", commands=commands, language_code=scope_lang)
             await self.tg.quiet("setMyDescription", description=texts.DESCRIPTIONS[lang], language_code=scope_lang)
@@ -219,7 +221,7 @@ class Bot:
         lines = [t(lang, "confirm_link", model=esc(device.model))]
         others = self.store.devices_of(chat_id)
         if others:
-            lines.append(t(lang, "confirm_link_more", names=esc(", ".join(f"«{d.model}»" if lang == "ru" else
+            lines.append(t(lang, "confirm_link_more", names=esc(", ".join(f"«{d.model}»" if lang in ("ru", "uk") else
                                                                          f"“{d.model}”" for d in others))))
         await self.say(chat_id, "\n\n".join(lines), markup={"inline_keyboard": [[
             {"text": t(lang, "btn_link"), "callback_data": f"l:{device.link_code}"},
