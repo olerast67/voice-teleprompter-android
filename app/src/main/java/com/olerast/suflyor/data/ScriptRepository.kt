@@ -77,7 +77,7 @@ class ScriptRepository(context: Context, private val settings: Settings) {
 
     internal fun saveQueue(ids: List<String>) {
         order = ids.distinct()
-        filmedPrefs.edit().putString("queue", order.joinToString(",")).apply()
+        filmedPrefs.edit { putString("queue", order.joinToString(",")) }
         if (activeQueueId !in order) activeQueueId = null
     }
 
@@ -197,6 +197,7 @@ class ScriptRepository(context: Context, private val settings: Settings) {
     }
 
     fun delete(id: String) {
+        com.olerast.suflyor.session.TakeHistory.delete(id)
         AtomicFile(file(id)).delete()
         filmedPrefs.edit { remove(id) }
         setScriptFilmed(id, false)

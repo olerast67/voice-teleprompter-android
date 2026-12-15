@@ -267,6 +267,14 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     private fun Root() {
+        val takes = com.olerast.suflyor.session.TakeHistory
+        LaunchedEffect(takes.pending) {
+            if (takes.pending != null) {
+                takes.opened = takes.pending
+                takes.pending = null
+            }
+        }
+        com.olerast.suflyor.ui.TakeCard()
         // Installing or removing the last speech pack changes lite readiness without an activity resume.
         LaunchedEffect(SpeechPackUi.version) { readiness = checkReadiness() }
         val r = readiness ?: Readiness.check(this)

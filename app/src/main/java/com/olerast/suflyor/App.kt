@@ -34,6 +34,7 @@ class App : Application() {
         settings = Settings(this)
         engine = SessionEngine(this)
         scripts = ScriptRepository(this, settings)
+        engine.addListener(com.olerast.suflyor.session.TakeHistory::observe)
         com.olerast.suflyor.overlay.ShootWidget.observe(this)
         TelegramInbox.init()
         offerPdfImport()

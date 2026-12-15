@@ -78,6 +78,7 @@ class SessionEngine internal constructor(
         val partial: String = "",
         val lastFinal: String = "",
         val nextToken: Int = 0,
+        val manualMove: Boolean = false,
         val position: Int = 0,
         val total: Int = 0,
         val recordings: List<RecordingMonitor.Rec> = emptyList(),
@@ -303,7 +304,7 @@ class SessionEngine internal constructor(
             next = tracker.nextTokenIndex()
         }
         autoCarry = 0.0
-        update { copy(position = pos, nextToken = next) }
+        update { copy(position = pos, nextToken = next, manualMove = true) }
     }
 
     // ---- session ------------------------------------------------------------------------------------------------
@@ -594,6 +595,7 @@ class SessionEngine internal constructor(
         update(fromEpoch) {
             copy(
                 partial = if (upd.isFinal) "" else upd.text,
+                manualMove = false,
                 lastFinal = if (upd.isFinal && upd.text.isNotBlank()) upd.text else lastFinal,
                 position = pos,
                 nextToken = next,

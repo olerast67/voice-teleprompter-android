@@ -151,6 +151,12 @@ fun ScriptScreen(
             }
 
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val history = com.olerast.suflyor.session.TakeHistory
+                if (scriptId != null && history.history(scriptId).length() > 0) {
+                    androidx.compose.material3.TextButton(onClick = { history.opened = scriptId }) {
+                        Text(stringResource(R.string.take_review))
+                    }
+                }
                 val packsVersionForCard = SpeechPackUi.version
                 val ctx = LocalContext.current
                 val langMissing = SpeechPacks.needsPack(lang) && !remember(packsVersionForCard, lang) { SpeechPacks.isInstalled(ctx, lang) }

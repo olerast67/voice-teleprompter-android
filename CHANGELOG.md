@@ -4,6 +4,8 @@ All notable changes to Suflyor. Versions follow `versionName` in `app/build.grad
 
 ## Unreleased
 
+- Review the last five voice takes per script, including estimated skips, repetitions and section times.
+
 - Select scripts in shooting order and launch the next unfilmed script from either home screen widget size.
 
 - A 1x1 home screen widget starts a script from clipboard text.

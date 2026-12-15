@@ -6,7 +6,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
+import androidx.core.graphics.createBitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.os.Bundle
@@ -86,7 +86,7 @@ class ShootWidget : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.queue_paste, open(PasteActivity::class.java))
             visible(R.id.segments, large && !empty)
             if (large && !empty) {
-                val bar = Bitmap.createBitmap(800, 8, Bitmap.Config.ARGB_8888)
+                val bar = createBitmap(800, 8)
                 val canvas = Canvas(bar)
                 val paint = Paint()
                 val width = 800f / queue.order.size
