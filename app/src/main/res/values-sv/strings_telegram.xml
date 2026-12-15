@@ -19,4 +19,5 @@
     <string name="send_chat">Skicka till Telegram</string>
     <string name="telegram_background">Telegram-manus</string>
     <string name="telegram_background_check">Hämta manus när appen är stängd</string>
+    <string name="telegram_send_rejected">Servern tog inte emot manuset</string>
 </resources>

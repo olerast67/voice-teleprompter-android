@@ -68,7 +68,6 @@ fun ScriptScreen(
     val model = app.scripts.model
     val doc = app.scripts.document
     val state = rememberEngineState()
-    var confirmDelete by remember { mutableStateOf(false) }
     var showLang by remember { mutableStateOf(false) }
     var showSpeed by remember { mutableStateOf(false) }
     var showSections by remember { mutableStateOf(false) }
@@ -82,25 +81,39 @@ fun ScriptScreen(
     Column(Modifier.fillMaxSize().background(Palette.Bg).statusBarsPadding().navigationBarsPadding()) {
         TopBar(doc.title, onBack) {
             IconButton(onClick = onEdit) { Ic(R.drawable.ic_edit, stringResource(R.string.script_cd_edit), tint = Palette.TextSecondary) }
-            val inbox = com.olerast.suflyor.inbox.TelegramInbox
-            val linked = com.olerast.suflyor.BuildConfig.NETWORK && inbox.state is com.olerast.suflyor.inbox.InboxState.Linked
-            var menu by remember { mutableStateOf(false) }
-            androidx.compose.foundation.layout.Box {
-                IconButton(onClick = { if (linked) menu = true else onShare() }) {
+            val context = androidx.compose.ui.platform.LocalContext.current
+            var share by remember { mutableStateOf(false) }
+            var more by remember { mutableStateOf(false) }
+            Box {
+                IconButton(onClick = { if (chatLinked) share = true else onShare() }) {
                     Ic(R.drawable.ic_share, stringResource(R.string.script_cd_share), tint = Palette.TextSecondary)
                 }
-                androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                androidx.compose.material3.DropdownMenu(expanded = share, onDismissRequest = { share = false },
+                    containerColor = Palette.SurfaceHigh) {
                     androidx.compose.material3.DropdownMenuItem(text = { Text(stringResource(R.string.script_cd_share)) },
-                        onClick = { menu = false; onShare() })
-                    if (linked) androidx.compose.material3.DropdownMenuItem(text = { Text(stringResource(R.string.send_chat)) },
-                        onClick = { menu = false; inbox.send(doc.paragraphs.joinToString("\n") { it.text }) })
+                        leadingIcon = { Ic(R.drawable.ic_share, null, tint = Palette.TextSecondary, size = 20.dp) },
+                        onClick = { share = false; onShare() })
+                    androidx.compose.material3.DropdownMenuItem(text = { Text(stringResource(R.string.send_chat)) },
+                        leadingIcon = { Ic(R.drawable.ic_send, null, tint = Palette.TextSecondary, size = 20.dp) },
+                        onClick = { share = false; scriptId?.let { sendScriptsToChat(listOf(it)) } })
                 }
             }
-            IconButton(onClick = onDuplicate) {
-                Ic(R.drawable.ic_copy, stringResource(R.string.script_cd_duplicate), tint = Palette.TextSecondary)
+            IconButton(onClick = { scriptId?.let { copyScripts(context, listOf(it)) } }) {
+                Ic(R.drawable.ic_copy, stringResource(R.string.script_copy_text), tint = Palette.TextSecondary)
             }
-            IconButton(onClick = { confirmDelete = true }) {
+            IconButton(onClick = onDelete) {
                 Ic(R.drawable.ic_delete, stringResource(R.string.common_delete), tint = Palette.TextSecondary)
+            }
+            Box {
+                IconButton(onClick = { more = true }) {
+                    Ic(R.drawable.ic_more, stringResource(R.string.library_cd_menu), tint = Palette.TextSecondary)
+                }
+                androidx.compose.material3.DropdownMenu(expanded = more, onDismissRequest = { more = false },
+                    containerColor = Palette.SurfaceHigh) {
+                    androidx.compose.material3.DropdownMenuItem(text = { Text(stringResource(R.string.script_cd_duplicate)) },
+                        leadingIcon = { Ic(R.drawable.ic_plus, null, tint = Palette.TextSecondary, size = 20.dp) },
+                        onClick = { more = false; onDuplicate() })
+                }
             }
         }
 
@@ -295,21 +308,4 @@ fun ScriptScreen(
         }
     }
 
-    if (confirmDelete) {
-        AlertDialog(
-            onDismissRequest = { confirmDelete = false },
-            containerColor = Palette.Surface,
-            title = { Text(stringResource(R.string.script_delete_title)) },
-            text = { Text(stringResource(R.string.script_delete_message, doc.title)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirmDelete = false
-                    onDelete()
-                }) { Text(stringResource(R.string.common_delete), color = Palette.Danger) }
-            },
-            dismissButton = {
-                TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.common_cancel), color = Palette.Text) }
-            },
-        )
-    }
 }

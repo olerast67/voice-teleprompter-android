@@ -48,8 +48,6 @@
     <string name="script_action_overlay">Suflyor bir uygulamanın üzerinde</string>
     <string name="script_launch_other">Diğer</string>
     <string name="script_action_rehearse">Prova yap</string>
-    <string name="script_delete_title">Senaryo silinsin mi?</string>
-    <string name="script_delete_message">“%1$s” kütüphaneden kaldırılacak. Orijinal dosya telefonunuzda kalacaktır.</string>
 
     <string name="sample_title">Örnek</string>
     <string name="sample_script"># Örnek senaryo\n\nMerhaba! Bugün size bu teleprompter\'ın sesinizi nasıl takip ettiğini ve metni kendiliğinden nasıl kaydırdığını göstereceğim, böylece metnin peşinden koşmak zorunda kalmazsınız.\n\n**Birkaç satır okuyun**, kameraya bakın, ardından tekrar metne dönün. Takılıp bir cümleye baştan başlarsanız, metin o cümlenin başladığı yere geri atlar.\n\n[Duraksama, gülümseme] Ve sessizleşirseniz, metin sadece sizi bekler.\n\nŞimdi bu paragrafı kameranın, Instagram veya TikTok\'un üzerinde okumayı deneyin. Prompter siz kayıt yaparken bile sizi dinlemeye devam eder.</string>

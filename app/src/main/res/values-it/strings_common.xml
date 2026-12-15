@@ -48,4 +48,12 @@
     <string name="mic_usb">Microfono USB</string>
     <string name="mic_bluetooth">Auricolare Bluetooth</string>
     <string name="mic_not_connected">%1$s (non collegato)</string>
+    <string name="common_undo">Annulla</string>
+    <string name="common_copied">Copiato</string>
+    <string name="script_copy_text">Copia testo</string>
+    <plurals name="library_deleted">
+        <item quantity="one">Copione eliminato</item>
+        <item quantity="many">%1$d copioni eliminati</item>
+        <item quantity="other">%1$d copioni eliminati</item>
+    </plurals>
 </resources>

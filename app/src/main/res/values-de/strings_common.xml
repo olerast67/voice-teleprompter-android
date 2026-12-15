@@ -47,4 +47,11 @@
     <string name="mic_usb">USB-Mikrofon</string>
     <string name="mic_bluetooth">Bluetooth-Headset</string>
     <string name="mic_not_connected">%1$s (nicht verbunden)</string>
+    <string name="common_undo">Rückgängig</string>
+    <string name="common_copied">Kopiert</string>
+    <string name="script_copy_text">Text kopieren</string>
+    <plurals name="library_deleted">
+        <item quantity="one">Skript gelöscht</item>
+        <item quantity="other">%1$d Skripte gelöscht</item>
+    </plurals>
 </resources>

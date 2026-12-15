@@ -2,6 +2,13 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## Unreleased
+
+- **Swipe a script left to delete it**, with "Undo" for 8 seconds instead of a confirmation.
+- **Select several scripts** with a long press, then copy their text, share them, send them to Telegram or delete them.
+- **The copy button copies the script's text.** Duplicating a script moved to the ⋮ menu.
+- **Telegram errors say what happened:** no connection, the phone was disconnected from the bot, too many requests, or the server didn't accept the script.
+
 ## 0.26 — 2026-12-15
 
 - **Shooting queue.** Pick scripts in the order you film them; when one is filmed, the window moves on to the next without going back to the app. The "Shooting" widget (2x1 and 4x2) shows the next script and starts it over the camera app you used last.

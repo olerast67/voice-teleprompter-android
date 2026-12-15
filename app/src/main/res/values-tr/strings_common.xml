@@ -44,4 +44,11 @@
     <string name="mic_usb">USB mikrofon</string>
     <string name="mic_bluetooth">Bluetooth kulaklık</string>
     <string name="mic_not_connected">%1$s (bağlı değil)</string>
+    <string name="common_undo">Geri al</string>
+    <string name="common_copied">Kopyalandı</string>
+    <string name="script_copy_text">Metni kopyala</string>
+    <plurals name="library_deleted">
+        <item quantity="one">Senaryo silindi</item>
+        <item quantity="other">%1$d senaryo silindi</item>
+    </plurals>
 </resources>

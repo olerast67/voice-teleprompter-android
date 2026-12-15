@@ -56,8 +56,6 @@
     <string name="script_action_overlay">Suflyor över en app</string>
     <string name="script_launch_other">Annan</string>
     <string name="script_action_rehearse">Öva</string>
-    <string name="script_delete_title">Ta bort manuset?</string>
-    <string name="script_delete_message">”%1$s” tas bort från biblioteket. Originalfilen finns kvar på telefonen.</string>
 
     <!--
         Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,

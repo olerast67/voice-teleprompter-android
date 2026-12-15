@@ -46,4 +46,13 @@
     <string name="mic_usb">USB-микрофон</string>
     <string name="mic_bluetooth">Bluetooth-гарнитура</string>
     <string name="mic_not_connected">%1$s (не подключено)</string>
+    <string name="common_undo">Вернуть</string>
+    <string name="common_copied">Скопировано</string>
+    <string name="script_copy_text">Копировать текст</string>
+    <plurals name="library_deleted">
+        <item quantity="one">Удалён %1$d сценарий</item>
+        <item quantity="few">Удалено %1$d сценария</item>
+        <item quantity="many">Удалено %1$d сценариев</item>
+        <item quantity="other">Удалено %1$d сценария</item>
+    </plurals>
 </resources>

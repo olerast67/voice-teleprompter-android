@@ -111,14 +111,21 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun Card(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable () -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
+fun Card(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    color: Color = Palette.Surface,
+    content: @Composable () -> Unit,
+) {
+    val shape = CardShape
     Surface(
-        color = Palette.Surface,
+        color = color,
         shape = shape,
         modifier = modifier.clip(shape).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
     ) { content() }
 }
+
+val CardShape = RoundedCornerShape(18.dp)
 
 /** Big bottom action: filled amber for the one main action, dark for the rest. */
 @Composable

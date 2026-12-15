@@ -149,16 +149,29 @@ object TelegramInbox {
         openCall.getAndSet(null)?.disconnect()
     }
 
-    fun send(text: String) {
-        if (!BuildConfig.NETWORK || state !is InboxState.Linked) return
+    /** Sends each text to the linked chat, in order, and says once how it went. */
+    fun send(texts: List<String>) {
+        if (!BuildConfig.NETWORK || state !is InboxState.Linked || texts.isEmpty()) return
         val saved = token ?: return
         commands.execute {
-            val ok = runCatching {
-                saved == token && Http.call("POST", "${InboxProtocol.BASE}/send", MAX_JSON, token = saved,
-                    json = JSONObject().put("text", text).toString()).code == 204
-            }.getOrDefault(false)
-            toast(app.getString(if (ok) R.string.chat_sent else R.string.telegram_server_down))
+            val result = runCatching {
+                for (text in texts) {
+                    if (saved != token) throw InboxHttpError(401)
+                    val code = Http.call("POST", "${InboxProtocol.BASE}/send", MAX_JSON, token = saved,
+                        json = JSONObject().put("text", text).toString()).code
+                    if (code != 204) throw InboxHttpError(code)
+                }
+            }
+            toast(app.getString(sendMessage(result.exceptionOrNull())))
         }
+    }
+
+    private fun sendMessage(error: Throwable?): Int = when {
+        error == null -> R.string.chat_sent
+        error is InboxHttpError && (error.code == 401 || error.code == 403) -> R.string.telegram_unlinked
+        error is InboxHttpError && error.code == 429 -> R.string.telegram_busy
+        error is InboxHttpError -> R.string.telegram_send_rejected
+        else -> R.string.telegram_offline
     }
 
     /** Asks the server for a link and opens Telegram on it; the bot then links this phone on /start. */

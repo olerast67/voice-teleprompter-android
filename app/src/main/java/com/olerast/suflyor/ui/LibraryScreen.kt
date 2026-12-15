@@ -2,6 +2,9 @@ package com.olerast.suflyor.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.selected
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -77,14 +80,28 @@ fun LibraryScreen(
     var showMenu by remember { mutableStateOf(false) }
     val choosing = app.scripts.chooseQueue
     val queue = app.scripts.queue
-    val items = app.scripts.items.filter { query.isBlank() || it.title.contains(query.trim(), ignoreCase = true) }
+    val gone = Trash.pending
+    val items = app.scripts.items.filter { it.id !in gone && (query.isBlank() || it.title.contains(query.trim(), ignoreCase = true)) }
+    var picked by rememberSaveable { mutableStateOf(listOf<String>()) }
+    val selected = picked.filter { id -> items.any { it.id == id } }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    androidx.activity.compose.BackHandler(enabled = selected.isNotEmpty()) { picked = emptyList() }
 
     Box(Modifier.fillMaxSize().background(Palette.Bg)) {
         LazyColumn(
             Modifier.fillMaxSize().statusBarsPadding(),
             contentPadding = PaddingValues(bottom = 120.dp),
         ) {
-            item {
+            if (selected.isNotEmpty()) item {
+                SelectionBar(
+                    count = selected.size,
+                    onClose = { picked = emptyList() },
+                    onCopy = { copyScripts(context, selected); picked = emptyList() },
+                    onShare = { shareScripts(context, selected); picked = emptyList() },
+                    onSend = if (chatLinked) ({ sendScriptsToChat(selected); picked = emptyList() }) else null,
+                    onDelete = { Trash.delete(selected); picked = emptyList() },
+                )
+            } else item {
                 Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         stringResource(R.string.library_title),
@@ -181,13 +198,22 @@ fun LibraryScreen(
                     }
                     return@items
                 }
-                ScriptCard(
-                    meta,
-                    current = meta.id == app.scripts.currentId,
-                    filmed = meta.id in app.scripts.filmedScripts,
-                    onFilmed = { app.scripts.setScriptFilmed(meta.id, it) },
-                    onClick = { onOpen(meta.id) },
-                )
+                val selecting = selected.isNotEmpty()
+                val card = @Composable {
+                    ScriptCard(
+                        meta,
+                        current = meta.id == app.scripts.currentId,
+                        filmed = meta.id in app.scripts.filmedScripts,
+                        selected = if (selecting) meta.id in selected else null,
+                        onFilmed = { app.scripts.setScriptFilmed(meta.id, it) },
+                        onClick = {
+                            if (!selecting) onOpen(meta.id)
+                            else picked = if (meta.id in selected) selected - meta.id else selected + meta.id
+                        },
+                        onLongClick = { if (meta.id !in selected) picked = selected + meta.id },
+                    )
+                }
+                if (selecting) Box(Modifier.padding(horizontal = 16.dp, vertical = 5.dp)) { card() } else SwipeToDelete(onDelete = { Trash.delete(listOf(meta.id)) }, content = card)
             }
             if (items.isEmpty() && query.isBlank()) {
                 // No scripts at all: "Nothing found" would read like a failed search, so offer the first steps instead.
@@ -287,12 +313,21 @@ private fun ScriptCard(
     meta: ScriptRepository.Meta,
     current: Boolean,
     filmed: Boolean,
+    selected: Boolean?,
     onFilmed: (Boolean) -> Unit,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
 ) {
     val wpm = App.instance.settings.autoScrollWpm
     val secs = if (wpm > 0) (meta.words * 60 + wpm - 1) / wpm else 0
-    Card(Modifier.padding(horizontal = 16.dp, vertical = 5.dp).fillMaxWidth(), onClick = onClick) {
+    val shape = CardShape
+    Card(
+        Modifier.fillMaxWidth().clip(shape)
+            .then(if (selected == true) Modifier.border(2.dp, Palette.Accent, shape) else Modifier)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .then(if (selected != null) Modifier.semantics { this.selected = selected } else Modifier),
+        color = if (selected == true) Palette.AccentSoft else Palette.Surface,
+    ) {
         Row(Modifier.padding(start = 18.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(vertical = 16.dp)) {
                 Text(meta.title, style = MaterialTheme.typography.titleMedium, color = if (filmed) Palette.TextMuted else Palette.Text, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -307,8 +342,53 @@ private fun ScriptCard(
                 Spacer(Modifier.width(10.dp))
                 StatusDot(Palette.Accent)
             }
-            FilmedMark(filmed, onFilmed)
+            if (selected == null) FilmedMark(filmed, onFilmed) else Spacer(Modifier.width(12.dp))
         }
+    }
+}
+
+/** Swiping a script to the left deletes it; [Trash] keeps it for "Undo". */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SwipeToDelete(onDelete: () -> Unit, content: @Composable () -> Unit) {
+    // remember, not rememberSaveable: a card brought back by "Undo" must come back in place, not swiped away.
+    // The default threshold is 56 dp, so a scroll that drifts sideways would delete; ask for 40% of the card.
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val state = remember {
+        androidx.compose.material3.SwipeToDismissBoxState(
+            androidx.compose.material3.SwipeToDismissBoxValue.Settled, density, positionalThreshold = { it * 0.4f })
+    }
+    val shape = CardShape
+    androidx.compose.material3.SwipeToDismissBox(
+        state = state,
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp),
+        enableDismissFromStartToEnd = false,
+        onDismiss = { if (it == androidx.compose.material3.SwipeToDismissBoxValue.EndToStart) onDelete() },
+        backgroundContent = {
+            Box(Modifier.fillMaxSize().clip(shape).background(Palette.Danger).padding(end = 24.dp),
+                contentAlignment = Alignment.CenterEnd) {
+                Ic(R.drawable.ic_delete, stringResource(R.string.common_delete), tint = Palette.Bg)
+            }
+        },
+    ) { content() }
+}
+
+@Composable
+private fun SelectionBar(
+    count: Int,
+    onClose: () -> Unit,
+    onCopy: () -> Unit,
+    onShare: () -> Unit,
+    onSend: (() -> Unit)?,
+    onDelete: () -> Unit,
+) {
+    Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = onClose) { Ic(R.drawable.ic_close, stringResource(R.string.common_cancel), tint = Palette.Text) }
+        Text(count.toString(), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f).padding(start = 8.dp))
+        IconButton(onClick = onCopy) { Ic(R.drawable.ic_copy, stringResource(R.string.script_copy_text), tint = Palette.TextSecondary) }
+        IconButton(onClick = onShare) { Ic(R.drawable.ic_share, stringResource(R.string.script_cd_share), tint = Palette.TextSecondary) }
+        if (onSend != null) IconButton(onClick = onSend) { Ic(R.drawable.ic_send, stringResource(R.string.send_chat), tint = Palette.TextSecondary) }
+        IconButton(onClick = onDelete) { Ic(R.drawable.ic_delete, stringResource(R.string.common_delete), tint = Palette.Danger) }
     }
 }
 
