@@ -20,6 +20,9 @@
     <string name="editor_title_new">새 원고</string>
     <string name="editor_title_edit">원고 편집</string>
     <string name="editor_action_done">완료</string>
+    <string name="editor_discard_title">저장하지 않은 변경사항을 삭제할까요?</string>
+    <string name="editor_action_discard">변경사항 삭제</string>
+    <string name="editor_keep_editing">계속 편집</string>
     <string name="editor_hint_title">제목</string>
     <string name="editor_hint_text">텍스트를 붙여 넣거나 입력하세요. 문단마다 새 줄에서 시작하세요.</string>
     <string name="editor_syntax_help">**굵게**: 강조, # 제목, [메모]: 표시만 되고 읽지 않음</string>

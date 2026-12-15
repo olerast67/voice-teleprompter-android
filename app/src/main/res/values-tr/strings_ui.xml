@@ -20,6 +20,9 @@
     <string name="editor_title_new">Yeni senaryo</string>
     <string name="editor_title_edit">Senaryoyu düzenle</string>
     <string name="editor_action_done">Bitti</string>
+    <string name="editor_discard_title">Kaydedilmemiş değişiklikler silinsin mi?</string>
+    <string name="editor_action_discard">Değişiklikleri sil</string>
+    <string name="editor_keep_editing">Düzenlemeye devam et</string>
     <string name="editor_hint_title">Başlık</string>
     <string name="editor_hint_text">Metninizi yapıştırın veya yazın. Her paragrafa yeni bir satırda başlayın.</string>
     <string name="editor_syntax_help">**kalın**: vurgu, # başlık, [not]: gösterilir, sesli okunmaz</string>

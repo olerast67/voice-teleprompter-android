@@ -19,6 +19,9 @@
     <string name="editor_title_new">Новый сценарий</string>
     <string name="editor_title_edit">Правка</string>
     <string name="editor_action_done">Готово</string>
+    <string name="editor_discard_title">Отменить несохранённые изменения?</string>
+    <string name="editor_action_discard">Отменить изменения</string>
+    <string name="editor_keep_editing">Продолжить редактирование</string>
     <string name="editor_hint_title">Название</string>
     <string name="editor_hint_text">Вставь или напиши текст. Каждый абзац — с новой строки.</string>
     <string name="editor_syntax_help">**жирный**: акцент, # заголовок, [пометка]: видна, но не читается</string>

@@ -20,6 +20,9 @@
     <string name="editor_title_new">Nouveau script</string>
     <string name="editor_title_edit">Modifier le script</string>
     <string name="editor_action_done">Terminé</string>
+    <string name="editor_discard_title">Abandonner les modifications non enregistrées ?</string>
+    <string name="editor_action_discard">Abandonner</string>
+    <string name="editor_keep_editing">Continuer à modifier</string>
     <string name="editor_hint_title">Titre</string>
     <string name="editor_hint_text">Collez ou saisissez votre texte. Commencez chaque paragraphe sur une nouvelle ligne.</string>
     <string name="editor_syntax_help">**gras**, # titre, [note] – affichée sans être lue à voix haute</string>

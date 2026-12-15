@@ -20,6 +20,9 @@
     <string name="editor_title_new">Nowy scenariusz</string>
     <string name="editor_title_edit">Edytuj scenariusz</string>
     <string name="editor_action_done">Gotowe</string>
+    <string name="editor_discard_title">Odrzucić niezapisane zmiany?</string>
+    <string name="editor_action_discard">Odrzuć</string>
+    <string name="editor_keep_editing">Edytuj dalej</string>
     <string name="editor_hint_title">Tytuł</string>
     <string name="editor_hint_text">Wklej lub wpisz tekst. Każdy akapit zacznij od nowego wiersza.</string>
     <string name="editor_syntax_help">**pogrubienie**, # nagłówek, [notatka] – widoczna, bez odczytywania na głos</string>

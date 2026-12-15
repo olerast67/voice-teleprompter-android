@@ -20,6 +20,9 @@
     <string name="editor_title_new">Nuevo guion</string>
     <string name="editor_title_edit">Editar guion</string>
     <string name="editor_action_done">Listo</string>
+    <string name="editor_discard_title">¿Descartar los cambios sin guardar?</string>
+    <string name="editor_action_discard">Descartar</string>
+    <string name="editor_keep_editing">Seguir editando</string>
     <string name="editor_hint_title">Título</string>
     <string name="editor_hint_text">Pega o escribe el texto. Empieza cada párrafo en una línea nueva.</string>
     <string name="editor_syntax_help">**negrita**, # encabezado, [nota]: se muestra sin leerse en voz alta</string>
