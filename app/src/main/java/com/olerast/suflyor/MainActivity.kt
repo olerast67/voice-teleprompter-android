@@ -573,13 +573,13 @@ class MainActivity : ComponentActivity() {
         if (SpeechPackUi.busy) return
         SpeechPackUi.installing = progress(0)
         Thread {
-            val result = runCatching {
-                open()?.use { input ->
-                    SpeechPacks.install(this, input) { read ->
-                        runOnUiThread { SpeechPackUi.installing = progress(read) }
-                    }
-                } ?: SpeechPacks.InstallResult.Failed("can't open the file")
-            }.getOrElse { SpeechPacks.InstallResult.Failed(it.message ?: it.javaClass.simpleName) }
+            val input = runCatching { open() ?: error("can't open the file") }
+                .onFailure { DiagLog.e("Cannot open speech pack", it) }.getOrNull()
+            val result = if (input == null) SpeechPacks.InstallResult.CannotOpen else {
+                SpeechPacks.install(this, input) { read ->
+                    runOnUiThread { SpeechPackUi.installing = progress(read) }
+                }
+            }
             runOnUiThread {
                 SpeechPackUi.installing = null
                 SpeechPackUi.version++
@@ -594,10 +594,10 @@ class MainActivity : ComponentActivity() {
                         toast(getString(R.string.pack_unknown_file))
                     }
                     is SpeechPacks.InstallResult.NoSpace -> toast(getString(R.string.pack_no_space, Formatter.formatShortFileSize(this, result.needBytes)))
-                    is SpeechPacks.InstallResult.Failed -> {
-                        DiagLog.e("Speech pack install failed: ${result.detail}")
-                        toast(getString(R.string.pack_failed, result.detail))
-                    }
+                    SpeechPacks.InstallResult.CannotOpen -> toast(getString(R.string.pack_cannot_open))
+                    SpeechPacks.InstallResult.BadContents -> toast(getString(R.string.pack_bad_contents))
+                    SpeechPacks.InstallResult.ReadWriteFailed -> toast(getString(R.string.pack_read_write_failed))
+                    SpeechPacks.InstallResult.MoveFailed -> toast(getString(R.string.pack_move_failed))
                 }
             }
         }.start()

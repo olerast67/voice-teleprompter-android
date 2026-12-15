@@ -247,7 +247,10 @@
     <string name="pack_installed">%1$s 설치 완료</string>
     <string name="pack_unknown_file">Suflyor 음성 팩 파일이 아니거나 다운로드가 완료되지 않았습니다. 다시 내려받으세요.</string>
     <string name="pack_no_space">공간이 부족합니다. 팩에 %1$s이 필요합니다</string>
-    <string name="pack_failed">팩을 설치하지 못했습니다: %1$s</string>
+    <string name="pack_cannot_open">음성 팩을 열 수 없습니다.</string>
+    <string name="pack_bad_contents">음성 팩의 내용이 올바르지 않습니다.</string>
+    <string name="pack_read_write_failed">음성 팩을 읽거나 쓸 수 없습니다.</string>
+    <string name="pack_move_failed">음성 팩을 설치 폴더로 이동할 수 없습니다.</string>
     <string name="pack_deleted">%1$s 삭제됨</string>
     <string name="settings_packs_hint_online">이 버전에는 음성 모델이 들어 있지 않습니다. 읽는 언어의 팩을 한 번 내려받으세요. 팩은 GitHub의 Suflyor 릴리스에서 받으며, 앱에 들어 있는 체크섬과 일치할 때만 설치됩니다.</string>
     <string name="settings_ready_pack_hint">사용하는 언어의 음성 팩이 필요합니다</string>

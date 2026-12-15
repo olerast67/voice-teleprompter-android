@@ -2,11 +2,14 @@ package com.olerast.suflyor.speech
 
 import android.content.Context
 import com.olerast.suflyor.BuildConfig
+import com.olerast.suflyor.diag.DiagLog
 import com.olerast.suflyor.script.SpeechLang
 import org.json.JSONObject
 import java.io.File
+import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
+import java.util.zip.ZipException
 import java.util.zip.ZipInputStream
 
 /**
@@ -60,7 +63,15 @@ object SpeechPacks {
 
     private fun root(context: Context) = File(context.filesDir, "speech")
 
-    fun dir(context: Context, lang: SpeechLang) = File(root(context), lang.code)
+    fun dir(context: Context, lang: SpeechLang) = installedDir(root(context), lang)
+
+    /** A failed rollback can leave the only working copy in the backup folder. */
+    internal fun installedDir(root: File, lang: SpeechLang): File {
+        val target = File(root, lang.code)
+        if (target.exists()) return target
+        val old = File(root, "${lang.code}.old")
+        return if (File(old, MANIFEST).isFile) old else target
+    }
 
     fun isInstalled(context: Context, lang: SpeechLang): Boolean = File(dir(context, lang), MANIFEST).isFile
 
@@ -83,24 +94,36 @@ object SpeechPacks {
 
         data class NoSpace(val needBytes: Long) : InstallResult
 
-        data class Failed(val detail: String) : InstallResult
+        data object CannotOpen : InstallResult
+        data object BadContents : InstallResult
+        data object ReadWriteFailed : InstallResult
+        data object MoveFailed : InstallResult
     }
 
+    private class MoveException(message: String) : IOException(message)
+
     /**
-     * Copies [input] to a temporary file while hashing it, checks the hash against [catalog], then unpacks the zip into
+     * Takes ownership of [input]. Copies it to a temporary file while hashing it, checks the hash against [catalog], then unpacks it into
      * the language's folder. The old pack of that language is replaced only after the new one is complete.
      * Runs for a few seconds on a 150 MB pack: call it off the main thread.
      * @param onProgress bytes read so far.
      */
     fun install(context: Context, input: InputStream, onProgress: (Long) -> Unit = {}): InstallResult =
-        installInto(root(context), input, catalog, onProgress)
+        installInto(root(context), input, catalog, onError = { DiagLog.e("Speech pack install failed", it) }, onProgress = onProgress)
 
     /** [install] without Android: the packs' folder and the accepted packs are given (tests use their own). */
-    internal fun installInto(root: File, input: InputStream, catalog: List<SpeechPack>, onProgress: (Long) -> Unit = {}): InstallResult {
-        root.mkdirs()
+    internal fun installInto(
+        root: File,
+        input: InputStream,
+        catalog: List<SpeechPack>,
+        onError: (Exception) -> Unit = {},
+        rename: (File, File) -> Boolean = File::renameTo,
+        onProgress: (Long) -> Unit = {},
+    ): InstallResult {
         val incoming = File(root, "incoming.zip")
         var fresh: File? = null
         try {
+            root.mkdirs()
             val digest = MessageDigest.getInstance("SHA-256")
             var total = 0L
             incoming.outputStream().use { out ->
@@ -125,22 +148,35 @@ object SpeechPacks {
             unzip(incoming, fresh)
             // A plain match, not org.json: this check also runs in JVM tests, where Android's JSON classes are stubs.
             val lang = MANIFEST_LANG.find(File(fresh, MANIFEST).readText())?.groupValues?.get(1)
-            check(lang == pack.lang.code) { "the pack's manifest is for $lang" }
+            require(lang == pack.lang.code) { "the pack's manifest is for $lang" }
             val target = File(root, pack.lang.code)
             val old = File(root, "${pack.lang.code}.old")
-            old.deleteRecursively()
-            if (target.exists() && !target.renameTo(old)) error("can't move the old pack aside")
-            if (!fresh.renameTo(target)) {
-                old.renameTo(target)
-                error("can't move the new pack into place")
+            if (target.exists()) {
+                old.deleteRecursively()
+                if (!rename(target, old)) throw MoveException("can't move the old pack aside")
+            }
+            if (!rename(fresh, target)) {
+                if (old.exists() && !rename(old, target)) throw MoveException("can't restore the old pack from backup")
+                throw MoveException("can't move the new pack into place")
             }
             old.deleteRecursively()
             return InstallResult.Installed(pack)
-        } catch (t: Throwable) {
-            return InstallResult.Failed(t.message ?: t.javaClass.simpleName)
+        } catch (e: Exception) {
+            onError(e)
+            return when (e) {
+                is MoveException -> InstallResult.MoveFailed
+                is IllegalArgumentException, is ZipException -> InstallResult.BadContents
+                else -> InstallResult.ReadWriteFailed
+            }
         } finally {
             incoming.delete()
             fresh?.deleteRecursively()
+            // Closing a stream cannot undo a completed install or change the reason it failed.
+            try {
+                input.close()
+            } catch (e: Exception) {
+                onError(e)
+            }
         }
     }
 

@@ -256,7 +256,10 @@
     <string name="pack_installed">Se instaló el paquete de %1$s</string>
     <string name="pack_unknown_file">El archivo no es un paquete de voz de Suflyor o la descarga quedó incompleta. Descárgalo de nuevo.</string>
     <string name="pack_no_space">No hay espacio suficiente. El paquete necesita %1$s.</string>
-    <string name="pack_failed">No se pudo instalar el paquete: %1$s</string>
+    <string name="pack_cannot_open">No se pudo abrir el paquete de voz.</string>
+    <string name="pack_bad_contents">El contenido del paquete de voz no es válido.</string>
+    <string name="pack_read_write_failed">No se pudo leer o escribir el paquete de voz.</string>
+    <string name="pack_move_failed">No se pudo mover el paquete de voz a la carpeta de instalación.</string>
     <string name="pack_deleted">Se eliminó el paquete de %1$s</string>
     <string name="settings_packs_hint_online">Esta versión no incluye modelos de voz. Descarga una vez el paquete del idioma en el que lees: llega desde las versiones de Suflyor en GitHub y solo se instala si coincide con la suma de verificación incluida en la app.</string>
     <string name="settings_ready_pack_hint">Necesita un paquete de voz en tu idioma</string>

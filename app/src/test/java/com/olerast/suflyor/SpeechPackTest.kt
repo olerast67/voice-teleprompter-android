@@ -15,8 +15,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.IOException
+import java.io.InputStream
 import java.security.MessageDigest
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
@@ -177,12 +180,59 @@ class SpeechPackTest {
     fun refusesPathsOutsideTheFolderAndWrongLanguage() {
         val root = tmp.newFolder("speech")
         val slip = zip(goodFiles + ("../evil.onnx" to "x"))
-        assertTrue(SpeechPacks.installInto(root, slip.inputStream(), listOf(packFor(slip))) is InstallResult.Failed)
+        assertEquals(InstallResult.BadContents, SpeechPacks.installInto(root, slip.inputStream(), listOf(packFor(slip))))
         assertFalse(File(root.parentFile, "evil.onnx").exists())
         assertEquals(emptySet<String>(), root.list()!!.toSet())
         // A Spanish manifest in a file the catalog lists as Portuguese.
         val wrong = zip(goodFiles + ("manifest.json" to """{"format":1,"lang":"es","version":1}"""))
-        assertTrue(SpeechPacks.installInto(root, wrong.inputStream(), listOf(packFor(wrong))) is InstallResult.Failed)
+        assertEquals(InstallResult.BadContents, SpeechPacks.installInto(root, wrong.inputStream(), listOf(packFor(wrong))))
+        assertEquals(emptySet<String>(), root.list()!!.toSet())
+    }
+
+    @Test
+    fun closingTheStreamCannotUndoAnInstall() {
+        val root = tmp.newFolder("speech")
+        val bytes = zip(goodFiles)
+        val input = object : ByteArrayInputStream(bytes) {
+            override fun close() = throw IOException("close failed")
+        }
+        var diagnostic: String? = null
+        val result = SpeechPacks.installInto(root, input, listOf(packFor(bytes)), onError = { diagnostic = it.message })
+        assertTrue(result is InstallResult.Installed)
+        assertEquals("close failed", diagnostic)
+        assertEquals("e", File(root, "pt/encoder.onnx").readText())
+    }
+
+    @Test
+    fun failedReplacementAndRollbackKeepTheOldPackAvailableUntilRetry() {
+        val root = tmp.newFolder("speech")
+        val bytes = zip(goodFiles)
+        SpeechPacks.installInto(root, bytes.inputStream(), listOf(packFor(bytes)))
+        val update = zip(goodFiles + ("encoder.onnx" to "updated"))
+        val pack = packFor(update)
+        repeat(2) {
+            val result = SpeechPacks.installInto(root, update.inputStream(), listOf(pack), rename = { from, to ->
+                to.name != "pt" && from.renameTo(to)
+            })
+            assertEquals(InstallResult.MoveFailed, result)
+            assertEquals("e", File(SpeechPacks.installedDir(root, pack.lang), "encoder.onnx").readText())
+            assertEquals(setOf("pt.old"), root.list()!!.toSet())
+        }
+        assertTrue(SpeechPacks.installInto(root, update.inputStream(), listOf(pack)) is InstallResult.Installed)
+        assertEquals("updated", File(root, "pt/encoder.onnx").readText())
+        assertEquals(setOf("pt"), root.list()!!.toSet())
+    }
+
+    @Test
+    fun readFailureKeepsDetailsOnlyInDiagnostics() {
+        val root = tmp.newFolder("speech")
+        val input = object : InputStream() {
+            override fun read(): Int = throw IOException("connection interrupted")
+        }
+        var diagnostic: String? = null
+        val result = SpeechPacks.installInto(root, input, emptyList(), onError = { diagnostic = it.message })
+        assertEquals(InstallResult.ReadWriteFailed, result)
+        assertEquals("connection interrupted", diagnostic)
         assertEquals(emptySet<String>(), root.list()!!.toSet())
     }
 
@@ -193,7 +243,7 @@ class SpeechPackTest {
         assertTrue(SpeechPacks.installInto(root, bytes.inputStream(), listOf(packFor(bytes))) is InstallResult.Installed)
         val wrong = zip(goodFiles + mapOf("encoder.onnx" to "replacement", "manifest.json" to """{"lang":"es"}"""))
         val result = SpeechPacks.installInto(root, wrong.inputStream(), listOf(packFor(wrong)))
-        assertTrue(result is InstallResult.Failed)
+        assertEquals(InstallResult.BadContents, result)
         assertEquals(setOf("pt"), root.list()!!.toSet())
         assertEquals("e", File(root, "pt/encoder.onnx").readText())
     }

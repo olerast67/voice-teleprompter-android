@@ -256,7 +256,10 @@
     <string name="pack_installed">Pacchetto vocale per %1$s installato</string>
     <string name="pack_unknown_file">Il file non è un pacchetto vocale di Suflyor o il download è incompleto. Scarica di nuovo il file.</string>
     <string name="pack_no_space">Spazio insufficiente. Il pacchetto richiede %1$s.</string>
-    <string name="pack_failed">Impossibile installare il pacchetto: %1$s</string>
+    <string name="pack_cannot_open">Impossibile aprire il pacchetto vocale.</string>
+    <string name="pack_bad_contents">Il contenuto del pacchetto vocale non è valido.</string>
+    <string name="pack_read_write_failed">Impossibile leggere o scrivere il pacchetto vocale.</string>
+    <string name="pack_move_failed">Impossibile spostare il pacchetto vocale nella cartella di installazione.</string>
     <string name="pack_deleted">Pacchetto vocale per %1$s rimosso</string>
     <string name="settings_packs_hint_online">Questa versione non contiene modelli vocali. Scarica una volta il pacchetto della lingua in cui leggi: arriva dalle release di Suflyor su GitHub e viene installato solo se corrisponde al checksum incluso nell\'app.</string>
     <string name="settings_ready_pack_hint">Serve il pacchetto vocale della tua lingua</string>

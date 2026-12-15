@@ -257,7 +257,10 @@
     <string name="pack_installed">Установлено: %1$s</string>
     <string name="pack_unknown_file">Цей файл не є мовним пакетом Suflyor або завантажений не повністю. Завантажте його знову.</string>
     <string name="pack_no_space">Бракує місця: пакету потрібно %1$s</string>
-    <string name="pack_failed">Не вдалося встановити пакет: %1$s</string>
+    <string name="pack_cannot_open">Не вдалося відкрити мовний пакет.</string>
+    <string name="pack_bad_contents">Неприпустимий вміст мовного пакета.</string>
+    <string name="pack_read_write_failed">Не вдалося прочитати або записати мовний пакет.</string>
+    <string name="pack_move_failed">Не вдалося перемістити мовний пакет до папки встановлення.</string>
     <string name="pack_deleted">Видалено: %1$s</string>
     <string name="settings_packs_hint_online">У цій версії немає вбудованих мовних моделей. Один раз завантажте пакет мови, якою читаєте: він надійде з релізів Suflyor на GitHub і встановиться, лише якщо збігається з контрольною сумою, записаною в застосунку.</string>
     <string name="settings_ready_pack_hint">Потрібен мовний пакет вашої мови</string>

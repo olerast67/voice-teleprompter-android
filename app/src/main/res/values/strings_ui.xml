@@ -258,7 +258,10 @@
     <string name="pack_installed">%1$s installed</string>
     <string name="pack_unknown_file">This file is not a Suflyor speech pack, or the download is incomplete. Download it again.</string>
     <string name="pack_no_space">Not enough space: the pack needs %1$s</string>
-    <string name="pack_failed">Couldn\'t install the pack: %1$s</string>
+    <string name="pack_cannot_open">Could not open the speech pack.</string>
+    <string name="pack_bad_contents">The speech pack has invalid contents.</string>
+    <string name="pack_read_write_failed">Could not read or write the speech pack.</string>
+    <string name="pack_move_failed">Could not move the speech pack into place.</string>
     <string name="pack_deleted">%1$s removed</string>
     <string name="settings_packs_hint_online">This version has no speech models inside. Download the pack of the language you read in, once: it comes from Suflyor\'s releases on GitHub and is installed only if it matches the checksum built into the app.</string>
     <string name="settings_ready_pack_hint">Needs the speech pack of your language</string>

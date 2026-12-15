@@ -255,7 +255,10 @@
     <string name="pack_installed">Sprachpaket für %1$s installiert</string>
     <string name="pack_unknown_file">Die Datei ist kein Suflyor-Sprachpaket oder der Download ist unvollständig. Lade die Datei erneut herunter.</string>
     <string name="pack_no_space">Nicht genügend Speicherplatz. Das Paket benötigt %1$s.</string>
-    <string name="pack_failed">Das Sprachpaket konnte nicht installiert werden: %1$s</string>
+    <string name="pack_cannot_open">Das Sprachpaket konnte nicht geöffnet werden.</string>
+    <string name="pack_bad_contents">Der Inhalt des Sprachpakets ist ungültig.</string>
+    <string name="pack_read_write_failed">Das Sprachpaket konnte nicht gelesen oder geschrieben werden.</string>
+    <string name="pack_move_failed">Das Sprachpaket konnte nicht in den Installationsordner verschoben werden.</string>
     <string name="pack_deleted">Sprachpaket für %1$s entfernt</string>
     <string name="settings_packs_hint_online">Diese Version enthält keine Spracherkennungsmodelle. Lade das Sprachpaket für die Sprache, in der du liest, einmal herunter: Es kommt aus den Suflyor-Releases auf GitHub und wird nur installiert, wenn es zur Prüfsumme in der App passt.</string>
     <string name="settings_ready_pack_hint">Benötigt das Sprachpaket für deine Sprache</string>
