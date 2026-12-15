@@ -19,6 +19,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
@@ -262,6 +263,8 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     private fun Root() {
+        // Installing or removing the last speech pack changes lite readiness without an activity resume.
+        LaunchedEffect(SpeechPackUi.version) { readiness = checkReadiness() }
         val r = readiness ?: Readiness.check(this)
         val screen = backStack.last()
         BackHandler(enabled = backStack.size > 1) { pop() }
@@ -577,7 +580,6 @@ class MainActivity : ComponentActivity() {
             runOnUiThread {
                 SpeechPackUi.installing = null
                 SpeechPackUi.version++
-                readiness = checkReadiness()
                 when (result) {
                     is SpeechPacks.InstallResult.Installed -> {
                         DiagLog.i("Speech pack installed: ${result.pack.lang.code} v${result.pack.version}")
