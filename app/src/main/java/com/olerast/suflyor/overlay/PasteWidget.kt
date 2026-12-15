@@ -39,7 +39,7 @@ class PasteActivity : ComponentActivity() {
         if (!hasFocus || started) return
         started = true
         if (!Readiness.check(this).overlayVoice) {
-            startActivity(Intent(this, MainActivity::class.java))
+            startActivity(Intent(this, MainActivity::class.java).setAction("com.olerast.suflyor.SETUP"))
             finish()
             return
         }
@@ -58,9 +58,8 @@ class PasteActivity : ComponentActivity() {
             if (!hasWindowFocus()) return@launch finish()
             if (doc.isEmpty) return@launch close(getString(R.string.main_no_words))
             val app = App.instance
-            if (app.engine.state.mode == com.olerast.suflyor.session.SessionEngine.Mode.OVERLAY) {
-                OverlayHost.stopSession(this@PasteActivity)
-            }
+            if (app.engine.state.mode == com.olerast.suflyor.session.SessionEngine.Mode.IN_APP) app.engine.stop()
+            app.scripts.activeQueueId = null
             if (app.scripts.add(doc) == null) return@launch finish()
             val problem = OverlayHost.startSession(this@PasteActivity)
             if (problem != null) return@launch close(getString(problem.message))

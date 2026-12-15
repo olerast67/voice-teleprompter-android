@@ -31,6 +31,32 @@ def button(env, data, chat, message_chat=None):
         "message": {"message_id": 1, "chat": {"id": message_chat if message_chat is not None else chat}}}})
 
 
+def test_removal_is_revision_bound_and_expires(env):
+    async def scenario(c):
+        device, _ = await env.linked_device(CHAT)
+        await env.send("sample")
+        [item] = env.store.items_of(CHAT)
+        await env.bot.delivered(item, device)
+        assert not env.store.request_removal(CHAT, item.origin, item.revision + 1)
+        for _ in range(2):
+            assert env.store.request_removal(CHAT, item.origin, item.revision)
+        assert len(env.store.removals(device)) == 1
+        env.clock.t += 8 * 86400
+        assert not env.store.removals(device)
+        env.store.sweep()
+        assert not env.store.db.execute("SELECT 1 FROM removals").fetchone()
+    run(env, scenario)
+
+
+def test_last_missing_original(env):
+    async def scenario(c):
+        await env.linked_device(CHAT)
+        await env.send("/last", lang="uk")
+        assert not env.store.items_of(CHAT)
+        assert "недоступне" in env.tg.last_text()
+    run(env, scenario)
+
+
 def test_remove_and_last(env, monkeypatch):
     async def scenario(c):
         device, token = await env.linked_device(CHAT)

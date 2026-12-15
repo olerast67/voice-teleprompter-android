@@ -31,9 +31,12 @@ class ShootActivity : ComponentActivity() {
         val scripts = App.instance.scripts
         val next = scripts.queue.next
         if (next == null || !Readiness.check(this).overlayVoice) {
-            startActivity(Intent(this, MainActivity::class.java).setAction("com.olerast.suflyor.QUEUE")
+            val action = if (Readiness.check(this).overlayVoice) "com.olerast.suflyor.QUEUE" else "com.olerast.suflyor.SETUP"
+            startActivity(Intent(this, MainActivity::class.java).setAction(action)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
         } else {
+            val engine = App.instance.engine
+            if (engine.state.mode == com.olerast.suflyor.session.SessionEngine.Mode.IN_APP) engine.stop()
             scripts.select(next)
             if (scripts.currentId == next) {
                 scripts.activeQueueId = next
@@ -102,7 +105,7 @@ class ShootWidget : AppWidgetProvider() {
                 val item = app.scripts.items.find { it.id == key }
                 visible(view, i == 0 || (large && item != null))
                 if (item != null) {
-                    val seconds = (item.words * 60.0 / app.settings.autoScrollWpm.coerceAtLeast(1)).toLong()
+                    val seconds = kotlin.math.ceil(item.words * 60.0 / app.settings.autoScrollWpm.coerceAtLeast(1)).toLong()
                     val duration = android.text.format.DateUtils.formatElapsedTime(seconds)
                     views.setTextViewText(view, if (i == 0) "$duration  ${item.title}" else item.title)
                     val intent = Intent(c, ShootWidget::class.java).setAction(PROMOTE).putExtra("script", key)

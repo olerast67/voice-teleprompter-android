@@ -97,7 +97,7 @@ jobs:
             fi
           done
           # The offline APK never connects: no INTERNET, no installing of other APKs (PRIVACY.md). The online APK asks
-          # for exactly the offline one's permissions plus INTERNET and REQUEST_INSTALL_PACKAGES and nothing else.
+          # for exactly the offline permissions plus the five online permissions listed below.
           perms() { "$tools/aapt2" dump permissions "$1" | grep -o "uses-permission: name='[^']*'" | sed "s/.*name='//; s/'//" | sort -u; }
           perms app/build/outputs/apk/release/app-release.apk | tee offline-perms.txt
           perms app/build/outputs/apk/online/app-online.apk | tee online-perms.txt

@@ -15,19 +15,18 @@ internal object TakeHistory {
     private val log = mutableListOf<Reading>()
     var opened by mutableStateOf<String?>(null)
     var pending by mutableStateOf<String?>(null)
-    private var version by mutableIntStateOf(0)
+    private val available = mutableStateMapOf<String, Boolean>()
 
-    fun history(key: String): JSONArray {
-        version
-        return JSONArray(prefs.getString(key, "[]") ?: "[]")
-    }
+    fun hasHistory(key: String) = available[key] ?: prefs.contains(key)
+
+    fun history(key: String) = JSONArray(prefs.getString(key, "[]") ?: "[]")
 
     fun delete(key: String) {
         prefs.edit { remove(key) }
         if (id == key) log.clear()
         if (opened == key) opened = null
         if (pending == key) pending = null
-        version++
+        available.remove(key)
     }
 
     fun observe(s: SessionEngine.State) {
@@ -68,7 +67,7 @@ internal object TakeHistory {
         val all = JSONArray().put(data)
         repeat(minOf(old.length(), 4)) { all.put(old.get(it)) }
         prefs.edit { putString(key, all.toString()) }
-        version++
+        available[key] = true
         pending = key
     }
 }

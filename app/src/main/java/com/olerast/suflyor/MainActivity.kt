@@ -279,6 +279,16 @@ class MainActivity : ComponentActivity() {
         LaunchedEffect(SpeechPackUi.version) { readiness = checkReadiness() }
         val r = readiness ?: Readiness.check(this)
         val screen = backStack.last()
+        val current = app.scripts.currentId
+        if (screen is Screen.Script && screen.id != current) {
+            // A camera queue, clipboard launch or inbox removal can change the selection outside this activity.
+            LaunchedEffect(current) {
+                backStack.clear()
+                backStack.add(Screen.Library)
+                if (current != null) backStack.add(Screen.Script(current))
+            }
+            return
+        }
         BackHandler(enabled = backStack.size > 1) { pop() }
         key(screen) {
             when (screen) {
@@ -315,6 +325,10 @@ class MainActivity : ComponentActivity() {
                     },
                 )
                 is Screen.Editor -> {
+                    androidx.compose.runtime.DisposableEffect(screen.id) {
+                        TelegramInbox.editingId = screen.id
+                        onDispose { TelegramInbox.editingId = null }
+                    }
                     val doc = screen.id?.let { app.scripts.documentOf(it) }
                     EditorScreen(
                         isNew = screen.id == null,
@@ -413,13 +427,15 @@ class MainActivity : ComponentActivity() {
 
     private fun handleIncoming(intent: Intent?) {
         intent ?: return
-        if (intent.action == "com.olerast.suflyor.INBOX") {
+        if (intent.action == "com.olerast.suflyor.INBOX" || intent.action == "com.olerast.suflyor.SETUP") {
+            if (backStack.lastOrNull() is Screen.Editor) return
             backStack.clear()
             backStack.add(Screen.Library)
             app.scripts.chooseQueue = false
             return
         }
         if (intent.action == "com.olerast.suflyor.QUEUE") {
+            if (backStack.lastOrNull() is Screen.Editor) return
             backStack.clear()
             backStack.add(Screen.Library)
             app.scripts.chooseQueue = true

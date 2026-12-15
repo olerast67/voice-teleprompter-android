@@ -165,7 +165,7 @@ fun ScriptScreen(
 
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val history = com.olerast.suflyor.session.TakeHistory
-                if (scriptId != null && history.history(scriptId).length() > 0) {
+                if (scriptId != null && history.hasHistory(scriptId)) {
                     androidx.compose.material3.TextButton(onClick = { history.opened = scriptId }) {
                         Text(stringResource(R.string.take_review))
                     }

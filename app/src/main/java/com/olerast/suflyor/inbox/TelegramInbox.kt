@@ -84,6 +84,8 @@ object TelegramInbox {
     private val prefs get() = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private val token get() = prefs.getString(KEY_TOKEN, null)
 
+    internal var editingId: String? = null
+
     var background: Boolean
         get() = prefs.getBoolean("background", true)
         set(value) {
@@ -323,7 +325,8 @@ object TelegramInbox {
                     val scripts = App.instance.scripts
                     val doc = scripts.documentOf(known.scriptId) ?: return@onMain
                     if (known.revision != item.revision || prefs.getString("snapshot:" + item.origin, null) != fingerprint(doc)) return@onMain
-                    busy = scripts.currentId == known.scriptId && App.instance.engine.state.mode != SessionEngine.Mode.IDLE
+                    busy = editingId == known.scriptId ||
+                        (scripts.currentId == known.scriptId && App.instance.engine.state.mode != SessionEngine.Mode.IDLE)
                     if (!busy) {
                         scripts.delete(known.scriptId)
                         prefs.edit { remove(key); remove("snapshot:" + item.origin) }
@@ -360,8 +363,9 @@ object TelegramInbox {
             remember(item.id)
             return InboxProtocol.failure(it)
         }
-        onMain { if (saved == token) save(item, doc, names) }
-        if (saved != token) throw IOException("Disconnected")
+        var stored = false
+        onMain { if (saved == token) stored = save(item, doc, names) }
+        if (!stored || saved != token) throw IOException("Inbox write interrupted")
         remember(item.id)
         return null
     }
@@ -378,22 +382,22 @@ object TelegramInbox {
         }
     }
 
-    private fun save(item: InboxProtocol.Item, doc: ScriptDocument, names: MutableList<String>?) {
+    private fun save(item: InboxProtocol.Item, doc: ScriptDocument, names: MutableList<String>?): Boolean {
         val scripts = App.instance.scripts
         val known = InboxProtocol.Known.decode(prefs.getString(KNOWN_PREFIX + item.origin, null))
         val currentHash = known?.let { k -> scripts.documentOf(k.scriptId)?.let { InboxProtocol.hash(textOf(it)) } }
         var action = InboxProtocol.decide(known, item.revision, currentHash)
         // the script being read right now isn't changed under the reader: the new version comes next to it
-        if (action is InboxProtocol.Action.Replace && action.scriptId == scripts.currentId &&
-            App.instance.engine.state.mode != SessionEngine.Mode.IDLE
+        if (action is InboxProtocol.Action.Replace && (action.scriptId == editingId ||
+            (action.scriptId == scripts.currentId && App.instance.engine.state.mode != SessionEngine.Mode.IDLE))
         ) action = InboxProtocol.Action.Add
         val id = when (action) {
-            InboxProtocol.Action.Skip -> return
-            InboxProtocol.Action.Add -> scripts.add(doc, select = false) ?: return
+            InboxProtocol.Action.Skip -> return true
+            InboxProtocol.Action.Add -> scripts.add(doc, select = false) ?: return false
             is InboxProtocol.Action.Replace -> {
                 val old = scripts.documentOf(action.scriptId)
                 val updated = doc.copy(title = old?.title ?: doc.title, speechLang = old?.speechLang)
-                if (!scripts.update(action.scriptId, updated)) return
+                if (!scripts.update(action.scriptId, updated)) return false
                 action.scriptId
             }
         }
@@ -404,6 +408,7 @@ object TelegramInbox {
         }
         DiagLog.i("Telegram: script received (${item.kind}, revision ${item.revision})")
         if (names == null) toast(app.getString(R.string.telegram_received, doc.title)) else names.add(doc.title)
+        return true
     }
 
     private fun fingerprint(doc: ScriptDocument) =

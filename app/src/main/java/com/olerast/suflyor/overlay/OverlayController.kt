@@ -686,8 +686,10 @@ class OverlayController(private val context: Context, private val windowType: In
         shownSeconds = seconds
         shownSection = section
         shownFilmed = app.scripts.filmed
-        val time = seconds?.let { android.text.format.DateUtils.formatElapsedTime(it.toLong()) + "  " }.orEmpty()
-        sectionTitle.text = time + context.getString(R.string.overlay_section, index + 1, model.sections.size, section.label())
+        val label = context.getString(R.string.overlay_section, index + 1, model.sections.size, section.label())
+        sectionTitle.text = if (seconds == null) label else context.getString(
+            R.string.timed_section, android.text.format.DateUtils.formatElapsedTime(seconds.toLong()), label,
+        )
         showMark(sectionMark, section)
         if (sectionList.isVisible) fillSectionList()
     }

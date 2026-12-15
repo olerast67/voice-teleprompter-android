@@ -383,7 +383,7 @@ private fun ReadinessBanner(
                             ?: SpeechPacks.catalog.first { it.lang.code == "en" }
                         val size = android.text.format.Formatter.formatShortFileSize(context, pack.bytes)
                         Button(enabled = !SpeechPackUi.busy, onClick = { download(pack) }) {
-                            Text(SpeechPackUi.installing ?: "${pack.lang.label}, $size")
+                            Text(SpeechPackUi.installing ?: "${speechLangDisplayName(pack.lang)}, $size")
                         }
                     }
                     SetupStep.DONE -> Unit
