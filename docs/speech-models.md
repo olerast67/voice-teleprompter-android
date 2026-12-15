@@ -35,4 +35,6 @@ Kroko models recognize in steps of 1.28 s (the built-in Russian, English and Tur
 
 ## Next languages
 
-Bengali (Vosk 2026-02-09) has a streaming model and needs word rules of its own. Japanese can be followed by characters like Chinese but has no small streaming model.
+Bengali (Vosk 2026-02-09) has a streaming model and needs word rules of its own. Japanese can be followed by characters like Chinese but has no small streaming model. Polish and Vietnamese wait for one too.
+
+One large pack for many languages: NVIDIA's Nemotron streaming model covers 35 languages (Japanese, Hindi, Ukrainian, Polish, Vietnamese and others). It keeps up with speech on a Galaxy S24 FE, but it is 680 MB and needs six times the computing of the current packs, so it waits for reports from mid-range phones ([#165](https://github.com/olerast67/voice-teleprompter-android/issues/165)).

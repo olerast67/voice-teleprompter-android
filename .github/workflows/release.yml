@@ -125,26 +125,33 @@ jobs:
           online_mb=$(( $(stat -c %s "dist/Suflyor-$VERSION-online.apk") / 1048576 ))
           offline_mb=$(( $(stat -c %s "dist/Suflyor-$VERSION-offline.apk") / 1048576 ))
           # Release notes: this version's section of CHANGELOG.md plus the downloads and how to verify them.
-          awk -v v="$VERSION" '$0 == "## " v || index($0, "## " v " ") == 1 { f = 1; next } /^## / && f { exit } f' CHANGELOG.md > notes.md
+          # Short notes: the store's "what's new" for this versionCode, the two APKs, the check folded away.
+          # The full list of changes stays in CHANGELOG.md.
+          code=$(sed -n 's/^ *versionCode = \([0-9]*\).*/\1/p' app/build.gradle.kts)
+          news="fastlane/metadata/android/en-US/changelogs/$code.txt"
+          test -s "$news" || { echo "::error::$news is missing"; exit 1; }
+          cp "$news" notes.md
           cat >> notes.md <<'NOTES'
 
-          ---
+          All changes: [CHANGELOG.md](https://github.com/@REPO@/blob/v@VERSION@/CHANGELOG.md).
 
-          **Download**
-
-          | APK | Size | What's different |
+          | | Size | |
           |---|---|---|
-          | `Suflyor-@VERSION@-online.apk` | @ONLINE@ MB | Speech languages are downloaded in the app with one tap, Settings → About → Check for updates installs new versions, scripts can come from the Telegram bot. Connects only for these, and only to GitHub and suflyor.olerast.com. |
-          | `Suflyor-@VERSION@-offline.apk` | @OFFLINE@ MB | Russian, English and Turkish models inside, no internet permission. Updated by hand. |
+          | `Suflyor-@VERSION@-online.apk` | @ONLINE@ MB | Speech packs in one tap, updates itself, scripts from Telegram. |
+          | `Suflyor-@VERSION@-offline.apk` | @OFFLINE@ MB | Russian, English and Turkish inside, no internet permission. |
 
-          Both are the same app with the same key: either installs over the other and keeps your scripts. On Android 13+ allow restricted settings for the accessibility service (see the README).
+          One app with one key: either installs over the other and keeps your scripts.
 
-          **Verify:** both APKs are signed with the certificate `SHA-256 77:F3:94:32:F5:05:FB:B7:8B:85:E7:37:CD:00:21:0A:44:C0:7A:13:2C:AC:FF:81:FE:9D:9D:79:CD:E9:A9:06` and built by this repository's workflow:
+          <details>
+          <summary>Verify the download</summary>
+
+          Both APKs are signed with the certificate `SHA-256 77:F3:94:32:F5:05:FB:B7:8B:85:E7:37:CD:00:21:0A:44:C0:7A:13:2C:AC:FF:81:FE:9D:9D:79:CD:E9:A9:06` and built by this repository's workflow:
 
           ```
           apksigner verify --print-certs Suflyor-@VERSION@-online.apk
           gh attestation verify Suflyor-@VERSION@-online.apk --repo @REPO@
           ```
+          </details>
           NOTES
           sed -i "s|@VERSION@|$VERSION|g; s|@REPO@|$GITHUB_REPOSITORY|g; s|@ONLINE@|$online_mb|g; s|@OFFLINE@|$offline_mb|g" notes.md
           # The donate line appears once DONATE.md has real links instead of placeholders.

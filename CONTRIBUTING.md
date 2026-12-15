@@ -38,6 +38,22 @@ Multiple ABIs can be specified as a comma-separated list.
 
 On Windows you can also use `.\build.ps1` and `.\install.ps1`. They read `sdk.dir` and `jdk.dir` from `local.properties`.
 
+Release builds (`./gradlew assembleRelease assembleOnline`) are signed only when a key is configured, through `keystore.properties` or the `SUFLYOR_*` environment variables; without one they come out unsigned. See [RELEASING.md](RELEASING.md).
+
+## How voice following works
+
+```mermaid
+flowchart LR
+    Mic["Microphone"] --> ASR["sherpa-onnx<br/>streaming recognizer<br/>(on the phone)"]
+    ASR -->|"last recognized words"| Tracker["Script tracker<br/>fuzzy local alignment<br/>over the whole script"]
+    Tracker -->|"position"| View["Prompter window<br/>over the camera app"]
+    Script["Your script"] --> Tracker
+```
+
+The tracker (`track/ScriptTracker.kt`) aligns the last few recognized words against the entire script. It keeps only matches that end on one of the last two words said (the newest counts more), and weighs every word by how rare it is in the script. Small steps forward need a single good match. Going back to a nearby line needs about two words from its start. A far jump needs at least three words and a clear lead over every other place in the script; unless four or more rare words match, it also waits for the next update to agree. [docs/tracker-metrics.md](docs/tracker-metrics.md) has the measurements.
+
+The code: `ui` holds the Compose screens, `overlay` the floating window, accessibility service and Quick Settings tile, `speech` the microphone and recognizer, `session` the session engine and foreground service, `doc` the importers, `script` word normalization and phrase layout, `inbox` the Telegram client. The bot's server is in `server/`.
+
 ## Code
 
 - **Language and UI.** Kotlin with Jetpack Compose; the floating window uses plain Views because it lives in the accessibility service.
