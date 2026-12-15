@@ -147,6 +147,18 @@ object TelegramInbox {
         openCall.getAndSet(null)?.disconnect()
     }
 
+    fun send(text: String) {
+        if (!BuildConfig.NETWORK || state !is InboxState.Linked) return
+        val saved = token ?: return
+        commands.execute {
+            val ok = runCatching {
+                saved == token && Http.call("POST", "${InboxProtocol.BASE}/send", MAX_JSON, token = saved,
+                    json = JSONObject().put("text", text).toString()).code == 204
+            }.getOrDefault(false)
+            toast(app.getString(if (ok) R.string.chat_sent else R.string.telegram_server_down))
+        }
+    }
+
     /** Asks the server for a link and opens Telegram on it; the bot then links this phone on /start. */
     fun connect(context: Context) {
         if (!BuildConfig.NETWORK || state is InboxState.Working) return

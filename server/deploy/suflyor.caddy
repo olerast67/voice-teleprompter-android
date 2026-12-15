@@ -7,9 +7,12 @@ suflyor.olerast.com {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		-Server
 	}
-	# requests to the API are a few hundred bytes of JSON
-	request_body {
+	@small not path /v1/send
+	request_body @small {
 		max_size 8KB
+	}
+	request_body /v1/send {
+		max_size 3MB
 	}
 
 	@hidden path_regexp /\.

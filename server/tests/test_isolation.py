@@ -31,6 +31,21 @@ def button(env, data, chat, message_chat=None):
         "message": {"message_id": 1, "chat": {"id": message_chat if message_chat is not None else chat}}}})
 
 
+def test_outgoing_is_bound_to_device_chat(env):
+    async def scenario(c):
+        _, token = await env.linked_device(CHAT)
+        _, other = await env.linked_device(OTHER_CHAT)
+        for key, chat in [(other, OTHER_CHAT), (token, CHAT)]:
+            response = await c.post("/v1/send", headers=auth(key), json={"text": "hello", "chat_id": CHAT})
+            assert response.status == 204
+            assert env.tg.calls[-1][1]["chat_id"] == chat
+        assert (await c.post("/v1/send", json={"text": "x"})).status == 401
+        await c.post("/v1/send", headers=auth(token), json={"text": "x" * 5000})
+        assert env.tg.calls[-1][0] == "sendDocument"
+        assert (await c.post("/v1/send", headers=auth(token), json={"text": "x" * 400001})).status == 413
+    run(env, scenario)
+
+
 def test_another_chat_sees_and_confirms_nothing_through_the_api(env):
     async def scenario(c):
         await env.linked_device(CHAT)

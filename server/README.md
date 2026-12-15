@@ -30,6 +30,7 @@ All calls but the first need `Authorization: Bearer <token>`.
 | `POST /v1/devices` `{"model": "..."}` | new phone: `token`, `link.url` (t.me deep link), `link.short` (6 characters for `/link`) |
 | `GET /v1/devices/me?wait=25` | `{linked, telegram, model}`; while not linked, waits up to 25 s for the link |
 | `POST /v1/devices/me/link` | a fresh link code |
+| `POST /v1/send` | Linked device only. JSON text field, up to 400,000 characters, 50 per chat per hour. Sent to the owning chat as a message or script.txt. Update the Caddy body limit for this route before rollout. |
 | `DELETE /v1/devices/me` | disconnect |
 | `GET /v1/inbox?wait=25` | scripts waiting for this phone: `id, origin, revision, kind, title, filename, size, created` |
 | `GET /v1/items/{id}` | the text (`text/plain; charset=utf-8`) or the file (`application/octet-stream`) |
