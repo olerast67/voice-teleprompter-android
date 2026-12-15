@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Roteiros de um bot do Telegram</string>
+    <string name="telegram_about">Envie ou encaminhe um roteiro para %1$s no Telegram como mensagem ou arquivo, e ele aparece na biblioteca enquanto o Suflyor estiver aberto. Os roteiros passam pelo servidor do bot %2$s e são apagados lá assim que este celular os recebe.</string>
+    <string name="telegram_connect">Conectar Telegram</string>
+    <string name="telegram_open">Abrir Telegram</string>
+    <string name="telegram_code">Telegram em outro aparelho: envie ao bot /link %1$s</string>
+    <string name="telegram_working">Conectando ao servidor</string>
+    <string name="telegram_connected">Conectado: %1$s</string>
+    <string name="telegram_disconnect">Desconectar</string>
+    <string name="telegram_problem">Sem conexão com o servidor: %1$s</string>
+    <string name="telegram_received">Do Telegram: “%1$s”</string>
+    <string name="telegram_import_failed">“%1$s” do Telegram não abriu: %2$s</string>
+</resources>

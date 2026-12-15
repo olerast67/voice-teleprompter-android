@@ -8,25 +8,32 @@ import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 
 /**
- * The lite build's only way out: HTTPS GET requests to GitHub, made when the user taps "Download" next to a speech pack
- * or "Check for updates". Nothing runs in the background and nothing is sent but the request itself (no account, no
- * identifiers; the User-Agent names the app version, which GitHub's API asks for). The full build has no internet
- * permission, and [open] refuses there before Android would.
+ * The lite build's only way out, over HTTPS:
+ * - GET requests to GitHub, made when the user taps "Download" next to a speech pack or "Check for updates" (no
+ *   account, no identifiers; the User-Agent names the app version, which GitHub's API asks for);
+ * - calls to the Telegram bot's server ([INBOX_HOST]) after the user tapped "Connect" on the Telegram settings page,
+ *   and only while the app is open. They carry the token the server gave this phone, nothing else identifies it.
+ * The full build has no internet permission, and [open] and [call] refuse there before Android would.
  *
  * What it guards against:
  * - another server: every request and every redirect goes only to [allowed] hosts, over HTTPS with Android's own
  *   certificate checks (no cleartext, no user-added CAs: res/xml/network_security_config.xml of the lite build);
- * - an endless or oversized answer: [open] stops reading after `maxBytes`, so a broken or hostile server can't fill
+ * - an endless or oversized answer: reading stops after `maxBytes`, so a broken or hostile server can't fill
  *   the storage or the memory.
  * What the downloaded bytes are worth is decided by their callers: speech packs by the SHA-256 list inside the APK,
- * updates by the release's checksums and by the APK's signing certificate.
+ * updates by the release's checksums and by the APK's signing certificate, scripts from Telegram by the same
+ * importers as any file the user opens.
  */
 object Http {
+    /** The server of @suflyorbot (server/ in this repository). */
+    const val INBOX_HOST = "suflyor.olerast.com"
     /**
      * GitHub's site and API, and the two hosts its release downloads redirect to. Not the rest of
      * githubusercontent.com: raw.githubusercontent.com serves any repository's files, a copycat's included.
      */
-    private val HOSTS = setOf("github.com", "api.github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com")
+    private val HOSTS = setOf(
+        "github.com", "api.github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com", INBOX_HOST,
+    )
 
     internal fun allowed(url: URL): Boolean =
         url.protocol == "https" && url.host.lowercase() in HOSTS && (url.port == -1 || url.port == 443) && url.userInfo == null
@@ -70,6 +77,55 @@ object Http {
             return Body(Limited(c.inputStream, maxBytes), length)
         }
         throw IOException("too many redirects")
+    }
+
+    /** A status code and a body read up to its limit. */
+    class Reply(val code: Int, val body: ByteArray)
+
+    /**
+     * One API call to an [allowed] host. Redirects are not followed: the bot's API never sends them. The connection is
+     * handed to [onOpen] before the call blocks, so a caller can cut a long poll short with `disconnect()`.
+     * @throws IOException on a refused host, a network error or a body longer than [maxBytes].
+     */
+    fun call(
+        method: String,
+        url: String,
+        maxBytes: Long,
+        token: String? = null,
+        json: String? = null,
+        readTimeoutMs: Int = 30_000,
+        onOpen: (HttpsURLConnection) -> Unit = {},
+    ): Reply {
+        if (!BuildConfig.NETWORK) throw IOException("this build has no network access")
+        val target = URL(url)
+        if (!allowed(target)) throw IOException("refused to connect to ${target.host}")
+        val c = target.openConnection() as HttpsURLConnection
+        try {
+            c.instanceFollowRedirects = false
+            c.useCaches = false
+            c.connectTimeout = 15_000
+            c.readTimeout = readTimeoutMs
+            c.requestMethod = method
+            c.setRequestProperty("User-Agent", "Suflyor/${BuildConfig.VERSION_NAME}")
+            c.setRequestProperty("Accept", "application/json")
+            if (token != null) c.setRequestProperty("Authorization", "Bearer $token")
+            onOpen(c)
+            if (json != null) {
+                val bytes = json.toByteArray()
+                c.doOutput = true
+                c.setRequestProperty("Content-Type", "application/json")
+                c.setFixedLengthStreamingMode(bytes.size)
+                c.outputStream.use { it.write(bytes) }
+            }
+            val code = c.responseCode
+            val length = c.contentLengthLong
+            if (length > maxBytes) throw IOException("the answer is larger than expected")
+            val stream = (if (code >= 400) c.errorStream else c.inputStream) ?: return Reply(code, ByteArray(0))
+            val body = Limited(stream, maxBytes).use { it.readBytes() }
+            return Reply(code, body)
+        } finally {
+            c.disconnect()
+        }
     }
 
     fun readText(url: String, maxBytes: Long, accept: String? = null): String =

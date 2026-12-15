@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Guiones desde un bot de Telegram</string>
+    <string name="telegram_about">Envía o reenvía un guion a %1$s en Telegram como mensaje o archivo, y aparecerá en la biblioteca mientras Suflyor esté abierto. Los guiones pasan por el servidor del bot %2$s y se borran allí en cuanto este teléfono los recoge.</string>
+    <string name="telegram_connect">Conectar Telegram</string>
+    <string name="telegram_open">Abrir Telegram</string>
+    <string name="telegram_code">Telegram en otro dispositivo: envía al bot /link %1$s</string>
+    <string name="telegram_working">Conectando con el servidor</string>
+    <string name="telegram_connected">Conectado: %1$s</string>
+    <string name="telegram_disconnect">Desconectar</string>
+    <string name="telegram_problem">Sin conexión con el servidor: %1$s</string>
+    <string name="telegram_received">De Telegram: «%1$s»</string>
+    <string name="telegram_import_failed">«%1$s» de Telegram no se pudo abrir: %2$s</string>
+</resources>

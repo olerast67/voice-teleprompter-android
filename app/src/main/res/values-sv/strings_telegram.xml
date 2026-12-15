@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Manus från en Telegram-bot</string>
+    <string name="telegram_about">Skicka eller vidarebefordra ett manus till %1$s i Telegram som meddelande eller fil, så dyker det upp i biblioteket medan Suflyor är öppen. Manus går via botens server %2$s och raderas där så fort den här telefonen har hämtat dem.</string>
+    <string name="telegram_connect">Anslut Telegram</string>
+    <string name="telegram_open">Öppna Telegram</string>
+    <string name="telegram_code">Telegram på en annan enhet: skicka /link %1$s till boten</string>
+    <string name="telegram_working">Ansluter till servern</string>
+    <string name="telegram_connected">Ansluten: %1$s</string>
+    <string name="telegram_disconnect">Koppla från</string>
+    <string name="telegram_problem">Ingen kontakt med servern: %1$s</string>
+    <string name="telegram_received">Från Telegram: ”%1$s”</string>
+    <string name="telegram_import_failed">”%1$s” från Telegram gick inte att öppna: %2$s</string>
+</resources>

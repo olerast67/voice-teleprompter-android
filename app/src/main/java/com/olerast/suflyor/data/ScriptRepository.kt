@@ -122,12 +122,15 @@ class ScriptRepository(context: Context, private val settings: Settings) {
         relayout()
     }
 
-    /** Adds a script and makes it current. @return its id, or null when it couldn't be saved (the user is told). */
-    fun add(doc: ScriptDocument): String? {
+    /**
+     * Adds a script and makes it current, unless [select] is false (a script from Telegram arriving while another
+     * one is open). @return its id, or null when it couldn't be saved (the user is told).
+     */
+    fun add(doc: ScriptDocument, select: Boolean = true): String? {
         val id = newId()
         val meta = write(id, doc, createdAt = System.currentTimeMillis()) ?: return null
         items = LibraryIndex.put(items, meta, Meta::id, Meta::updatedAt)
-        select(id)
+        if (select) select(id)
         return id
     }
 

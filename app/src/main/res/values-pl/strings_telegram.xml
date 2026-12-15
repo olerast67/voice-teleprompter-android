@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Scenariusze z bota Telegram</string>
+    <string name="telegram_about">Wyślij lub przekaż scenariusz do %1$s w Telegramie jako wiadomość lub plik, a pojawi się w bibliotece, gdy Suflyor jest otwarty. Scenariusze przechodzą przez serwer bota %2$s i są tam usuwane, gdy tylko ten telefon je pobierze.</string>
+    <string name="telegram_connect">Połącz Telegram</string>
+    <string name="telegram_open">Otwórz Telegram</string>
+    <string name="telegram_code">Telegram na innym urządzeniu: wyślij botowi /link %1$s</string>
+    <string name="telegram_working">Łączenie z serwerem</string>
+    <string name="telegram_connected">Połączono: %1$s</string>
+    <string name="telegram_disconnect">Rozłącz</string>
+    <string name="telegram_problem">Brak połączenia z serwerem: %1$s</string>
+    <string name="telegram_received">Z Telegramu: „%1$s”</string>
+    <string name="telegram_import_failed">„%1$s” z Telegramu się nie otworzył: %2$s</string>
+</resources>

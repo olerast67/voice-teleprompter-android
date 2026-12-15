@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Telegram botundan senaryolar</string>
+    <string name="telegram_about">Bir senaryoyu Telegram\'da %1$s botuna mesaj ya da dosya olarak gönderin veya iletin; Suflyor açıkken kütüphanede görünür. Senaryolar botun %2$s sunucusundan geçer ve bu telefon aldığı anda orada silinir.</string>
+    <string name="telegram_connect">Telegram\'ı bağla</string>
+    <string name="telegram_open">Telegram\'ı aç</string>
+    <string name="telegram_code">Telegram başka bir cihazda: bota /link %1$s gönderin</string>
+    <string name="telegram_working">Sunucuya bağlanılıyor</string>
+    <string name="telegram_connected">Bağlı: %1$s</string>
+    <string name="telegram_disconnect">Bağlantıyı kes</string>
+    <string name="telegram_problem">Sunucuyla bağlantı yok: %1$s</string>
+    <string name="telegram_received">Telegram\'dan: “%1$s”</string>
+    <string name="telegram_import_failed">Telegram\'dan gelen “%1$s” açılamadı: %2$s</string>
+</resources>

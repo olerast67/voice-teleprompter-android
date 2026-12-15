@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Copioni da un bot di Telegram</string>
+    <string name="telegram_about">Invia o inoltra un copione a %1$s su Telegram come messaggio o file, e comparirà nella libreria mentre Suflyor è aperto. I copioni passano dal server del bot %2$s e lì vengono cancellati appena questo telefono li ha presi.</string>
+    <string name="telegram_connect">Collega Telegram</string>
+    <string name="telegram_open">Apri Telegram</string>
+    <string name="telegram_code">Telegram su un altro dispositivo: invia al bot /link %1$s</string>
+    <string name="telegram_working">Connessione al server</string>
+    <string name="telegram_connected">Collegato: %1$s</string>
+    <string name="telegram_disconnect">Scollega</string>
+    <string name="telegram_problem">Nessuna connessione al server: %1$s</string>
+    <string name="telegram_received">Da Telegram: «%1$s»</string>
+    <string name="telegram_import_failed">«%1$s» da Telegram non si è aperto: %2$s</string>
+</resources>

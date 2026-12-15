@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Сценарії з Telegram-бота</string>
+    <string name="telegram_about">Надішліть або перешліть сценарій боту %1$s у Telegram повідомленням або файлом, і він з\'явиться в бібліотеці, поки Suflyor відкритий. Сценарії проходять через сервер бота %2$s і видаляються там, щойно телефон їх забрав.</string>
+    <string name="telegram_connect">Підключити Telegram</string>
+    <string name="telegram_open">Відкрити Telegram</string>
+    <string name="telegram_code">Telegram на іншому пристрої: надішліть боту /link %1$s</string>
+    <string name="telegram_working">Підключаюся до сервера</string>
+    <string name="telegram_connected">Підключено: %1$s</string>
+    <string name="telegram_disconnect">Відключити</string>
+    <string name="telegram_problem">Немає зв\'язку з сервером: %1$s</string>
+    <string name="telegram_received">З Telegram: «%1$s»</string>
+    <string name="telegram_import_failed">«%1$s» з Telegram не відкрився: %2$s</string>
+</resources>

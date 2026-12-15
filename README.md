@@ -33,7 +33,7 @@ It is made for creators who hold the phone, read a couple of lines to the lens, 
 > [!IMPORTANT]
 > **Two versions from 0.21, after the [poll](https://github.com/olerast67/voice-teleprompter-android/discussions/9).**
 > - **Full APK, 133 MB:** Russian, English and Turkish models inside and no internet permission, as before.
-> - **Lite APK, about 30 MB:** downloads speech packs with one tap and installs its own updates (Settings → About → Check for updates). It connects only to GitHub and only when you tap.
+> - **Lite APK, about 30 MB:** downloads speech packs with one tap, installs its own updates (Settings → About → Check for updates) and can take scripts you send to the Telegram bot [@suflyorbot](https://t.me/suflyorbot). It connects to GitHub when you tap, and to the bot's server only after you connect Telegram.
 >
 > Both install over each other and keep your scripts, so you can switch at any time.
 
@@ -111,7 +111,7 @@ The tracker aligns the last few recognized words against the entire script. It k
 
 ## Privacy
 
-**Everything stays on your phone.** The full APK does not have the `INTERNET` permission, so Android won't let it connect anywhere, and you can check this yourself. The lite APK has it for two things you start with a tap: downloading a speech pack and checking for an update. It talks only to GitHub, and your voice, scripts and log never leave the phone.
+**Everything stays on your phone.** The full APK does not have the `INTERNET` permission, so Android won't let it connect anywhere, and you can check this yourself. The lite APK has it for downloading a speech pack and checking for an update, which talk to GitHub on a tap, and for scripts from Telegram, which you turn on yourself. Your voice, the scripts on the phone and the log never leave it.
 
 - Audio is used only while a prompter session is running. It is never recorded, stored or sent.
 - The accessibility service is active only during a session. It **cannot read screen content**. It keeps the microphone working while other apps record, shows the floating window, and handles volume and remote-control keys (on by default with a preset set of keys; you can turn this off or reassign the keys in Settings).
@@ -256,7 +256,7 @@ Yes. Suflyor floats over any app, and its text starts right under the front came
 <details>
 <summary><b>Does it work offline? Is my voice sent anywhere?</b></summary>
 
-It works fully offline: speech is recognized on the phone, and audio is never recorded or stored. The full APK has no internet permission, so it can't send anything anywhere. The lite APK goes online only when you tap Download next to a speech pack or Check for updates, and only to GitHub. See [PRIVACY.md](PRIVACY.md).
+It works fully offline: speech is recognized on the phone, and audio is never recorded or stored. The full APK has no internet permission, so it can't send anything anywhere. The lite APK goes online when you tap Download next to a speech pack or Check for updates, and, if you connect Telegram, to take the scripts you sent to the bot. See [PRIVACY.md](PRIVACY.md).
 </details>
 
 <details>

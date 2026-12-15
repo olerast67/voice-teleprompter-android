@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Scripts from a Telegram bot</string>
+    <string name="telegram_about">Send or forward a script to %1$s in Telegram as a message or a file, and it appears in the library while Suflyor is open. Scripts pass through the bot\'s server %2$s and are deleted there once this phone has taken them.</string>
+    <string name="telegram_connect">Connect Telegram</string>
+    <string name="telegram_open">Open Telegram</string>
+    <string name="telegram_code">Telegram on another device: send the bot /link %1$s</string>
+    <string name="telegram_working">Connecting to the server</string>
+    <string name="telegram_connected">Connected: %1$s</string>
+    <string name="telegram_disconnect">Disconnect</string>
+    <string name="telegram_problem">No connection to the server: %1$s</string>
+    <string name="telegram_received">From Telegram: “%1$s”</string>
+    <string name="telegram_import_failed">“%1$s” from Telegram didn\'t open: %2$s</string>
+    <string name="format_telegram" translatable="false">Telegram</string>
+</resources>

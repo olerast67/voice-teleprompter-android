@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Телеграм</string>
+    <string name="settings_sum_telegram">Сценарии из Телеграм-бота</string>
+    <string name="telegram_about">Пришли или перешли сценарий боту %1$s в Телеграме сообщением или файлом, и он появится в библиотеке, пока Суфлёр открыт. Сценарии проходят через сервер бота %2$s и удаляются там, как только телефон их забрал.</string>
+    <string name="telegram_connect">Подключить Телеграм</string>
+    <string name="telegram_open">Открыть Телеграм</string>
+    <string name="telegram_code">Телеграм на другом устройстве: отправь боту /link %1$s</string>
+    <string name="telegram_working">Подключаюсь к серверу</string>
+    <string name="telegram_connected">Подключён: %1$s</string>
+    <string name="telegram_disconnect">Отключить</string>
+    <string name="telegram_problem">Нет связи с сервером: %1$s</string>
+    <string name="telegram_received">Из Телеграма: «%1$s»</string>
+    <string name="telegram_import_failed">«%1$s» из Телеграма не открылся: %2$s</string>
+</resources>

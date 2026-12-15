@@ -11,6 +11,7 @@ import com.olerast.suflyor.diag.CrashLog
 import com.olerast.suflyor.diag.DiagLog
 import com.olerast.suflyor.doc.PdfTextExtractor
 import com.olerast.suflyor.doc.ScriptDocument
+import com.olerast.suflyor.inbox.TelegramInbox
 import com.olerast.suflyor.overlay.MirrorMode
 import com.olerast.suflyor.script.SpeechLang
 import com.olerast.suflyor.session.SessionEngine
@@ -33,6 +34,7 @@ class App : Application() {
         settings = Settings(this)
         engine = SessionEngine(this)
         scripts = ScriptRepository(this, settings)
+        TelegramInbox.init()
         offerPdfImport()
         DiagLog.i("App started, Android ${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT}), ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}")
     }
