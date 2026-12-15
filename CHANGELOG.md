@@ -4,6 +4,8 @@ All notable changes to Suflyor. Versions follow `versionName` in `app/build.grad
 
 ## Unreleased
 
+- Online can collect Telegram scripts in the background with a single notification.
+
 - Optional section countdown based on the last 25 seconds of voice tracking.
 
 - Review the last five voice takes per script, including estimated skips, repetitions and section times.

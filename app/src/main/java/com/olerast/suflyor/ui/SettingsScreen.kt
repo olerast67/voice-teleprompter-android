@@ -661,6 +661,11 @@ private fun TelegramPage() {
                     color = Palette.Text,
                     modifier = Modifier.padding(horizontal = 4.dp),
                 )
+                var sync by remember { mutableStateOf(TelegramInbox.background) }
+                ToggleRow(stringResource(R.string.telegram_background), checked = sync) {
+                    sync = it
+                    TelegramInbox.background = it
+                }
                 ActionButton(stringResource(R.string.telegram_disconnect), R.drawable.ic_close) {
                     TelegramInbox.disconnect()
                 }

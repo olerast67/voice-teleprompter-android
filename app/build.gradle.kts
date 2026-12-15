@@ -22,6 +22,8 @@ fun signingValue(env: String, prop: String): String? = System.getenv(env) ?: key
 val releaseStoreFile = signingValue("SUFLYOR_KEYSTORE_FILE", "storeFile")
 
 android {
+    sourceSets.getByName("release").java.srcDir("src/noNetwork/java")
+    sourceSets.getByName("debug").java.srcDir("src/noNetwork/java")
     namespace = "com.olerast.suflyor"
     compileSdk = 36
 
@@ -129,6 +131,7 @@ kotlin {
 }
 
 dependencies {
+    add("onlineImplementation", "androidx.work:work-runtime:2.10.1")
     // sherpa-onnx v1.13.8 (Apache-2.0), downloaded by fetchSpeechAssets.
     implementation(files("libs/sherpa-onnx-1.13.8.aar"))
 

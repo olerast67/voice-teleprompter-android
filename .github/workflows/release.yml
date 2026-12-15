@@ -107,9 +107,10 @@ jobs:
             echo "::error::the offline APK requests INTERNET or REQUEST_INSTALL_PACKAGES; the privacy statement promises it never does"
             exit 1
           fi
-          printf '%s\n' android.permission.INTERNET android.permission.REQUEST_INSTALL_PACKAGES | cat - offline-perms.txt | sort -u > online-expected.txt
+          # WorkManager uses network state, wake locks and rescheduling after boot in online only.
+          printf '%s\n' android.permission.{INTERNET,REQUEST_INSTALL_PACKAGES,ACCESS_NETWORK_STATE,WAKE_LOCK,RECEIVE_BOOT_COMPLETED} | cat - offline-perms.txt | sort -u > online-expected.txt
           if ! diff -u online-expected.txt online-perms.txt; then
-            echo "::error::the online APK's permissions differ from the offline APK's plus INTERNET and REQUEST_INSTALL_PACKAGES"
+            echo "::error::unexpected online APK permission difference"
             exit 1
           fi
 

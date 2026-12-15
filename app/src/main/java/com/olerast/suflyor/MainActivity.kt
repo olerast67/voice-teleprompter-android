@@ -413,6 +413,12 @@ class MainActivity : ComponentActivity() {
 
     private fun handleIncoming(intent: Intent?) {
         intent ?: return
+        if (intent.action == "com.olerast.suflyor.INBOX") {
+            backStack.clear()
+            backStack.add(Screen.Library)
+            app.scripts.chooseQueue = false
+            return
+        }
         if (intent.action == "com.olerast.suflyor.QUEUE") {
             backStack.clear()
             backStack.add(Screen.Library)

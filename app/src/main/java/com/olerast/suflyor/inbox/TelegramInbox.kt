@@ -49,7 +49,7 @@ class InboxHttpError(val code: Int) : IOException("HTTP $code")
 /**
  * Online build only: scripts sent to @suflyorbot in Telegram come into the library. Nothing happens until the user taps
  * "Connect"; after that, the app asks the bot's server for new scripts while it is open (a long poll, so a script
- * shows up within a second or two) and never in the background.
+ * shows up within a second or two). A periodic worker can also fetch once while the app is closed.
  *
  * A taken script is confirmed to the server, which then deletes it. Files are imported by the same importers as a
  * file opened from another app.
@@ -84,10 +84,23 @@ object TelegramInbox {
     private val prefs get() = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private val token get() = prefs.getString(KEY_TOKEN, null)
 
+    var background: Boolean
+        get() = prefs.getBoolean("background", true)
+        set(value) {
+            prefs.edit { putBoolean("background", value) }
+            InboxSchedule.update(value && state is InboxState.Linked)
+        }
+
+    fun checkBackground(names: MutableList<String>) {
+        val saved = token ?: return
+        if (!foreground && background && state is InboxState.Linked) takeScripts(saved, names)
+    }
+
     fun init() {
         if (!BuildConfig.NETWORK) return
         val name = prefs.getString(KEY_NAME, null)
         state = if (token != null && name != null) InboxState.Linked(name) else InboxState.Off
+        if (state is InboxState.Linked && background) InboxSchedule.update(true)
     }
 
     /** The app came to the front: look for new scripts and keep looking while it stays there. */
@@ -124,6 +137,7 @@ object TelegramInbox {
         main.post {
             problem = null
             state = InboxState.Linked(name)
+            InboxSchedule.update(background)
             startLoop()
         }
     }
@@ -190,6 +204,7 @@ object TelegramInbox {
     }
 
     private fun forget(reason: InboxProblem? = null) {
+        InboxSchedule.update(false)
         prefs.edit { clear() }
         problem = reason
         state = InboxState.Off
@@ -264,9 +279,12 @@ object TelegramInbox {
         if (info.linked) linked(info.telegram)
     }
 
-    private fun takeScripts(saved: String) {
+    @Synchronized
+    private fun takeScripts(saved: String, names: MutableList<String>? = null) {
+        if (names != null && (foreground || !background || saved != token)) return
         val started = System.currentTimeMillis()
-        val r = get("/inbox?wait=$POLL_SECONDS", saved, POLL_SECONDS)
+        val wait = if (names == null) POLL_SECONDS else 0
+        val r = get("/inbox?wait=$wait", saved, wait)
         when (r.code) {
             200 -> {}
             // disconnected in the bot (/devices or a block), or by the server after 90 days
@@ -283,8 +301,8 @@ object TelegramInbox {
             if (early > 0) Thread.sleep(early)
         }
         for (item in items) {
-            if (!foreground) return
-            val failure = if (item.id !in seen()) take(saved, item) else null
+            if (saved != token || (if (names == null) !foreground else !background || foreground)) return
+            val failure = if (item.id !in seen()) take(saved, item, names) else null
             // a file that didn't open is confirmed too, so that it doesn't come back; the bot says why under it
             val ack = Http.call(
                 "POST", "${InboxProtocol.BASE}/items/${item.id}/ack", MAX_JSON, token = saved,
@@ -298,7 +316,7 @@ object TelegramInbox {
      * Downloads, imports and saves one script. Null when it went in; otherwise why it couldn't be imported, in the
      * words of the server's API (the error is also shown here).
      */
-    private fun take(saved: String, item: InboxProtocol.Item): String? {
+    private fun take(saved: String, item: InboxProtocol.Item, names: MutableList<String>?): String? {
         val r = get("/items/${item.id}", saved, max = MAX_ITEM)
         if (r.code != 200) throw InboxHttpError(r.code)
         val doc = runCatching { parse(item, r.body) }.getOrElse {
@@ -310,7 +328,8 @@ object TelegramInbox {
             remember(item.id)
             return InboxProtocol.failure(it)
         }
-        onMain { save(item, doc) }
+        onMain { if (saved == token) save(item, doc, names) }
+        if (saved != token) throw IOException("Disconnected")
         remember(item.id)
         return null
     }
@@ -327,7 +346,7 @@ object TelegramInbox {
         }
     }
 
-    private fun save(item: InboxProtocol.Item, doc: ScriptDocument) {
+    private fun save(item: InboxProtocol.Item, doc: ScriptDocument, names: MutableList<String>?) {
         val scripts = App.instance.scripts
         val known = InboxProtocol.Known.decode(prefs.getString(KNOWN_PREFIX + item.origin, null))
         val currentHash = known?.let { k -> scripts.documentOf(k.scriptId)?.let { InboxProtocol.hash(textOf(it)) } }
@@ -351,7 +370,7 @@ object TelegramInbox {
             putString(KNOWN_PREFIX + item.origin, InboxProtocol.Known(id, item.revision, InboxProtocol.hash(textOf(written))).encode())
         }
         DiagLog.i("Telegram: script received (${item.kind}, revision ${item.revision})")
-        toast(app.getString(R.string.telegram_received, doc.title))
+        if (names == null) toast(app.getString(R.string.telegram_received, doc.title)) else names.add(doc.title)
     }
 
     private fun textOf(doc: ScriptDocument) = doc.paragraphs.joinToString("\n") { it.text }
