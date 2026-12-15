@@ -4,6 +4,8 @@ All notable changes to Suflyor. Versions follow `versionName` in `app/build.grad
 
 ## Unreleased
 
+- Select scripts in shooting order and launch the next unfilmed script from either home screen widget size.
+
 - A 1x1 home screen widget starts a script from clipboard text.
 
 - Library setup now walks through microphone access, accessibility and the online speech pack in order.

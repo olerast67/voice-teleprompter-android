@@ -176,6 +176,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        com.olerast.suflyor.overlay.ShootWidget.schedule()
         readiness = checkReadiness()
         PrompterAccessibilityService.stateListeners += a11yListener
     }
@@ -404,6 +405,12 @@ class MainActivity : ComponentActivity() {
 
     private fun handleIncoming(intent: Intent?) {
         intent ?: return
+        if (intent.action == "com.olerast.suflyor.QUEUE") {
+            backStack.clear()
+            backStack.add(Screen.Library)
+            app.scripts.chooseQueue = true
+            return
+        }
         // Relaunching the task from Recents replays the original share: do not import it a second time.
         if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
         runCatching {
@@ -585,6 +592,7 @@ class MainActivity : ComponentActivity() {
             runOnUiThread {
                 SpeechPackUi.installing = null
                 SpeechPackUi.version++
+                com.olerast.suflyor.overlay.ShootWidget.schedule()
                 when (result) {
                     is SpeechPacks.InstallResult.Installed -> {
                         DiagLog.i("Speech pack installed: ${result.pack.lang.code} v${result.pack.version}")

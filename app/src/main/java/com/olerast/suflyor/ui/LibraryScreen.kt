@@ -75,6 +75,8 @@ fun LibraryScreen(
     var query by remember { mutableStateOf("") }
     var showAdd by remember { mutableStateOf(false) }
     var showMenu by remember { mutableStateOf(false) }
+    val choosing = app.scripts.chooseQueue
+    val queue = app.scripts.queue
     val items = app.scripts.items.filter { query.isBlank() || it.title.contains(query.trim(), ignoreCase = true) }
 
     Box(Modifier.fillMaxSize().background(Palette.Bg)) {
@@ -89,6 +91,10 @@ fun LibraryScreen(
                         style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.weight(1f),
                     )
+                    IconButton(onClick = { app.scripts.chooseQueue = !choosing }) {
+                        Ic(if (choosing) R.drawable.ic_close else R.drawable.ic_camera,
+                            stringResource(R.string.shoot_queue), tint = Palette.Accent)
+                    }
                     IconButton(onClick = onSettings) {
                         Ic(R.drawable.ic_settings, stringResource(R.string.settings_title), tint = Palette.TextSecondary)
                     }
@@ -153,7 +159,29 @@ fun LibraryScreen(
                     }
                 }
             }
+            if (choosing) item {
+                Button(onClick = {
+                    if (queue.complete) app.scripts.saveQueue(emptyList())
+                    else app.startActivity(android.content.Intent(app, com.olerast.suflyor.overlay.ShootActivity::class.java)
+                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                }, enabled = queue.order.isNotEmpty(), modifier = Modifier.padding(horizontal = 16.dp)) {
+                    Ic(if (queue.complete) R.drawable.ic_plus else R.drawable.ic_play, null, tint = Palette.OnAccent)
+                    Text("  " + stringResource(R.string.shoot_queue) + "  ${queue.done}/${queue.order.size}")
+                }
+            }
             items(items, key = { it.id }) { meta ->
+                if (choosing) {
+                    val position = queue.order.indexOf(meta.id)
+                    Row(Modifier.fillMaxWidth().clickable {
+                        if (position >= 0) app.scripts.saveQueue(queue.order - meta.id)
+                        else app.scripts.enqueue(meta.id)
+                    }.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(if (position < 0) "+" else (position + 1).toString(), Modifier.width(40.dp), color = Palette.Accent)
+                        Text(meta.title, Modifier.weight(1f))
+                        if (meta.id in app.scripts.filmedScripts) Text(stringResource(R.string.section_filmed))
+                    }
+                    return@items
+                }
                 ScriptCard(
                     meta,
                     current = meta.id == app.scripts.currentId,

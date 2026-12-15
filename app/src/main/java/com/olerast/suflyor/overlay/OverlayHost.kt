@@ -105,6 +105,15 @@ object OverlayHost {
             DiagLog.i("Script filmed")
             scripts.currentId?.let { scripts.setScriptFilmed(it, true) }
         }
+        val current = scripts.activeQueueId ?: return
+        if (current != scripts.currentId || current !in scripts.filmedScripts) return
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            if (active && scripts.activeQueueId == current && current in scripts.filmedScripts) {
+                val next = scripts.queue.next
+                scripts.activeQueueId = next
+                if (next != null) scripts.select(next)
+            }
+        }
     }
 
     fun stopSession(context: Context) {
@@ -114,6 +123,7 @@ object OverlayHost {
 
     /** Idempotent cleanup after the engine went idle, whoever stopped it. */
     private fun endSession(appContext: Context) {
+        App.instance.scripts.activeQueueId = null
         active = false
         hideWindow()
         screenOffReceiver?.let { runCatching { appContext.unregisterReceiver(it) } }

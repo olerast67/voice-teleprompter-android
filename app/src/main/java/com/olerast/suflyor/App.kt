@@ -34,6 +34,7 @@ class App : Application() {
         settings = Settings(this)
         engine = SessionEngine(this)
         scripts = ScriptRepository(this, settings)
+        com.olerast.suflyor.overlay.ShootWidget.observe(this)
         TelegramInbox.init()
         offerPdfImport()
         DiagLog.i("App started, Android ${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT}), ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}")
@@ -170,6 +171,7 @@ class Settings(context: Context) {
         set(v) = prefs.edit {
             putString("launchRecent", v.joinToString(","))
             remove("overlayTarget")
+            com.olerast.suflyor.overlay.ShootWidget.schedule()
         }
 
     /** Hardware keys (volume, Bluetooth remote, ring, keyboard) control the prompter during a session. */
