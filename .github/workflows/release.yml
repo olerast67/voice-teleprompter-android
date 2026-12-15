@@ -62,7 +62,7 @@ jobs:
           umask 077
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
 
-      - name: Test and build the release APK
+      - name: Test and build both APKs
         env:
           SUFLYOR_KEYSTORE_FILE: ${{ runner.temp }}/release.jks
           SUFLYOR_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -71,8 +71,9 @@ jobs:
         run: |
           chmod +x ./gradlew
           # AGP 9 creates unit tests only for the tested build type (debug); they cover the same code.
-          # assembleLite: the same app without the speech models inside and with internet for packs and updates (Suflyor-<version>-lite.apk).
-          ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleRelease assembleLite
+          # assembleOnline: no speech models inside, internet for packs, updates and Telegram (Suflyor-<version>-online.apk).
+          # assembleRelease: models inside, no network at all (Suflyor-<version>-offline.apk).
+          ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleRelease assembleOnline
 
       - name: Delete the signing key
         if: always()
@@ -81,75 +82,88 @@ jobs:
       - name: Check signature and permissions
         run: |
           tools="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)"
-          for apk in app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/lite/app-lite.apk; do
+          for apk in app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/online/app-online.apk; do
             "$tools/apksigner" verify --print-certs "$apk" | tee certs.txt
             if ! grep -qi "certificate SHA-256 digest: $EXPECTED_CERT_SHA256" certs.txt; then
               echo "::error::$apk is not signed with the release key"
               exit 1
             fi
           done
-          # The full APK never connects: no INTERNET, no installing of other APKs (PRIVACY.md). The lite APK asks for
-          # exactly the full one's permissions plus INTERNET and REQUEST_INSTALL_PACKAGES (speech packs and its own
-          # updates, on a tap) and nothing else.
+          # The offline APK never connects: no INTERNET, no installing of other APKs (PRIVACY.md). The online APK asks
+          # for exactly the offline one's permissions plus INTERNET and REQUEST_INSTALL_PACKAGES and nothing else.
           perms() { "$tools/aapt2" dump permissions "$1" | grep -o "uses-permission: name='[^']*'" | sed "s/.*name='//; s/'//" | sort -u; }
-          perms app/build/outputs/apk/release/app-release.apk | tee full-perms.txt
-          perms app/build/outputs/apk/lite/app-lite.apk | tee lite-perms.txt
+          perms app/build/outputs/apk/release/app-release.apk | tee offline-perms.txt
+          perms app/build/outputs/apk/online/app-online.apk | tee online-perms.txt
           # An empty list would pass every check below: the microphone permission proves aapt2's output was read.
-          grep -qx android.permission.RECORD_AUDIO full-perms.txt || { echo "::error::couldn't read the APK permissions"; exit 1; }
-          if grep -qx -e android.permission.INTERNET -e android.permission.REQUEST_INSTALL_PACKAGES full-perms.txt; then
-            echo "::error::the full APK requests INTERNET or REQUEST_INSTALL_PACKAGES; the privacy statement promises it never does"
+          grep -qx android.permission.RECORD_AUDIO offline-perms.txt || { echo "::error::couldn't read the APK permissions"; exit 1; }
+          if grep -qx -e android.permission.INTERNET -e android.permission.REQUEST_INSTALL_PACKAGES offline-perms.txt; then
+            echo "::error::the offline APK requests INTERNET or REQUEST_INSTALL_PACKAGES; the privacy statement promises it never does"
             exit 1
           fi
-          printf '%s\n' android.permission.INTERNET android.permission.REQUEST_INSTALL_PACKAGES | cat - full-perms.txt | sort -u > lite-expected.txt
-          if ! diff -u lite-expected.txt lite-perms.txt; then
-            echo "::error::the lite APK's permissions differ from the full APK's plus INTERNET and REQUEST_INSTALL_PACKAGES"
+          printf '%s\n' android.permission.INTERNET android.permission.REQUEST_INSTALL_PACKAGES | cat - offline-perms.txt | sort -u > online-expected.txt
+          if ! diff -u online-expected.txt online-perms.txt; then
+            echo "::error::the online APK's permissions differ from the offline APK's plus INTERNET and REQUEST_INSTALL_PACKAGES"
             exit 1
           fi
 
       - name: Package
         run: |
-          mkdir dist dist-lite
-          cp app/build/outputs/apk/release/app-release.apk "dist/Suflyor-$VERSION.apk"
-          (cd dist && sha256sum "Suflyor-$VERSION.apk" > SHA256SUMS.txt)
-          cp app/build/outputs/apk/lite/app-lite.apk "dist-lite/Suflyor-$VERSION-lite.apk"
-          (cd dist-lite && sha256sum "Suflyor-$VERSION-lite.apk" > SHA256SUMS.txt)
-          # Release notes: this version's section of CHANGELOG.md plus how to verify the download.
+          # One release, two APKs. Neither is plain Suflyor-<version>.apk, the name the offline APK had up to 0.24:
+          # whoever updates automatically by that name is asked once which one to take, and never gets the network
+          # without choosing it.
+          mkdir dist
+          cp app/build/outputs/apk/online/app-online.apk "dist/Suflyor-$VERSION-online.apk"
+          cp app/build/outputs/apk/release/app-release.apk "dist/Suflyor-$VERSION-offline.apk"
+          (cd dist && sha256sum "Suflyor-$VERSION-online.apk" "Suflyor-$VERSION-offline.apk" > SHA256SUMS.txt)
+          online_mb=$(( $(stat -c %s "dist/Suflyor-$VERSION-online.apk") / 1048576 ))
+          offline_mb=$(( $(stat -c %s "dist/Suflyor-$VERSION-offline.apk") / 1048576 ))
+          # Release notes: this version's section of CHANGELOG.md plus the downloads and how to verify them.
           awk -v v="$VERSION" '$0 == "## " v || index($0, "## " v " ") == 1 { f = 1; next } /^## / && f { exit } f' CHANGELOG.md > notes.md
           cat >> notes.md <<'NOTES'
 
           ---
 
-          **Lite version with updates in the app:** [Suflyor @VERSION@ lite](https://github.com/@REPO@/releases/tag/lite-v@VERSION@), about 30 MB, published as a pre-release. Tap Settings → About → Check for updates, and it downloads the new version and opens Android's install screen. Speech packs are downloaded in the app too, so the first setup needs internet. The full APK below has no internet permission: update it by hand or with Obtainium. Both versions install over each other and keep your scripts.
+          **Download**
 
-          **Install:** download `Suflyor-@VERSION@.apk` below and open it on the phone. On Android 13+ allow restricted settings for the accessibility service (see the README).
+          | APK | Size | What's different |
+          |---|---|---|
+          | `Suflyor-@VERSION@-online.apk` | @ONLINE@ MB | Speech languages are downloaded in the app with one tap, Settings → About → Check for updates installs new versions, scripts can come from the Telegram bot. Connects only for these, and only to GitHub and suflyor.olerast.com. |
+          | `Suflyor-@VERSION@-offline.apk` | @OFFLINE@ MB | Russian, English and Turkish models inside, no internet permission. Updated by hand. |
 
-          **Verify:** the APK is signed with the certificate `SHA-256 77:F3:94:32:F5:05:FB:B7:8B:85:E7:37:CD:00:21:0A:44:C0:7A:13:2C:AC:FF:81:FE:9D:9D:79:CD:E9:A9:06` and built by this repository's workflow:
+          Both are the same app with the same key: either installs over the other and keeps your scripts. On Android 13+ allow restricted settings for the accessibility service (see the README).
+
+          **Verify:** both APKs are signed with the certificate `SHA-256 77:F3:94:32:F5:05:FB:B7:8B:85:E7:37:CD:00:21:0A:44:C0:7A:13:2C:AC:FF:81:FE:9D:9D:79:CD:E9:A9:06` and built by this repository's workflow:
 
           ```
-          apksigner verify --print-certs Suflyor-@VERSION@.apk
-          gh attestation verify Suflyor-@VERSION@.apk --repo @REPO@
+          apksigner verify --print-certs Suflyor-@VERSION@-online.apk
+          gh attestation verify Suflyor-@VERSION@-online.apk --repo @REPO@
           ```
           NOTES
-          sed -i "s|@VERSION@|$VERSION|g; s|@REPO@|$GITHUB_REPOSITORY|g" notes.md
+          sed -i "s|@VERSION@|$VERSION|g; s|@REPO@|$GITHUB_REPOSITORY|g; s|@ONLINE@|$online_mb|g; s|@OFFLINE@|$offline_mb|g" notes.md
           # The donate line appears once DONATE.md has real links instead of placeholders.
           if ! grep -qE 'USERNAME|XXXXXXXX|`T\.\.\.`|`UQ\.\.\.`' DONATE.md; then
             printf '\n❤️ Suflyor is free. If it saves you retakes, [support it](https://github.com/%s/blob/main/DONATE.md).\n' "$GITHUB_REPOSITORY" >> notes.md
           fi
           cat notes.md
-          # The lite APK gets its own pre-release: one APK per release keeps Obtainium from asking which file to
-          # install, and Obtainium skips pre-releases unless asked.
-          cat > notes-lite.md <<NOTES
-          The lite build of [Suflyor $VERSION](https://github.com/$GITHUB_REPOSITORY/releases/tag/v$VERSION): the same app without speech models inside, about 30 MB instead of 133 MB. Every language, Russian, English and Turkish too, is a speech pack you download with one tap in Settings → Voice following → Speech languages, and Settings → About → Check for updates installs new versions. For that, and only when you tap, this build connects to GitHub; the full APK has no internet permission. Both install over each other and keep your scripts.
 
-          **Verify:** signed with the same certificate as the full APK (\`SHA-256 77:F3:94:…:A9:06\`); \`gh attestation verify Suflyor-$VERSION-lite.apk --repo $GITHUB_REPOSITORY\`.
+      - name: Package the bridge for 0.24 lite
+        if: env.VERSION == '0.25'
+        run: |
+          # The update check of 0.24 lite reads only pre-releases "lite-vX" with Suflyor-X-lite.apk. This one carries
+          # the online APK under that name, so 0.24 lite updates to 0.25, whose update check reads the new releases.
+          # Published once, for 0.25 only.
+          mkdir dist-bridge
+          cp "dist/Suflyor-$VERSION-online.apk" "dist-bridge/Suflyor-$VERSION-lite.apk"
+          (cd dist-bridge && sha256sum "Suflyor-$VERSION-lite.apk" > SHA256SUMS.txt)
+          cat > notes-bridge.md <<NOTES
+          The update for Suflyor 0.24 lite. Since 0.25 the small version is called Suflyor, and both APKs are in one release: [Suflyor $VERSION](https://github.com/$GITHUB_REPOSITORY/releases/tag/v$VERSION). This file is \`Suflyor-$VERSION-online.apk\` from there under the old name.
           NOTES
-          cat notes-lite.md
 
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: |
             dist/Suflyor-*.apk
-            dist-lite/Suflyor-*.apk
+            ${{ env.VERSION == '0.25' && 'dist-bridge/Suflyor-*.apk' || '' }}
 
       # Created as a draft first: with immutable releases turned on, assets can't be added after publishing.
       - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
@@ -163,6 +177,7 @@ jobs:
           fail_on_unmatched_files: true
 
       - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        if: env.VERSION == '0.25'
         with:
           draft: true
           prerelease: true
@@ -170,15 +185,17 @@ jobs:
           tag_name: lite-${{ github.ref_name }}
           target_commitish: ${{ github.sha }}
           name: Suflyor ${{ env.VERSION }} lite
-          body_path: notes-lite.md
+          body_path: notes-bridge.md
           files: |
-            dist-lite/Suflyor-*.apk
-            dist-lite/SHA256SUMS.txt
+            dist-bridge/Suflyor-*.apk
+            dist-bridge/SHA256SUMS.txt
           fail_on_unmatched_files: true
 
-      - name: Publish the releases
+      - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --latest
-          gh release edit "lite-$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false
+          if [ "$VERSION" = "0.25" ]; then
+            gh release edit "lite-$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false
+          fi

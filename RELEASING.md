@@ -42,12 +42,12 @@ How the maintainer publishes Suflyor. Users don't need any of this.
 5. The [Release workflow](.github/workflows/release.yml) then:
    - checks that the tag matches `versionName`;
    - runs the tests;
-   - builds and signs the APK;
-   - checks the signing certificate and that there is no `INTERNET` permission;
-   - writes `SHA256SUMS.txt` and a build provenance attestation;
-   - publishes the GitHub release.
+   - builds and signs both APKs, `Suflyor-<version>-online.apk` and `Suflyor-<version>-offline.apk`;
+   - checks the signing certificate, that the offline APK has no `INTERNET` permission and that the online one asks for nothing beyond the offline one's permissions, `INTERNET` and `REQUEST_INSTALL_PACKAGES`;
+   - writes one `SHA256SUMS.txt` and a build provenance attestation for each APK;
+   - publishes one GitHub release `v<version>` with both APKs and marks it latest.
 
-   Obtainium users get the update automatically.
+   The online app finds the update in Settings → About → Check for updates; Obtainium users of the offline APK get it automatically.
 
 If the workflow fails, fix the problem, delete the tag (`git push --delete origin v0.5`, `git tag -d v0.5`) and tag again. Once a release is published with immutable releases on, its tag can't be reused: bump the version instead.
 
@@ -63,7 +63,7 @@ The certificate SHA-256 must be `77:F3:94:32:F5:05:FB:B7:8B:85:E7:37:CD:00:21:0A
 
 ## Speech packs
 
-The models for Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean and Chinese are not in the APK; for the lite APK, Russian, English and Turkish aren't either. They are zips attached to pre-releases named `speech-packs-<n>` (each pack in the catalog names its release), and the APK accepts only the files whose SHA-256 is in `SpeechPackCatalog.kt`. `speech-packs-1` holds the seven Kroko packs, `speech-packs-2` the Russian, English and Turkish ones, `speech-packs-3` Hebrew, Korean and Chinese.
+The models for Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean and Chinese are not in the APK; for the online APK, Russian, English and Turkish aren't either. They are zips attached to pre-releases named `speech-packs-<n>` (each pack in the catalog names its release), and the APK accepts only the files whose SHA-256 is in `SpeechPackCatalog.kt`. `speech-packs-1` holds the seven Kroko packs, `speech-packs-2` the Russian, English and Turkish ones, `speech-packs-3` Hebrew, Korean and Chinese.
 
 1. Build the zips and the catalog: `python tools/speech-packs/build.py F:/telepromter-eval/packs` (downloads the pinned Kroko files, checks their SHA-256, writes the zips and rewrites `SpeechPackCatalog.kt`). The same inputs give the same zip, byte for byte.
 2. Create the release once and attach the zips:
@@ -74,9 +74,17 @@ The models for Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Heb
    ```
 3. With immutable releases, files of `speech-packs-1` can't be replaced. A new model is a new pack version: raise `PACK_VERSION` in the build script, put the pack in a new `speech-packs-<n>` release (its tag is in the build script), and ship an app update. Installed packs of the old version keep working; the screen offers the new one.
 
-## Lite APK
+## Online and offline APKs
 
-The release workflow builds `assembleLite` next to `assembleRelease`: the same code and key, without the `asr-*` assets, and `BuildConfig.BUNDLED_MODELS = false`, so every language is a speech pack. It publishes it as a separate pre-release `lite-v<version>` (one APK per release, so Obtainium never asks which file to install). Locally: `./gradlew assembleLite`, output `app/build/outputs/apk/lite/app-lite.apk`.
+The release workflow builds `assembleOnline` next to `assembleRelease`: the same code and key, without the `asr-*` assets, with `BuildConfig.BUNDLED_MODELS = false` (every language is a speech pack) and `BuildConfig.NETWORK = true` (speech packs, updates and scripts from Telegram, `src/online/AndroidManifest.xml`). Locally: `./gradlew assembleOnline`, output `app/build/outputs/apk/online/app-online.apk`.
+
+Neither APK is named plain `Suflyor-<version>.apk`, the name of the offline APK up to 0.24: Obtainium, set up on that name, asks once which file to take, so nobody gets the network without choosing it.
+
+Up to 0.24 the online APK was "lite" in separate pre-releases `lite-v<version>`, and the update check of those versions reads only them. The workflow therefore publishes 0.25 once more as the pre-release `lite-v0.25` with the online APK named `Suflyor-0.25-lite.apk`: 0.24 lite updates to it, and 0.25 reads the new releases. Remove that step (`if: env.VERSION == '0.25'` in `release.yml`) after 0.25.
+
+## The Telegram bot server
+
+`server/` holds @suflyorbot and the API the online app calls at `suflyor.olerast.com`. Tests: `cd server && python -m pytest` (CI runs them on every push). Deploy from the repository root with `bash server/deploy/deploy.sh`: it uploads `server/` as one release under `/opt/suflyor/releases`, installs the locked dependencies with `--require-hashes`, checks the Caddy config before reloading it and restarts the sandboxed `suflyor-inbox` service. The bot token is set once on the server with `ssh -t artel-vps set-bot-token BOT_TOKEN /etc/suflyor/bot.env`; it never goes through git or chat. Details in [server/README.md](server/README.md).
 
 ## Screenshots
 

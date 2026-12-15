@@ -62,6 +62,10 @@ import com.olerast.suflyor.overlay.OverlayController
 import com.olerast.suflyor.overlay.PrompterTileService
 import com.olerast.suflyor.script.SpeechLang
 import com.olerast.suflyor.speech.SpeechPack
+import com.olerast.suflyor.inbox.InboxProblem
+import com.olerast.suflyor.inbox.InboxState
+import com.olerast.suflyor.inbox.TelegramInbox
+import com.olerast.suflyor.net.Http
 import com.olerast.suflyor.update.AppUpdate
 import com.olerast.suflyor.update.UpdateState
 import com.olerast.suflyor.update.Updater
@@ -80,6 +84,8 @@ enum class SettingsPage(val key: String, @StringRes val title: Int, @DrawableRes
     TEXT("text", R.string.settings_section_text, R.drawable.ic_text),
     KEYS("keys", R.string.settings_section_keys, R.drawable.ic_remote),
     SCRIPTS("scripts", R.string.settings_section_scripts, R.drawable.ic_file),
+    /** Online build only (it has the network): scripts sent to the Telegram bot. */
+    TELEGRAM("telegram", R.string.settings_section_telegram, R.drawable.ic_send),
     HELP("help", R.string.settings_section_help, R.drawable.ic_heart),
     ADVANCED("advanced", R.string.settings_section_advanced, R.drawable.ic_settings),
     ABOUT("about", R.string.settings_section_about, R.drawable.ic_info),
@@ -116,6 +122,7 @@ fun SettingsScreen(
                 SettingsPage.TEXT -> TextPage()
                 SettingsPage.KEYS -> KeysPage()
                 SettingsPage.SCRIPTS -> ScriptsPage(onBackup, onRestore)
+                SettingsPage.TELEGRAM -> TelegramPage()
                 SettingsPage.HELP -> HelpPage()
                 SettingsPage.ADVANCED -> AdvancedPage()
                 SettingsPage.ABOUT -> AboutPage(onJournal)
@@ -132,7 +139,7 @@ private fun SettingsHome(readiness: Readiness, onOpen: (SettingsPage) -> Unit) {
     val mirror by s.mirrorMode.collectAsState()
     val ready = readiness.doneCount == readiness.total
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SettingsPage.entries.forEach { p ->
+        SettingsPage.entries.filter { it != SettingsPage.TELEGRAM || BuildConfig.NETWORK }.forEach { p ->
             val summary = when (p) {
                 SettingsPage.READINESS -> if (ready) {
                     stringResource(R.string.settings_sum_ready_all)
@@ -159,6 +166,10 @@ private fun SettingsHome(readiness: Readiness, onOpen: (SettingsPage) -> Unit) {
                 }
                 SettingsPage.KEYS -> stringResource(if (s.keyControl) R.string.settings_sum_keys_on else R.string.settings_sum_keys_off)
                 SettingsPage.SCRIPTS -> stringResource(R.string.settings_sum_scripts)
+                SettingsPage.TELEGRAM -> when (val t = TelegramInbox.state) {
+                    is InboxState.Linked -> stringResource(R.string.telegram_connected, t.telegram)
+                    else -> stringResource(R.string.settings_sum_telegram)
+                }
                 SettingsPage.HELP -> stringResource(R.string.settings_sum_help)
                 SettingsPage.ADVANCED -> stringResource(R.string.settings_sum_advanced)
                 SettingsPage.ABOUT -> stringResource(R.string.settings_sum_about, BuildConfig.VERSION_NAME)
@@ -223,7 +234,7 @@ private fun ReadinessPage(readiness: Readiness, onRequestPermissions: () -> Unit
         )
     }
     if (!com.olerast.suflyor.BuildConfig.BUNDLED_MODELS) {
-        // The lite APK has no speech model inside until a pack is installed.
+        // The online APK has no speech model inside until a pack is installed.
         ReadyRow(
             ok = readiness.speechModel,
             title = stringResource(R.string.settings_packs_title),
@@ -571,12 +582,78 @@ private fun AboutPage(onJournal: () -> Unit) {
     }
     Hint(stringResource(R.string.settings_about_license))
     Hint(stringResource(R.string.settings_about_version, BuildConfig.VERSION_NAME))
-    // The lite build has no models inside; the licenses of the packs it downloads are behind the Licenses link.
+    // The online build has no models inside; the licenses of the packs it downloads are behind the Licenses link.
     if (BuildConfig.BUNDLED_MODELS) Hint(stringResource(R.string.settings_about_models))
 }
 
 /**
- * Lite build only: checks GitHub for a newer lite release on a tap, then downloads and installs it on the next tap.
+ * Online build only. Connecting opens Telegram on the bot with a one-time code; the code is also shown for a phone
+ * without Telegram (it is sent to the bot from another device).
+ */
+@Composable
+private fun TelegramPage() {
+    val context = LocalContext.current
+    val state = TelegramInbox.state
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            stringResource(R.string.telegram_about, BOT_NAME, Http.INBOX_HOST),
+            style = MaterialTheme.typography.bodyLarge,
+            color = Palette.TextSecondary,
+            modifier = Modifier.padding(horizontal = 4.dp),
+        )
+        when (state) {
+            InboxState.Off -> ActionButton(stringResource(R.string.telegram_connect), R.drawable.ic_send, primary = true) {
+                TelegramInbox.connect(context)
+            }
+            InboxState.Working -> Text(
+                stringResource(R.string.telegram_working),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.padding(horizontal = 4.dp),
+            )
+            is InboxState.Linking -> {
+                ActionButton(stringResource(R.string.telegram_open), R.drawable.ic_send, primary = true) {
+                    TelegramInbox.connect(context)
+                }
+                Text(
+                    stringResource(R.string.telegram_code, state.link.short),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                )
+            }
+            is InboxState.Linked -> {
+                Text(
+                    stringResource(R.string.telegram_connected, state.telegram),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Palette.Text,
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                )
+                ActionButton(stringResource(R.string.telegram_disconnect), R.drawable.ic_close) {
+                    TelegramInbox.disconnect()
+                }
+            }
+        }
+        TelegramInbox.problem?.let {
+            Text(
+                stringResource(
+                    when (it) {
+                        InboxProblem.OFFLINE -> R.string.telegram_offline
+                        InboxProblem.SERVER -> R.string.telegram_server_down
+                        InboxProblem.BUSY -> R.string.telegram_busy
+                        InboxProblem.UNLINKED -> R.string.telegram_unlinked
+                    },
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = Palette.Accent,
+                modifier = Modifier.padding(horizontal = 4.dp),
+            )
+        }
+    }
+}
+
+private const val BOT_NAME = "@suflyorbot"
+
+/**
+ * Online build only: checks GitHub for a newer release on a tap, then downloads and installs it on the next tap.
  * The full build has no internet permission and gets updates from Obtainium or the browser.
  */
 @Composable

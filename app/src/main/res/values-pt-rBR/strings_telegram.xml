@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Roteiros de um bot do Telegram</string>
+    <string name="telegram_about">Os roteiros enviados para %1$s passam pelo servidor %2$s. Ele apaga um roteiro assim que todos os celulares conectados o recebem, no máximo após 7 dias.</string>
+    <string name="telegram_connect">Conectar Telegram</string>
+    <string name="telegram_open">Abrir Telegram</string>
+    <string name="telegram_code">Telegram em outro aparelho: envie ao bot /link %1$s</string>
+    <string name="telegram_working">Conectando ao servidor</string>
+    <string name="telegram_connected">Conectado: %1$s</string>
+    <string name="telegram_disconnect">Desconectar</string>
+    <string name="telegram_offline">Sem conexão com a internet</string>
+    <string name="telegram_server_down">O servidor não responde</string>
+    <string name="telegram_busy">Muitas solicitações, nova tentativa em um minuto</string>
+    <string name="telegram_unlinked">Desconectado no Telegram</string>
+    <string name="telegram_received">Do Telegram: “%1$s”</string>
+    <string name="telegram_import_failed">“%1$s” do Telegram não abriu: %2$s</string>
+</resources>

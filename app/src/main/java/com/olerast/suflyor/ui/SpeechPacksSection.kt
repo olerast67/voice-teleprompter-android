@@ -63,7 +63,7 @@ fun SpeechPacksSection(onInstallFile: () -> Unit, onDownload: (SpeechPack) -> Un
     val version = SpeechPackUi.version
     SectionTitle(stringResource(R.string.settings_packs_title))
     Text(
-        stringResource(if (com.olerast.suflyor.BuildConfig.BUNDLED_MODELS) R.string.settings_packs_hint else R.string.settings_packs_hint_lite),
+        stringResource(if (com.olerast.suflyor.BuildConfig.BUNDLED_MODELS) R.string.settings_packs_hint else R.string.settings_packs_hint_online),
         style = MaterialTheme.typography.bodyMedium,
         color = Palette.TextMuted,
         modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),

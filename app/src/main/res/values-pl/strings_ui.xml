@@ -253,7 +253,7 @@
     <string name="pack_no_space">Za mało miejsca. Pakiet wymaga %1$s.</string>
     <string name="pack_failed">Nie udało się zainstalować pakietu: %1$s</string>
     <string name="pack_deleted">Usunięto pakiet mowy (%1$s)</string>
-    <string name="settings_packs_hint_lite">Ta lekka wersja nie zawiera modeli mowy. Pobierz raz pakiet języka, w którym czytasz: pochodzi z wydań Suflyor na GitHubie i instaluje się tylko wtedy, gdy zgadza się z sumą kontrolną zapisaną w aplikacji.</string>
-    <string name="settings_ready_pack_hint">Wersja Lite wymaga pakietu mowy w Twoim języku</string>
-    <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">Ukończono %1$d z %2$d kroków. Potrzebne są mikrofon, usługa Suflyor i pakiet mowy.</string>
+    <string name="settings_packs_hint_online">Ta wersja nie zawiera modeli mowy. Pobierz raz pakiet języka, w którym czytasz: pochodzi z wydań Suflyor na GitHubie i instaluje się tylko wtedy, gdy zgadza się z sumą kontrolną zapisaną w aplikacji.</string>
+    <string name="settings_ready_pack_hint">Potrzebny pakiet mowy w Twoim języku</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">Ukończono %1$d z %2$d kroków. Potrzebne są mikrofon, usługa Suflyor i pakiet mowy.</string>
 </resources>

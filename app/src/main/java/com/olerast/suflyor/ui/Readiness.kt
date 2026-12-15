@@ -16,7 +16,7 @@ data class Readiness(
     val a11yEnabled: Boolean,
     val a11yRunning: Boolean,
     val drawOverlays: Boolean,
-    /** A speech model is there: always in the full APK; in the lite one, once a speech pack is installed. */
+    /** A speech model is there: always in the offline APK; in the online one, once a speech pack is installed. */
     val speechModel: Boolean = true,
 ) {
     /** Hearing the voice while another app records needs the microphone and our accessibility service. */

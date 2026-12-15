@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Scripts from a Telegram bot</string>
+    <string name="telegram_about">Scripts sent to %1$s come through the server %2$s. It deletes a script once every connected phone has taken it, after 7 days at most.</string>
+    <string name="telegram_connect">Connect Telegram</string>
+    <string name="telegram_open">Open Telegram</string>
+    <string name="telegram_code">Telegram on another device: send the bot /link %1$s</string>
+    <string name="telegram_working">Connecting to the server</string>
+    <string name="telegram_connected">Connected: %1$s</string>
+    <string name="telegram_disconnect">Disconnect</string>
+    <string name="telegram_offline">No internet connection</string>
+    <string name="telegram_server_down">The server isn\'t answering</string>
+    <string name="telegram_busy">Too many requests, trying again in a minute</string>
+    <string name="telegram_unlinked">Disconnected in Telegram</string>
+    <string name="telegram_received">From Telegram: “%1$s”</string>
+    <string name="telegram_import_failed">“%1$s” from Telegram didn\'t open: %2$s</string>
+    <string name="format_telegram" translatable="false">Telegram</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Scenariusze z bota Telegram</string>
+    <string name="telegram_about">Scenariusze wysłane do %1$s przechodzą przez serwer %2$s. Usuwa on scenariusz, gdy tylko pobiorą go wszystkie połączone telefony, najpóźniej po 7 dniach.</string>
+    <string name="telegram_connect">Połącz Telegram</string>
+    <string name="telegram_open">Otwórz Telegram</string>
+    <string name="telegram_code">Telegram na innym urządzeniu: wyślij botowi /link %1$s</string>
+    <string name="telegram_working">Łączenie z serwerem</string>
+    <string name="telegram_connected">Połączono: %1$s</string>
+    <string name="telegram_disconnect">Rozłącz</string>
+    <string name="telegram_offline">Brak połączenia z internetem</string>
+    <string name="telegram_server_down">Serwer nie odpowiada</string>
+    <string name="telegram_busy">Za dużo żądań, ponowna próba za minutę</string>
+    <string name="telegram_unlinked">Rozłączono w Telegramie</string>
+    <string name="telegram_received">Z Telegramu: „%1$s”</string>
+    <string name="telegram_import_failed">„%1$s” z Telegramu się nie otworzył: %2$s</string>
+</resources>

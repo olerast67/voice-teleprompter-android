@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">来自 Telegram 机器人的文稿</string>
+    <string name="telegram_about">发给 %1$s 的文稿经过服务器 %2$s。所有已连接的手机都取走后，服务器即删除文稿，最迟 7 天后删除。</string>
+    <string name="telegram_connect">连接 Telegram</string>
+    <string name="telegram_open">打开 Telegram</string>
+    <string name="telegram_code">Telegram 在另一台设备上：向机器人发送 /link %1$s</string>
+    <string name="telegram_working">正在连接服务器</string>
+    <string name="telegram_connected">已连接：%1$s</string>
+    <string name="telegram_disconnect">断开连接</string>
+    <string name="telegram_offline">没有网络连接</string>
+    <string name="telegram_server_down">服务器没有响应</string>
+    <string name="telegram_busy">请求过多，一分钟后重试</string>
+    <string name="telegram_unlinked">已在 Telegram 中断开</string>
+    <string name="telegram_received">来自 Telegram：“%1$s”</string>
+    <string name="telegram_import_failed">来自 Telegram 的“%1$s”无法打开：%2$s</string>
+</resources>

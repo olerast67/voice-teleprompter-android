@@ -30,7 +30,7 @@ class SpeechPackMissing(val lang: SpeechLang) : IllegalStateException("speech pa
 
 /**
  * Speech packs from GitHub Releases. The full build has no internet permission, so the browser downloads a pack and
- * the user picks the file (or opens it with Suflyor); the lite build downloads it itself on a tap (net/Http.kt).
+ * the user picks the file (or opens it with Suflyor); the online build downloads it itself on a tap (net/Http.kt).
  * Either way the file is accepted only if its SHA-256 is in [catalog], which ships
  * inside the signed APK: a pack can't be swapped on the way, and any other file is refused before it is unpacked.
  * Installed packs live in filesDir/speech/<code>/ with the manifest.json of the zip.
@@ -45,17 +45,17 @@ object SpeechPacks {
 
     fun downloadUrl(pack: SpeechPack): String = BASE_URL + pack.releaseTag + "/" + pack.fileName
 
-    /** The model is inside this APK: Russian, English and Turkish in the full build, nothing in the lite one. */
+    /** The model is inside this APK: Russian, English and Turkish in the offline build, nothing in the online one. */
     fun isBundled(lang: SpeechLang): Boolean = BuildConfig.BUNDLED_MODELS && lang.rules == null
 
     /** Voice following in [lang] needs a pack from [catalog]. */
     fun needsPack(lang: SpeechLang): Boolean = !isBundled(lang)
 
-    /** The packs this build offers on the settings screen: in the lite build, all ten languages. */
+    /** The packs this build offers on the settings screen: in the online build, all ten languages. */
     val offered: List<SpeechPack>
         get() = catalog.filter { needsPack(it.lang) }.sortedBy { it.lang.ordinal }
 
-    /** At least one language can follow the voice: always in the full build; in the lite one, once a pack is in. */
+    /** At least one language can follow the voice: always in the offline build; in the online one, once a pack is in. */
     fun hasAnyModel(context: Context): Boolean = BuildConfig.BUNDLED_MODELS || catalog.any { isInstalled(context, it.lang) }
 
     private fun root(context: Context) = File(context.filesDir, "speech")

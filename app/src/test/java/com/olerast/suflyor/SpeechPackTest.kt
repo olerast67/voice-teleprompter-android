@@ -135,10 +135,10 @@ class SpeechPackTest {
     fun catalogHasOnePackPerLanguageAndBuiltInsStayBuiltIn() {
         val langs = SpeechPacks.catalog.map { it.lang }
         assertEquals(langs.size, langs.toSet().size)
-        // Every language the app knows can be installed as a pack (the lite APK needs that).
+        // Every language the app knows can be installed as a pack (the online APK needs that).
         assertEquals(SpeechLang.entries.toSet(), langs.toSet())
         assertTrue(SpeechPacks.catalog.all { it.sha256.length == 64 && it.releaseTag.startsWith("speech-packs-") })
-        // Unit tests run the full build: Russian, English and Turkish are inside, the rest need a pack.
+        // Unit tests run the offline build: Russian, English and Turkish are inside, the rest need a pack.
         assertFalse(SpeechPacks.needsPack(SpeechLang.RU))
         assertTrue(SpeechPacks.needsPack(SpeechLang.PT))
         assertTrue(SpeechPacks.needsPack(SpeechLang.AR))

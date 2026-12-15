@@ -31,6 +31,7 @@ import com.olerast.suflyor.doc.ImportError
 import com.olerast.suflyor.doc.ImportException
 import com.olerast.suflyor.doc.MarkdownImporter
 import com.olerast.suflyor.doc.PdfTextExtractor
+import com.olerast.suflyor.inbox.TelegramInbox
 import com.olerast.suflyor.doc.ScriptArchive
 import com.olerast.suflyor.doc.ScriptDocument
 import com.olerast.suflyor.net.Http
@@ -141,6 +142,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        TelegramInbox.onForeground()
         // Rehearsal stops when the app goes to the background (onStop); resume listening when it comes back.
         if (backStack.lastOrNull() == Screen.Rehearsal && app.engine.state.mode == SessionEngine.Mode.IDLE &&
             Readiness.check(this).mic
@@ -184,6 +186,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
+        TelegramInbox.onBackground()
         if (app.engine.state.mode == SessionEngine.Mode.IN_APP) app.engine.stop()
     }
 
@@ -549,7 +552,7 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Lite build only: the pack comes straight from GitHub Releases into the same check as a picked file, so the hash
+     * Online build only: the pack comes straight from GitHub Releases into the same check as a picked file, so the hash
      * in the APK's catalog still decides what gets installed.
      */
     private fun downloadSpeechPack(pack: SpeechPack) {

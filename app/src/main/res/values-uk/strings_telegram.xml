@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Сценарії з Telegram-бота</string>
+    <string name="telegram_about">Сценарії, надіслані %1$s, проходять через сервер %2$s. Він видаляє сценарій, щойно його забрали всі підключені телефони, і не пізніше ніж через 7 днів.</string>
+    <string name="telegram_connect">Підключити Telegram</string>
+    <string name="telegram_open">Відкрити Telegram</string>
+    <string name="telegram_code">Telegram на іншому пристрої: надішліть боту /link %1$s</string>
+    <string name="telegram_working">Підключаюся до сервера</string>
+    <string name="telegram_connected">Підключено: %1$s</string>
+    <string name="telegram_disconnect">Відключити</string>
+    <string name="telegram_offline">Немає підключення до інтернету</string>
+    <string name="telegram_server_down">Сервер не відповідає</string>
+    <string name="telegram_busy">Забагато запитів, повторю за хвилину</string>
+    <string name="telegram_unlinked">Відключено в Telegram</string>
+    <string name="telegram_received">З Telegram: «%1$s»</string>
+    <string name="telegram_import_failed">«%1$s» з Telegram не відкрився: %2$s</string>
+</resources>

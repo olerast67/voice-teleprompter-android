@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Guiones desde un bot de Telegram</string>
+    <string name="telegram_about">Los guiones enviados a %1$s pasan por el servidor %2$s. Borra cada guion en cuanto todos los teléfonos conectados lo han recogido, como máximo a los 7 días.</string>
+    <string name="telegram_connect">Conectar Telegram</string>
+    <string name="telegram_open">Abrir Telegram</string>
+    <string name="telegram_code">Telegram en otro dispositivo: envía al bot /link %1$s</string>
+    <string name="telegram_working">Conectando con el servidor</string>
+    <string name="telegram_connected">Conectado: %1$s</string>
+    <string name="telegram_disconnect">Desconectar</string>
+    <string name="telegram_offline">Sin conexión a internet</string>
+    <string name="telegram_server_down">El servidor no responde</string>
+    <string name="telegram_busy">Demasiadas solicitudes, se reintentará en un minuto</string>
+    <string name="telegram_unlinked">Desconectado en Telegram</string>
+    <string name="telegram_received">De Telegram: «%1$s»</string>
+    <string name="telegram_import_failed">«%1$s» de Telegram no se pudo abrir: %2$s</string>
+</resources>

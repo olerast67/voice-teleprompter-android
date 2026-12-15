@@ -17,6 +17,8 @@ data class ScriptDocument(
         /** [format] codes of scripts that don't come from a file; shown translated (ui/Messages.kt). */
         const val FORMAT_TEXT = "TEXT"
         const val FORMAT_SAMPLE = "SAMPLE"
+        /** A message sent to the Telegram bot (files from it keep their own format). */
+        const val FORMAT_TELEGRAM = "TELEGRAM"
     }
 }
 

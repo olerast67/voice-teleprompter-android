@@ -2,8 +2,8 @@ package com.olerast.suflyor.update
 
 import org.json.JSONArray
 
-/** A published lite release newer than the running app: what "Check for updates" offers. */
-data class LiteRelease(
+/** A published release newer than the running app: what "Check for updates" offers. */
+data class AppRelease(
     val version: String,
     val apkName: String,
     val apkUrl: String,
@@ -13,20 +13,22 @@ data class LiteRelease(
 )
 
 /**
- * Parsing for the lite build's update check. Each version is published twice on GitHub: "vX" with the full APK and the
- * pre-release "lite-vX" with Suflyor-X-lite.apk. The lite app updates only to lite releases, so it keeps its size and
- * its internet permission; the full one has no network and gets updates from Obtainium or the browser.
+ * Parsing for the online build's update check. Since 0.25 each version is one GitHub release "vX" with two APKs,
+ * Suflyor-X-online.apk and Suflyor-X-offline.apk, and one SHA256SUMS.txt. The online app updates only to the online
+ * APK, so it keeps its size and its features; the offline one has no network and is updated by hand.
+ * (Up to 0.24 the small build was "lite" in pre-releases "lite-vX"; 0.25 was published there once more, so that the
+ * update check of 0.24 finds it.)
  */
 object AppUpdate {
     const val RELEASES_API = "https://api.github.com/repos/olerast67/voice-teleprompter-android/releases?per_page=30"
     private const val DOWNLOADS = "https://github.com/olerast67/voice-teleprompter-android/releases/download/"
-    private const val TAG_PREFIX = "lite-v"
+    private const val TAG_PREFIX = "v"
     private val VERSION = Regex("[0-9]{1,4}(\\.[0-9]{1,4}){0,3}")
 
-    /** The lite APK is about 30 MB; anything far bigger is not one of ours. */
+    /** The online APK is about 30 MB; anything far bigger is not one of ours. */
     const val MAX_APK_BYTES = 200L shl 20
 
-    /** "0.20" for the running "0.20-lite". */
+    /** "0.25" for the running "0.25-online" (or "0.20-lite" of older versions). */
     fun currentVersion(versionName: String): String = versionName.substringBefore('-')
 
     /** Numeric, part by part: 0.9 < 0.10 < 0.10.1. Parts that aren't numbers count as 0. */
@@ -41,15 +43,15 @@ object AppUpdate {
     }
 
     /**
-     * The newest lite release in GitHub's release list ([json] is the API's array), or null when none is newer than
-     * [current]. Drafts are skipped, and so is a release whose APK or checksums file isn't uploaded yet.
+     * The newest release in GitHub's release list ([json] is the API's array), or null when none is newer than
+     * [current]. Drafts and pre-releases are skipped, and so is a release whose APK or checksums file isn't uploaded yet.
      */
-    fun newerLite(json: String, current: String): LiteRelease? {
+    fun newer(json: String, current: String): AppRelease? {
         val releases = JSONArray(json)
-        var best: LiteRelease? = null
+        var best: AppRelease? = null
         for (i in 0 until releases.length()) {
             val r = releases.getJSONObject(i)
-            if (r.optBoolean("draft")) continue
+            if (r.optBoolean("draft") || r.optBoolean("prerelease")) continue
             val tag = r.optString("tag_name")
             if (!tag.startsWith(TAG_PREFIX)) continue
             val version = tag.removePrefix(TAG_PREFIX)
@@ -57,7 +59,7 @@ object AppUpdate {
             if (!VERSION.matches(version) || compare(version, current) <= 0) continue
             if (best != null && compare(version, best.version) <= 0) continue
             val assets = r.optJSONArray("assets") ?: continue
-            var apk: LiteRelease? = null
+            var apk: AppRelease? = null
             var sums: String? = null
             for (j in 0 until assets.length()) {
                 val a = assets.getJSONObject(j)
@@ -67,8 +69,8 @@ object AppUpdate {
                 if (url != DOWNLOADS + tag + "/" + name) continue
                 when {
                     name == "SHA256SUMS.txt" -> sums = url
-                    name == "Suflyor-$version-lite.apk" && a.optLong("size") in 1..MAX_APK_BYTES ->
-                        apk = LiteRelease(version, name, url, a.optLong("size"), "")
+                    name == "Suflyor-$version-online.apk" && a.optLong("size") in 1..MAX_APK_BYTES ->
+                        apk = AppRelease(version, name, url, a.optLong("size"), "")
                 }
             }
             if (apk != null && sums != null) best = apk.copy(sumsUrl = sums)

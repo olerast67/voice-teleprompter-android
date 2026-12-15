@@ -8,4 +8,8 @@
         <exclude domain="sharedpref" path="." />
         <exclude domain="external" path="." />
     </cloud-backup>
+    <!-- The Telegram token stays with this phone: two phones with one token would take each other's scripts. -->
+    <device-transfer>
+        <exclude domain="sharedpref" path="telegram.xml" />
+    </device-transfer>
 </data-extraction-rules>

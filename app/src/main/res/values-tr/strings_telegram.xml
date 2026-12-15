@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Telegram botundan senaryolar</string>
+    <string name="telegram_about">%1$s botuna gönderilen senaryolar %2$s sunucusundan geçer. Sunucu bir senaryoyu bağlı tüm telefonlar aldığı anda, en geç 7 gün sonra siler.</string>
+    <string name="telegram_connect">Telegram\'ı bağla</string>
+    <string name="telegram_open">Telegram\'ı aç</string>
+    <string name="telegram_code">Telegram başka bir cihazda: bota /link %1$s gönderin</string>
+    <string name="telegram_working">Sunucuya bağlanılıyor</string>
+    <string name="telegram_connected">Bağlı: %1$s</string>
+    <string name="telegram_disconnect">Bağlantıyı kes</string>
+    <string name="telegram_offline">İnternet bağlantısı yok</string>
+    <string name="telegram_server_down">Sunucu yanıt vermiyor</string>
+    <string name="telegram_busy">Çok fazla istek, bir dakika sonra yeniden denenecek</string>
+    <string name="telegram_unlinked">Telegram\'da bağlantı kesildi</string>
+    <string name="telegram_received">Telegram\'dan: “%1$s”</string>
+    <string name="telegram_import_failed">Telegram\'dan gelen “%1$s” açılamadı: %2$s</string>
+</resources>

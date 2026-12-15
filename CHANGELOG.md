@@ -2,6 +2,11 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## Unreleased
+
+- **Scripts from Telegram.** Settings → Telegram → Connect Telegram links the app to [@suflyorbot](https://t.me/suflyorbot); the bot shows the phone's name and links it after you confirm. A message or a file (docx, odt, rtf, txt, md, html, pdf, srt, vtt) sent or forwarded to the bot comes into the library while the app is open. A long text that Telegram cut into several messages becomes one script, and editing the message in the bot chat updates the script on the phone unless it was edited there. If a file doesn't open, the bot says so under it. The bot keeps a script only until every connected phone takes it, 7 days at most; see PRIVACY.md. The bot's server is in `server/`.
+- **One release, two APKs.** Every release now has `Suflyor-<version>-online.apk` (about 30 MB, called lite up to 0.24: speech packs, updates and Telegram) and `Suflyor-<version>-offline.apk` (133 MB, models inside, no internet permission, the full APK up to 0.24). Either installs over the other and keeps your scripts. The lite 0.24 update check finds this version as before. Obtainium asks once which of the two files to take.
+
 ## 0.24 — 2026-12-15
 
 - **Subtitles as scripts.** SRT and WebVTT files open like any other script: each subtitle becomes a paragraph, and cue numbers, timings, tags and comments are left out. A number that is part of the dialogue stays. Thanks to @FayazNoor (#147).

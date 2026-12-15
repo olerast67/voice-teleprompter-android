@@ -17,6 +17,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The Telegram bot behind the online build's "scripts from Telegram" (server/).
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the bot server
+        working-directory: server
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q --require-hashes -r requirements.lock
+          /tmp/venv/bin/pip install -q pytest==9.0.3
+          /tmp/venv/bin/python -m pytest -q
+
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -57,7 +73,7 @@ jobs:
       - name: Build, test and lint
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace assembleDebug assembleLite testDebugUnitTest lintDebug
+          ./gradlew --no-daemon --stacktrace assembleDebug assembleOnline testDebugUnitTest lintDebug
 
       # Contributors and testers can install a pull request's build without building it: it installs next to the
       # regular app (applicationIdSuffix .debug), so the real script library stays untouched.

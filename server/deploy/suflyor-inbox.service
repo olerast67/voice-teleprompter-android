@@ -1,0 +1,76 @@
+# /etc/systemd/system/suflyor-inbox.service: @suflyorbot and the API for Suflyor (suflyor.olerast.com).
+# Code /opt/suflyor/app and the venv /opt/suflyor/.venv belong to root: the bot can't rewrite itself.
+# Token: /etc/suflyor/bot.env (root:suflyor 640), set with `ssh -t artel-vps set-bot-token BOT_TOKEN /etc/suflyor/bot.env`.
+# Database: /var/lib/suflyor-inbox/inbox.db, scripts live there only until the phone takes them (7 days at most).
+[Unit]
+Description=Suflyor inbox: Telegram bot and phone API
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=20
+OnFailure=tg-alert@%n.service
+
+[Service]
+Type=simple
+User=suflyor
+Group=suflyor
+WorkingDirectory=/opt/suflyor/app
+EnvironmentFile=/etc/suflyor/bot.env
+Environment=SUFLYOR_DB=/var/lib/suflyor-inbox/inbox.db
+Environment=SUFLYOR_HOST=127.0.0.1
+Environment=SUFLYOR_PORT=8120
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=MALLOC_ARENA_MAX=2
+ExecStart=/opt/suflyor/.venv/bin/python -m suflyor_inbox
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+UMask=0077
+
+StateDirectory=suflyor-inbox
+StateDirectoryMode=0700
+
+# a small service next to bigger ones: it gives way under load and memory pressure
+MemoryHigh=200M
+MemoryMax=300M
+TasksMax=32
+CPUQuota=50%
+OOMScoreAdjust=300
+LimitNOFILE=8192
+
+# other projects on this server are out of sight: /opt shows only this one, the web roots, backups, logs and
+# Caddy's data are hidden
+TemporaryFileSystem=/opt:ro
+BindReadOnlyPaths=/opt/suflyor
+InaccessiblePaths=-/var/www -/var/backups -/var/log -/var/lib/caddy -/var/lib/docker -/etc/caddy -/etc/tg-alert.env -/srv
+
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+ProcSubset=pid
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RemoveIPC=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
