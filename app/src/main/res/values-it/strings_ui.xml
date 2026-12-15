@@ -20,6 +20,9 @@
     <string name="editor_title_new">Nuovo copione</string>
     <string name="editor_title_edit">Modifica copione</string>
     <string name="editor_action_done">Fatto</string>
+    <string name="editor_discard_title">Eliminare le modifiche non salvate?</string>
+    <string name="editor_action_discard">Elimina modifiche</string>
+    <string name="editor_keep_editing">Continua a modificare</string>
     <string name="editor_hint_title">Titolo</string>
     <string name="editor_hint_text">Incolla o digita il testo. Inizia ogni paragrafo su una nuova riga.</string>
     <string name="editor_syntax_help">**grassetto**, # intestazione, [nota] – visibile, da non leggere ad alta voce</string>

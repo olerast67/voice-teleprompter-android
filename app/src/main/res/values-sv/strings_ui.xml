@@ -20,6 +20,9 @@
     <string name="editor_title_new">Nytt manus</string>
     <string name="editor_title_edit">Redigera manus</string>
     <string name="editor_action_done">Klar</string>
+    <string name="editor_discard_title">Vill du kasta osparade ändringar?</string>
+    <string name="editor_action_discard">Kasta</string>
+    <string name="editor_keep_editing">Fortsätt redigera</string>
     <string name="editor_hint_title">Titel</string>
     <string name="editor_hint_text">Klistra in eller skriv texten. Börja varje stycke på en ny rad.</string>
     <string name="editor_syntax_help">**fetstil**, # rubrik, [anteckning] – visas utan att läsas upp</string>

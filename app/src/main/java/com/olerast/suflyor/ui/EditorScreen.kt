@@ -1,5 +1,6 @@
 package com.olerast.suflyor.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -54,9 +56,18 @@ fun EditorScreen(
     onCancel: () -> Unit,
     onSave: (title: String, text: String) -> Unit,
 ) {
+    val originalTitle = remember { initialTitle }
+    val originalText = remember { initialText }
     // Saveable: typed text survives the app being killed in the background.
-    var title by rememberSaveable { mutableStateOf(initialTitle) }
-    var text by rememberSaveable { mutableStateOf(initialText) }
+    var title by rememberSaveable { mutableStateOf(originalTitle) }
+    var text by rememberSaveable { mutableStateOf(originalText) }
+    var confirmDiscard by rememberSaveable { mutableStateOf(false) }
+
+    fun requestExit() {
+        if (title != originalTitle || text != originalText) confirmDiscard = true else onCancel()
+    }
+    BackHandler(onBack = ::requestExit)
+
     val canSave = text.isNotBlank()
     val untitled = stringResource(R.string.common_untitled)
     // Live length of the take: counted like the saved script, off the main thread, after typing pauses.
@@ -68,7 +79,7 @@ fun EditorScreen(
     val wpm = App.instance.settings.autoScrollWpm
 
     Column(Modifier.fillMaxSize().background(Palette.Bg).statusBarsPadding().navigationBarsPadding().imePadding()) {
-        TopBar(stringResource(if (isNew) R.string.editor_title_new else R.string.editor_title_edit), onBack = onCancel) {
+        TopBar(stringResource(if (isNew) R.string.editor_title_new else R.string.editor_title_edit), onBack = ::requestExit) {
             TextButton(onClick = { if (canSave) onSave(title.ifBlank { untitled }, text) }) {
                 Text(
                     stringResource(R.string.editor_action_done),
@@ -135,6 +146,24 @@ fun EditorScreen(
             style = MaterialTheme.typography.bodyMedium,
             color = Palette.TextMuted,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
+        )
+    }
+
+    if (confirmDiscard) {
+        AlertDialog(
+            onDismissRequest = { confirmDiscard = false },
+            containerColor = Palette.Surface,
+            title = { Text(stringResource(R.string.editor_discard_title)) },
+            confirmButton = {
+                TextButton(onClick = onCancel) {
+                    Text(stringResource(R.string.editor_action_discard), color = Palette.Danger)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmDiscard = false }) {
+                    Text(stringResource(R.string.editor_keep_editing), color = Palette.Text)
+                }
+            },
         )
     }
 }

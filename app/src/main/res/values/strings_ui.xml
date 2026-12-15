@@ -21,6 +21,9 @@
     <string name="editor_title_new">New script</string>
     <string name="editor_title_edit">Edit script</string>
     <string name="editor_action_done">Done</string>
+    <string name="editor_discard_title">Discard unsaved changes?</string>
+    <string name="editor_action_discard">Discard</string>
+    <string name="editor_keep_editing">Keep editing</string>
     <string name="editor_hint_title">Title</string>
     <string name="editor_hint_text">Paste or type your text. Start each paragraph on a new line.</string>
     <string name="editor_syntax_help">**bold**: emphasis, # heading, [note]: shown, not read aloud</string>

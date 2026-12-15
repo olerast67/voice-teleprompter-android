@@ -17,6 +17,9 @@
     <string name="editor_title_new">Novo roteiro</string>
     <string name="editor_title_edit">Editar roteiro</string>
     <string name="editor_action_done">Concluir</string>
+    <string name="editor_discard_title">Descartar alterações não salvas?</string>
+    <string name="editor_action_discard">Descartar</string>
+    <string name="editor_keep_editing">Continuar editando</string>
     <string name="editor_hint_title">Título</string>
     <string name="editor_hint_text">Cole ou digite seu texto. Comece cada parágrafo em uma nova linha.</string>
     <string name="editor_syntax_help">**negrito**: destaque, # título, [nota]: aparece, mas não é lida em voz alta</string>

@@ -20,6 +20,9 @@
     <string name="editor_title_new">Новий сценарій</string>
     <string name="editor_title_edit">Редагування сценарію</string>
     <string name="editor_action_done">Готово</string>
+    <string name="editor_discard_title">Відхилити незбережені зміни?</string>
+    <string name="editor_action_discard">Відхилити</string>
+    <string name="editor_keep_editing">Продовжити редагування</string>
     <string name="editor_hint_title">Назва</string>
     <string name="editor_hint_text">Вставте або наберіть текст. Кожен абзац починайте з нового рядка.</string>
     <string name="editor_syntax_help">**жирний**: акцент, # заголовок, [нотатка]: видно, але не читається вголос</string>
