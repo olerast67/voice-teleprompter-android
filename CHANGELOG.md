@@ -2,7 +2,7 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
-## Unreleased
+## 0.27 — 2026-12-15
 
 - **Swipe a script left to delete it**, with "Undo" for 8 seconds instead of a confirmation.
 - **Select several scripts** with a long press, then copy their text, share them, send them to Telegram or delete them.
