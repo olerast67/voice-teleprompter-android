@@ -2,10 +2,16 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
-## Unreleased
+## 0.25 — 2026-12-15
 
-- **Scripts from Telegram.** Settings → Telegram → Connect Telegram links the app to [@suflyorbot](https://t.me/suflyorbot); the bot shows the phone's name and links it after you confirm. A message or a file (docx, odt, rtf, txt, md, html, pdf, srt, vtt) sent or forwarded to the bot comes into the library while the app is open. A long text that Telegram cut into several messages becomes one script, and editing the message in the bot chat updates the script on the phone unless it was edited there. If a file doesn't open, the bot says so under it. The bot keeps a script only until every connected phone takes it, 7 days at most; see PRIVACY.md. The bot's server is in `server/`.
+- **Scripts from Telegram.** Settings → Telegram → Connect Telegram links the app to [@suflyorbot](https://t.me/suflyorbot); the bot shows the phone's name and links it after you confirm. A message or a file (docx, odt, rtf, txt, md, html, pdf, srt, vtt) sent or forwarded to the bot comes into the library while the app is open. A long text that Telegram cut into several messages becomes one script, and editing the message in the bot chat updates the script on the phone unless it was edited there. If a file doesn't open, the bot says why under it: too long, no text, a password, or a format the app can't read. The bot keeps a script only until every connected phone takes it, 7 days at most; see PRIVACY.md. The bot's server is in `server/`.
 - **One release, two APKs.** Every release now has `Suflyor-<version>-online.apk` (about 30 MB, called lite up to 0.24: speech packs, updates and Telegram) and `Suflyor-<version>-offline.apk` (133 MB, models inside, no internet permission, the full APK up to 0.24). Either installs over the other and keeps your scripts. The lite 0.24 update check finds this version as before. Obtainium asks once which of the two files to take.
+- **Remote keys one by one.** In Settings → Remote and buttons every key of an action is a chip; a tap removes that key and keeps the others. An action left without keys stays so after a restart. Thanks to @FayazNoor (#150).
+- The editor asks before Back or the arrow throws away a changed title or text. Thanks to @FayazNoor (#151).
+- Deleting a speech pack and clearing the log ask first; the pack question names the language and its size. Thanks to @FayazNoor (#153).
+- Speech pack install errors are in the app's language and say what went wrong: the file didn't open, its contents are wrong, it couldn't be read or written, or it couldn't be moved into place. Thanks to @FayazNoor (#152).
+- TalkBack reads the names of the search field and of the editor's title and text fields while they hold text. Thanks to @FayazNoor (#154).
+- For developers: five entries left the lint baseline; the floating window takes the status bar height from the window insets. Thanks to @FayazNoor (#155).
 
 ## 0.24 — 2026-12-15
 

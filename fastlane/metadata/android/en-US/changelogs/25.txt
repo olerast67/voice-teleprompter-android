@@ -1,0 +1,5 @@
+- Scripts from Telegram: forward a message or a file to @suflyorbot, and it opens in the app (Suflyor, the online APK).
+- One release, two APKs: Suflyor (online, 30 MB) and Suflyor Offline (models inside, no internet).
+- Remove remote keys one by one.
+- The editor asks before discarding changes; deleting a speech pack and clearing the log ask first.
+- Speech pack errors in your language.
