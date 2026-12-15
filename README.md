@@ -93,7 +93,7 @@ Most of this needs no code. The full list of open tasks is in [issue #39](https:
 - The editor counts words and the length of the take as you type.
 
 **Imports almost anything**
-- TXT (UTF-8, UTF-16, Windows-1251, KOI8-R), Markdown and Obsidian notes, DOCX, ODT, RTF, HTML and PDF (PDF needs Android 15, or Android 12–14 with recent Google Play system updates).
+- TXT (UTF-8, UTF-16, Windows-1251, KOI8-R), Markdown and Obsidian notes, DOCX, ODT, RTF, HTML, SRT and WebVTT subtitles (the spoken lines only) and PDF (PDF needs Android 15, or Android 12–14 with recent Google Play system updates).
 - Open from other apps with *Share* or *Open with*, paste from the clipboard, or type in the editor.
 - Long paragraphs are split into short phrases you can read in one breath.
 
@@ -212,7 +212,7 @@ cd suflyor
 | `.../track/ScriptTracker.kt` | Voice-following: word alignment against the script |
 | `.../speech` | Microphone capture and sherpa-onnx recognizer |
 | `.../session` | Session engine and foreground service |
-| `.../doc` | Importers: TXT, Markdown, DOCX, ODT, RTF, HTML, PDF |
+| `.../doc` | Importers: TXT, Markdown, DOCX, ODT, RTF, HTML, SRT, WebVTT, PDF |
 | `.../script` | Word normalization and phrase layout |
 | `app/src/test` | Unit tests for the tracker (with a random stress test) and importers |
 
