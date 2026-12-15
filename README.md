@@ -39,11 +39,7 @@ Scripts come from TXT, Markdown, DOCX, ODT, RTF, HTML, PDF, SRT and WebVTT files
 
 ## Scripts from Telegram
 
-<img src="docs/images/telegram.png" alt="A script sent to @suflyorbot; the bot replies that it is on the phone" width="270" align="right">
-
 Send or forward a text or a file to [@suflyorbot](https://t.me/suflyorbot), and it appears in Suflyor's library when you open the app. Connect it once in Settings → Telegram. The server keeps a script only until your phones take it, 7 days at most; what it stores is in [PRIVACY.md](PRIVACY.md#scripts-from-telegram), its code in [server/](server/).
-
-<br clear="right">
 
 ## Install
 
