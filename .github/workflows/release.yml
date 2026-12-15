@@ -73,7 +73,14 @@ jobs:
           # AGP 9 creates unit tests only for the tested build type (debug); they cover the same code.
           # assembleOnline: no speech models inside, internet for packs, updates and Telegram (Suflyor-<version>-online.apk).
           # assembleRelease: models inside, no network at all (Suflyor-<version>-offline.apk).
-          ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleRelease assembleOnline
+          # Maven Central sometimes answers 429 Too Many Requests to GitHub's runners: then one more try a minute later.
+          set -o pipefail
+          gradle_build() { ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleRelease assembleOnline 2>&1 | tee gradle.log; }
+          if ! gradle_build; then
+            grep -q "status code 429" gradle.log || exit 1
+            sleep 60
+            gradle_build
+          fi
 
       - name: Delete the signing key
         if: always()
