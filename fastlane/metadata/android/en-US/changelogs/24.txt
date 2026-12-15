@@ -1,0 +1,2 @@
+- Open SRT and WebVTT subtitles as scripts: only the spoken lines, without numbers and timings.
+- A speech pack install that fails no longer leaves files behind.

@@ -14,7 +14,7 @@
 <li>Landscape mode, Quick Settings tile, volume keys and Bluetooth remotes.</li>
 </ul>
 
-<p><b>Imports almost anything</b>: TXT, Markdown, DOCX, ODT, RTF, HTML and PDF.</p>
+<p><b>Imports almost anything</b>: TXT, Markdown, DOCX, ODT, RTF, HTML, PDF and SRT or WebVTT subtitles.</p>
 
 <p><b>Private</b>: speech is recognized on the phone, and audio never leaves it. The full APK has no internet permission; the lite APK connects only to GitHub, only when you tap to download a speech pack or an update. The accessibility service works only during a session and cannot read screen content.</p>
 
