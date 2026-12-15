@@ -2,7 +2,7 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
-## Unreleased
+## 0.26 — 2026-12-15
 
 - **Shooting queue.** Pick scripts in the order you film them; when one is filmed, the window moves on to the next without going back to the app. The "Shooting" widget (2x1 and 4x2) shows the next script and starts it over the camera app you used last.
 - **From clipboard.** A 1x1 widget makes a script of the copied text and opens it over the camera.
