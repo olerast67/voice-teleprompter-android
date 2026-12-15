@@ -44,6 +44,7 @@
     <string name="journal_share_title">发送日志</string>
     <string name="journal_cd_share">分享</string>
     <string name="journal_cd_clear">清除</string>
+    <string name="journal_confirm_clear">要清空日志吗？</string>
 
     <!-- 设置项的 −/+ 按钮；%1$s 是设置项名称 -->
     <string name="stepper_cd_decrease">减小%1$s</string>
@@ -236,6 +237,8 @@
     <string name="settings_pack_update">新版本，%1$s 下载</string>
     <string name="settings_pack_download">下载</string>
     <string name="settings_pack_delete">删除</string>
+    <string name="settings_pack_confirm_delete">要删除%1$s语音包（%2$s）吗？</string>
+    <string name="pack_delete_failed">无法删除%1$s语音包。</string>
     <string name="settings_pack_install_file">安装已下载的语音包</string>
     <string name="settings_pack_installing">正在安装语音包… %1$s</string>
     <string name="settings_pack_downloading">正在下载… %1$s / %2$s</string>

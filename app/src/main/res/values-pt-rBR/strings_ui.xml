@@ -39,6 +39,7 @@
     <string name="journal_share_title">Enviar registro</string>
     <string name="journal_cd_share">Compartilhar</string>
     <string name="journal_cd_clear">Limpar</string>
+    <string name="journal_confirm_clear">Limpar o registro?</string>
 
     <string name="stepper_cd_decrease">Diminuir %1$s</string>
     <string name="stepper_cd_increase">Aumentar %1$s</string>
@@ -224,6 +225,8 @@
     <string name="settings_pack_update">Nova versão, baixar %1$s</string>
     <string name="settings_pack_download">Baixar</string>
     <string name="settings_pack_delete">Excluir</string>
+    <string name="settings_pack_confirm_delete">Excluir o pacote de fala de %1$s (%2$s)?</string>
+    <string name="pack_delete_failed">Não foi possível excluir o pacote de fala de %1$s.</string>
     <string name="settings_pack_install_file">Instalar pacote baixado</string>
     <string name="settings_pack_installing">Instalando o pacote… %1$s</string>
     <string name="settings_pack_downloading">Baixando… %1$s de %2$s</string>

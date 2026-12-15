@@ -44,6 +44,7 @@
     <string name="journal_share_title">Günlüğü gönder</string>
     <string name="journal_cd_share">Paylaş</string>
     <string name="journal_cd_clear">Temizle</string>
+    <string name="journal_confirm_clear">Günlük temizlensin mi?</string>
 
     <!-- −/+ buttons of a setting; %1$s is the setting's name -->
     <string name="stepper_cd_decrease">Azalt: %1$s</string>
@@ -231,6 +232,8 @@
     <string name="settings_pack_update">Yeni sürüm, %1$s indirme</string>
     <string name="settings_pack_download">İndir</string>
     <string name="settings_pack_delete">Sil</string>
+    <string name="settings_pack_confirm_delete">%1$s konuşma paketi (%2$s) silinsin mi?</string>
+    <string name="pack_delete_failed">%1$s konuşma paketi silinemedi.</string>
     <string name="settings_pack_install_file">İndirilen paketi yükle</string>
     <string name="settings_pack_installing">Paket yükleniyor… %1$s</string>
     <string name="settings_pack_downloading">İndiriliyor… %1$s / %2$s</string>

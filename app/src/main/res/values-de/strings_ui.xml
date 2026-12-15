@@ -44,6 +44,7 @@
     <string name="journal_share_title">Protokoll senden</string>
     <string name="journal_cd_share">Teilen</string>
     <string name="journal_cd_clear">Leeren</string>
+    <string name="journal_confirm_clear">Protokoll leeren?</string>
 
     <!-- −/+ buttons of a setting; %1$s is the setting's name -->
     <string name="stepper_cd_decrease">%1$s verringern</string>
@@ -237,6 +238,8 @@
     <string name="settings_pack_update">Neue Version, %1$s Downloadgröße</string>
     <string name="settings_pack_download">Herunterladen</string>
     <string name="settings_pack_delete">Löschen</string>
+    <string name="settings_pack_confirm_delete">Sprachpaket für %1$s (%2$s) löschen?</string>
+    <string name="pack_delete_failed">Das Sprachpaket für %1$s konnte nicht gelöscht werden.</string>
     <string name="settings_pack_install_file">Heruntergeladenes Paket installieren</string>
     <string name="settings_pack_installing">Sprachpaket wird installiert… %1$s</string>
     <string name="settings_pack_downloading">Wird heruntergeladen… %1$s von %2$s</string>

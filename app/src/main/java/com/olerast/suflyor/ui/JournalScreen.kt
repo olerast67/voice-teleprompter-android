@@ -46,6 +46,7 @@ fun JournalScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     var lines by remember { mutableStateOf(DiagLog.text().lines()) }
     var crash by remember { mutableStateOf(CrashLog.read(context)) }
+    var confirmClear by remember { mutableStateOf(false) }
     DisposableEffect(Unit) {
         val listener = { lines = DiagLog.text().lines() }
         DiagLog.addListener(listener)
@@ -77,7 +78,7 @@ fun JournalScreen(onBack: () -> Unit) {
                     Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, fullText()), shareTitle),
                 )
             }) { Ic(R.drawable.ic_share, stringResource(R.string.journal_cd_share), tint = Palette.TextSecondary) }
-            IconButton(onClick = { DiagLog.clear() }) {
+            IconButton(onClick = { confirmClear = true }) {
                 Ic(R.drawable.ic_delete, stringResource(R.string.journal_cd_clear), tint = Palette.TextSecondary)
             }
         }
@@ -99,6 +100,14 @@ fun JournalScreen(onBack: () -> Unit) {
                     }
                 }
             }
+        }
+        if (confirmClear) {
+            ConfirmDeletionDialog(
+                title = stringResource(R.string.journal_confirm_clear),
+                action = stringResource(R.string.journal_cd_clear),
+                onDismiss = { confirmClear = false },
+                onConfirm = DiagLog::clear,
+            )
         }
         LazyColumn(Modifier.weight(1f).padding(horizontal = 14.dp), state = listState) {
             items(lines) { line ->

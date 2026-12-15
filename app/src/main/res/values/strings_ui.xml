@@ -45,6 +45,7 @@
     <string name="journal_share_title">Send log</string>
     <string name="journal_cd_share">Share</string>
     <string name="journal_cd_clear">Clear</string>
+    <string name="journal_confirm_clear">Clear the log?</string>
 
     <!-- −/+ buttons of a setting; %1$s is the setting's name -->
     <string name="stepper_cd_decrease">Decrease %1$s</string>
@@ -240,6 +241,8 @@
     <string name="settings_pack_update">New version, %1$s download</string>
     <string name="settings_pack_download">Download</string>
     <string name="settings_pack_delete">Delete</string>
+    <string name="settings_pack_confirm_delete">Delete the %1$s speech pack (%2$s)?</string>
+    <string name="pack_delete_failed">Could not delete the %1$s speech pack.</string>
     <string name="settings_pack_install_file">Install downloaded pack</string>
     <string name="settings_pack_installing">Installing the pack… %1$s</string>
     <string name="settings_pack_downloading">Downloading… %1$s of %2$s</string>

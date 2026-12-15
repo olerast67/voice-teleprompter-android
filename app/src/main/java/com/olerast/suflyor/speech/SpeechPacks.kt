@@ -144,9 +144,7 @@ object SpeechPacks {
         }
     }
 
-    fun delete(context: Context, lang: SpeechLang) {
-        dir(context, lang).deleteRecursively()
-    }
+    fun delete(context: Context, lang: SpeechLang): Boolean = dir(context, lang).deleteRecursively()
 
     /** Only flat file names from the expected set: a zip can't write outside the folder ("../") or drop other files. */
     private fun unzip(zip: File, into: File) {

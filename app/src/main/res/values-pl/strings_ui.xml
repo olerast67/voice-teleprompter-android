@@ -44,6 +44,7 @@
     <string name="journal_share_title">Wyślij dziennik</string>
     <string name="journal_cd_share">Udostępnij</string>
     <string name="journal_cd_clear">Wyczyść</string>
+    <string name="journal_confirm_clear">Wyczyścić dziennik?</string>
 
     <!-- −/+ buttons of a setting; %1$s is the setting's name -->
     <string name="stepper_cd_decrease">Zmniejsz: %1$s</string>
@@ -239,6 +240,8 @@
     <string name="settings_pack_update">Nowa wersja, do pobrania: %1$s</string>
     <string name="settings_pack_download">Pobierz</string>
     <string name="settings_pack_delete">Usuń</string>
+    <string name="settings_pack_confirm_delete">Usunąć pakiet mowy „%1$s” (%2$s)?</string>
+    <string name="pack_delete_failed">Nie udało się usunąć pakietu mowy „%1$s”.</string>
     <string name="settings_pack_install_file">Zainstaluj pobrany pakiet</string>
     <string name="settings_pack_installing">Instalowanie pakietu… %1$s</string>
     <string name="settings_pack_downloading">Pobieranie… %1$s z %2$s</string>
