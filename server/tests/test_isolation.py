@@ -90,6 +90,20 @@ def test_remove_and_last(env, monkeypatch):
     run(env, scenario)
 
 
+def test_send_failure_does_not_report_success(env, monkeypatch):
+    async def scenario(c):
+        _, token = await env.linked_device(CHAT)
+        async def unavailable(method, **kw):
+            assert kw["chat_id"] == CHAT
+            return None
+        monkeypatch.setattr(env.tg, "quiet", unavailable)
+        for text in ("sample", "я" * 5000):
+            response = await c.post("/v1/send", headers=auth(token), json={"text": text})
+            assert response.status == 502
+        assert not env.store.items_of(CHAT)
+    run(env, scenario)
+
+
 def test_outgoing_is_bound_to_device_chat(env):
     async def scenario(c):
         _, token = await env.linked_device(CHAT)

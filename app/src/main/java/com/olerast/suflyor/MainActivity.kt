@@ -121,6 +121,12 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
+        // Intercept remote keys before Compose, delegating all other window events to Android.
+        val delegate = requireNotNull(window.callback)
+        window.callback = object : android.view.Window.Callback by delegate {
+            override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+                handleRemoteKey(event) || delegate.dispatchKeyEvent(event)
+        }
         savedInstanceState?.getStringArrayList(KEY_BACK_STACK)?.let { saved ->
             val restored = saved.mapNotNull(::decodeScreen)
             if (restored.isNotEmpty()) {
@@ -231,7 +237,7 @@ class MainActivity : ComponentActivity() {
     }
 
     /** While a remote button is being assigned in Settings, the next key press goes there. */
-    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+    private fun handleRemoteKey(event: KeyEvent): Boolean {
         if (KeyLearning.action != null && event.keyCode != KeyEvent.KEYCODE_BACK) {
             if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) KeyLearning.offer(event.keyCode)
             return true
@@ -245,7 +251,7 @@ class MainActivity : ComponentActivity() {
                 return true
             }
         }
-        return super.dispatchKeyEvent(event)
+        return false
     }
 
     // ---- navigation ---------------------------------------------------------------------------------------------
@@ -393,7 +399,7 @@ class MainActivity : ComponentActivity() {
 
     private fun startOverlay(target: LaunchTarget) {
         if (app.engine.state.mode == SessionEngine.Mode.IN_APP) app.engine.stop()
-        val problem = OverlayHost.startSession(this)
+        val problem = OverlayHost.startSession(this, target)
         if (problem != null) {
             toast(getString(problem.message))
             push(Screen.Settings(SettingsPage.READINESS))

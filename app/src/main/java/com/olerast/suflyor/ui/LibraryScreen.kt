@@ -173,8 +173,7 @@ fun LibraryScreen(
                 if (choosing) {
                     val position = queue.order.indexOf(meta.id)
                     Row(Modifier.fillMaxWidth().clickable {
-                        if (position >= 0) app.scripts.saveQueue(queue.order - meta.id)
-                        else app.scripts.enqueue(meta.id)
+                        app.scripts.saveQueue(queue.toggle(meta.id))
                     }.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(if (position < 0) "+" else (position + 1).toString(), Modifier.width(40.dp), color = Palette.Accent)
                         Text(meta.title, Modifier.weight(1f))

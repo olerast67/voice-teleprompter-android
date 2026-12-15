@@ -6,5 +6,6 @@ internal class ShootQueue(ids: List<String>, filmed: Set<String>) {
     val done = order.size - remaining.size
     val complete = order.isNotEmpty() && remaining.isEmpty()
     val next = remaining.firstOrNull()
+    fun toggle(id: String) = if (id in order) order - id else order + id
     fun promote(id: String) = if (id in remaining) listOf(id) + (order - id) else order
 }

@@ -4,6 +4,7 @@ import com.olerast.suflyor.doc.ImportError
 import com.olerast.suflyor.doc.ImportException
 import org.json.JSONObject
 import java.security.MessageDigest
+import com.olerast.suflyor.doc.ScriptDocument
 
 /** What the bot's server says (see server/README.md), parsed without Android, so it is unit-tested. */
 object InboxProtocol {
@@ -106,6 +107,29 @@ object InboxProtocol {
         currentHash == known.textHash -> Action.Replace(known.scriptId)
         else -> Action.Add
     }
+
+    // Length-prefixed fields keep arbitrary script text distinct from structure. Old text-only
+    // signatures deliberately never authorize a destructive operation.
+    fun fingerprint(doc: ScriptDocument): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        fun field(value: String) {
+            val bytes = value.toByteArray()
+            digest.update(("${bytes.size}:").toByteArray())
+            digest.update(bytes)
+        }
+        field(doc.title)
+        field(doc.format)
+        field(doc.speechLang.orEmpty())
+        for (paragraph in doc.paragraphs) {
+            field(paragraph.kind.name)
+            field(paragraph.text)
+            field(paragraph.emphasis.joinToString(",") { "${it.first}:${it.last}" })
+        }
+        return "v2:" + digest.digest().joinToString("") { "%02x".format(it) }
+    }
+
+    fun canRemove(known: Known, revision: Int, doc: ScriptDocument) =
+        known.revision == revision && known.textHash == fingerprint(doc)
 
     fun hash(text: String): String =
         MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }.take(32)

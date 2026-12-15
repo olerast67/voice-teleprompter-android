@@ -67,6 +67,7 @@
     <string name="settings_lead_title">Antecipação</string>
     <plurals name="settings_lead_value">
         <item quantity="one">%d palavra</item>
+        <item quantity="many">%d palavras</item>
         <item quantity="other">%d palavras</item>
     </plurals>
     <string name="settings_lead_hint">Quanto o texto avança à frente do que foi reconhecido enquanto você fala</string>

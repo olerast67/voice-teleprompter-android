@@ -40,12 +40,12 @@ class ShootActivity : ComponentActivity() {
             scripts.select(next)
             if (scripts.currentId == next) {
                 scripts.activeQueueId = next
-                val problem = OverlayHost.startSession(this)
+                val target = camera()
+                val problem = OverlayHost.startSession(this, target)
                 if (problem != null) {
                     scripts.activeQueueId = null
                     Toast.makeText(this, problem.message, Toast.LENGTH_SHORT).show()
                 } else {
-                    val target = camera()
                     runCatching { startActivity(target.launchIntent(this) ?: LaunchTarget.Camera.launchIntent(this)) }
                         .onFailure {
                             OverlayHost.stopSession(this)

@@ -2,7 +2,7 @@ package com.olerast.suflyor.ui
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
 import android.text.format.Formatter
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -165,6 +165,6 @@ private fun SmallButton(text: String, background: Color, foreground: Color, onCl
 
 /** The full build has no internet permission: the browser downloads the pack, and the user picks the file. */
 private fun openInBrowser(context: Context, url: String) {
-    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
         .onFailure { Toast.makeText(context, url, Toast.LENGTH_LONG).show() }
 }

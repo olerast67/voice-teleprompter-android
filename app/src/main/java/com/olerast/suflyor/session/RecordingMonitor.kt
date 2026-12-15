@@ -27,9 +27,13 @@ class RecordingMonitor(
         val channels: Int,
         val device: String?,
     ) {
-        /** Another app taking sound, as cameras do; the assistant waiting for its wake word is not a take. */
-        val isTake: Boolean
-            get() = !ours && source != MediaRecorder.AudioSource.VOICE_RECOGNITION && source !in SYSTEM_SOURCES
+        // A generic microphone can also be a voice memo. Only trust it in the selected camera app.
+        fun isTake(cameraInFront: Boolean): Boolean = !ours && !silenced && when (source) {
+            MediaRecorder.AudioSource.CAMCORDER -> true
+            MediaRecorder.AudioSource.MIC, MediaRecorder.AudioSource.DEFAULT,
+            MediaRecorder.AudioSource.UNPROCESSED -> cameraInFront
+            else -> false
+        }
 
         /** English in every UI language: goes to the journal and the window's diagnostics line. */
         fun describe(): String {
@@ -90,8 +94,4 @@ class RecordingMonitor(
         return if (name != null) "$type ($name)" else type
     }
 
-    private companion object {
-        /** Radio tuner, wake word, echo reference: hidden AudioSource constants. */
-        val SYSTEM_SOURCES = 1997..1999
-    }
 }

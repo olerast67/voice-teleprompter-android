@@ -65,16 +65,6 @@ class ScriptRepository(context: Context, private val settings: Settings) {
     internal var activeQueueId: String? = null
     internal var chooseQueue by mutableStateOf(false)
 
-    internal fun enqueue(id: String) {
-        if (id in filmedScripts) {
-            if (currentId == id) clearFilmed() else {
-                filmedPrefs.edit { remove(id) }
-                setScriptFilmed(id, false)
-            }
-        }
-        saveQueue(queue.order + id)
-    }
-
     internal fun saveQueue(ids: List<String>) {
         order = ids.distinct()
         filmedPrefs.edit { putString("queue", order.joinToString(",")) }

@@ -6,6 +6,7 @@
         <!-- Recognizer and tracker benchmark over a WAV file, driven with adb (see AsrBench). -->
         <receiver
             android:name="com.olerast.suflyor.bench.AsrBench"
+            android:permission="android.permission.DUMP"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.olerast.suflyor.BENCH" />

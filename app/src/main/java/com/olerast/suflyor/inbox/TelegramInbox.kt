@@ -324,7 +324,7 @@ object TelegramInbox {
                     val known = InboxProtocol.Known.decode(prefs.getString(key, null)) ?: return@onMain
                     val scripts = App.instance.scripts
                     val doc = scripts.documentOf(known.scriptId) ?: return@onMain
-                    if (known.revision != item.revision || prefs.getString("snapshot:" + item.origin, null) != fingerprint(doc)) return@onMain
+                    if (!InboxProtocol.canRemove(known, item.revision, doc)) return@onMain
                     busy = editingId == known.scriptId ||
                         (scripts.currentId == known.scriptId && App.instance.engine.state.mode != SessionEngine.Mode.IDLE)
                     if (!busy) {
@@ -385,7 +385,7 @@ object TelegramInbox {
     private fun save(item: InboxProtocol.Item, doc: ScriptDocument, names: MutableList<String>?): Boolean {
         val scripts = App.instance.scripts
         val known = InboxProtocol.Known.decode(prefs.getString(KNOWN_PREFIX + item.origin, null))
-        val currentHash = known?.let { k -> scripts.documentOf(k.scriptId)?.let { InboxProtocol.hash(textOf(it)) } }
+        val currentHash = known?.let { k -> scripts.documentOf(k.scriptId)?.let(InboxProtocol::fingerprint) }
         var action = InboxProtocol.decide(known, item.revision, currentHash)
         // the script being read right now isn't changed under the reader: the new version comes next to it
         if (action is InboxProtocol.Action.Replace && (action.scriptId == editingId ||
@@ -403,18 +403,13 @@ object TelegramInbox {
         }
         val written = scripts.documentOf(id) ?: doc
         prefs.edit {
-            putString(KNOWN_PREFIX + item.origin, InboxProtocol.Known(id, item.revision, InboxProtocol.hash(textOf(written))).encode())
-            putString("snapshot:" + item.origin, fingerprint(written))
+            putString(KNOWN_PREFIX + item.origin, InboxProtocol.Known(id, item.revision, InboxProtocol.fingerprint(written)).encode())
+            remove("snapshot:" + item.origin)
         }
         DiagLog.i("Telegram: script received (${item.kind}, revision ${item.revision})")
         if (names == null) toast(app.getString(R.string.telegram_received, doc.title)) else names.add(doc.title)
         return true
     }
-
-    private fun fingerprint(doc: ScriptDocument) =
-        InboxProtocol.hash(listOf(doc.title, doc.speechLang, doc.paragraphs).toString())
-
-    private fun textOf(doc: ScriptDocument) = doc.paragraphs.joinToString("\n") { it.text }
 
     /** Ids taken but maybe not confirmed (the confirmation failed): not imported twice. */
     private fun seen(): List<String> = prefs.getString(KEY_SEEN, "").orEmpty().split(',').filter { it.isNotEmpty() }

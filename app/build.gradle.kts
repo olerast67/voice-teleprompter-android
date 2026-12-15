@@ -22,6 +22,7 @@ fun signingValue(env: String, prop: String): String? = System.getenv(env) ?: key
 val releaseStoreFile = signingValue("SUFLYOR_KEYSTORE_FILE", "storeFile")
 
 android {
+    bundle.language.enableSplit = false
     sourceSets.getByName("release").java.srcDir("src/noNetwork/java")
     sourceSets.getByName("debug").java.srcDir("src/noNetwork/java")
     namespace = "com.olerast.suflyor"
@@ -110,9 +111,8 @@ android {
         }
     }
 
-    // CI runs lintDebug: new problems fail the build, the ones known when lint was added sit in the baseline.
+    // Keep all lint errors visible in CI for both offline and online code.
     lint {
-        baseline = file("lint-baseline.xml")
         abortOnError = true
         checkReleaseBuilds = false
     }
@@ -131,6 +131,8 @@ kotlin {
 }
 
 dependencies {
+    // The manifest configures InitializationProvider directly, including in builds without WorkManager.
+    implementation("androidx.startup:startup-runtime:1.1.1")
     add("onlineImplementation", "androidx.work:work-runtime:2.10.1")
     // sherpa-onnx v1.13.8 (Apache-2.0), downloaded by fetchSpeechAssets.
     implementation(files("libs/sherpa-onnx-1.13.8.aar"))

@@ -558,7 +558,7 @@ class OverlayController(private val context: Context, private val windowType: In
         prompter.setProgress(s.nextToken)
         renderSection(s)
         if (s.countdown > 0) {
-            countdown.text = s.countdown.toString()
+            countdown.text = String.format(context.resources.configuration.locales[0], "%d", s.countdown)
             countdown.visibility = View.VISIBLE
         } else {
             countdown.visibility = View.GONE
@@ -642,8 +642,13 @@ class OverlayController(private val context: Context, private val windowType: In
         contentDescription = context.getString(R.string.section_filmed)
         background = ripple()
         setOnClickListener {
-            val key = section()?.key ?: return@setOnClickListener
-            app.scripts.setFilmed(key, key !in app.scripts.filmed)
+            val key = section()?.key
+            if (key != null) app.scripts.setFilmed(key, key !in app.scripts.filmed)
+            else if (app.scripts.model.sections.isEmpty()) {
+                val id = app.scripts.activeQueueId ?: return@setOnClickListener
+                app.scripts.setScriptFilmed(id, id !in app.scripts.filmedScripts)
+            }
+            OverlayHost.advanceIfFilmed()
             renderSection(app.engine.state)
             if (sectionList.isVisible) fillSectionList()
         }
@@ -651,6 +656,10 @@ class OverlayController(private val context: Context, private val windowType: In
 
     private fun showMark(view: ImageView, section: ScriptSection) {
         val filmed = section.key in app.scripts.filmed
+        showMark(view, filmed)
+    }
+
+    private fun showMark(view: ImageView, filmed: Boolean) {
         view.setImageResource(if (filmed) R.drawable.ic_check_circle else R.drawable.ic_circle)
         view.imageTintList = ColorStateList.valueOf(if (filmed) PrompterView.ACCENT else Color.argb(150, 255, 255, 255))
         view.isSelected = filmed
@@ -667,7 +676,15 @@ class OverlayController(private val context: Context, private val windowType: In
         val model = app.scripts.model
         val index = model.sectionAt(s.nextToken)
         val section = model.sections.getOrNull(index)
-        val show = section != null && !locked
+        val queued = app.scripts.activeQueueId
+        val show = (section != null || queued != null) && !locked
+        if (section == null && queued != null) {
+            if (sectionTitle.text != model.title) sectionTitle.text = model.title
+            val filmed = queued in app.scripts.filmedScripts
+            if (shownSection != null || sectionMark.isSelected != filmed || sectionMark.drawable == null) showMark(sectionMark, filmed)
+            shownSection = null
+            sectionList.isVisible = false
+        }
         if (sectionBar.isVisible != show) {
             sectionBar.isVisible = show
             frame?.let { runCatching { wm.updateViewLayout(it, params) } }

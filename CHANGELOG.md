@@ -4,6 +4,10 @@ All notable changes to Suflyor. Versions follow `versionName` in `app/build.grad
 
 ## Unreleased
 
+- Keep local title, language and formatting edits safe during Telegram updates and removal.
+- Preserve filmed marks during queue selection. Ignore muted captures and manual seeks for automatic completion.
+- Use matched words for take analysis, exclude pauses from speaking pace and store compressed take history per script.
+
 - Telegram can resend the last script and request deletion of unchanged copies.
 
 - Send a script from the share menu to the linked Telegram chat.

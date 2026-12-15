@@ -11,5 +11,7 @@
     <!-- The Telegram token stays with this phone: two phones with one token would take each other's scripts. -->
     <device-transfer>
         <exclude domain="sharedpref" path="telegram.xml" />
+        <exclude domain="sharedpref" path="takes.xml" />
+        <exclude domain="file" path="takes/" />
     </device-transfer>
 </data-extraction-rules>
