@@ -236,7 +236,10 @@
     <string name="pack_installed">%1$s instalado</string>
     <string name="pack_unknown_file">Este arquivo não é um pacote de fala do Suflyor, ou o download não terminou. Baixe de novo.</string>
     <string name="pack_no_space">Sem espaço: o pacote precisa de %1$s</string>
-    <string name="pack_failed">Não foi possível instalar o pacote: %1$s</string>
+    <string name="pack_cannot_open">Não foi possível abrir o pacote de fala.</string>
+    <string name="pack_bad_contents">O conteúdo do pacote de fala é inválido.</string>
+    <string name="pack_read_write_failed">Não foi possível ler ou gravar o pacote de fala.</string>
+    <string name="pack_move_failed">Não foi possível mover o pacote de fala para a pasta de instalação.</string>
     <string name="pack_deleted">%1$s removido</string>
     <string name="settings_packs_hint_lite">Esta versão leve não tem modelos de voz. Baixe uma vez o pacote do idioma em que você lê: ele vem das versões do Suflyor no GitHub e só é instalado se corresponder à soma de verificação incluída no app.</string>
     <string name="settings_ready_pack_hint">A versão leve precisa do pacote de fala do seu idioma</string>

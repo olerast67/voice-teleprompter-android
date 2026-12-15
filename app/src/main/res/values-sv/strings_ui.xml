@@ -249,7 +249,10 @@
     <string name="pack_installed">Språkpaketet för %1$s installerades</string>
     <string name="pack_unknown_file">Filen är inget Suflyor-språkpaket eller så slutfördes inte nedladdningen. Ladda ned filen igen.</string>
     <string name="pack_no_space">Det finns inte tillräckligt med utrymme. Paketet kräver %1$s.</string>
-    <string name="pack_failed">Det gick inte att installera paketet: %1$s</string>
+    <string name="pack_cannot_open">Det gick inte att öppna språkpaketet.</string>
+    <string name="pack_bad_contents">Språkpaketets innehåll är ogiltigt.</string>
+    <string name="pack_read_write_failed">Det gick inte att läsa eller skriva språkpaketet.</string>
+    <string name="pack_move_failed">Det gick inte att flytta språkpaketet till installationsmappen.</string>
     <string name="pack_deleted">Språkpaketet för %1$s togs bort</string>
     <string name="settings_packs_hint_lite">Den här lätta versionen har inga talmodeller. Ladda ner paketet för språket du läser på en gång: det kommer från Suflyors releaser på GitHub och installeras bara om det stämmer med kontrollsumman i appen.</string>
     <string name="settings_ready_pack_hint">Lite-versionen behöver ett språkpaket för ditt språk</string>

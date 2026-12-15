@@ -2,11 +2,14 @@ package com.olerast.suflyor.speech
 
 import android.content.Context
 import com.olerast.suflyor.BuildConfig
+import com.olerast.suflyor.diag.DiagLog
 import com.olerast.suflyor.script.SpeechLang
 import org.json.JSONObject
 import java.io.File
+import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
+import java.util.zip.ZipException
 import java.util.zip.ZipInputStream
 
 /**
@@ -83,8 +86,13 @@ object SpeechPacks {
 
         data class NoSpace(val needBytes: Long) : InstallResult
 
-        data class Failed(val detail: String) : InstallResult
+        data object CannotOpen : InstallResult
+        data object BadContents : InstallResult
+        data object ReadWriteFailed : InstallResult
+        data object MoveFailed : InstallResult
     }
+
+    private class MoveException(message: String) : IOException(message)
 
     /**
      * Copies [input] to a temporary file while hashing it, checks the hash against [catalog], then unpacks the zip into
@@ -93,14 +101,20 @@ object SpeechPacks {
      * @param onProgress bytes read so far.
      */
     fun install(context: Context, input: InputStream, onProgress: (Long) -> Unit = {}): InstallResult =
-        installInto(root(context), input, catalog, onProgress)
+        installInto(root(context), input, catalog, onError = { DiagLog.e("Speech pack install failed", it) }, onProgress = onProgress)
 
     /** [install] without Android: the packs' folder and the accepted packs are given (tests use their own). */
-    internal fun installInto(root: File, input: InputStream, catalog: List<SpeechPack>, onProgress: (Long) -> Unit = {}): InstallResult {
-        root.mkdirs()
+    internal fun installInto(
+        root: File,
+        input: InputStream,
+        catalog: List<SpeechPack>,
+        onError: (Exception) -> Unit = {},
+        onProgress: (Long) -> Unit = {},
+    ): InstallResult {
         val incoming = File(root, "incoming.zip")
         var fresh: File? = null
         try {
+            root.mkdirs()
             val digest = MessageDigest.getInstance("SHA-256")
             var total = 0L
             incoming.outputStream().use { out ->
@@ -125,19 +139,24 @@ object SpeechPacks {
             unzip(incoming, fresh)
             // A plain match, not org.json: this check also runs in JVM tests, where Android's JSON classes are stubs.
             val lang = MANIFEST_LANG.find(File(fresh, MANIFEST).readText())?.groupValues?.get(1)
-            check(lang == pack.lang.code) { "the pack's manifest is for $lang" }
+            require(lang == pack.lang.code) { "the pack's manifest is for $lang" }
             val target = File(root, pack.lang.code)
             val old = File(root, "${pack.lang.code}.old")
             old.deleteRecursively()
-            if (target.exists() && !target.renameTo(old)) error("can't move the old pack aside")
+            if (target.exists() && !target.renameTo(old)) throw MoveException("can't move the old pack aside")
             if (!fresh.renameTo(target)) {
                 old.renameTo(target)
-                error("can't move the new pack into place")
+                throw MoveException("can't move the new pack into place")
             }
             old.deleteRecursively()
             return InstallResult.Installed(pack)
-        } catch (t: Throwable) {
-            return InstallResult.Failed(t.message ?: t.javaClass.simpleName)
+        } catch (e: Exception) {
+            onError(e)
+            return when (e) {
+                is MoveException -> InstallResult.MoveFailed
+                is IllegalArgumentException, is ZipException -> InstallResult.BadContents
+                else -> InstallResult.ReadWriteFailed
+            }
         } finally {
             incoming.delete()
             fresh?.deleteRecursively()

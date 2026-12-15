@@ -248,7 +248,10 @@
     <string name="pack_installed">%1$s 已安装</string>
     <string name="pack_unknown_file">此文件不是 Suflyor 语音包，或下载不完整。请重新下载。</string>
     <string name="pack_no_space">空间不足：语音包需要 %1$s</string>
-    <string name="pack_failed">无法安装语音包：%1$s</string>
+    <string name="pack_cannot_open">无法打开语音包。</string>
+    <string name="pack_bad_contents">语音包内容无效。</string>
+    <string name="pack_read_write_failed">无法读取或写入语音包。</string>
+    <string name="pack_move_failed">无法将语音包移至安装目录。</string>
     <string name="pack_deleted">%1$s 已移除</string>
     <string name="settings_packs_hint_lite">此精简版不含语音模型。请为你朗读的语言下载一次语音包：语音包来自 GitHub 上的 Suflyor 发布页面，只有与应用内置的校验和一致时才会安装。</string>
     <string name="settings_ready_pack_hint">精简版需要你所用语言的语音包</string>
