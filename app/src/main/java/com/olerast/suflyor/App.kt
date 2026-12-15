@@ -120,6 +120,10 @@ class Settings(context: Context) {
             wpmState.intValue = v
             prefs.edit { putInt("autoScrollWpm", v) }
         }
+    var sectionTime: Boolean
+        get() = prefs.getBoolean("sectionTime", false)
+        set(v) = prefs.edit { putBoolean("sectionTime", v) }
+
     var showDiagnostics: Boolean
         get() = prefs.getBoolean("showDiagnostics2", false)
         set(v) = prefs.edit { putBoolean("showDiagnostics2", v) }

@@ -562,6 +562,11 @@ private fun AdvancedPage() {
         }
     }
     SectionTitle(stringResource(R.string.settings_section_overlay))
+    var sectionTime by remember { mutableStateOf(s.sectionTime) }
+    ToggleRow(stringResource(R.string.section_eta), checked = sectionTime) {
+        sectionTime = it
+        s.sectionTime = it
+    }
     ToggleRow(stringResource(R.string.settings_diag_title), stringResource(R.string.settings_diag_hint), diagnostics) {
         diagnostics = it
         s.showDiagnostics = it

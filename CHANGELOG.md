@@ -4,6 +4,8 @@ All notable changes to Suflyor. Versions follow `versionName` in `app/build.grad
 
 ## Unreleased
 
+- Optional section countdown based on the last 25 seconds of voice tracking.
+
 - Review the last five voice takes per script, including estimated skips, repetitions and section times.
 
 - Select scripts in shooting order and launch the next unfilmed script from either home screen widget size.

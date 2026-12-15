@@ -657,6 +657,10 @@ class OverlayController(private val context: Context, private val windowType: In
     }
 
     private var shownSection: ScriptSection? = null
+    private val clock = com.olerast.suflyor.session.SectionClock()
+    private var shownSeconds: Int? = null
+    private var timedModel: com.olerast.suflyor.script.ScriptModel? = null
+    private var ends = emptyList<Int>()
     private var shownFilmed: Set<String>? = null
 
     private fun renderSection(s: SessionEngine.State) {
@@ -669,10 +673,21 @@ class OverlayController(private val context: Context, private val windowType: In
             frame?.let { runCatching { wm.updateViewLayout(it, params) } }
         }
         // Called ten times a second: touch the views only when something changed.
-        if (section == null || (section == shownSection && app.scripts.filmed === shownFilmed)) return
+        if (timedModel !== model) {
+            timedModel = model
+            clock.estimate(0, 0, 0, false)
+            var total = 0
+            ends = model.sections.map { total += it.spokenTokens; total }
+        }
+        val seconds = clock.estimate(android.os.SystemClock.elapsedRealtime(), s.position,
+            ends.getOrNull(index) ?: 0, app.settings.sectionTime && s.listening && !s.paused &&
+                !s.autoFallback && !s.manualMove && s.scroll == SessionEngine.Scroll.VOICE)
+        if (section == null || (section == shownSection && app.scripts.filmed === shownFilmed && seconds == shownSeconds)) return
+        shownSeconds = seconds
         shownSection = section
         shownFilmed = app.scripts.filmed
-        sectionTitle.text = context.getString(R.string.overlay_section, index + 1, model.sections.size, section.label())
+        val time = seconds?.let { android.text.format.DateUtils.formatElapsedTime(it.toLong()) + "  " }.orEmpty()
+        sectionTitle.text = time + context.getString(R.string.overlay_section, index + 1, model.sections.size, section.label())
         showMark(sectionMark, section)
         if (sectionList.isVisible) fillSectionList()
     }
