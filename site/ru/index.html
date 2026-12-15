@@ -38,7 +38,7 @@
       "applicationCategory": "MultimediaApplication",
       "applicationSubCategory": "Телесуфлёр",
       "operatingSystem": "Android 10+",
-      "softwareVersion": "0.25",
+      "softwareVersion": "0.27",
       "datePublished": "2026-09-26",
       "inLanguage": ["ru", "en"],
       "isAccessibleForFree": true,
@@ -112,7 +112,7 @@
         <a class="btn primary" href="https://github.com/olerast67/voice-teleprompter-android/releases/latest"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Скачать APK</a>
         <a class="btn" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/olerast67/voice-teleprompter-android">Через Obtainium</a>
       </div>
-      <p class="meta">Версия 0.25 для Android 10 и новее: 30 МБ, Суфлёр Offline с моделями речи внутри 133 МБ, 14 языков речи. <a href="https://github.com/olerast67/voice-teleprompter-android">Открытый код</a>, в разработке участвовали <a href="https://github.com/olerast67/voice-teleprompter-android/graphs/contributors">17 человек со стороны</a>.</p>
+      <p class="meta">Версия 0.27 для Android 10 и новее: 30 МБ, Суфлёр Offline с моделями речи внутри 133 МБ, 14 языков речи. <a href="https://github.com/olerast67/voice-teleprompter-android">Открытый код</a>, в разработке участвовали <a href="https://github.com/olerast67/voice-teleprompter-android/graphs/contributors">17 человек со стороны</a>.</p>
     </div>
     <img class="phone" src="../images/screens/ru/2-script.png" width="1080" height="2113" alt="Экран сценария в Суфлёре: текст телесуфлёра и приложения, поверх которых он открывается" fetchpriority="high">
   </div>
@@ -139,7 +139,7 @@
     <p class="sub">Без регистрации, нужны только два разрешения Android.</p>
     <div class="steps">
       <div class="step"><h3>Добавь сценарий</h3><p>Открой файл, поделись текстом из любого приложения, пришли его боту @suflyorbot в Телеграме, вставь или напиши. Длинные абзацы делятся на фразы на одно дыхание.</p></div>
-      <div class="step"><h3>Выбери приложение</h3><p>Нажми Instagram, TikTok, Камеру или любое другое приложение. Оно откроется, а окно суфлёра будет сверху.</p></div>
+      <div class="step"><h3>Выбери приложение</h3><p>Нажми Instagram, TikTok, Камеру или любое другое приложение. Оно откроется, а окно суфлёра будет сверху. Можно выстроить несколько сценариев в очередь: после каждого дубля окно переходит к следующему.</p></div>
       <div class="step"><h3>Просто говори</h3><p>Снимай как обычно. Текст идёт за тобой, ждёт в паузах и не реагирует на слова не по сценарию.</p></div>
     </div>
     <p style="margin:32px 0 0"><img class="shots" src="../images/screens-ru.png" width="1404" height="683" loading="lazy" alt="Экраны Суфлёра: библиотека сценариев, сценарий, редактор и настройки"></p>
@@ -151,7 +151,7 @@
     <h2>Приватность</h2>
     <p class="sub">Голос не покидает телефон.</p>
     <ul class="checks">
-      <li><b>У Суфлёра Offline нет разрешения на интернет.</b> Android не даёт ему никуда подключаться. Это видно в полном списке разрешений приложения: «Разрешения → ⋮ → Все разрешения». Суфлёр ходит к GitHub, только когда ты нажимаешь «Скачать» у пакета речи или «Проверить обновление». Если подключить Телеграм, он ещё спрашивает у сервера бота новые сценарии, пока приложение открыто. Сервер удаляет сценарий, как только его забрали твои телефоны, и не позже чем через 7 дней.</li>
+      <li><b>У Суфлёра Offline нет разрешения на интернет.</b> Android не даёт ему никуда подключаться. Это видно в полном списке разрешений приложения: «Разрешения → ⋮ → Все разрешения». Суфлёр ходит к GitHub, только когда ты нажимаешь «Скачать» у пакета речи или «Проверить обновление». Если подключить Телеграм, он ещё спрашивает у сервера бота новые сценарии, пока приложение открыто, или раз в 20 минут, если включить это в настройках, и отправляет сценарий в твой чат по кнопке «Отправить в Телеграм». Сервер удаляет сценарий, как только его забрали твои телефоны, и не позже чем через 7 дней.</li>
       <li><b>Звук не записывается и не хранится.</b> Во время сессии он превращается в слова прямо на телефоне.</li>
       <li><b>Служба специальных возможностей не читает экран.</b> Она только сохраняет суфлёру микрофон, пока другое приложение снимает, и работает только во время сессии.</li>
       <li><b>Без рекламы, аналитики и аккаунтов.</b> Код открыт (GPL-3.0), сборки воспроизводимые: APK на GitHub совпадает побайтно со сборкой из исходников.</li>
@@ -164,8 +164,8 @@
     <h2>Две версии Суфлёра</h2>
     <p class="sub">Обе есть в каждом релизе и ставятся друг поверх друга, сценарии сохраняются. Отличаются размером и доступом в сеть.</p>
     <div class="grid">
-      <div class="card"><h3>Суфлёр, 30 МБ</h3><p>Моделей внутри нет: нажми «Скачать» у своего языка, и пакет установится прямо в приложении. Настройки → О приложении → Проверить обновление ставит новые версии, а Настройки → Телеграм принимает сценарии от <a href="https://t.me/suflyorbot">@suflyorbot</a>. В сеть он выходит только для этого, и каждый файл перед установкой сверяется по контрольной сумме.</p><a class="btn primary" href="https://github.com/olerast67/voice-teleprompter-android/releases/download/v0.25/Suflyor-0.25-online.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Скачать Суфлёр</a></div>
-      <div class="card"><h3>Суфлёр Offline, 133 МБ</h3><p>Модели русской, английской и турецкой речи внутри. Разрешения на интернет у приложения нет, Android не даст ему никуда подключиться. Пакеты других языков скачивает браузер, обновления приходят через Obtainium или новым APK. Телеграма здесь нет.</p><a class="btn" href="https://github.com/olerast67/voice-teleprompter-android/releases/download/v0.25/Suflyor-0.25-offline.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Скачать Суфлёр Offline</a></div>
+      <div class="card"><h3>Суфлёр, 30 МБ</h3><p>Моделей внутри нет: нажми «Скачать» у своего языка, и пакет установится прямо в приложении. Настройки → О приложении → Проверить обновление ставит новые версии, а Настройки → Телеграм принимает сценарии от <a href="https://t.me/suflyorbot">@suflyorbot</a>. В сеть он выходит только для этого, и каждый файл перед установкой сверяется по контрольной сумме.</p><a class="btn primary" href="https://github.com/olerast67/voice-teleprompter-android/releases/download/v0.27/Suflyor-0.27-online.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Скачать Суфлёр</a></div>
+      <div class="card"><h3>Суфлёр Offline, 133 МБ</h3><p>Модели русской, английской и турецкой речи внутри. Разрешения на интернет у приложения нет, Android не даст ему никуда подключиться. Пакеты других языков скачивает браузер, обновления приходят через Obtainium или новым APK. Телеграма здесь нет.</p><a class="btn" href="https://github.com/olerast67/voice-teleprompter-android/releases/download/v0.27/Suflyor-0.27-offline.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Скачать Суфлёр Offline</a></div>
     </div>
   </div>
 </section>
@@ -174,7 +174,7 @@
   <div class="wrap">
     <h2>Установка</h2>
     <ol class="install">
-      <li>Скачай <b>Suflyor-0.25-online.apk</b> в <a href="https://github.com/olerast67/voice-teleprompter-android/releases/latest">релизах на GitHub</a> и открой его. Рядом лежит <b>Suflyor-0.25-offline.apk</b>, это Суфлёр Offline с моделями внутри и без интернета; его обновляет <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>.</li>
+      <li>Скачай <b>Suflyor-0.27-online.apk</b> в <a href="https://github.com/olerast67/voice-teleprompter-android/releases/latest">релизах на GitHub</a> и открой его. Рядом лежит <b>Suflyor-0.27-offline.apk</b>, это Суфлёр Offline с моделями внутри и без интернета; его обновляет <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>.</li>
       <li>Разреши <b>микрофон</b>, когда приложение попросит.</li>
       <li>Включи службу специальных возможностей <b>«Суфлёр: окно поверх и голос»</b>. На Android 13+ сначала: Настройки → Приложения → Суфлёр → ⋮ → <b>Разрешить ограниченные настройки</b>.</li>
       <li>Открой сценарий и нажми приложение, в котором снимаешь.</li>

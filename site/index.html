@@ -38,7 +38,7 @@
       "applicationCategory": "MultimediaApplication",
       "applicationSubCategory": "Teleprompter",
       "operatingSystem": "Android 10+",
-      "softwareVersion": "0.25",
+      "softwareVersion": "0.27",
       "datePublished": "2026-09-26",
       "inLanguage": ["en", "ru"],
       "isAccessibleForFree": true,
@@ -112,7 +112,7 @@
         <a class="btn primary" href="https://github.com/olerast67/voice-teleprompter-android/releases/latest"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Download APK</a>
         <a class="btn" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/olerast67/voice-teleprompter-android">Get it on Obtainium</a>
       </div>
-      <p class="meta">Version 0.25 for Android 10 and newer: 30 MB, or 133 MB for Suflyor Offline with the speech models inside, with 14 speech languages. <a href="https://github.com/olerast67/voice-teleprompter-android">Open source</a>, built with <a href="https://github.com/olerast67/voice-teleprompter-android/graphs/contributors">17 outside contributors</a>.</p>
+      <p class="meta">Version 0.27 for Android 10 and newer: 30 MB, or 133 MB for Suflyor Offline with the speech models inside, with 14 speech languages. <a href="https://github.com/olerast67/voice-teleprompter-android">Open source</a>, built with <a href="https://github.com/olerast67/voice-teleprompter-android/graphs/contributors">17 outside contributors</a>.</p>
     </div>
     <img class="phone" src="images/screens/en/2-script.png" width="1080" height="2113" alt="Suflyor script screen with the teleprompter text and the apps it can float over" fetchpriority="high">
   </div>
@@ -139,7 +139,7 @@
     <p class="sub">No account, no setup beyond two Android permissions.</p>
     <div class="steps">
       <div class="step"><h3>Add your script</h3><p>Open a file, share text from any app, send it to @suflyorbot in Telegram, paste or type it. Long paragraphs are split into phrases you can say in one breath.</p></div>
-      <div class="step"><h3>Pick an app</h3><p>Tap Instagram, TikTok, Camera or any other app. It opens with the prompter window on top.</p></div>
+      <div class="step"><h3>Pick an app</h3><p>Tap Instagram, TikTok, Camera or any other app. It opens with the prompter window on top. Line up several scripts, and after each take the window moves to the next one.</p></div>
       <div class="step"><h3>Just talk</h3><p>Record as usual. The text follows you, waits in pauses and ignores what you say off script.</p></div>
     </div>
     <p style="margin:32px 0 0"><img class="shots" src="images/screens.png" width="1404" height="683" loading="lazy" alt="Suflyor screens: script library, script preview, editor and settings"></p>
@@ -151,7 +151,7 @@
     <h2>Private by design</h2>
     <p class="sub">Your voice never leaves the phone.</p>
     <ul class="checks">
-      <li><b>No internet permission in Suflyor Offline.</b> Android doesn't let it connect anywhere. You can check it in the app's full permission list: Permissions → ⋮ → All permissions. Suflyor goes to GitHub only when you tap Download next to a speech pack or Check for updates. With Telegram connected it also asks the bot's server for new scripts while the app is open; the server deletes a script once your phones have taken it, after 7 days at most.</li>
+      <li><b>No internet permission in Suflyor Offline.</b> Android doesn't let it connect anywhere. You can check it in the app's full permission list: Permissions → ⋮ → All permissions. Suflyor goes to GitHub only when you tap Download next to a speech pack or Check for updates. With Telegram connected it also asks the bot's server for new scripts while the app is open, or every 20 minutes if you turn that on, and sends a script to your chat when you tap Send to Telegram; the server deletes a script once your phones have taken it, after 7 days at most.</li>
       <li><b>Audio is never recorded or stored.</b> It is turned into words on the phone while a session runs.</li>
       <li><b>The accessibility service can't read your screen.</b> It only keeps the microphone working while another app records, and works only during a session.</li>
       <li><b>No ads, no analytics, no accounts.</b> The code is open (GPL-3.0), and releases are reproducible: the APK on GitHub is byte-identical to one built from the source.</li>
@@ -164,8 +164,8 @@
     <h2>Two versions of Suflyor</h2>
     <p class="sub">Both are in every release and install over each other with your scripts kept. They differ in size and in network access.</p>
     <div class="grid">
-      <div class="card"><h3>Suflyor, 30 MB</h3><p>No models inside: tap Download next to your language, and the pack installs in the app. Settings → About → Check for updates installs new versions, and Settings → Telegram takes scripts from <a href="https://t.me/suflyorbot">@suflyorbot</a>. It goes online only for these, and every file is checked against its checksum before it is installed.</p><a class="btn primary" href="https://github.com/olerast67/voice-teleprompter-android/releases/download/v0.25/Suflyor-0.25-online.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Download Suflyor</a></div>
-      <div class="card"><h3>Suflyor Offline, 133 MB</h3><p>Russian, English and Turkish speech models are inside. The app has no internet permission, so Android won't let it connect anywhere. For other languages your browser downloads the speech pack, and updates come through Obtainium or a new APK. There is no Telegram here.</p><a class="btn" href="https://github.com/olerast67/voice-teleprompter-android/releases/download/v0.25/Suflyor-0.25-offline.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Download Suflyor Offline</a></div>
+      <div class="card"><h3>Suflyor, 30 MB</h3><p>No models inside: tap Download next to your language, and the pack installs in the app. Settings → About → Check for updates installs new versions, and Settings → Telegram takes scripts from <a href="https://t.me/suflyorbot">@suflyorbot</a>. It goes online only for these, and every file is checked against its checksum before it is installed.</p><a class="btn primary" href="https://github.com/olerast67/voice-teleprompter-android/releases/download/v0.27/Suflyor-0.27-online.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Download Suflyor</a></div>
+      <div class="card"><h3>Suflyor Offline, 133 MB</h3><p>Russian, English and Turkish speech models are inside. The app has no internet permission, so Android won't let it connect anywhere. For other languages your browser downloads the speech pack, and updates come through Obtainium or a new APK. There is no Telegram here.</p><a class="btn" href="https://github.com/olerast67/voice-teleprompter-android/releases/download/v0.27/Suflyor-0.27-offline.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Download Suflyor Offline</a></div>
     </div>
   </div>
 </section>
@@ -174,7 +174,7 @@
   <div class="wrap">
     <h2>Install</h2>
     <ol class="install">
-      <li>Download <b>Suflyor-0.25-online.apk</b> from <a href="https://github.com/olerast67/voice-teleprompter-android/releases/latest">GitHub Releases</a> and open it. <b>Suflyor-0.25-offline.apk</b> next to it is Suflyor Offline, with the models inside and no internet; <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> keeps it updated.</li>
+      <li>Download <b>Suflyor-0.27-online.apk</b> from <a href="https://github.com/olerast67/voice-teleprompter-android/releases/latest">GitHub Releases</a> and open it. <b>Suflyor-0.27-offline.apk</b> next to it is Suflyor Offline, with the models inside and no internet; <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> keeps it updated.</li>
       <li>Allow the <b>microphone</b> when the app asks.</li>
       <li>Turn on the accessibility service <b>“Suflyor: floating window and voice”</b>. On Android 13+ first open Settings → Apps → Suflyor → ⋮ → <b>Allow restricted settings</b>.</li>
       <li>Open a script and tap the app you record in.</li>
