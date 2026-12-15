@@ -275,6 +275,8 @@ class MainActivity : ComponentActivity() {
             when (screen) {
                 Screen.Library -> LibraryScreen(
                     readiness = r,
+                    requestMic = ::requestRuntimePermissions,
+                    download = ::downloadSpeechPack,
                     onOpen = { id ->
                         app.scripts.select(id)
                         push(Screen.Script(id))

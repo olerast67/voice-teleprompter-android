@@ -48,10 +48,19 @@ import androidx.compose.ui.unit.dp
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
 import com.olerast.suflyor.data.ScriptRepository
+import com.olerast.suflyor.speech.SpeechPack
+import com.olerast.suflyor.speech.SpeechPacks
+import android.content.Intent
+import android.provider.Settings
+import androidx.compose.material3.Button
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.saveable.rememberSaveable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LibraryScreen(
+    requestMic: () -> Unit,
+    download: (SpeechPack) -> Unit,
     readiness: Readiness,
     onOpen: (String) -> Unit,
     onSettings: () -> Unit,
@@ -113,7 +122,7 @@ fun LibraryScreen(
                 }
             }
             if (!readiness.overlayVoice) {
-                item { ReadinessBanner(readiness, onFixReadiness) }
+                item { ReadinessBanner(readiness, onFixReadiness, requestMic, download) }
             }
             item {
                 Row(
@@ -293,7 +302,18 @@ private fun SheetAction(icon: Int, title: String, subtitle: String, onClick: () 
 }
 
 @Composable
-private fun ReadinessBanner(readiness: Readiness, onSetup: () -> Unit) {
+private fun ReadinessBanner(
+    readiness: Readiness,
+    onSetup: () -> Unit,
+    requestMic: () -> Unit,
+    download: (SpeechPack) -> Unit,
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var returned by rememberSaveable { mutableStateOf(false) }
+    val service = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(),
+    ) { returned = true }
+    val step = setupStep(readiness.mic, readiness.a11yRunning, readiness.speechModel)
     Card(Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth(), onClick = onSetup) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(Palette.AccentSoft), contentAlignment = Alignment.Center) {
@@ -311,6 +331,35 @@ private fun ReadinessBanner(readiness: Readiness, onSetup: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium,
                     color = Palette.TextSecondary,
                 )
+                when (step) {
+                    SetupStep.MIC -> Button(onClick = requestMic) { Text(stringResource(R.string.settings_mic_title)) }
+                    SetupStep.SERVICE -> {
+                        if (offerDetails(android.os.Build.VERSION.SDK_INT, returned, readiness.a11yEnabled)) {
+                            TextButton(onClick = {
+                                returned = false
+                                context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                    android.net.Uri.fromParts("package", context.packageName, null)))
+                            }) {
+                                Text(stringResource(R.string.settings_app_info))
+                                Ic(R.drawable.ic_more, null, tint = Palette.Accent, size = 20.dp)
+                            }
+                        }
+                        Button(onClick = { service.launch(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }) {
+                            Text(stringResource(if (readiness.a11yEnabled) R.string.settings_a11y_not_running
+                                else R.string.settings_a11y_title))
+                        }
+                    }
+                    SetupStep.PACK -> {
+                        val language = android.content.res.Resources.getSystem().configuration.locales[0].language
+                        val pack = SpeechPacks.catalog.firstOrNull { it.lang.code == language }
+                            ?: SpeechPacks.catalog.first { it.lang.code == "en" }
+                        val size = android.text.format.Formatter.formatShortFileSize(context, pack.bytes)
+                        Button(enabled = !SpeechPackUi.busy, onClick = { download(pack) }) {
+                            Text(SpeechPackUi.installing ?: "${pack.lang.label}, $size")
+                        }
+                    }
+                    SetupStep.DONE -> Unit
+                }
             }
         }
     }
