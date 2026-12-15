@@ -30,6 +30,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.annotation.StringRes
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
@@ -131,7 +132,7 @@ class OverlayController(private val context: Context, private val windowType: In
     @SuppressLint("ClickableViewAccessibility")
     fun show() {
         if (frame != null) return
-        safeTop = portraitSafeTop()
+        safeTop = dp(28)
 
         topSpacer = View(context)
         prompter = PrompterView(context).apply {
@@ -239,6 +240,20 @@ class OverlayController(private val context: Context, private val windowType: In
             layoutInDisplayCutoutMode = cutoutMode()
         }
         frame = root
+        // Android 10 has no currentWindowMetrics. The overlay gets its own insets on attachment.
+        if (Build.VERSION.SDK_INT >= 30) {
+            val insets = wm.currentWindowMetrics.windowInsets
+                .getInsetsIgnoringVisibility(WindowInsets.Type.displayCutout() or WindowInsets.Type.statusBars())
+            updateSafeTop(insets.top, insets.left, insets.right)
+        } else {
+            ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+                val bars = insets.getInsetsIgnoringVisibility(
+                    WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.statusBars(),
+                )
+                if (updateSafeTop(bars.top, bars.left, bars.right)) applyPlacement()
+                insets
+            }
+        }
         placement = computePlacement()
         applyPlacement()
 
@@ -430,15 +445,11 @@ class OverlayController(private val context: Context, private val windowType: In
         panel.requestLayout()
     }
 
-    private fun portraitSafeTop(): Int {
-        if (Build.VERSION.SDK_INT >= 30) {
-            val insets = wm.currentWindowMetrics.windowInsets
-                .getInsets(WindowInsets.Type.displayCutout() or WindowInsets.Type.statusBars())
-            val v = maxOf(insets.top, insets.left, insets.right)
-            if (v > 0) return v
-        }
-        val id = context.resources.getIdentifier("status_bar_height", "dimen", "android")
-        return if (id > 0) context.resources.getDimensionPixelSize(id) else dp(28)
+    private fun updateSafeTop(top: Int, left: Int, right: Int): Boolean {
+        val inset = maxOf(top, left, right)
+        if (inset <= 0 || inset == safeTop) return false
+        safeTop = inset
+        return true
     }
 
     private fun sideCutout(): Int {

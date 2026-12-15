@@ -31,6 +31,7 @@
         android:name=".App"
         android:allowBackup="false"
         android:hasFragileUserData="true"
+        android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:localeConfig="@xml/locales_config"
         android:icon="@mipmap/ic_launcher"
