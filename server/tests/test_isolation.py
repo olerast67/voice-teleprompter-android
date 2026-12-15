@@ -31,6 +31,94 @@ def button(env, data, chat, message_chat=None):
         "message": {"message_id": 1, "chat": {"id": message_chat if message_chat is not None else chat}}}})
 
 
+def test_removal_is_revision_bound_and_expires(env):
+    async def scenario(c):
+        device, _ = await env.linked_device(CHAT)
+        await env.send("sample")
+        [item] = env.store.items_of(CHAT)
+        await env.bot.delivered(item, device)
+        assert not env.store.request_removal(CHAT, item.origin, item.revision + 1)
+        for _ in range(2):
+            assert env.store.request_removal(CHAT, item.origin, item.revision)
+        assert len(env.store.removals(device)) == 1
+        env.clock.t += 8 * 86400
+        assert not env.store.removals(device)
+        env.store.sweep()
+        assert not env.store.db.execute("SELECT 1 FROM removals").fetchone()
+    run(env, scenario)
+
+
+def test_last_missing_original(env):
+    async def scenario(c):
+        await env.linked_device(CHAT)
+        await env.send("/last", lang="uk")
+        assert not env.store.items_of(CHAT)
+        assert "недоступне" in env.tg.last_text()
+    run(env, scenario)
+
+
+def test_remove_and_last(env, monkeypatch):
+    async def scenario(c):
+        device, token = await env.linked_device(CHAT)
+        _, other = await env.linked_device(OTHER_CHAT)
+        await env.send("original")
+        [item] = env.store.items_of(CHAT)
+        await env.bot.delivered(item, device)
+        assert not env.store.items_of(CHAT)
+        data = env.tg.calls[-1][1]["reply_markup"]["inline_keyboard"][0][0]["callback_data"]
+        assert data.startswith("d:")
+        await env.press(data, chat=OTHER_CHAT)
+        assert not env.store.removals(device)
+        await env.press(data)
+        assert not (await (await c.get("/v1/inbox", headers=auth(token))).json())["items"]
+        [cmd] = (await (await c.get("/v1/inbox?commands=1", headers=auth(token))).json())["items"]
+        assert cmd["kind"] == "delete"
+        path = "/v1/items/" + cmd["id"] + "/ack"
+        await c.post(path, headers=auth(other))
+        assert env.store.removals(device)
+        await c.post(path, headers=auth(token))
+        assert not env.store.removals(device)
+        old = env.tg.quiet
+        async def forward(method, **kw):
+            if method == "forwardMessage":
+                assert kw["from_chat_id"] == kw["chat_id"] == CHAT
+                return dict(text="original", message_id=1234)
+            return await old(method, **kw)
+        monkeypatch.setattr(env.tg, "quiet", forward)
+        await env.send("/last")
+        assert env.store.items_of(CHAT)[0].text == "original"
+    run(env, scenario)
+
+
+def test_send_failure_does_not_report_success(env, monkeypatch):
+    async def scenario(c):
+        _, token = await env.linked_device(CHAT)
+        async def unavailable(method, **kw):
+            assert kw["chat_id"] == CHAT
+            return None
+        monkeypatch.setattr(env.tg, "quiet", unavailable)
+        for text in ("sample", "я" * 5000):
+            response = await c.post("/v1/send", headers=auth(token), json={"text": text})
+            assert response.status == 502
+        assert not env.store.items_of(CHAT)
+    run(env, scenario)
+
+
+def test_outgoing_is_bound_to_device_chat(env):
+    async def scenario(c):
+        _, token = await env.linked_device(CHAT)
+        _, other = await env.linked_device(OTHER_CHAT)
+        for key, chat in [(other, OTHER_CHAT), (token, CHAT)]:
+            response = await c.post("/v1/send", headers=auth(key), json={"text": "hello", "chat_id": CHAT})
+            assert response.status == 204
+            assert env.tg.calls[-1][1]["chat_id"] == chat
+        assert (await c.post("/v1/send", json={"text": "x"})).status == 401
+        await c.post("/v1/send", headers=auth(token), json={"text": "x" * 5000})
+        assert env.tg.calls[-1][0] == "sendDocument"
+        assert (await c.post("/v1/send", headers=auth(token), json={"text": "x" * 400001})).status == 413
+    run(env, scenario)
+
+
 def test_another_chat_sees_and_confirms_nothing_through_the_api(env):
     async def scenario(c):
         await env.linked_device(CHAT)

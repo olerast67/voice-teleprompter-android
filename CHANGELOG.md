@@ -2,6 +2,15 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.26 — 2026-12-15
+
+- **Shooting queue.** Pick scripts in the order you film them; when one is filmed, the window moves on to the next without going back to the app. The "Shooting" widget (2x1 and 4x2) shows the next script and starts it over the camera app you used last.
+- **From clipboard.** A 1x1 widget makes a script of the copied text and opens it over the camera.
+- **Take review.** After a take filmed with voice following, the script screen shows its length, pace, the lines skipped and read twice, and the time of each section; the last five takes are kept.
+- **Section time left** in the window, from your pace over the last 25 seconds. Off by default.
+- **Setup step by step:** microphone, accessibility service (with the Android 13+ restricted settings), then the speech pack of the phone's language in one tap.
+- **Telegram both ways** (Suflyor online): "Send to Telegram" in a script's share menu, `/last` resends the last script, and "Delete from phone" under a delivered script removes the copy if it wasn't changed on the phone. A switch in Settings → Telegram lets the app check for scripts every 20 minutes while closed; it is off until you turn it on, see PRIVACY.md.
+
 ## 0.25 — 2026-12-15
 
 - **Scripts from Telegram.** Settings → Telegram → Connect Telegram links the app to [@suflyorbot](https://t.me/suflyorbot); the bot shows the phone's name and links it after you confirm. A message or a file (docx, odt, rtf, txt, md, html, pdf, srt, vtt) sent or forwarded to the bot comes into the library while the app is open. A long text that Telegram cut into several messages becomes one script, and editing the message in the bot chat updates the script on the phone unless it was edited there. If a file doesn't open, the bot says why under it: too long, no text, a password, or a format the app can't read. The bot keeps a script only until every connected phone takes it, 7 days at most; see PRIVACY.md. The bot's server is in `server/`.

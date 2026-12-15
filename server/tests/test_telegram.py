@@ -14,6 +14,18 @@ def make_app(state):
         assert request.match_info["token"] == TOKEN
         name = request.match_info["method"]
         state.setdefault("calls", []).append(name)
+        if name == "sendDocument":
+            assert request.content_type == "multipart/form-data"
+            reader = await request.multipart()
+            chat = await reader.next()
+            assert chat.name == "chat_id"
+            target = await chat.text()
+            document = await reader.next()
+            state.setdefault("uploads", []).append((target, document.filename, bytes(await document.read())))
+            assert await reader.next() is None
+            if state.get("throttle"):
+                state["throttle"] -= 1
+                return web.json_response({"ok": False, "parameters": {"retry_after": 0}}, status=429)
         if name == "sendMessage" and state.get("throttle"):
             state["throttle"] -= 1
             return web.json_response({"ok": False, "error_code": 429, "parameters": {"retry_after": 0}}, status=429)
@@ -45,6 +57,16 @@ def run(state, scenario):
             await tg.close()
             await server.close()
     asyncio.run(body())
+
+
+def test_script_upload_survives_retry():
+    state = {"throttle": 1}
+    body = ("Первая строка\nВторая строка\n" * 400).encode()
+
+    async def scenario(tg):
+        assert await tg.call("sendDocument", chat_id=123, document=body) == {"message_id": 1}
+        assert state["uploads"] == [("123", "script.txt", body)] * 2
+    run(state, scenario)
 
 
 def test_call_retries_after_429():

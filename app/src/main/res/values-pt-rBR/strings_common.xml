@@ -13,6 +13,7 @@
 
     <plurals name="words_count">
         <item quantity="one">%d palavra</item>
+        <item quantity="many">%d palavras</item>
         <item quantity="other">%d palavras</item>
     </plurals>
 

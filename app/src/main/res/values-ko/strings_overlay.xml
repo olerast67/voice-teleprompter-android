@@ -53,4 +53,5 @@
     <string name="overlay_tune_margin_end">오른쪽</string>
 
     <string name="session_error_pack_missing">%1$s에는 음성 팩이 필요합니다: 설정 → 음성 따라가기 → 음성 언어</string>
+    <string name="section_eta">구간 남은 시간</string>
 </resources>

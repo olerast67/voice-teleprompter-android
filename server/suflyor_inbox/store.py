@@ -71,6 +71,14 @@ CREATE TABLE IF NOT EXISTS deliveries(
     reason TEXT,
     PRIMARY KEY (item_id, device_id)
 );
+CREATE TABLE IF NOT EXISTS removals(
+    id TEXT PRIMARY KEY,
+    device_id TEXT NOT NULL REFERENCES devices(id) ON DELETE CASCADE,
+    origin TEXT NOT NULL,
+    revision INTEGER NOT NULL,
+    expires INTEGER NOT NULL,
+    UNIQUE(device_id, origin, revision)
+);
 CREATE TABLE IF NOT EXISTS sources(
     chat_id INTEGER NOT NULL,
     msg_id INTEGER NOT NULL,
@@ -368,6 +376,26 @@ class Store:
         for msg_id in msg_ids:
             self.db.execute("DELETE FROM sources WHERE chat_id = ? AND msg_id = ?", (chat_id, msg_id))
 
+    def last_sources(self, chat_id):
+        return self.db.execute(
+            "SELECT msg_id,title FROM sources WHERE chat_id=? AND expires>? AND origin=("
+            "SELECT origin FROM sources WHERE chat_id=? AND expires>? ORDER BY msg_id DESC LIMIT 1) ORDER BY msg_id",
+            (chat_id, self.now(), chat_id, self.now())).fetchall()
+
+    def request_removal(self, chat_id, origin, revision):
+        if not self.db.execute("SELECT 1 FROM sources WHERE chat_id=? AND origin=? AND revision=? AND expires>?",
+                               (chat_id, origin, revision, self.now())).fetchone():
+            return False
+        for device in self.devices_of(chat_id):
+            self.db.execute("INSERT OR IGNORE INTO removals VALUES(?,?,?,?,?)",
+                            (new_id(), device.id, origin, revision, self.now() + ITEM_TTL))
+        return True
+
+    def removals(self, device):
+        rows = self.db.execute("SELECT id,origin,revision FROM removals WHERE device_id=? AND expires>? LIMIT 50",
+                               (device.id, self.now()))
+        return [dict(id=row[0], origin=row[1], revision=row[2], kind="delete") for row in rows]
+
     def source(self, chat_id: int, msg_id: int) -> Optional[tuple[str, int, bool, str]]:
         row = self.db.execute("SELECT origin, revision, single, title FROM sources WHERE chat_id = ? AND msg_id = ?",
                               (chat_id, msg_id)).fetchone()
@@ -393,3 +421,4 @@ class Store:
                                             (now - IDLE_DEVICE_TTL,)).fetchall():
             self.delete_device(device_id)
         self.db.execute("DELETE FROM sources WHERE expires < ?", (now,))
+        self.db.execute("DELETE FROM removals WHERE expires < ?", (now,))

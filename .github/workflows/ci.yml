@@ -75,7 +75,7 @@ jobs:
           chmod +x ./gradlew
           # Maven Central sometimes answers 429 Too Many Requests to GitHub's runners: then one more try a minute later.
           set -o pipefail
-          gradle_build() { ./gradlew --no-daemon --stacktrace assembleDebug assembleOnline testDebugUnitTest lintDebug 2>&1 | tee gradle.log; }
+          gradle_build() { ./gradlew --no-daemon --stacktrace assembleDebug assembleOnline testDebugUnitTest lintDebug lintOnline 2>&1 | tee gradle.log; }
           if ! gradle_build; then
             grep -q "status code 429" gradle.log || exit 1
             sleep 60

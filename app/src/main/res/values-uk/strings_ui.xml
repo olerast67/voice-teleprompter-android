@@ -33,7 +33,7 @@
     <string name="rehearsal_status_paused">пауза</string>
     <string name="rehearsal_status_auto">швидкість %1$d сл/хв</string>
     <string name="rehearsal_status_mic_busy">мікрофон зайнятий іншим застосунком</string>
-    <string name="rehearsal_status_fallback">не чую вас — прокручую самостійно</string>
+    <string name="rehearsal_status_fallback">не чую вас, прокручую самостійно</string>
     <string name="rehearsal_status_listening">слухаю</string>
 
     <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
@@ -60,7 +60,7 @@
     <!-- Quotes the choice in Android's own permission dialog. -->
     <string name="settings_mic_hint">Найкраще вибрати «Під час використання додатка»</string>
     <string name="settings_a11y_title">Служба спеціальних можливостей Suflyor</string>
-    <string name="settings_a11y_not_running">Увімкнена, але не працює — вимкніть і ввімкніть знову</string>
+    <string name="settings_a11y_not_running">Увімкнена, але не працює. Вимкніть і ввімкніть знову</string>
     <string name="settings_a11y_hint">Без неї Android вимикає мікрофон, поки інший застосунок записує відео</string>
     <!-- %1$s is the app name as Android lists it. -->
     <string name="settings_a11y_restricted">Якщо перемикач неактивний: Налаштування → Додатки → %1$s → ⋮ → «Дозволити обмежені налаштування».</string>
@@ -70,7 +70,7 @@
 
     <string name="settings_section_voice">Стеження за голосом</string>
     <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
-    <string name="settings_speech_lang_auto_hint">«Авто» визначає мову за текстом сценарію — зараз: %1$s</string>
+    <string name="settings_speech_lang_auto_hint">«Авто» визначає мову за текстом сценарію, зараз: %1$s</string>
     <string name="settings_speech_lang_name_ru">російська</string>
     <string name="settings_speech_lang_name_en">англійська</string>
     <string name="settings_speech_lang_name_tr">турецька</string>
@@ -95,7 +95,7 @@
     <string name="settings_font_title">Розмір тексту</string>
 
     <string name="settings_section_tile">Плитка швидких налаштувань</string>
-    <string name="settings_tile_hint">Опустіть шторку й торкніться «Suflyor» — поверх відкритого застосунку з’явиться вікно з поточним сценарієм. Торкніться ще раз, щоб зупинити.</string>
+    <string name="settings_tile_hint">Опустіть шторку й торкніться «Suflyor». Поверх відкритого застосунку з’явиться вікно з поточним сценарієм. Торкніться ще раз, щоб зупинити.</string>
     <string name="settings_tile_add">Додати плитку до швидких налаштувань</string>
     <string name="settings_tile_manual">Опустіть шторку повністю → ✎ (редагувати) → перетягніть плитку «Suflyor» угору.</string>
     <!-- Name of the tile in Android's "add tile" dialog. -->
@@ -114,7 +114,7 @@
 
     <string name="settings_section_overlay">Вікно поверх застосунків</string>
     <string name="settings_rotate_title">Повертати для горизонтального запису</string>
-    <string name="settings_rotate_hint">Телефон на боці — текст переміщується до об’єктива й повертається</string>
+    <string name="settings_rotate_hint">Телефон на боці: текст переміщується до об’єктива й повертається</string>
     <string name="settings_lines_title">Рядків у вікні</string>
     <string name="settings_side_width_title">Ширина вікна на боці</string>
     <string name="settings_margin_start_title">Лівий відступ тексту</string>
@@ -265,4 +265,8 @@
     <string name="settings_packs_hint_online">У цій версії немає вбудованих мовних моделей. Один раз завантажте пакет мови, якою читаєте: він надійде з релізів Suflyor на GitHub і встановиться, лише якщо збігається з контрольною сумою, записаною в застосунку.</string>
     <string name="settings_ready_pack_hint">Потрібен мовний пакет вашої мови</string>
     <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">Виконано %1$d з %2$d: потрібні мікрофон, служба Suflyor і мовний пакет</string>
+    <string name="shoot_queue">Черга зйомки</string>
+    <string name="take_repeat">Повтори</string>
+    <string name="take_review">Розбір дубля</string>
+    <string name="take_skip">Пропуски</string>
 </resources>

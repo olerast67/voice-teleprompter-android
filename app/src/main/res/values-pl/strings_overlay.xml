@@ -61,4 +61,5 @@
 
     <!-- Speech packs -->
     <string name="session_error_pack_missing">Wymagany jest pakiet mowy (%1$s). Otwórz Ustawienia → Przewijanie sterowane głosem → Języki rozpoznawania mowy.</string>
+    <string name="section_eta">Pozostały czas części</string>
 </resources>

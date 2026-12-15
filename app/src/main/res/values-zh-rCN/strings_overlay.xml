@@ -33,7 +33,7 @@
     <string name="session_error_recorder_create">无法创建 AudioRecord：%1$s</string>
     <string name="session_error_recorder_init">AudioRecord 未能初始化（没有麦克风权限？）</string>
     <string name="session_error_record_start">无法开始录音：%1$s</string>
-    <string name="session_error_mic_busy">Android 无法开始录音——另一个应用正在使用麦克风</string>
+    <string name="session_error_mic_busy">Android 无法开始录音：另一个应用正在使用麦克风</string>
     <string name="session_error_mic_read">麦克风读取错误：%1$d</string>
     <string name="session_error_audio_failed">音频处理已停止：%1$s</string>
 
@@ -61,4 +61,5 @@
 
     <!-- 语音包 -->
     <string name="session_error_pack_missing">需要 %1$s 的语音包：设置 → 语音跟随 → 语音语言</string>
+    <string name="section_eta">本节剩余时间</string>
 </resources>

@@ -29,7 +29,7 @@
     <string name="session_error_recorder_create">AudioRecord oluşturulamadı: %1$s</string>
     <string name="session_error_recorder_init">AudioRecord başlatılamadı (mikrofon izni yok mu?)</string>
     <string name="session_error_record_start">Kayıt başlatılamadı: %1$s</string>
-    <string name="session_error_mic_busy">Android kaydı başlatamadı — mikrofon başka bir uygulama tarafından kullanılıyor</string>
+    <string name="session_error_mic_busy">Android kaydı başlatamadı: mikrofon başka bir uygulama tarafından kullanılıyor</string>
     <string name="session_error_mic_read">Mikrofon okuma hatası: %1$d</string>
     <string name="session_error_audio_failed">Ses işleme durdu: %1$s</string>
 
@@ -55,4 +55,5 @@
 
     <!-- Speech packs -->
     <string name="session_error_pack_missing">Konuşma paketi gerekiyor (%1$s): Ayarlar → Ses takibi → Konuşma dilleri</string>
+    <string name="section_eta">Kalan bölüm süresi</string>
 </resources>

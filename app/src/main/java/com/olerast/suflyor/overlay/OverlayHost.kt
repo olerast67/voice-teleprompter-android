@@ -40,7 +40,10 @@ object OverlayHost {
 
     private var screenOffReceiver: BroadcastReceiver? = null
 
-    /** @return null on success, otherwise what the user has to do first. */
+    /** The window is up and another app records sound: a take is being filmed. */
+    fun recording(s: SessionEngine.State): Boolean =
+        s.mode == SessionEngine.Mode.OVERLAY && s.recordings.any { it.isTake }
+
     fun startSession(context: Context): StartProblem? {
         val a11y = PrompterAccessibilityService.instance
         val canDraw = Settings.canDrawOverlays(context)
@@ -49,6 +52,7 @@ object OverlayHost {
         }
         val app = App.instance
         val appContext = context.applicationContext
+        takesOf = null
         // Already running (second tap, tile + app): keep the service, microphone and window; just make sure the
         // window is there. Restarting would publish a transient IDLE and tear the foreground service down.
         if (active && app.engine.state.mode == SessionEngine.Mode.OVERLAY) {
@@ -90,13 +94,14 @@ object OverlayHost {
     /** A section, or a script without sections, read to its end while the camera app records is marked as filmed. */
     private fun markFilmed(s: SessionEngine.State) {
         val scripts = App.instance.scripts
-        if (s.mode != SessionEngine.Mode.OVERLAY) return
+        if (s.mode != SessionEngine.Mode.OVERLAY || s.paused) return
         if (takesOf !== scripts.model) {
             takesOf = scripts.model
             val parts = scripts.model.sections.ifEmpty { ScriptSection.whole(scripts.model.tokens) }
             takes = SectionTakes(parts, scripts.model.lang.unitsPerWord)
         }
-        val done = takes.onProgress(s.nextToken, s.listening && s.recordings.any { it.isTake }) ?: return
+        val valid = s.listening && !s.manualMove && !s.autoFallback && !s.micFailed && recording(s)
+        val done = takes.onProgress(s.actualToken, valid) ?: return
         val index = scripts.model.sections.indexOf(done)
         if (index >= 0) {
             DiagLog.i("Section ${index + 1} filmed")
@@ -104,6 +109,20 @@ object OverlayHost {
         } else {
             DiagLog.i("Script filmed")
             scripts.currentId?.let { scripts.setScriptFilmed(it, true) }
+        }
+        advanceIfFilmed()
+    }
+
+    fun advanceIfFilmed() {
+        val scripts = App.instance.scripts
+        val current = scripts.activeQueueId ?: return
+        if (current != scripts.currentId || current !in scripts.filmedScripts) return
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            if (active && scripts.activeQueueId == current && current in scripts.filmedScripts) {
+                val next = scripts.queue.next
+                scripts.activeQueueId = next
+                if (next != null) scripts.select(next)
+            }
         }
     }
 
@@ -114,6 +133,7 @@ object OverlayHost {
 
     /** Idempotent cleanup after the engine went idle, whoever stopped it. */
     private fun endSession(appContext: Context) {
+        App.instance.scripts.activeQueueId = null
         active = false
         hideWindow()
         screenOffReceiver?.let { runCatching { appContext.unregisterReceiver(it) } }

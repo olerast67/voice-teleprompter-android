@@ -61,4 +61,5 @@
 
     <!-- Speech packs -->
     <string name="session_error_pack_missing">Serve un pacchetto vocale per %1$s. Apri Impostazioni → Scorrimento con la voce → Lingue per il riconoscimento vocale.</string>
+    <string name="section_eta">Tempo restante nella sezione</string>
 </resources>

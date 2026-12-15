@@ -562,6 +562,11 @@ private fun AdvancedPage() {
         }
     }
     SectionTitle(stringResource(R.string.settings_section_overlay))
+    var sectionTime by remember { mutableStateOf(s.sectionTime) }
+    ToggleRow(stringResource(R.string.section_eta), checked = sectionTime) {
+        sectionTime = it
+        s.sectionTime = it
+    }
     ToggleRow(stringResource(R.string.settings_diag_title), stringResource(R.string.settings_diag_hint), diagnostics) {
         diagnostics = it
         s.showDiagnostics = it
@@ -656,6 +661,11 @@ private fun TelegramPage() {
                     color = Palette.Text,
                     modifier = Modifier.padding(horizontal = 4.dp),
                 )
+                var sync by remember { mutableStateOf(TelegramInbox.background) }
+                ToggleRow(stringResource(R.string.telegram_background_check), checked = sync) {
+                    sync = it
+                    TelegramInbox.background = it
+                }
                 ActionButton(stringResource(R.string.telegram_disconnect), R.drawable.ic_close) {
                     TelegramInbox.disconnect()
                 }

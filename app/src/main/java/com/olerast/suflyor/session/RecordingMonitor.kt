@@ -27,9 +27,12 @@ class RecordingMonitor(
         val channels: Int,
         val device: String?,
     ) {
-        /** Another app taking sound, as cameras do; the assistant waiting for its wake word is not a take. */
+        /**
+         * Another app taking sound, as cameras do; the assistant waiting for its wake word is not a take, and neither is
+         * an app Android has silenced (its file gets no sound).
+         */
         val isTake: Boolean
-            get() = !ours && source != MediaRecorder.AudioSource.VOICE_RECOGNITION && source !in SYSTEM_SOURCES
+            get() = !ours && !silenced && source != MediaRecorder.AudioSource.VOICE_RECOGNITION && source !in SYSTEM_SOURCES
 
         /** English in every UI language: goes to the journal and the window's diagnostics line. */
         fun describe(): String {
@@ -89,6 +92,7 @@ class RecordingMonitor(
         val name = d.productName?.toString()?.takeIf { it.isNotBlank() }
         return if (name != null) "$type ($name)" else type
     }
+
 
     private companion object {
         /** Radio tuner, wake word, echo reference: hidden AudioSource constants. */

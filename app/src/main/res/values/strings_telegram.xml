@@ -16,4 +16,8 @@
     <string name="telegram_received">From Telegram: “%1$s”</string>
     <string name="telegram_import_failed">“%1$s” from Telegram didn\'t open: %2$s</string>
     <string name="format_telegram" translatable="false">Telegram</string>
+    <string name="chat_sent">Sent</string>
+    <string name="send_chat">Send to Telegram</string>
+    <string name="telegram_background">Telegram scripts</string>
+    <string name="telegram_background_check">Check for scripts while the app is closed</string>
 </resources>

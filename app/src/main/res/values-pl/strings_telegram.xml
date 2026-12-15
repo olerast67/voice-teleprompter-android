@@ -15,4 +15,8 @@
     <string name="telegram_unlinked">Rozłączono w Telegramie</string>
     <string name="telegram_received">Z Telegramu: „%1$s”</string>
     <string name="telegram_import_failed">„%1$s” z Telegramu się nie otworzył: %2$s</string>
+    <string name="chat_sent">Wysłano</string>
+    <string name="send_chat">Wyślij do Telegrama</string>
+    <string name="telegram_background">Scenariusze z Telegrama</string>
+    <string name="telegram_background_check">Sprawdzaj scenariusze przy zamkniętej aplikacji</string>
 </resources>

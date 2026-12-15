@@ -1,0 +1,6 @@
+- Shooting queue: pick scripts in filming order, and the window moves to the next one after each take. A "Shooting" widget starts the next script over the camera.
+- A "From clipboard" widget opens copied text over the camera.
+- Take review: pace, skipped lines and lines read twice.
+- Section time left in the window.
+- Setup step by step.
+- Telegram both ways: send a script to the bot, /last, delete from phone, optional background check.

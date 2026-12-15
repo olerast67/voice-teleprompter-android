@@ -33,7 +33,7 @@
     <string name="rehearsal_status_paused">已暂停</string>
     <string name="rehearsal_status_auto">速度 %1$d 词/分钟</string>
     <string name="rehearsal_status_mic_busy">另一个应用正在使用麦克风</string>
-    <string name="rehearsal_status_fallback">听不到你——正在自动滚动</string>
+    <string name="rehearsal_status_fallback">听不到你，正在自动滚动</string>
     <string name="rehearsal_status_listening">正在聆听</string>
 
     <!-- 日志（日志行在所有语言中均为英文：它们会进入错误报告） -->
@@ -60,7 +60,7 @@
     <!-- 引用 Android 自带权限对话框中的选项。 -->
     <string name="settings_mic_hint">最佳选择：“仅在使用该应用时”</string>
     <string name="settings_a11y_title">Suflyor 无障碍服务</string>
-    <string name="settings_a11y_not_running">已开启但未运行——请关闭再重新开启</string>
+    <string name="settings_a11y_not_running">已开启但未运行。请关闭再重新开启</string>
     <string name="settings_a11y_hint">没有它，当其他应用录制视频时 Android 会静音麦克风</string>
     <!-- %1$s 是 Android 列出的应用名称。 -->
     <string name="settings_a11y_restricted">如果开关呈灰色：设置 → 应用 → %1$s → ⋮ → “允许受限设置”。</string>
@@ -70,7 +70,7 @@
 
     <string name="settings_section_voice">语音跟随</string>
     <!-- %1$s 是 settings_speech_lang_name_ru、_en 或 _tr。 -->
-    <string name="settings_speech_lang_auto_hint">自动根据文稿文本选择——当前：%1$s</string>
+    <string name="settings_speech_lang_auto_hint">自动根据文稿文本选择，当前：%1$s</string>
     <string name="settings_speech_lang_name_ru">俄语</string>
     <string name="settings_speech_lang_name_en">英语</string>
     <string name="settings_speech_lang_name_tr">土耳其语</string>
@@ -92,7 +92,7 @@
     <string name="settings_font_title">文字大小</string>
 
     <string name="settings_section_tile">快捷设置图块</string>
-    <string name="settings_tile_hint">下拉通知栏并点按“Suflyor”——当前文稿的窗口会显示在打开的应用上方。再次点按即可停止。</string>
+    <string name="settings_tile_hint">下拉通知栏并点按“Suflyor”。当前文稿的窗口会显示在打开的应用上方。再次点按即可停止。</string>
     <string name="settings_tile_add">将图块添加到快捷设置</string>
     <string name="settings_tile_manual">将通知栏完全拉下 → ✎（编辑）→ 将“Suflyor”图块向上拖动。</string>
     <!-- Android“添加图块”对话框中图块的名称。 -->
@@ -111,7 +111,7 @@
 
     <string name="settings_section_overlay">悬浮窗</string>
     <string name="settings_rotate_title">横屏录制时旋转</string>
-    <string name="settings_rotate_hint">手机横放——文本会移到镜头旁并旋转</string>
+    <string name="settings_rotate_hint">手机横放：文本会移到镜头旁并旋转</string>
     <string name="settings_lines_title">窗口中的行数</string>
     <string name="settings_side_width_title">横向窗口宽度</string>
     <string name="settings_margin_start_title">左侧文字边距</string>
@@ -262,4 +262,8 @@
     <string name="settings_packs_hint_online">此版本不含语音模型。请为你朗读的语言下载一次语音包：语音包来自 GitHub 上的 Suflyor 发布页面，只有与应用内置的校验和一致时才会安装。</string>
     <string name="settings_ready_pack_hint">需要你所用语言的语音包</string>
     <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">已完成 %1$d/%2$d：需要麦克风、Suflyor 服务和语音包</string>
+    <string name="shoot_queue">拍摄队列</string>
+    <string name="take_repeat">重复</string>
+    <string name="take_review">拍摄分析</string>
+    <string name="take_skip">跳过</string>
 </resources>

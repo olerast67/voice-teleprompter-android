@@ -82,7 +82,20 @@ fun ScriptScreen(
     Column(Modifier.fillMaxSize().background(Palette.Bg).statusBarsPadding().navigationBarsPadding()) {
         TopBar(doc.title, onBack) {
             IconButton(onClick = onEdit) { Ic(R.drawable.ic_edit, stringResource(R.string.script_cd_edit), tint = Palette.TextSecondary) }
-            IconButton(onClick = onShare) { Ic(R.drawable.ic_share, stringResource(R.string.script_cd_share), tint = Palette.TextSecondary) }
+            val inbox = com.olerast.suflyor.inbox.TelegramInbox
+            val linked = com.olerast.suflyor.BuildConfig.NETWORK && inbox.state is com.olerast.suflyor.inbox.InboxState.Linked
+            var menu by remember { mutableStateOf(false) }
+            androidx.compose.foundation.layout.Box {
+                IconButton(onClick = { if (linked) menu = true else onShare() }) {
+                    Ic(R.drawable.ic_share, stringResource(R.string.script_cd_share), tint = Palette.TextSecondary)
+                }
+                androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    androidx.compose.material3.DropdownMenuItem(text = { Text(stringResource(R.string.script_cd_share)) },
+                        onClick = { menu = false; onShare() })
+                    if (linked) androidx.compose.material3.DropdownMenuItem(text = { Text(stringResource(R.string.send_chat)) },
+                        onClick = { menu = false; inbox.send(doc.paragraphs.joinToString("\n") { it.text }) })
+                }
+            }
             IconButton(onClick = onDuplicate) {
                 Ic(R.drawable.ic_copy, stringResource(R.string.script_cd_duplicate), tint = Palette.TextSecondary)
             }
@@ -151,6 +164,15 @@ fun ScriptScreen(
             }
 
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val history = com.olerast.suflyor.session.TakeHistory
+                val hasTakes by androidx.compose.runtime.produceState(false, scriptId, history.revision) {
+                    value = scriptId != null && history.hasHistory(scriptId)
+                }
+                if (scriptId != null && hasTakes) {
+                    androidx.compose.material3.TextButton(onClick = { history.opened = scriptId }) {
+                        Text(stringResource(R.string.take_review))
+                    }
+                }
                 val packsVersionForCard = SpeechPackUi.version
                 val ctx = LocalContext.current
                 val langMissing = SpeechPacks.needsPack(lang) && !remember(packsVersionForCard, lang) { SpeechPacks.isInstalled(ctx, lang) }

@@ -15,4 +15,8 @@
     <string name="telegram_unlinked">Scollegato in Telegram</string>
     <string name="telegram_received">Da Telegram: «%1$s»</string>
     <string name="telegram_import_failed">«%1$s» da Telegram non si è aperto: %2$s</string>
+    <string name="chat_sent">Inviato</string>
+    <string name="send_chat">Invia a Telegram</string>
+    <string name="telegram_background">Copioni Telegram</string>
+    <string name="telegram_background_check">Cerca copioni ad app chiusa</string>
 </resources>

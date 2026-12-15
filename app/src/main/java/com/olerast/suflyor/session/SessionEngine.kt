@@ -78,6 +78,9 @@ class SessionEngine internal constructor(
         val partial: String = "",
         val lastFinal: String = "",
         val nextToken: Int = 0,
+        val manualMove: Boolean = false,
+        val actualToken: Int = 0,
+        val matchStart: Int = -1,
         val position: Int = 0,
         val total: Int = 0,
         val recordings: List<RecordingMonitor.Rec> = emptyList(),
@@ -191,7 +194,8 @@ class SessionEngine internal constructor(
         } else {
             asr?.setBiasWords(m.biasWords())
         }
-        update { copy(nextToken = tracker.nextTokenIndex(), position = 0, total = tracker.size, partial = "", lastFinal = "") }
+        update { copy(nextToken = tracker.nextTokenIndex(), actualToken = tracker.nextTokenIndex(),
+            position = 0, total = tracker.size, partial = "", lastFinal = "", manualMove = false, matchStart = -1) }
     }
 
     /** Frees the model of the old language first (they are large), then loads the new one if a session needs it. */
@@ -303,7 +307,7 @@ class SessionEngine internal constructor(
             next = tracker.nextTokenIndex()
         }
         autoCarry = 0.0
-        update { copy(position = pos, nextToken = next) }
+        update { copy(position = pos, nextToken = next, actualToken = next, manualMove = true, matchStart = -1) }
     }
 
     // ---- session ------------------------------------------------------------------------------------------------
@@ -417,7 +421,7 @@ class SessionEngine internal constructor(
             copy(
                 mode = Mode.IDLE, starting = false, listening = false, partial = "", levelDb = -120f,
                 silencedBySystem = null, digitalSilence = false, autoFallback = false, micFailed = false, recordings = emptyList(),
-                countdown = 0, loadingModel = false,
+                countdown = 0, loadingModel = false, foregroundApp = null,
             )
         }
         countdownEndsAt = 0L
@@ -594,6 +598,9 @@ class SessionEngine internal constructor(
         update(fromEpoch) {
             copy(
                 partial = if (upd.isFinal) "" else upd.text,
+                manualMove = false,
+                actualToken = moved?.nextToken ?: actualToken,
+                matchStart = moved?.takeIf { it.moved }?.matchStart ?: -1,
                 lastFinal = if (upd.isFinal && upd.text.isNotBlank()) upd.text else lastFinal,
                 position = pos,
                 nextToken = next,
@@ -653,7 +660,7 @@ class SessionEngine internal constructor(
                         displayPos = pos
                         next = tracker.nextTokenIndex()
                     }
-                    update { copy(position = pos, nextToken = next) }
+                    update { copy(position = pos, nextToken = next, actualToken = next, manualMove = false, matchStart = -1) }
                 }
             }
             platform.post(this, 100)

@@ -35,7 +35,7 @@ MAX_BYTES_PER_CHAT = 100 * 1024 * 1024
 MAX_TOTAL_BYTES = 2 * 1024 * 1024 * 1024
 MIN_FREE_BYTES = 1024 * 1024 * 1024
 FILE_TYPES = {"docx", "odt", "rtf", "txt", "text", "md", "markdown", "html", "htm", "xhtml", "pdf", "srt", "vtt"}
-COMMANDS = {"start", "link", "help", "inbox", "devices"}
+COMMANDS = {"start", "link", "help", "inbox", "devices", "last"}
 LINK_TRIES = 10
 LINK_TRIES_WINDOW = 600
 TITLE_MAX = 60
@@ -194,12 +194,40 @@ class Bot:
                 await self.say(chat_id, t(lang, "help"))
             else:
                 await self.say(chat_id, t(lang, "welcome"))
+        elif command == "last" and self.store.devices_of(chat_id):
+            await self.resend(chat_id, lang)
         elif command == "help":
             await self.say(chat_id, t(lang, "help"))
         elif command == "inbox":
             await self.show_inbox(chat_id, lang)
         elif command == "devices":
             await self.show_devices(chat_id, lang)
+
+    async def resend(self, chat_id, lang):
+        sources = self.store.last_sources(chat_id)
+        if not sources or len(sources) > MAX_PARTS:
+            await self.say(chat_id, t(lang, "missing"))
+            return
+        body, parts = "", []
+        for msg_id, title in sources:
+            msg = await self.tg.quiet("forwardMessage", chat_id=chat_id, from_chat_id=chat_id, message_id=msg_id)
+            if not isinstance(msg, dict) or not self.store.devices_of(chat_id):
+                await self.say(chat_id, t(lang, "missing"))
+                return
+            if len(sources) == 1 and msg.get("document"):
+                await self.on_document(msg, chat_id, lang)
+                return
+            text = msg.get("text")
+            if not text:
+                await self.say(chat_id, t(lang, "missing"))
+                return
+            body += joiner(body) if body else ""
+            parts.append([msg["message_id"], len(body), len(body) + len(text)])
+            body += text
+        if len(body) > MAX_TEXT_CHARS or await self.refused(chat_id, lang, len(body.encode()), parts[0][0]):
+            return
+        await self.new_item(chat_id=chat_id, lang=lang, kind="text", title=title, body=body.encode(), parts=parts,
+                            ready_at=self.store.now(), reply_to=parts[0][0])
 
     async def link(self, chat_id: int, user: dict, lang: str, code: str) -> None:
         now = self.clock()
@@ -385,11 +413,15 @@ class Bot:
             row.append({"text": t(item.lang, "btn_split"), "callback_data": f"s:{item.id}"})
         return {"inline_keyboard": [row]}
 
-    async def refresh_reply(self, item: Item, delivered: Optional[list[str]] = None, text: Optional[str] = None) -> None:
+    async def refresh_reply(self, item: Item, delivered: Optional[list[str]] = None, text: Optional[str] = None,
+                            removable: bool = False) -> None:
         if not item.reply_msg_id:
             return
         delivered = self.store.delivered_to(item.id) if delivered is None else delivered
         markup = None if text is not None else self.reply_markup(item, delivered)
+        if removable:
+            markup = {"inline_keyboard": [[{"text": t(item.lang, "remove"),
+                                            "callback_data": f"d:{item.origin}:{item.revision}"}]]}
         await self.tg.quiet("editMessageText", chat_id=item.chat_id, message_id=item.reply_msg_id,
                             text=text if text is not None else self.reply_text(item, delivered), parse_mode="HTML",
                             reply_markup=markup or {"inline_keyboard": []})
@@ -453,7 +485,14 @@ class Bot:
         lang = texts.lang_of(q.get("from"))
         answer = None
         kind, _, ref = data.partition(":")
-        if chat_id is not None and kind == "l":
+        if chat_id is not None and kind == "d" and chat_id == q.get("from", {}).get("id"):
+            origin, _, rev = ref.partition(":")
+            if rev.isascii() and rev.isdigit() and len(rev) <= 9 and self.store.request_removal(chat_id, origin, int(rev)):
+                self.notifier.notify(f"chat:{chat_id}")
+                answer = t(lang, "queued")
+            else:
+                answer = t(lang, "missing")
+        elif chat_id is not None and kind == "l":
             answer = await self.confirm_link(q, chat_id, lang, ref)
         elif chat_id is not None and kind == "n":
             await self.tg.quiet("editMessageText", chat_id=chat_id, message_id=q["message"]["message_id"],
@@ -544,9 +583,11 @@ class Bot:
         self.store.mark_delivered(item, device, failed, reason)
         delivered = self.store.delivered_to(item.id)
         failures = self.store.failed_on(item.id)  # read before the deliveries go with the item
-        if self.store.fully_delivered(item):
+        complete = self.store.fully_delivered(item)
+        if complete:
             self.store.delete_item(item.id)
-        await self.refresh_reply(item, delivered=delivered, text=self.reply_text(item, delivered, failures))
+        await self.refresh_reply(item, delivered=delivered, text=self.reply_text(item, delivered, failures),
+                                 removable=complete and bool(set(delivered) - failures.keys()))
 
     async def sweep(self) -> None:
         for item in self.store.expired_items():

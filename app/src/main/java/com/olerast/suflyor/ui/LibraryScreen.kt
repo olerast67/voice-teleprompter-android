@@ -48,10 +48,19 @@ import androidx.compose.ui.unit.dp
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
 import com.olerast.suflyor.data.ScriptRepository
+import com.olerast.suflyor.speech.SpeechPack
+import com.olerast.suflyor.speech.SpeechPacks
+import android.content.Intent
+import android.provider.Settings
+import androidx.compose.material3.Button
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.saveable.rememberSaveable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LibraryScreen(
+    requestMic: () -> Unit,
+    download: (SpeechPack) -> Unit,
     readiness: Readiness,
     onOpen: (String) -> Unit,
     onSettings: () -> Unit,
@@ -66,6 +75,8 @@ fun LibraryScreen(
     var query by remember { mutableStateOf("") }
     var showAdd by remember { mutableStateOf(false) }
     var showMenu by remember { mutableStateOf(false) }
+    val choosing = app.scripts.chooseQueue
+    val queue = app.scripts.queue
     val items = app.scripts.items.filter { query.isBlank() || it.title.contains(query.trim(), ignoreCase = true) }
 
     Box(Modifier.fillMaxSize().background(Palette.Bg)) {
@@ -80,6 +91,10 @@ fun LibraryScreen(
                         style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.weight(1f),
                     )
+                    IconButton(onClick = { app.scripts.chooseQueue = !choosing }) {
+                        Ic(if (choosing) R.drawable.ic_close else R.drawable.ic_camera,
+                            stringResource(R.string.shoot_queue), tint = Palette.Accent)
+                    }
                     IconButton(onClick = onSettings) {
                         Ic(R.drawable.ic_settings, stringResource(R.string.settings_title), tint = Palette.TextSecondary)
                     }
@@ -113,7 +128,7 @@ fun LibraryScreen(
                 }
             }
             if (!readiness.overlayVoice) {
-                item { ReadinessBanner(readiness, onFixReadiness) }
+                item { ReadinessBanner(readiness, onFixReadiness, requestMic, download) }
             }
             item {
                 Row(
@@ -144,7 +159,28 @@ fun LibraryScreen(
                     }
                 }
             }
+            if (choosing) item {
+                Button(onClick = {
+                    if (queue.complete) app.scripts.saveQueue(emptyList())
+                    else app.startActivity(android.content.Intent(app, com.olerast.suflyor.overlay.ShootActivity::class.java)
+                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                }, enabled = queue.order.isNotEmpty(), modifier = Modifier.padding(horizontal = 16.dp)) {
+                    Ic(if (queue.complete) R.drawable.ic_plus else R.drawable.ic_play, null, tint = Palette.OnAccent)
+                    Text(stringResource(R.string.shoot_queue) + ", ${queue.done}/${queue.order.size}", Modifier.padding(start = 8.dp))
+                }
+            }
             items(items, key = { it.id }) { meta ->
+                if (choosing) {
+                    val position = queue.order.indexOf(meta.id)
+                    Row(Modifier.fillMaxWidth().clickable {
+                        app.scripts.saveQueue(queue.toggle(meta.id))
+                    }.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(if (position < 0) "+" else (position + 1).toString(), Modifier.width(40.dp), color = Palette.Accent)
+                        Text(meta.title, Modifier.weight(1f))
+                        if (meta.id in app.scripts.filmedScripts) Text(stringResource(R.string.section_filmed))
+                    }
+                    return@items
+                }
                 ScriptCard(
                     meta,
                     current = meta.id == app.scripts.currentId,
@@ -293,7 +329,18 @@ private fun SheetAction(icon: Int, title: String, subtitle: String, onClick: () 
 }
 
 @Composable
-private fun ReadinessBanner(readiness: Readiness, onSetup: () -> Unit) {
+private fun ReadinessBanner(
+    readiness: Readiness,
+    onSetup: () -> Unit,
+    requestMic: () -> Unit,
+    download: (SpeechPack) -> Unit,
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var returned by rememberSaveable { mutableStateOf(false) }
+    val service = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(),
+    ) { returned = true }
+    val step = setupStep(readiness.mic, readiness.a11yRunning, readiness.speechModel)
     Card(Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth(), onClick = onSetup) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(Palette.AccentSoft), contentAlignment = Alignment.Center) {
@@ -311,6 +358,36 @@ private fun ReadinessBanner(readiness: Readiness, onSetup: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium,
                     color = Palette.TextSecondary,
                 )
+                if (step != SetupStep.DONE) Spacer(Modifier.height(12.dp))
+                when (step) {
+                    SetupStep.MIC -> Button(onClick = requestMic) { Text(stringResource(R.string.settings_mic_title)) }
+                    SetupStep.SERVICE -> {
+                        if (offerDetails(android.os.Build.VERSION.SDK_INT, returned, readiness.a11yEnabled)) {
+                            TextButton(onClick = {
+                                returned = false
+                                context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                    android.net.Uri.fromParts("package", context.packageName, null)))
+                            }) {
+                                Text(stringResource(R.string.settings_app_info))
+                                Ic(R.drawable.ic_more, null, tint = Palette.Accent, size = 20.dp)
+                            }
+                        }
+                        Button(onClick = { service.launch(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }) {
+                            Text(stringResource(if (readiness.a11yEnabled) R.string.settings_a11y_not_running
+                                else R.string.settings_a11y_title))
+                        }
+                    }
+                    SetupStep.PACK -> {
+                        val language = android.content.res.Resources.getSystem().configuration.locales[0].language
+                        val pack = SpeechPacks.catalog.firstOrNull { it.lang.code == language }
+                            ?: SpeechPacks.catalog.first { it.lang.code == "en" }
+                        val size = android.text.format.Formatter.formatShortFileSize(context, pack.bytes)
+                        Button(enabled = !SpeechPackUi.busy, onClick = { download(pack) }) {
+                            Text(SpeechPackUi.installing ?: "${speechLangDisplayName(pack.lang)}, $size")
+                        }
+                    }
+                    SetupStep.DONE -> Unit
+                }
             }
         }
     }

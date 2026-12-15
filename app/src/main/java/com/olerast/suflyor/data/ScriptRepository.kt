@@ -60,6 +60,16 @@ class ScriptRepository(context: Context, private val settings: Settings) {
         private set
 
     private val filmedPrefs = context.getSharedPreferences("filmed", Context.MODE_PRIVATE)
+    private var order by mutableStateOf(filmedPrefs.getString("queue", "").orEmpty().split(",").filter { it.isNotEmpty() })
+    internal val queue get() = ShootQueue(order.intersect(items.map { it.id }.toSet()).toList(), filmedScripts)
+    internal var activeQueueId: String? = null
+    internal var chooseQueue by mutableStateOf(false)
+
+    internal fun saveQueue(ids: List<String>) {
+        order = ids.distinct()
+        filmedPrefs.edit { putString("queue", order.joinToString(",")) }
+        if (activeQueueId !in order) activeQueueId = null
+    }
 
     /** Keys of the current script's sections marked as filmed. Kept apart from the script: a mark is not an edit of it. */
     var filmed by mutableStateOf<Set<String>>(emptySet())
@@ -115,6 +125,7 @@ class ScriptRepository(context: Context, private val settings: Settings) {
 
     fun select(id: String) {
         val doc = read(id) ?: return
+        if (activeQueueId != id) activeQueueId = null
         currentId = id
         settings.currentScriptId = id
         filmed = filmedPrefs.getStringSet(id, null)?.toSet().orEmpty()
@@ -176,6 +187,7 @@ class ScriptRepository(context: Context, private val settings: Settings) {
     }
 
     fun delete(id: String) {
+        com.olerast.suflyor.session.TakeHistory.delete(id)
         AtomicFile(file(id)).delete()
         filmedPrefs.edit { remove(id) }
         setScriptFilmed(id, false)

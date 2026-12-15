@@ -34,6 +34,8 @@ class App : Application() {
         settings = Settings(this)
         engine = SessionEngine(this)
         scripts = ScriptRepository(this, settings)
+        engine.addListener(com.olerast.suflyor.session.TakeHistory::observe)
+        com.olerast.suflyor.overlay.ShootWidget.observe(this)
         TelegramInbox.init()
         offerPdfImport()
         DiagLog.i("App started, Android ${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT}), ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}")
@@ -118,6 +120,10 @@ class Settings(context: Context) {
             wpmState.intValue = v
             prefs.edit { putInt("autoScrollWpm", v) }
         }
+    var sectionTime: Boolean
+        get() = prefs.getBoolean("sectionTime", false)
+        set(v) = prefs.edit { putBoolean("sectionTime", v) }
+
     var showDiagnostics: Boolean
         get() = prefs.getBoolean("showDiagnostics2", false)
         set(v) = prefs.edit { putBoolean("showDiagnostics2", v) }
@@ -170,6 +176,7 @@ class Settings(context: Context) {
         set(v) = prefs.edit {
             putString("launchRecent", v.joinToString(","))
             remove("overlayTarget")
+            com.olerast.suflyor.overlay.ShootWidget.schedule()
         }
 
     /** Hardware keys (volume, Bluetooth remote, ring, keyboard) control the prompter during a session. */

@@ -176,6 +176,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        com.olerast.suflyor.overlay.ShootWidget.schedule()
         readiness = checkReadiness()
         PrompterAccessibilityService.stateListeners += a11yListener
     }
@@ -266,15 +267,28 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     private fun Root() {
+        com.olerast.suflyor.ui.TakeCard()
         // Installing or removing the last speech pack changes lite readiness without an activity resume.
         LaunchedEffect(SpeechPackUi.version) { readiness = checkReadiness() }
         val r = readiness ?: Readiness.check(this)
         val screen = backStack.last()
+        val current = app.scripts.currentId
+        if (screen is Screen.Script && screen.id != current) {
+            // A camera queue, clipboard launch or inbox removal can change the selection outside this activity.
+            LaunchedEffect(current) {
+                backStack.clear()
+                backStack.add(Screen.Library)
+                if (current != null) backStack.add(Screen.Script(current))
+            }
+            return
+        }
         BackHandler(enabled = backStack.size > 1) { pop() }
         key(screen) {
             when (screen) {
                 Screen.Library -> LibraryScreen(
                     readiness = r,
+                    requestMic = ::requestRuntimePermissions,
+                    download = ::downloadSpeechPack,
                     onOpen = { id ->
                         app.scripts.select(id)
                         push(Screen.Script(id))
@@ -304,6 +318,10 @@ class MainActivity : ComponentActivity() {
                     },
                 )
                 is Screen.Editor -> {
+                    androidx.compose.runtime.DisposableEffect(screen.id) {
+                        TelegramInbox.editingId = screen.id
+                        onDispose { TelegramInbox.editingId = null }
+                    }
                     val doc = screen.id?.let { app.scripts.documentOf(it) }
                     EditorScreen(
                         isNew = screen.id == null,
@@ -402,6 +420,20 @@ class MainActivity : ComponentActivity() {
 
     private fun handleIncoming(intent: Intent?) {
         intent ?: return
+        if (intent.action == "com.olerast.suflyor.INBOX" || intent.action == "com.olerast.suflyor.SETUP") {
+            if (backStack.lastOrNull() is Screen.Editor) return
+            backStack.clear()
+            backStack.add(Screen.Library)
+            app.scripts.chooseQueue = false
+            return
+        }
+        if (intent.action == "com.olerast.suflyor.QUEUE") {
+            if (backStack.lastOrNull() is Screen.Editor) return
+            backStack.clear()
+            backStack.add(Screen.Library)
+            app.scripts.chooseQueue = true
+            return
+        }
         // Relaunching the task from Recents replays the original share: do not import it a second time.
         if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
         runCatching {
@@ -583,6 +615,7 @@ class MainActivity : ComponentActivity() {
             runOnUiThread {
                 SpeechPackUi.installing = null
                 SpeechPackUi.version++
+                com.olerast.suflyor.overlay.ShootWidget.schedule()
                 when (result) {
                     is SpeechPacks.InstallResult.Installed -> {
                         DiagLog.i("Speech pack installed: ${result.pack.lang.code} v${result.pack.version}")

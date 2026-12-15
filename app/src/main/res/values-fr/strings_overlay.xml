@@ -61,4 +61,5 @@
 
     <!-- Speech packs -->
     <string name="session_error_pack_missing">Un pack vocal est requis pour %1$s. Ouvrez Paramètres → Défilement à la voix → Langues de reconnaissance vocale.</string>
+    <string name="section_eta">Temps restant dans la section</string>
 </resources>

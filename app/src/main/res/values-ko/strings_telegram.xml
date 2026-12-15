@@ -15,4 +15,8 @@
     <string name="telegram_unlinked">텔레그램에서 연결 해제됨</string>
     <string name="telegram_received">텔레그램에서: “%1$s”</string>
     <string name="telegram_import_failed">텔레그램에서 받은 “%1$s”을(를) 열지 못했습니다: %2$s</string>
+    <string name="chat_sent">전송됨</string>
+    <string name="send_chat">텔레그램으로 보내기</string>
+    <string name="telegram_background">텔레그램 대본</string>
+    <string name="telegram_background_check">앱이 닫혀 있을 때 대본 확인</string>
 </resources>

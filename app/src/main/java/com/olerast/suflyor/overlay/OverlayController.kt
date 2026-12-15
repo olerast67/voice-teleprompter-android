@@ -642,8 +642,13 @@ class OverlayController(private val context: Context, private val windowType: In
         contentDescription = context.getString(R.string.section_filmed)
         background = ripple()
         setOnClickListener {
-            val key = section()?.key ?: return@setOnClickListener
-            app.scripts.setFilmed(key, key !in app.scripts.filmed)
+            val key = section()?.key
+            if (key != null) app.scripts.setFilmed(key, key !in app.scripts.filmed)
+            else if (app.scripts.model.sections.isEmpty()) {
+                val id = app.scripts.activeQueueId ?: return@setOnClickListener
+                app.scripts.setScriptFilmed(id, id !in app.scripts.filmedScripts)
+            }
+            OverlayHost.advanceIfFilmed()
             renderSection(app.engine.state)
             if (sectionList.isVisible) fillSectionList()
         }
@@ -651,28 +656,57 @@ class OverlayController(private val context: Context, private val windowType: In
 
     private fun showMark(view: ImageView, section: ScriptSection) {
         val filmed = section.key in app.scripts.filmed
+        showMark(view, filmed)
+    }
+
+    private fun showMark(view: ImageView, filmed: Boolean) {
         view.setImageResource(if (filmed) R.drawable.ic_check_circle else R.drawable.ic_circle)
         view.imageTintList = ColorStateList.valueOf(if (filmed) PrompterView.ACCENT else Color.argb(150, 255, 255, 255))
         view.isSelected = filmed
     }
 
     private var shownSection: ScriptSection? = null
+    private val clock = com.olerast.suflyor.session.SectionClock()
+    private var shownSeconds: Int? = null
+    private var timedModel: com.olerast.suflyor.script.ScriptModel? = null
+    private var ends = emptyList<Int>()
     private var shownFilmed: Set<String>? = null
 
     private fun renderSection(s: SessionEngine.State) {
         val model = app.scripts.model
         val index = model.sectionAt(s.nextToken)
         val section = model.sections.getOrNull(index)
-        val show = section != null && !locked
+        val queued = app.scripts.activeQueueId
+        val show = (section != null || queued != null) && !locked
+        if (section == null && queued != null) {
+            if (sectionTitle.text != model.title) sectionTitle.text = model.title
+            val filmed = queued in app.scripts.filmedScripts
+            if (shownSection != null || sectionMark.isSelected != filmed || sectionMark.drawable == null) showMark(sectionMark, filmed)
+            shownSection = null
+            sectionList.isVisible = false
+        }
         if (sectionBar.isVisible != show) {
             sectionBar.isVisible = show
             frame?.let { runCatching { wm.updateViewLayout(it, params) } }
         }
         // Called ten times a second: touch the views only when something changed.
-        if (section == null || (section == shownSection && app.scripts.filmed === shownFilmed)) return
+        if (timedModel !== model) {
+            timedModel = model
+            clock.estimate(0, 0, 0, false)
+            var total = 0
+            ends = model.sections.map { total += it.spokenTokens; total }
+        }
+        val seconds = clock.estimate(android.os.SystemClock.elapsedRealtime(), s.position,
+            ends.getOrNull(index) ?: 0, app.settings.sectionTime && s.listening && !s.paused &&
+                !s.autoFallback && !s.manualMove && s.scroll == SessionEngine.Scroll.VOICE)
+        if (section == null || (section == shownSection && app.scripts.filmed === shownFilmed && seconds == shownSeconds)) return
+        shownSeconds = seconds
         shownSection = section
         shownFilmed = app.scripts.filmed
-        sectionTitle.text = context.getString(R.string.overlay_section, index + 1, model.sections.size, section.label())
+        val label = context.getString(R.string.overlay_section, index + 1, model.sections.size, section.label())
+        sectionTitle.text = if (seconds == null) label else context.getString(
+            R.string.timed_section, android.text.format.DateUtils.formatElapsedTime(seconds.toLong()), label,
+        )
         showMark(sectionMark, section)
         if (sectionList.isVisible) fillSectionList()
     }

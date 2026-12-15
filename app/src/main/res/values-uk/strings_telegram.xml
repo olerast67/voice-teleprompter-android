@@ -15,4 +15,8 @@
     <string name="telegram_unlinked">Відключено в Telegram</string>
     <string name="telegram_received">З Telegram: «%1$s»</string>
     <string name="telegram_import_failed">«%1$s» з Telegram не відкрився: %2$s</string>
+    <string name="chat_sent">Надіслано</string>
+    <string name="send_chat">Надіслати в Телеграм</string>
+    <string name="telegram_background">Сценарії з Телеграма</string>
+    <string name="telegram_background_check">Перевіряти сценарії, коли застосунок закрито</string>
 </resources>

@@ -33,7 +33,7 @@
     <string name="session_error_recorder_create">Не вдалося створити AudioRecord: %1$s</string>
     <string name="session_error_recorder_init">AudioRecord не ініціалізувався (немає дозволу на мікрофон?)</string>
     <string name="session_error_record_start">Не вдалося почати запис: %1$s</string>
-    <string name="session_error_mic_busy">Android не дав почати запис — мікрофон використовує інший застосунок</string>
+    <string name="session_error_mic_busy">Android не дав почати запис: мікрофон використовує інший застосунок</string>
     <string name="session_error_mic_read">Помилка читання з мікрофона: %1$d</string>
     <string name="session_error_audio_failed">Обробку звуку зупинено: %1$s</string>
 
@@ -61,4 +61,5 @@
 
     <!-- Speech packs -->
     <string name="session_error_pack_missing">Потрібен мовний пакет (%1$s): Налаштування → Стеження за голосом → Мови мовлення</string>
+    <string name="section_eta">Час до кінця частини</string>
 </resources>

@@ -2,8 +2,7 @@
 <!--
   Only the online build connects: to GitHub when the user taps "Download" next to a speech pack or "Check for updates",
   and to the Telegram bot's server after the user connected Telegram (see net/Http.kt). The offline build has none of
-  this (see PRIVACY.md). The release workflow fails if the online APK asks for any permission beyond these two and the
-  main manifest's.
+  this (see PRIVACY.md). WorkManager contributes network state, wake lock and boot permissions for inbox polling.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 

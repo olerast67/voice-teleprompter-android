@@ -34,7 +34,13 @@ class Telegram:
     async def call(self, method: str, **params: Any) -> Any:
         payload = {k: v for k, v in params.items() if v is not None}
         for attempt in range(3):
-            async with self._session.post(f"{self._base}/bot{self._token}/{method}", json=payload) as r:
+            options = {"json": payload}
+            if method == "sendDocument" and isinstance(payload.get("document"), bytes):
+                form = aiohttp.FormData()
+                form.add_field("chat_id", str(payload["chat_id"]))
+                form.add_field("document", payload["document"], filename="script.txt", content_type="text/plain")
+                options = {"data": form}
+            async with self._session.post(f"{self._base}/bot{self._token}/{method}", **options) as r:
                 data = await r.json(content_type=None)
             if data.get("ok"):
                 return data["result"]

@@ -15,4 +15,8 @@
     <string name="telegram_unlinked">Déconnecté dans Telegram</string>
     <string name="telegram_received">De Telegram : « %1$s »</string>
     <string name="telegram_import_failed">« %1$s » de Telegram ne s\'est pas ouvert : %2$s</string>
+    <string name="chat_sent">Envoyé</string>
+    <string name="send_chat">Envoyer sur Telegram</string>
+    <string name="telegram_background">Scripts Telegram</string>
+    <string name="telegram_background_check">Chercher les scripts quand l’app est fermée</string>
 </resources>

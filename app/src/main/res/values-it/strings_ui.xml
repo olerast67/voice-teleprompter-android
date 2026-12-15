@@ -264,4 +264,8 @@
     <string name="settings_packs_hint_online">Questa versione non contiene modelli vocali. Scarica una volta il pacchetto della lingua in cui leggi: arriva dalle release di Suflyor su GitHub e viene installato solo se corrisponde al checksum incluso nell\'app.</string>
     <string name="settings_ready_pack_hint">Serve il pacchetto vocale della tua lingua</string>
     <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d passaggi su %2$d completati. Servono il microfono, il servizio di Suflyor e un pacchetto vocale.</string>
+    <string name="shoot_queue">Coda di ripresa</string>
+    <string name="take_repeat">Ripetute</string>
+    <string name="take_review">Analisi ripresa</string>
+    <string name="take_skip">Saltate</string>
 </resources>

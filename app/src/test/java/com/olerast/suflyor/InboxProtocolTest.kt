@@ -3,6 +3,8 @@ package com.olerast.suflyor
 import com.olerast.suflyor.doc.ImportError
 import com.olerast.suflyor.doc.ImportException
 import com.olerast.suflyor.inbox.InboxProtocol
+import com.olerast.suflyor.doc.ScriptDocument
+import com.olerast.suflyor.doc.Paragraph
 import com.olerast.suflyor.inbox.InboxProtocol.Action
 import com.olerast.suflyor.inbox.InboxProtocol.Known
 import com.olerast.suflyor.net.Http
@@ -14,6 +16,33 @@ import org.junit.Test
 import java.net.URL
 
 class InboxProtocolTest {
+    @Test fun onlyUntouchedSnapshotCanBeReplacedOrRemoved() {
+        val para = Paragraph("hello")
+        val doc = ScriptDocument("title", "TXT", listOf(para))
+        val known = Known("abc", 1, InboxProtocol.fingerprint(doc))
+        assertEquals(Action.Replace("abc"), InboxProtocol.decide(known, 2, doc))
+        assertTrue(InboxProtocol.canRemove(known, 1, doc))
+        assertFalse(InboxProtocol.canRemove(known, 2, doc))
+        for (edited in listOf(doc.copy(title = "local"), doc.copy(speechLang = "ru"),
+            doc.copy(paragraphs = listOf(para.copy(text = "changed"))),
+            doc.copy(paragraphs = listOf(para.copy(kind = Paragraph.Kind.HEADING))),
+            doc.copy(paragraphs = listOf(para.copy(emphasis = listOf(0..2)))))) {
+            assertEquals(Action.Add, InboxProtocol.decide(known, 2, edited))
+            assertFalse(InboxProtocol.canRemove(known, 1, edited))
+        }
+        val legacy = known.copy(textHash = InboxProtocol.hash("hello"))
+        assertFalse(InboxProtocol.canRemove(legacy, 1, doc))
+        // a script taken by 0.25 is still updated in place while its text is untouched, and never removed
+        assertEquals(Action.Replace("abc"), InboxProtocol.decide(legacy, 2, doc))
+        assertEquals(Action.Add, InboxProtocol.decide(legacy, 2, doc.copy(paragraphs = listOf(para.copy(text = "changed")))))
+    }
+
+    @Test fun deleteNeedsRevision() {
+        val item = """{"id":"AAAAAAAAAAAA","origin":"BBBBBBBBBBBB","kind":"delete","revision":2}"""
+        val json = """{"items":[$item]}"""
+        assertEquals("delete", InboxProtocol.inbox(json).single().kind)
+        assertTrue(InboxProtocol.inbox(json.replace(":2", ":0")).isEmpty())
+    }
     @Test
     fun deviceWithLink() {
         val info = InboxProtocol.device(
@@ -72,12 +101,13 @@ class InboxProtocolTest {
 
     @Test
     fun revisions() {
-        val known = Known("id1", 1, "h1")
+        val doc = ScriptDocument("t", "TXT", listOf(Paragraph("one")))
+        val known = Known("id1", 1, InboxProtocol.fingerprint(doc))
         assertEquals(Action.Add, InboxProtocol.decide(null, 1, null))
-        assertEquals(Action.Skip, InboxProtocol.decide(known, 1, "h1"))
-        assertEquals(Action.Replace("id1"), InboxProtocol.decide(known, 2, "h1"))
+        assertEquals(Action.Skip, InboxProtocol.decide(known, 1, doc))
+        assertEquals(Action.Replace("id1"), InboxProtocol.decide(known, 2, doc))
         // edited on the phone since: the new version comes next to it
-        assertEquals(Action.Add, InboxProtocol.decide(known, 2, "h2"))
+        assertEquals(Action.Add, InboxProtocol.decide(known, 2, doc.copy(paragraphs = listOf(Paragraph("two")))))
         // deleted on the phone
         assertEquals(Action.Add, InboxProtocol.decide(known, 2, null))
     }

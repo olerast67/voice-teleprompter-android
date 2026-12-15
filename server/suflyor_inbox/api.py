@@ -11,7 +11,7 @@ from typing import Optional
 
 from aiohttp import web
 
-from .bot import Bot
+from .bot import Bot, MAX_TEXT_CHARS, MAX_ITEMS_PER_CHAT
 from .notifier import Notifier, wait
 from .store import Device, Store
 
@@ -110,6 +110,7 @@ class Api:
         self.store, self.bot, self.notifier = store, bot, notifier
         self.new_devices = RateLimit(DEVICES_PER_IP_HOUR, 3600)
         self.requests = RateLimit(REQUESTS_PER_DEVICE_MINUTE, 60)
+        self.outgoing = RateLimit(MAX_ITEMS_PER_CHAT, 3600)
         self.bodies = asyncio.Semaphore(BODIES_AT_ONCE)
         self.sending: set[str] = set()
         self.waiting: dict[str, int] = {}
@@ -118,6 +119,7 @@ class Api:
         app = web.Application(middlewares=[headers], client_max_size=4096)
         app.add_routes([
             web.get("/", self.root),
+            web.post("/v1/send", self.send_script),
             web.post("/v1/devices", self.create_device),
             web.get("/v1/devices/me", self.get_device),
             web.post("/v1/devices/me/link", self.relink),
@@ -127,6 +129,36 @@ class Api:
             web.post("/v1/items/{id}/ack", self.ack),
         ])
         return app
+
+    async def send_script(self, request: web.Request) -> web.Response:
+        device = self.linked(request)
+        if not self.outgoing.allow(str(device.chat_id)):
+            return error(429, "rate_limit")
+        async with self.bodies:
+            body = bytearray()
+            async for chunk in request.content.iter_chunked(65536):
+                if len(body) + len(chunk) > MAX_TEXT_CHARS * 6 + 128:
+                    return error(413, "too_long")
+                body.extend(chunk)
+            try:
+                import json
+                data = json.loads(body.decode("utf-8"))
+                text = data["text"]
+                if not isinstance(text, str) or not text.strip():
+                    return error(400, "no_text")
+                encoded = text.encode("utf-8")
+            except (ValueError, TypeError, KeyError, RecursionError):
+                return error(400, "invalid")
+            if len(text) > MAX_TEXT_CHARS:
+                return error(413, "too_long")
+            if self.linked(request).chat_id != device.chat_id:
+                return error(403, "unlinked")
+            if len(text.encode("utf-16-le")) <= 8192:
+                sent = await self.bot.tg.quiet("sendMessage", chat_id=device.chat_id, text=text,
+                                               link_preview_options={"is_disabled": True})
+            else:
+                sent = await self.bot.tg.quiet("sendDocument", chat_id=device.chat_id, document=encoded)
+            return web.Response(status=204) if sent else error(502, "telegram")
 
     async def root(self, request: web.Request) -> web.Response:
         return web.Response(status=302, headers={"Location": "https://github.com/olerast67/voice-teleprompter-android"})
@@ -212,15 +244,17 @@ class Api:
 
     async def inbox(self, request: web.Request) -> web.Response:
         device = self.linked(request)
+        commands = request.query.get("commands") == "1"
         if not self.may_wait(device):
-            return web.json_response({"items": [item_json(i) for i in self.store.inbox(device)]})
+            return web.json_response({"items": [item_json(i) for i in self.store.inbox(device)] +
+                                      (self.store.removals(device) if commands else [])})
         self.start_wait(device)
         try:
-            return await self.poll(device, time.monotonic() + self.wait_seconds(request))
+            return await self.poll(device, time.monotonic() + self.wait_seconds(request), commands)
         finally:
             self.end_wait(device)
 
-    async def poll(self, device: Device, deadline: float) -> web.Response:
+    async def poll(self, device: Device, deadline: float, commands=False) -> web.Response:
         key = f"chat:{device.chat_id}"
         while True:
             if self.notifier.full or time.monotonic() >= deadline:
@@ -228,7 +262,7 @@ class Api:
                 break
             with self.notifier.listen(key) as event:
                 items = self.store.inbox(device)
-                if items:
+                if items or (commands and self.store.removals(device)):
                     break
                 # a script that may still get its continuation wakes the phone once it settles
                 ready = self.store.next_ready_at(device.chat_id)
@@ -239,7 +273,8 @@ class Api:
             current = self.store.device(device.id)
             if current is None or current.chat_id != device.chat_id:
                 raise web.HTTPUnauthorized()
-        return web.json_response({"items": [item_json(i) for i in items]})
+        return web.json_response({"items": [item_json(i) for i in items] +
+                                  (self.store.removals(device) if commands else [])})
 
     def own_item(self, request: web.Request, device: Device):
         item_id = request.match_info["id"]
@@ -277,6 +312,9 @@ class Api:
 
     async def ack(self, request: web.Request) -> web.Response:
         device = self.linked(request)
+        if self.store.db.execute("DELETE FROM removals WHERE device_id=? AND id=?",
+                                 (device.id, request.match_info["id"])).rowcount:
+            return web.Response(status=204)
         # {"ok": false} when the phone couldn't open the file; an empty body is a success
         failed, reason = False, None
         if request.can_read_body:

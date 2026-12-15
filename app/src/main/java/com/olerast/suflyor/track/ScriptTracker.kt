@@ -107,6 +107,7 @@ class ScriptTracker(tokens: List<Token>, private val lang: SpeechLang = SpeechLa
         val matches: Int,
         val score: Float,
         val reason: String,
+        val matchStart: Int = -1,
     )
 
     fun nextTokenIndex(): Int = tokenIndexAt(position)
@@ -178,7 +179,7 @@ class ScriptTracker(tokens: List<Token>, private val lang: SpeechLang = SpeechLa
     private fun move(target: Int, c: Candidate, reason: String): Update {
         val moved = target != position
         position = target.coerceIn(0, size)
-        return Update(moved, position, nextTokenIndex(), c.strong, c.evidence, reason)
+        return Update(moved, position, nextTokenIndex(), c.strong, c.evidence, reason, c.start)
     }
 
     private fun noMove(reason: String) = Update(false, position, nextTokenIndex(), 0, 0f, reason)
