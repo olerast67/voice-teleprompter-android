@@ -66,6 +66,7 @@ CREATE TABLE IF NOT EXISTS deliveries(
     device_id TEXT NOT NULL,
     delivered_at INTEGER NOT NULL,
     failed INTEGER NOT NULL DEFAULT 0,
+    reason TEXT,
     PRIMARY KEY (item_id, device_id)
 );
 CREATE TABLE IF NOT EXISTS sources(
@@ -159,7 +160,7 @@ class Store:
             self.db.execute("PRAGMA secure_delete = ON")
         self.db.executescript(SCHEMA)
         for table, name, ddl in (("items", "fetched", "INTEGER NOT NULL DEFAULT 0"), ("items", "forward", "TEXT"),
-                                 ("deliveries", "failed", "INTEGER NOT NULL DEFAULT 0")):
+                                 ("deliveries", "failed", "INTEGER NOT NULL DEFAULT 0"), ("deliveries", "reason", "TEXT")):
             if name not in {r[1] for r in self.db.execute(f"PRAGMA table_info({table})")}:
                 self.db.execute(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}")  # a database from before it
 
@@ -324,14 +325,15 @@ class Store:
                               (chat_id, self.now())).fetchone()
         return row[0]
 
-    def mark_delivered(self, item: Item, device: Device, failed: bool = False) -> None:
-        self.db.execute("INSERT OR IGNORE INTO deliveries(item_id, device_id, delivered_at, failed) VALUES (?, ?, ?, ?)",
-                        (item.id, device.id, self.now(), 1 if failed else 0))
+    def mark_delivered(self, item: Item, device: Device, failed: bool = False, reason: Optional[str] = None) -> None:
+        self.db.execute(
+            "INSERT OR IGNORE INTO deliveries(item_id, device_id, delivered_at, failed, reason) VALUES (?, ?, ?, ?, ?)",
+            (item.id, device.id, self.now(), 1 if failed else 0, reason if failed else None))
 
-    def failed_on(self, item_id: str) -> list[str]:
-        """The phones that took the script but couldn't open it."""
-        return [r[0] for r in self.db.execute("SELECT device_id FROM deliveries WHERE item_id = ? AND failed = 1",
-                                              (item_id,))]
+    def failed_on(self, item_id: str) -> dict[str, Optional[str]]:
+        """The phones that took the script but couldn't open it, with the reason each one gave."""
+        return dict(self.db.execute("SELECT device_id, reason FROM deliveries WHERE item_id = ? AND failed = 1",
+                                    (item_id,)).fetchall())
 
     def fully_delivered(self, item: Item) -> bool:
         devices = {d.id for d in self.devices_of(item.chat_id)}

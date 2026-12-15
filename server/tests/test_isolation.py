@@ -136,10 +136,16 @@ def test_a_file_the_phone_could_not_open_is_reported(env):
         env.tg.files["F"] = b"%PDF-1.4 no text"
         await env.send(document={"file_id": "F", "file_name": "scan.pdf", "file_size": 16})
         [item] = (await (await c.get("/v1/inbox", headers=auth(token))).json())["items"]
-        r = await c.post(f"/v1/items/{item['id']}/ack", headers=auth(token), json={"ok": False})
+        r = await c.post(f"/v1/items/{item['id']}/ack", headers=auth(token), json={"ok": False, "error": "no_text"})
         assert r.status == 204
         text = env.tg.sent("editMessageText")[-1]["text"]
-        assert "не смог открыть" in text and "На телефоне" not in text
+        assert "не смог открыть" in text and "На телефоне" not in text and "нет текста" in text
+        # a reason the bot doesn't know is not shown
+        await env.send(document={"file_id": "F", "file_name": "b.pdf", "file_size": 16})
+        [item] = (await (await c.get("/v1/inbox", headers=auth(token))).json())["items"]
+        await c.post(f"/v1/items/{item['id']}/ack", headers=auth(token), json={"ok": False, "error": "<b>x</b>"})
+        text = env.tg.sent("editMessageText")[-1]["text"]
+        assert "не смог открыть" in text and "<b>x" not in text
     run(env, scenario)
 
 

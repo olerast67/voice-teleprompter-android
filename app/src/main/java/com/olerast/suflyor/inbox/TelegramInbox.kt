@@ -284,30 +284,35 @@ object TelegramInbox {
         }
         for (item in items) {
             if (!foreground) return
-            val opened = if (item.id !in seen()) take(saved, item) else true
-            // a file that didn't open is confirmed too, so that it doesn't come back; the bot says so under it
+            val failure = if (item.id !in seen()) take(saved, item) else null
+            // a file that didn't open is confirmed too, so that it doesn't come back; the bot says why under it
             val ack = Http.call(
                 "POST", "${InboxProtocol.BASE}/items/${item.id}/ack", MAX_JSON, token = saved,
-                json = if (opened) null else JSONObject().put("ok", false).toString(),
+                json = failure?.let { JSONObject().put("ok", false).put("error", it).toString() },
             )
             if (ack.code != 204) throw InboxHttpError(ack.code)
         }
     }
 
-    /** Downloads, imports and saves one script. False when it couldn't be imported: that is reported here. */
-    private fun take(saved: String, item: InboxProtocol.Item): Boolean {
+    /**
+     * Downloads, imports and saves one script. Null when it went in; otherwise why it couldn't be imported, in the
+     * words of the server's API (the error is also shown here).
+     */
+    private fun take(saved: String, item: InboxProtocol.Item): String? {
         val r = get("/items/${item.id}", saved, max = MAX_ITEM)
         if (r.code != 200) throw InboxHttpError(r.code)
         val doc = runCatching { parse(item, r.body) }.getOrElse {
             val detail = if (it is ImportException) it.error.text(app) else (it.message ?: it.javaClass.simpleName)
-            DiagLog.e("Telegram: script didn't import (${it.javaClass.simpleName})")
+            // ImportError reads in plain English; another exception's class name is shortened by R8 in release builds
+            val why = if (it is ImportException) it.error.toString() else it.javaClass.name
+            DiagLog.e("Telegram: script didn't import (${item.kind}, ${item.filename?.substringAfterLast('.') ?: "text"}: $why)")
             toast(app.getString(R.string.telegram_import_failed, item.title, detail))
             remember(item.id)
-            return false
+            return InboxProtocol.failure(it)
         }
         onMain { save(item, doc) }
         remember(item.id)
-        return true
+        return null
     }
 
     private fun parse(item: InboxProtocol.Item, body: ByteArray): ScriptDocument {

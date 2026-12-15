@@ -21,6 +21,8 @@ MAX_WAIT = 25
 DEVICES_PER_IP_HOUR = 10
 REQUESTS_PER_DEVICE_MINUTE = 120
 MODEL_MAX = 40
+# why a phone couldn't open a file: the bot names these, anything else is just "couldn't open"
+FAIL_REASONS = {"too_long", "no_text", "pdf_unsupported", "password", "unsupported"}
 # A body of up to 20 MB is read into memory to be sent: few at a time, one per phone, so the 300 MB the service may
 # use are never in reach of one person's requests.
 BODIES_AT_ONCE = 3
@@ -276,11 +278,13 @@ class Api:
     async def ack(self, request: web.Request) -> web.Response:
         device = self.linked(request)
         # {"ok": false} when the phone couldn't open the file; an empty body is a success
-        failed = False
+        failed, reason = False, None
         if request.can_read_body:
             try:
                 body = await request.json()
                 failed = isinstance(body, dict) and body.get("ok") is False
+                if failed and body.get("error") in FAIL_REASONS:
+                    reason = body["error"]
             except web.HTTPException:
                 raise
             except ValueError:
@@ -289,5 +293,5 @@ class Api:
             item = self.own_item(request, device)
         except web.HTTPNotFound:
             return web.Response(status=204)  # already gone: taken by every phone, cancelled or expired
-        await self.bot.delivered(item, device, failed)
+        await self.bot.delivered(item, device, failed, reason)
         return web.Response(status=204)

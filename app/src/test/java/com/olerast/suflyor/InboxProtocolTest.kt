@@ -1,5 +1,7 @@
 package com.olerast.suflyor
 
+import com.olerast.suflyor.doc.ImportError
+import com.olerast.suflyor.doc.ImportException
 import com.olerast.suflyor.inbox.InboxProtocol
 import com.olerast.suflyor.inbox.InboxProtocol.Action
 import com.olerast.suflyor.inbox.InboxProtocol.Known
@@ -92,5 +94,16 @@ class InboxProtocolTest {
         assertFalse(Http.allowed(URL("http://suflyor.olerast.com/v1/inbox")))
         assertFalse(Http.allowed(URL("https://olerast.com/v1/inbox")))
         assertFalse(Http.allowed(URL("https://suflyor.olerast.com.evil.example/v1")))
+    }
+
+    @Test
+    fun failureReasonsAreTheServersWords() {
+        fun of(e: ImportError) = InboxProtocol.failure(ImportException(e))
+        assertEquals("too_long", of(ImportError.TextTooLong(415, 300)))
+        assertEquals("no_text", of(ImportError.PdfNoTextLayer))
+        assertEquals("pdf_unsupported", of(ImportError.PdfUnsupported))
+        assertEquals("password", of(ImportError.PdfPassword))
+        assertEquals("unsupported", of(ImportError.LegacyDoc))
+        assertEquals("other", InboxProtocol.failure(IllegalStateException()))
     }
 }

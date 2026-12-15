@@ -330,7 +330,7 @@ class Bot:
 
     # the reply under each script
 
-    def reply_text(self, item: Item, delivered: list[str], failed: Optional[list[str]] = None) -> str:
+    def reply_text(self, item: Item, delivered: list[str], failed: Optional[dict] = None) -> str:
         lang = item.lang
         if item.kind == "text":
             detail = texts.stats(lang, words_in(item.text))
@@ -339,14 +339,16 @@ class Bot:
             detail = t(lang, "file_kind", ext=esc(ext), size=texts.size(lang, len(item.body)))
         lines = [f"<b>{esc(item.title)}</b>", detail]
         devices = self.store.devices_of(item.chat_id)
-        failed = set(self.store.failed_on(item.id) if failed is None else failed) if delivered else set()
+        failed = (self.store.failed_on(item.id) if failed is None else failed) if delivered else {}
         taken = [d.model for d in devices if d.id in delivered and d.id not in failed]
         broken = [d.model for d in devices if d.id in failed]
+        reasons = {failed[d.id] for d in devices if d.id in failed} - {None}
         waiting = [d.model for d in devices if d.id not in delivered]
         if taken:
             lines.append(t(lang, "on_phone", names=esc(", ".join(taken))))
         if broken:
             lines.append(t(lang, "not_opened", names=esc(", ".join(broken))))
+            lines += [t(lang, "why_" + r) for r in sorted(reasons)]
         if taken or broken:
             if waiting:
                 lines.append(t(lang, "still_waiting", names=esc(", ".join(waiting))))
@@ -520,8 +522,8 @@ class Bot:
 
     # called by the API and the cleanup task
 
-    async def delivered(self, item: Item, device: Device, failed: bool = False) -> None:
-        self.store.mark_delivered(item, device, failed)
+    async def delivered(self, item: Item, device: Device, failed: bool = False, reason: Optional[str] = None) -> None:
+        self.store.mark_delivered(item, device, failed, reason)
         delivered = self.store.delivered_to(item.id)
         failures = self.store.failed_on(item.id)  # read before the deliveries go with the item
         if self.store.fully_delivered(item):

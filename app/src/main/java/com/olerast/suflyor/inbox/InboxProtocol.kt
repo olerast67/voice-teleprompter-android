@@ -1,5 +1,7 @@
 package com.olerast.suflyor.inbox
 
+import com.olerast.suflyor.doc.ImportError
+import com.olerast.suflyor.doc.ImportException
 import org.json.JSONObject
 import java.security.MessageDigest
 
@@ -27,6 +29,17 @@ object InboxProtocol {
     private val ID = Regex("[A-Za-z0-9_-]{8,64}")
     private val SHORT = Regex("[A-Z0-9]{6}")
     private const val BOT_LINK = "https://t.me/"
+
+    /** The reason sent with the confirmation of a file that didn't import; the bot shows it under the file. */
+    fun failure(e: Throwable): String = when ((e as? ImportException)?.error) {
+        is ImportError.TextTooLong, ImportError.PastedTextTooLong, ImportError.TextFileTooBig -> "too_long"
+        ImportError.NoText, ImportError.PdfNoTextLayer, ImportError.EmptyFile -> "no_text"
+        ImportError.PdfUnsupported -> "pdf_unsupported"
+        ImportError.PdfPassword, ImportError.EncryptedOffice -> "password"
+        ImportError.LegacyDoc, ImportError.NotText, ImportError.UnknownZip, ImportError.NotRtf, ImportError.NotDocx,
+        ImportError.NotOdt -> "unsupported"
+        else -> "other"
+    }
 
     fun device(json: String): DeviceInfo {
         val o = JSONObject(json)
