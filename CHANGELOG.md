@@ -2,6 +2,12 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.24 — 2026-12-15
+
+- **Subtitles as scripts.** SRT and WebVTT files open like any other script: each subtitle becomes a paragraph, and cue numbers, timings, tags and comments are left out. A number that is part of the dialogue stays. Thanks to @FayazNoor (#147).
+- A speech pack install that fails no longer leaves its unpacked files on the phone; an installed pack stays as it was. Thanks to @FayazNoor (#146).
+- For developers: `-Psuflyor.abis=x86_64` builds the app for an x86-64 emulator, where the arm64 build crashed when speech recognition started. Thanks to @abxijth (#144).
+
 ## 0.23 — 2026-12-12
 
 - **Sections.** Headings (`# Title`, or headings from DOCX, ODT, HTML) split a script into parts. The floating window shows the part you are in; a tap on it opens the list, and a tap on a row goes there. The list is on the script screen and on the full-screen prompter too.
