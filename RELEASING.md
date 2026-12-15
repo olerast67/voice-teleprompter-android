@@ -29,8 +29,11 @@ How the maintainer publishes Suflyor. Users don't need any of this.
 
 ## Each release
 
+What goes where: the README shows only what it takes to understand the app and download it. Details go to the file made for them: changes to `CHANGELOG.md`, data and network to `PRIVACY.md`, building and code to `CONTRIBUTING.md`, verifying to `SECURITY.md`, speech models to `docs/speech-models.md`. A new feature gets a sentence in the README's "What it does" only if it changes what the app is for.
+
+
 1. In `app/build.gradle.kts`, raise `versionCode` by one and set `versionName`, for example `0.5`.
-2. Add a `## 0.5 — YYYY-MM-DD` section at the top of `CHANGELOG.md`. It becomes the release notes. Write the short store version too: `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and `ru-RU/changelogs/<versionCode>.txt`, at most 500 characters each.
+2. Add a `## 0.5 — YYYY-MM-DD` section at the top of `CHANGELOG.md`: the full list of changes. Write the short version too, `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and `ru-RU/changelogs/<versionCode>.txt`, at most 500 characters each: the English one opens the release notes, followed by the two APKs and a link to the changelog.
 3. Run `.\build.ps1` and check the app on the phone with `.\install.ps1`.
 4. Commit everything (the new changelog files too), then tag and push:
    ```bash
