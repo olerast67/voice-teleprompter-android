@@ -7,6 +7,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.Dispatchers
@@ -30,28 +34,31 @@ private fun TakeDetails(id: String) {
     if (history.length() == 0) return
     var index by remember(id) { mutableIntStateOf(0) }
     val take = history.getJSONObject(index)
-    val skipped = Color(0xFFFFAB76)
-    val repeated = Color(0xFF86C8FF)
+    val skipped = Palette.Danger
+    val repeated = Palette.Accent
+    val skipLabel = stringResource(R.string.take_skip)
+    val repeatLabel = stringResource(R.string.take_repeat)
     Dialog(onDismissRequest = { TakeHistory.opened = null }) {
-        Surface(shape = MaterialTheme.shapes.large) {
+        Surface(shape = MaterialTheme.shapes.large, color = Palette.Surface, contentColor = Palette.Text) {
             Column(Modifier.padding(16.dp)) {
                 Row {
-                    Text(stringResource(R.string.take_review), Modifier.weight(1f))
+                    Text(stringResource(R.string.take_review), Modifier.weight(1f).align(Alignment.CenterVertically),
+                        style = MaterialTheme.typography.titleMedium)
                     IconButton(onClick = { TakeHistory.opened = null }) {
-                        Ic(R.drawable.ic_close, stringResource(R.string.take_review))
+                        Ic(R.drawable.ic_close, stringResource(R.string.overlay_cd_close))
                     }
                 }
                 Row {
                     repeat(history.length()) { n ->
                         TextButton(onClick = { index = n }, modifier = Modifier.weight(1f)) {
-                            Text((history.length() - n).toString(), color = if (index == n) Palette.Accent else Palette.Text)
+                            Text((history.length() - n).toString(), color = if (index == n) Palette.Accent else Palette.TextSecondary)
                         }
                     }
                 }
-                Text(DateUtils.formatElapsedTime(take.getLong("seconds")) + "  " +
+                Text(DateUtils.formatElapsedTime(take.getLong("seconds")) + ", " +
                     stringResource(R.string.rehearsal_status_auto, take.getInt("wpm")))
-                Text(stringResource(R.string.take_skip) + "  " + take.getJSONArray("skip").length(), color = skipped)
-                Text(stringResource(R.string.take_repeat) + "  " + take.getJSONArray("repeat").length(), color = repeated)
+                Marked(skipLabel + ": " + take.getJSONArray("skip").length(), skipped, null)
+                Marked(repeatLabel + ": " + take.getJSONArray("repeat").length(), repeated, null)
                 key(index) {
                     val lines by produceState(emptyList<TakeLine>()) {
                         value = withContext(Dispatchers.Default) { takeLines(take) }
@@ -59,18 +66,27 @@ private fun TakeDetails(id: String) {
                     val parts = take.getJSONArray("parts")
                     LazyColumn(Modifier.weight(1f, fill = false)) {
                         items(parts.length()) { n ->
-                            Text("${n + 1}   " + DateUtils.formatElapsedTime(parts.getLong(n) / 1000))
+                            Text("${n + 1}: " + DateUtils.formatElapsedTime(parts.getLong(n) / 1000), color = Palette.TextSecondary)
                         }
                         items(lines) { line ->
-                            Text(line.text, color = when {
-                                line.repeated -> repeated
-                                line.skipped -> skipped
-                                else -> LocalContentColor.current
-                            })
+                            when {
+                                line.repeated -> Marked(line.text, repeated, repeatLabel)
+                                line.skipped -> Marked(line.text, skipped, skipLabel)
+                                else -> Text(line.text, Modifier.padding(start = 12.dp))
+                            }
                         }
                     }
                 }
             }
         }
+    }
+}
+
+/** A bar at the start shows the mark by shape too, and TalkBack says what it is. */
+@Composable
+private fun Marked(text: String, color: Color, state: String?) {
+    Row(Modifier.height(IntrinsicSize.Min).semantics(mergeDescendants = true) { if (state != null) stateDescription = state }) {
+        Box(Modifier.width(4.dp).fillMaxHeight().background(color))
+        Text(text, Modifier.padding(start = 8.dp))
     }
 }

@@ -153,13 +153,13 @@ fun ActionPill(text: String, highlighted: Boolean = false, onClick: () -> Unit) 
 }
 
 @Composable
-private fun PillContent(text: String, highlighted: Boolean, modifier: Modifier) {
+private fun PillContent(text: String, highlighted: Boolean, interaction: Modifier) {
     val shape = RoundedCornerShape(14.dp)
     Box(
         Modifier.clip(shape)
             // SurfaceHigh, not Surface: pills also sit on bottom sheets, whose background is Surface.
             .background(if (highlighted) Palette.AccentSoft else Palette.SurfaceHigh)
-            .then(modifier)
+            .then(interaction)
             .padding(horizontal = 14.dp, vertical = 9.dp),
     ) {
         Text(

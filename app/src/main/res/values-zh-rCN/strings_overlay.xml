@@ -61,4 +61,5 @@
 
     <!-- 语音包 -->
     <string name="session_error_pack_missing">需要 %1$s 的语音包：设置 → 语音跟随 → 语音语言</string>
+    <string name="section_eta">本节剩余时间</string>
 </resources>

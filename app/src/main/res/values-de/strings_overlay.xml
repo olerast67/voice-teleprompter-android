@@ -61,4 +61,5 @@
 
     <!-- Speech packs -->
     <string name="session_error_pack_missing">Für %1$s brauchst du ein Sprachpaket. Öffne Einstellungen → Sprachgesteuertes Scrollen → Sprachen für die Spracherkennung.</string>
+    <string name="section_eta">Restzeit im Abschnitt</string>
 </resources>

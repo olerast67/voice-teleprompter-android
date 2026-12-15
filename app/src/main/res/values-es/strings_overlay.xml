@@ -61,4 +61,5 @@
 
     <!-- Speech packs -->
     <string name="session_error_pack_missing">Se necesita un paquete de voz para %1$s: Ajustes → Seguimiento de voz → Idiomas de reconocimiento</string>
+    <string name="section_eta">Tiempo restante de la sección</string>
 </resources>

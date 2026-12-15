@@ -36,7 +36,7 @@ class InboxWorker(context: Context, params: WorkerParameters) : Worker(context, 
             val open = Intent(c, MainActivity::class.java).setAction("com.olerast.suflyor.INBOX")
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             val notification = Notification.Builder(c, "scripts")
-                .setSmallIcon(R.drawable.ic_paste).setContentTitle("$title · ${names.size}")
+                .setSmallIcon(R.drawable.ic_paste).setContentTitle(title).setNumber(names.size)
                 .setContentText(names.joinToString(", ")).setVisibility(Notification.VISIBILITY_PRIVATE)
                 .setContentIntent(PendingIntent.getActivity(c, 71, open, PendingIntent.FLAG_IMMUTABLE))
                 .setAutoCancel(true).build()

@@ -262,4 +262,8 @@
     <string name="settings_packs_hint_online">此版本不含语音模型。请为你朗读的语言下载一次语音包：语音包来自 GitHub 上的 Suflyor 发布页面，只有与应用内置的校验和一致时才会安装。</string>
     <string name="settings_ready_pack_hint">需要你所用语言的语音包</string>
     <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">已完成 %1$d/%2$d：需要麦克风、Suflyor 服务和语音包</string>
+    <string name="shoot_queue">拍摄队列</string>
+    <string name="take_repeat">重复</string>
+    <string name="take_review">拍摄分析</string>
+    <string name="take_skip">跳过</string>
 </resources>

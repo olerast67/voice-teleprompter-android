@@ -166,7 +166,7 @@ fun LibraryScreen(
                         .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
                 }, enabled = queue.order.isNotEmpty(), modifier = Modifier.padding(horizontal = 16.dp)) {
                     Ic(if (queue.complete) R.drawable.ic_plus else R.drawable.ic_play, null, tint = Palette.OnAccent)
-                    Text("  " + stringResource(R.string.shoot_queue) + "  ${queue.done}/${queue.order.size}")
+                    Text(stringResource(R.string.shoot_queue) + ", ${queue.done}/${queue.order.size}", Modifier.padding(start = 8.dp))
                 }
             }
             items(items, key = { it.id }) { meta ->

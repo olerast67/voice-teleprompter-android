@@ -102,6 +102,8 @@ object TelegramInbox {
         if (!BuildConfig.NETWORK) return
         val name = prefs.getString(KEY_NAME, null)
         state = if (token != null && name != null) InboxState.Linked(name) else InboxState.Off
+        // Linked before background checks existed (0.25): they stay off until the user turns them on in Settings.
+        if (token != null && !prefs.contains("background")) prefs.edit { putBoolean("background", false) }
         if (state is InboxState.Linked && background) InboxSchedule.update(true)
     }
 
@@ -134,7 +136,11 @@ object TelegramInbox {
 
     private fun linked(telegram: String?) {
         val name = telegram ?: "Telegram"
-        prefs.edit { putString(KEY_NAME, name) }
+        prefs.edit {
+            putString(KEY_NAME, name)
+            // linked from this version on: background checks are on unless the user turned them off
+            if (!prefs.contains("background")) putBoolean("background", true)
+        }
         DiagLog.i("Telegram: connected")
         main.post {
             problem = null
@@ -385,8 +391,7 @@ object TelegramInbox {
     private fun save(item: InboxProtocol.Item, doc: ScriptDocument, names: MutableList<String>?): Boolean {
         val scripts = App.instance.scripts
         val known = InboxProtocol.Known.decode(prefs.getString(KNOWN_PREFIX + item.origin, null))
-        val currentHash = known?.let { k -> scripts.documentOf(k.scriptId)?.let(InboxProtocol::fingerprint) }
-        var action = InboxProtocol.decide(known, item.revision, currentHash)
+        var action = InboxProtocol.decide(known, item.revision, known?.let { scripts.documentOf(it.scriptId) })
         // the script being read right now isn't changed under the reader: the new version comes next to it
         if (action is InboxProtocol.Action.Replace && (action.scriptId == editingId ||
             (action.scriptId == scripts.currentId && App.instance.engine.state.mode != SessionEngine.Mode.IDLE))

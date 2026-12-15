@@ -263,4 +263,8 @@
     <string name="settings_packs_hint_online">Den här versionen har inga talmodeller. Ladda ner paketet för språket du läser på en gång: det kommer från Suflyors releaser på GitHub och installeras bara om det stämmer med kontrollsumman i appen.</string>
     <string name="settings_ready_pack_hint">Behöver ett språkpaket för ditt språk</string>
     <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d av %2$d steg klara. Mikrofonen, Suflyors tjänst och ett språkpaket behövs.</string>
+    <string name="shoot_queue">Inspelningskö</string>
+    <string name="take_repeat">Upprepade</string>
+    <string name="take_review">Tagning</string>
+    <string name="take_skip">Överhoppade</string>
 </resources>

@@ -61,4 +61,5 @@
 
     <!-- Speech packs -->
     <string name="session_error_pack_missing">Потрібен мовний пакет (%1$s): Налаштування → Стеження за голосом → Мови мовлення</string>
+    <string name="section_eta">Час до кінця частини</string>
 </resources>

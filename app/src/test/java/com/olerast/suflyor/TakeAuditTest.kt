@@ -47,19 +47,19 @@ class TakeAuditTest {
         assertTrue(result.repeated.isEmpty())
     }
 
-    @Test fun onlyActiveCameraCounts() {
-        fun filmed(ours: Boolean, source: Int, muted: Boolean, front: Boolean): Boolean {
+    @Test fun anotherAppRecordingCounts() {
+        fun filmed(ours: Boolean, source: Int, muted: Boolean): Boolean {
             val rec = RecordingMonitor.Rec(ours, source, muted, 44100, 1, null)
             val takes = SectionTakes(listOf(ScriptSection("part", "begin", 0, 10, 10, "s")))
-            return (0..9).any { takes.onProgress(it, rec.isTake(front)) != null }
+            return (0..9).any { takes.onProgress(it, rec.isTake) != null }
         }
-        assertFalse(filmed(true, 5, false, true))
-        assertFalse(filmed(false, 5, true, true))
-        assertFalse(filmed(false, 1, true, true))
-        assertFalse(filmed(false, 1, false, false))
-        assertFalse(filmed(false, 6, false, true))
-        assertTrue(filmed(false, 5, false, false))
-        assertTrue(filmed(false, 1, false, true))
+        assertFalse(filmed(true, 5, false)) // our own microphone
+        assertFalse(filmed(false, 5, true)) // a camera Android silenced
+        assertFalse(filmed(false, 6, false)) // the assistant listening for its wake word
+        assertFalse(filmed(false, 1998, false)) // a system source
+        assertTrue(filmed(false, 5, false)) // CAMCORDER
+        // MIC from any app: Instagram, TikTok, YouTube or a camera opened from the tile or by hand
+        assertTrue(filmed(false, 1, false))
     }
 
     @Test fun largeScriptStoredOnceAndReopened() {

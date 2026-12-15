@@ -40,14 +40,11 @@ object OverlayHost {
 
     private var screenOffReceiver: BroadcastReceiver? = null
 
-    private var cameraPackage: String? = null
+    /** The window is up and another app records sound: a take is being filmed. */
+    fun recording(s: SessionEngine.State): Boolean =
+        s.mode == SessionEngine.Mode.OVERLAY && s.recordings.any { it.isTake }
 
-    fun recording(s: SessionEngine.State): Boolean {
-        val inFront = cameraPackage != null && cameraPackage == s.foregroundApp
-        return s.mode == SessionEngine.Mode.OVERLAY && s.recordings.any { it.isTake(inFront) }
-    }
-
-    fun startSession(context: Context, target: LaunchTarget? = null): StartProblem? {
+    fun startSession(context: Context): StartProblem? {
         val a11y = PrompterAccessibilityService.instance
         val canDraw = Settings.canDrawOverlays(context)
         if (a11y == null && !canDraw) {
@@ -55,12 +52,6 @@ object OverlayHost {
         }
         val app = App.instance
         val appContext = context.applicationContext
-        cameraPackage = when (target) {
-            LaunchTarget.Camera -> target.launchIntent(context)?.resolveActivity(context.packageManager)
-                ?.packageName?.takeUnless { it == "android" }
-            is LaunchTarget.App -> target.packageName.takeIf { it == LaunchTargets.INSTAGRAM || it in LaunchTargets.TIKTOK }
-            else -> null
-        }
         takesOf = null
         // Already running (second tap, tile + app): keep the service, microphone and window; just make sure the
         // window is there. Restarting would publish a transient IDLE and tear the foreground service down.
@@ -168,8 +159,7 @@ object OverlayHost {
                 }
             }
         }
-        androidx.core.content.ContextCompat.registerReceiver(appContext, receiver, IntentFilter(Intent.ACTION_SCREEN_OFF),
-            androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
+        appContext.registerReceiver(receiver, IntentFilter(Intent.ACTION_SCREEN_OFF), Context.RECEIVER_NOT_EXPORTED)
         screenOffReceiver = receiver
     }
 

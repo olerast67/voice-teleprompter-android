@@ -15,4 +15,7 @@
     <string name="telegram_unlinked">Frånkopplad i Telegram</string>
     <string name="telegram_received">Från Telegram: ”%1$s”</string>
     <string name="telegram_import_failed">”%1$s” från Telegram gick inte att öppna: %2$s</string>
+    <string name="chat_sent">Skickat</string>
+    <string name="send_chat">Skicka till Telegram</string>
+    <string name="telegram_background">Telegram-manus</string>
 </resources>

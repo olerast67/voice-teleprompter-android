@@ -15,4 +15,7 @@
     <string name="telegram_unlinked">已在 Telegram 中断开</string>
     <string name="telegram_received">来自 Telegram：“%1$s”</string>
     <string name="telegram_import_failed">来自 Telegram 的“%1$s”无法打开：%2$s</string>
+    <string name="chat_sent">已发送</string>
+    <string name="send_chat">发送到 Telegram</string>
+    <string name="telegram_background">Telegram 文稿</string>
 </resources>

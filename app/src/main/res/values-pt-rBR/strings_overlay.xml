@@ -54,4 +54,5 @@
 
     <!-- Speech packs -->
     <string name="session_error_pack_missing">É preciso um pacote de fala (%1$s): Configurações → Seguir a voz → Idiomas de fala</string>
+    <string name="section_eta">Tempo restante da seção</string>
 </resources>

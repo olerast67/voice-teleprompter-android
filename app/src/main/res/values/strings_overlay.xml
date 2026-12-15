@@ -61,4 +61,6 @@
 
     <!-- Speech packs -->
     <string name="session_error_pack_missing">A speech pack is needed for %1$s: Settings → Voice following → Speech languages</string>
+    <string name="section_eta">Section time left</string>
+    <string name="timed_section" translatable="false">%1$s  %2$s</string>
 </resources>

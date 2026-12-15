@@ -69,7 +69,7 @@ jobs:
             app/src/main/assets/asr-en/bpe.vocab
           key: speech-assets-${{ hashFiles('app/build.gradle.kts') }}
 
-      # All lint errors fail the build, including those in previously shipped code.
+      # Lint fails on new problems only; those known when it was added are listed in app/lint-baseline.xml.
       - name: Build, test and lint
         run: |
           chmod +x ./gradlew

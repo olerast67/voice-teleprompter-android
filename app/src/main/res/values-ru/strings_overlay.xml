@@ -54,4 +54,5 @@
 
     <!-- Speech packs -->
     <string name="session_error_pack_missing">Нужен пакет речи (%1$s): Настройки → Слежение за голосом → Языки речи</string>
+    <string name="section_eta">Время до конца части</string>
 </resources>

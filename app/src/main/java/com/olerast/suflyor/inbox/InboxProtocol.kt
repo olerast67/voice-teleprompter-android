@@ -100,13 +100,23 @@ object InboxProtocol {
      * here since: then the new text comes as a separate script and nothing written on the phone is lost.
      * @param currentHash hash of the library entry's text now, or null when it was deleted.
      */
-    fun decide(known: Known?, revision: Int, currentHash: String?): Action = when {
+    /** [current] is the library's copy of the script, null when it was deleted on the phone. */
+    fun decide(known: Known?, revision: Int, current: ScriptDocument?): Action = when {
         known == null -> Action.Add
         revision <= known.revision -> Action.Skip
-        currentHash == null -> Action.Add
-        currentHash == known.textHash -> Action.Replace(known.scriptId)
+        current == null -> Action.Add
+        unchanged(known, current) -> Action.Replace(known.scriptId)
         else -> Action.Add
     }
+
+    /**
+     * Scripts taken by 0.25 remember a hash of their text only. Such a copy is still replaced when its text is
+     * untouched, as it was then, so an edited Telegram message doesn't leave a second copy after the update; removal
+     * needs the full fingerprint (see [canRemove]).
+     */
+    private fun unchanged(known: Known, current: ScriptDocument) =
+        if (known.textHash.startsWith("v2:")) known.textHash == fingerprint(current)
+        else known.textHash == hash(current.paragraphs.joinToString("\n") { it.text })
 
     // Length-prefixed fields keep arbitrary script text distinct from structure. Old text-only
     // signatures deliberately never authorize a destructive operation.

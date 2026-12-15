@@ -41,7 +41,7 @@ class ShootActivity : ComponentActivity() {
             if (scripts.currentId == next) {
                 scripts.activeQueueId = next
                 val target = camera()
-                val problem = OverlayHost.startSession(this, target)
+                val problem = OverlayHost.startSession(this)
                 if (problem != null) {
                     scripts.activeQueueId = null
                     Toast.makeText(this, problem.message, Toast.LENGTH_SHORT).show()

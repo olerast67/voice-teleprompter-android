@@ -6,8 +6,6 @@ import android.graphics.pdf.PdfRendererPreV
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.os.ext.SdkExtensions
-import androidx.annotation.RequiresApi
-import androidx.annotation.RequiresExtension
 import java.io.File
 
 /**
@@ -26,12 +24,7 @@ object PdfTextExtractor {
             tmp.writeBytes(bytes)
             val pages = ParcelFileDescriptor.open(tmp, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
                 try {
-                    when {
-                        Build.VERSION.SDK_INT >= 35 -> readPlatform(pfd)
-                        Build.VERSION.SDK_INT >= 31 && SdkExtensions.getExtensionVersion(Build.VERSION_CODES.S) >= 13 ->
-                            readPreV(pfd)
-                        else -> throw ImportException(ImportError.PdfUnsupported)
-                    }
+                    if (Build.VERSION.SDK_INT >= 35) readPlatform(pfd) else readPreV(pfd)
                 } catch (e: SecurityException) {
                     throw ImportException(ImportError.PdfPassword)
                 }
@@ -46,26 +39,12 @@ object PdfTextExtractor {
         }
     }
 
-    @RequiresApi(35)
     private fun readPlatform(pfd: ParcelFileDescriptor): List<String> = PdfRenderer(pfd).use { r ->
         readPages(r.pageCount) { i -> r.openPage(i).use { page -> page.textContents.joinToString("\n") { it.text } } }
     }
 
-    @RequiresExtension(extension = Build.VERSION_CODES.S, version = 13)
-    private fun readPreV(pfd: ParcelFileDescriptor): List<String> {
-        val renderer = PdfRendererPreV(pfd)
-        try {
-            return readPages(renderer.pageCount) { i ->
-                val page = renderer.openPage(i)
-                try {
-                    page.textContents.joinToString("\n") { it.text }
-                } finally {
-                    page.close()
-                }
-            }
-        } finally {
-            renderer.close()
-        }
+    private fun readPreV(pfd: ParcelFileDescriptor): List<String> = PdfRendererPreV(pfd).use { r ->
+        readPages(r.pageCount) { i -> r.openPage(i).use { page -> page.textContents.joinToString("\n") { it.text } } }
     }
 
     /** Stops early on a book-sized PDF instead of pulling all of it into memory first. */

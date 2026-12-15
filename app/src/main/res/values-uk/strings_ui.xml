@@ -265,4 +265,8 @@
     <string name="settings_packs_hint_online">У цій версії немає вбудованих мовних моделей. Один раз завантажте пакет мови, якою читаєте: він надійде з релізів Suflyor на GitHub і встановиться, лише якщо збігається з контрольною сумою, записаною в застосунку.</string>
     <string name="settings_ready_pack_hint">Потрібен мовний пакет вашої мови</string>
     <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">Виконано %1$d з %2$d: потрібні мікрофон, служба Suflyor і мовний пакет</string>
+    <string name="shoot_queue">Черга зйомки</string>
+    <string name="take_repeat">Повтори</string>
+    <string name="take_review">Розбір дубля</string>
+    <string name="take_skip">Пропуски</string>
 </resources>

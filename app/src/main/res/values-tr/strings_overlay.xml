@@ -55,4 +55,5 @@
 
     <!-- Speech packs -->
     <string name="session_error_pack_missing">Konuşma paketi gerekiyor (%1$s): Ayarlar → Ses takibi → Konuşma dilleri</string>
+    <string name="section_eta">Kalan bölüm süresi</string>
 </resources>

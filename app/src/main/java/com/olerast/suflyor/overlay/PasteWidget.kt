@@ -63,7 +63,7 @@ class PasteActivity : ComponentActivity() {
             if (app.scripts.add(doc) == null) return@launch finish()
             val target = app.settings.launchRecent.mapNotNull { LaunchTarget.fromKey(it) }
                 .firstOrNull { it != LaunchTarget.WindowOnly } ?: LaunchTarget.Camera
-            val problem = OverlayHost.startSession(this@PasteActivity, target)
+            val problem = OverlayHost.startSession(this@PasteActivity)
             if (problem != null) return@launch close(getString(problem.message))
             val launch = target.launchIntent(this@PasteActivity) ?: LaunchTarget.Camera.launchIntent(this@PasteActivity)
             if (launch != null) runCatching { startActivity(launch) }.onFailure {

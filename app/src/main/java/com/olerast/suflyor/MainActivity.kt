@@ -121,12 +121,6 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
-        // Intercept remote keys before Compose, delegating all other window events to Android.
-        val delegate = requireNotNull(window.callback)
-        window.callback = object : android.view.Window.Callback by delegate {
-            override fun dispatchKeyEvent(event: KeyEvent): Boolean =
-                handleRemoteKey(event) || delegate.dispatchKeyEvent(event)
-        }
         savedInstanceState?.getStringArrayList(KEY_BACK_STACK)?.let { saved ->
             val restored = saved.mapNotNull(::decodeScreen)
             if (restored.isNotEmpty()) {
@@ -237,7 +231,7 @@ class MainActivity : ComponentActivity() {
     }
 
     /** While a remote button is being assigned in Settings, the next key press goes there. */
-    private fun handleRemoteKey(event: KeyEvent): Boolean {
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (KeyLearning.action != null && event.keyCode != KeyEvent.KEYCODE_BACK) {
             if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) KeyLearning.offer(event.keyCode)
             return true
@@ -251,7 +245,7 @@ class MainActivity : ComponentActivity() {
                 return true
             }
         }
-        return false
+        return super.dispatchKeyEvent(event)
     }
 
     // ---- navigation ---------------------------------------------------------------------------------------------
@@ -273,13 +267,6 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     private fun Root() {
-        val takes = com.olerast.suflyor.session.TakeHistory
-        LaunchedEffect(takes.pending) {
-            if (takes.pending != null) {
-                takes.opened = takes.pending
-                takes.pending = null
-            }
-        }
         com.olerast.suflyor.ui.TakeCard()
         // Installing or removing the last speech pack changes lite readiness without an activity resume.
         LaunchedEffect(SpeechPackUi.version) { readiness = checkReadiness() }
@@ -399,7 +386,7 @@ class MainActivity : ComponentActivity() {
 
     private fun startOverlay(target: LaunchTarget) {
         if (app.engine.state.mode == SessionEngine.Mode.IN_APP) app.engine.stop()
-        val problem = OverlayHost.startSession(this, target)
+        val problem = OverlayHost.startSession(this)
         if (problem != null) {
             toast(getString(problem.message))
             push(Screen.Settings(SettingsPage.READINESS))

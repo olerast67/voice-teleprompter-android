@@ -558,7 +558,7 @@ class OverlayController(private val context: Context, private val windowType: In
         prompter.setProgress(s.nextToken)
         renderSection(s)
         if (s.countdown > 0) {
-            countdown.text = String.format(context.resources.configuration.locales[0], "%d", s.countdown)
+            countdown.text = s.countdown.toString()
             countdown.visibility = View.VISIBLE
         } else {
             countdown.visibility = View.GONE

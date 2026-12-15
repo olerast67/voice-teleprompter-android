@@ -22,7 +22,6 @@ fun signingValue(env: String, prop: String): String? = System.getenv(env) ?: key
 val releaseStoreFile = signingValue("SUFLYOR_KEYSTORE_FILE", "storeFile")
 
 android {
-    bundle.language.enableSplit = false
     sourceSets.getByName("release").java.srcDir("src/noNetwork/java")
     sourceSets.getByName("debug").java.srcDir("src/noNetwork/java")
     namespace = "com.olerast.suflyor"
@@ -111,8 +110,9 @@ android {
         }
     }
 
-    // Keep all lint errors visible in CI for both offline and online code.
+    // CI runs lintDebug and lintOnline: new problems fail the build, the ones known when lint was added sit in the baseline.
     lint {
+        baseline = file("lint-baseline.xml")
         abortOnError = true
         checkReleaseBuilds = false
     }

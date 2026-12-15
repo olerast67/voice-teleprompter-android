@@ -15,4 +15,7 @@
     <string name="telegram_unlinked">Telegram\'da bağlantı kesildi</string>
     <string name="telegram_received">Telegram\'dan: “%1$s”</string>
     <string name="telegram_import_failed">Telegram\'dan gelen “%1$s” açılamadı: %2$s</string>
+    <string name="chat_sent">Gönderildi</string>
+    <string name="send_chat">Telegram’a gönder</string>
+    <string name="telegram_background">Telegram metinleri</string>
 </resources>

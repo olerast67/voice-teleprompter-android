@@ -15,4 +15,7 @@
     <string name="telegram_unlinked">In Telegram getrennt</string>
     <string name="telegram_received">Von Telegram: „%1$s“</string>
     <string name="telegram_import_failed">„%1$s“ von Telegram ließ sich nicht öffnen: %2$s</string>
+    <string name="chat_sent">Gesendet</string>
+    <string name="send_chat">An Telegram senden</string>
+    <string name="telegram_background">Telegram-Skripte</string>
 </resources>

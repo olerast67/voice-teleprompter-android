@@ -4,25 +4,12 @@ All notable changes to Suflyor. Versions follow `versionName` in `app/build.grad
 
 ## Unreleased
 
-- Keep local title, language and formatting edits safe during Telegram updates and removal.
-- Preserve filmed marks during queue selection. Ignore muted captures and manual seeks for automatic completion.
-- Use matched words for take analysis, exclude pauses from speaking pace and store compressed take history per script.
-
-- Telegram can resend the last script and request deletion of unchanged copies.
-
-- Send a script from the share menu to the linked Telegram chat.
-
-- Online can collect Telegram scripts in the background with a single notification.
-
-- Optional section countdown based on the last 25 seconds of voice tracking.
-
-- Review the last five voice takes per script, including estimated skips, repetitions and section times.
-
-- Select scripts in shooting order and launch the next unfilmed script from either home screen widget size.
-
-- A 1x1 home screen widget starts a script from clipboard text.
-
-- Library setup now walks through microphone access, accessibility and the online speech pack in order.
+- **Shooting queue.** Pick scripts in the order you film them; when one is filmed, the window moves on to the next without going back to the app. The "Shooting" widget (2x1 and 4x2) shows the next script and starts it over the camera app you used last.
+- **From clipboard.** A 1x1 widget makes a script of the copied text and opens it over the camera.
+- **Take review.** After a take filmed with voice following, the script screen shows its length, pace, the lines skipped and read twice, and the time of each section; the last five takes are kept.
+- **Section time left** in the window, from your pace over the last 25 seconds. Off by default.
+- **Setup step by step:** microphone, accessibility service (with the Android 13+ restricted settings), then the speech pack of the phone's language in one tap.
+- **Telegram both ways** (Suflyor online): "Send to Telegram" in a script's share menu, `/last` resends the last script, and "Delete from phone" under a delivered script removes the copy if it wasn't changed on the phone. The app can also check for scripts every 20 minutes while closed; this is on for new connections and off for phones connected before, see Settings → Telegram and PRIVACY.md.
 
 ## 0.25 — 2026-12-15
 

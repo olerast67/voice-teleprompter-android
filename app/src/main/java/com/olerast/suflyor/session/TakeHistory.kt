@@ -21,7 +21,6 @@ internal object TakeHistory {
     private var id: String? = null
     private var log = mutableListOf<Reading>()
     var opened by mutableStateOf<String?>(null)
-    var pending by mutableStateOf<String?>(null)
     var revision by mutableIntStateOf(0)
         private set
     private val saving = mutableMapOf<String, Any>()
@@ -45,7 +44,6 @@ internal object TakeHistory {
         saving.remove(key)
         if (id == key) log.clear()
         if (opened == key) opened = null
-        if (pending == key) pending = null
         scope.launch {
             legacy.edit { remove(key) }
             runCatching { store.delete(key) }.onFailure { android.util.Log.w("TakeHistory", "History deletion failed") }
@@ -71,10 +69,7 @@ internal object TakeHistory {
                     withContext(Dispatchers.Main) {
                         if (saving[key] === ticket) {
                             saving.remove(key)
-                            if (result.getOrDefault(false)) {
-                                revision++
-                                pending = key
-                            }
+                            if (result.getOrDefault(false)) revision++
                         }
                     }
                 }

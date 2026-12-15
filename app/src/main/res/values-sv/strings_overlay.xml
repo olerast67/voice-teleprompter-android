@@ -61,4 +61,5 @@
 
     <!-- Speech packs -->
     <string name="session_error_pack_missing">Ett språkpaket krävs för %1$s. Gå till Inställningar → Röstföljning → Språk för taligenkänning.</string>
+    <string name="section_eta">Tid kvar i avsnittet</string>
 </resources>
