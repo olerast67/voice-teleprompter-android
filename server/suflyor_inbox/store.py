@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import shutil
 import secrets
 import sqlite3
 import time
@@ -152,6 +154,7 @@ def _item(row) -> Optional[Item]:
 class Store:
     def __init__(self, path: str, clock: Callable[[], float] = time.time):
         self.clock = clock
+        self.path = path
         self.db = sqlite3.connect(path, isolation_level=None)
         self.db.execute("PRAGMA foreign_keys = ON")
         if path != ":memory:":
@@ -304,6 +307,16 @@ class Store:
     def item_by_rename_prompt(self, chat_id: int, prompt_id: int) -> Optional[Item]:
         return _item(self.db.execute(f"SELECT {ITEM_COLS} FROM items WHERE chat_id = ? AND rename_prompt_id = ?",
                                      (chat_id, prompt_id)).fetchone())
+
+    def total_bytes(self) -> int:
+        """All the scripts waiting on the server, every chat together."""
+        return self.db.execute("SELECT coalesce(sum(length(body)), 0) FROM items").fetchone()[0]
+
+    def free_bytes(self) -> int:
+        """Free space on the disk that holds the database."""
+        if self.path == ":memory:":
+            return 1 << 62
+        return shutil.disk_usage(os.path.dirname(os.path.abspath(self.path))).free
 
     def pending_stats(self, chat_id: int) -> tuple[int, int]:
         n, size = self.db.execute("SELECT count(*), coalesce(sum(length(body)), 0) FROM items WHERE chat_id = ?",

@@ -31,6 +31,9 @@ MAX_TEXT_CHARS = 400_000
 MAX_FILE_BYTES = 20 * 1024 * 1024  # what getFile of the Bot API can download
 MAX_ITEMS_PER_CHAT = 50
 MAX_BYTES_PER_CHAT = 100 * 1024 * 1024
+# The whole server: everything waiting in every chat, and the free space the disk keeps whatever happens.
+MAX_TOTAL_BYTES = 2 * 1024 * 1024 * 1024
+MIN_FREE_BYTES = 1024 * 1024 * 1024
 FILE_TYPES = {"docx", "odt", "rtf", "txt", "text", "md", "markdown", "html", "htm", "xhtml", "pdf", "srt", "vtt"}
 COMMANDS = {"start", "link", "help", "inbox", "devices"}
 LINK_TRIES = 10
@@ -238,9 +241,23 @@ class Bot:
         log.info("device linked")
         return None
 
-    def queue_full(self, chat_id: int, extra_bytes: int) -> bool:
+    def no_room(self, chat_id: int, extra_bytes: int) -> Optional[str]:
+        """Why a new script of [extra_bytes] can't be stored (a text key), or None."""
         n, size = self.store.pending_stats(chat_id)
-        return n >= MAX_ITEMS_PER_CHAT or size + extra_bytes > MAX_BYTES_PER_CHAT
+        if n >= MAX_ITEMS_PER_CHAT or size + extra_bytes > MAX_BYTES_PER_CHAT:
+            return "queue_full"
+        total, free = self.store.total_bytes(), self.store.free_bytes()
+        if total + extra_bytes > MAX_TOTAL_BYTES or free - extra_bytes < MIN_FREE_BYTES:
+            log.warning("no room: %d MB waiting, %d MB free on disk", total >> 20, free >> 20)
+            return "server_full"
+        return None
+
+    async def refused(self, chat_id: int, lang: str, extra_bytes: int, reply_to: int) -> bool:
+        """Says why there is no room and returns True, or returns False when the script fits."""
+        why = self.no_room(chat_id, extra_bytes)
+        if why:
+            await self.say(chat_id, t(lang, why, n=MAX_ITEMS_PER_CHAT), reply_to=reply_to)
+        return why is not None
 
     async def on_text(self, msg: dict, chat_id: int, lang: str, text: str) -> None:
         if not text.strip():
@@ -261,8 +278,7 @@ class Bot:
             await self.refresh_reply(item)
             self.wake(item)
             return
-        if self.queue_full(chat_id, len(text.encode())):
-            await self.say(chat_id, t(lang, "queue_full", n=MAX_ITEMS_PER_CHAT), reply_to=msg["message_id"])
+        if await self.refused(chat_id, lang, len(text.encode()), msg["message_id"]):
             return
         await self.new_item(chat_id=chat_id, lang=lang, kind="text", title=title_of(text, lang), body=text.encode(),
                             parts=[[msg["message_id"], 0, len(text)]], ready_at=ready_at, reply_to=msg["message_id"],
@@ -288,8 +304,7 @@ class Bot:
         if size > MAX_FILE_BYTES:
             await self.say(chat_id, t(lang, "file_too_big"), reply_to=msg["message_id"])
             return
-        if self.queue_full(chat_id, size):
-            await self.say(chat_id, t(lang, "queue_full", n=MAX_ITEMS_PER_CHAT), reply_to=msg["message_id"])
+        if await self.refused(chat_id, lang, size, msg["message_id"]):
             return
         try:
             body = await self.tg.download(doc["file_id"], MAX_FILE_BYTES)
@@ -410,8 +425,7 @@ class Bot:
                 return
             # A phone is downloading the old text right now and will confirm it: the edit comes after it as the next
             # revision, which the phone puts in place of the script it just got.
-            if self.queue_full(chat_id, len(new_body.encode())):
-                await self.say(chat_id, t(lang, "queue_full", n=MAX_ITEMS_PER_CHAT), reply_to=msg_id)
+            if await self.refused(chat_id, lang, len(new_body.encode()), msg_id):
                 return
             await self.new_item(chat_id=chat_id, lang=lang, kind="text", title=item.title, body=new_body.encode(),
                                 parts=parts, ready_at=self.store.now(), reply_to=msg_id, origin=item.origin,
@@ -423,8 +437,7 @@ class Bot:
         if item is not None:  # taken by some phones, not all: the new version replaces it for everyone
             await self.refresh_reply(item, text=self.reply_text(item, self.store.delivered_to(item.id)))
             self.store.delete_item(item.id)
-        if self.queue_full(chat_id, len(text.encode())):
-            await self.say(chat_id, t(lang, "queue_full", n=MAX_ITEMS_PER_CHAT), reply_to=msg_id)
+        if await self.refused(chat_id, lang, len(text.encode()), msg_id):
             return
         await self.new_item(chat_id=chat_id, lang=lang, kind="text", title=title, body=text.encode(),
                             parts=[[msg_id, 0, len(text)]], ready_at=self.store.now(), reply_to=msg_id,

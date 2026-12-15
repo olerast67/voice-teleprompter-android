@@ -16,6 +16,8 @@ every 10 minutes. One dependency, aiohttp. SQLite database.
   SHA-256 of the phone's token, dates. A phone that hasn't called for 90 days is dropped. Blocking the bot deletes all
   of it at once.
 - Logs have no texts, titles or names.
+- Limits: 50 scripts or 100 MB waiting per chat, a file of 20 MB at most, 2 GB waiting on the whole server, and 1 GB of
+  the disk always left free. Past a limit the bot says so and stores nothing (`bot.py`, `MAX_*` and `MIN_FREE_BYTES`).
 
 Telegram delivers messages to bots unencrypted, so the server sees the script while it waits for the phone.
 

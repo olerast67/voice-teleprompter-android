@@ -203,3 +203,26 @@ def test_ipv6_addresses_share_their_64(forwarded, key):
 def test_limits_are_small_enough_for_the_service_memory():
     # three bodies of 20 MB at once stay far under MemoryMax=300M of the unit
     assert apimod.BODIES_AT_ONCE * 20 <= 100
+
+
+def test_the_server_refuses_when_its_storage_or_disk_is_full(env, monkeypatch):
+    """Every chat together stays under MAX_TOTAL_BYTES, and the disk keeps MIN_FREE_BYTES free."""
+    from suflyor_inbox import bot as bot_module
+
+    async def body():
+        await env.linked_device()
+        monkeypatch.setattr(bot_module, "MAX_TOTAL_BYTES", 40)
+        await env.send("x" * 30)
+        assert env.store.total_bytes() == 30
+        await env.send("y" * 30)
+        assert "нет места" in env.tg.sent("sendMessage")[-1]["text"]
+        assert env.store.total_bytes() == 30
+        monkeypatch.setattr(bot_module, "MAX_TOTAL_BYTES", 1 << 40)
+        monkeypatch.setattr(env.store, "free_bytes", lambda: bot_module.MIN_FREE_BYTES + 10)
+        await env.send("z" * 30)
+        assert "нет места" in env.tg.sent("sendMessage")[-1]["text"]
+        monkeypatch.setattr(env.store, "free_bytes", lambda: 1 << 40)
+        await env.send("w" * 30)
+        assert env.store.total_bytes() == 60
+
+    asyncio.run(body())
