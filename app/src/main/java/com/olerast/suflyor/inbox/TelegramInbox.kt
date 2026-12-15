@@ -87,7 +87,7 @@ object TelegramInbox {
     internal var editingId: String? = null
 
     var background: Boolean
-        get() = prefs.getBoolean("background", true)
+        get() = prefs.getBoolean("background", false)
         set(value) {
             prefs.edit { putBoolean("background", value) }
             InboxSchedule.update(value && state is InboxState.Linked)
@@ -102,8 +102,6 @@ object TelegramInbox {
         if (!BuildConfig.NETWORK) return
         val name = prefs.getString(KEY_NAME, null)
         state = if (token != null && name != null) InboxState.Linked(name) else InboxState.Off
-        // Linked before background checks existed (0.25): they stay off until the user turns them on in Settings.
-        if (token != null && !prefs.contains("background")) prefs.edit { putBoolean("background", false) }
         if (state is InboxState.Linked && background) InboxSchedule.update(true)
     }
 
@@ -136,11 +134,7 @@ object TelegramInbox {
 
     private fun linked(telegram: String?) {
         val name = telegram ?: "Telegram"
-        prefs.edit {
-            putString(KEY_NAME, name)
-            // linked from this version on: background checks are on unless the user turned them off
-            if (!prefs.contains("background")) putBoolean("background", true)
-        }
+        prefs.edit { putString(KEY_NAME, name) }
         DiagLog.i("Telegram: connected")
         main.post {
             problem = null

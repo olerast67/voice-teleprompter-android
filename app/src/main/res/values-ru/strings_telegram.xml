@@ -18,4 +18,5 @@
     <string name="chat_sent">Отправлено</string>
     <string name="send_chat">Отправить в Телеграм</string>
     <string name="telegram_background">Сценарии из Телеграма</string>
+    <string name="telegram_background_check">Проверять сценарии, когда приложение закрыто</string>
 </resources>

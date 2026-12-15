@@ -662,7 +662,7 @@ private fun TelegramPage() {
                     modifier = Modifier.padding(horizontal = 4.dp),
                 )
                 var sync by remember { mutableStateOf(TelegramInbox.background) }
-                ToggleRow(stringResource(R.string.telegram_background), checked = sync) {
+                ToggleRow(stringResource(R.string.telegram_background_check), checked = sync) {
                     sync = it
                     TelegramInbox.background = it
                 }

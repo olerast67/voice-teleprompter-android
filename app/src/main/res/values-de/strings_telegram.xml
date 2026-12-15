@@ -18,4 +18,5 @@
     <string name="chat_sent">Gesendet</string>
     <string name="send_chat">An Telegram senden</string>
     <string name="telegram_background">Telegram-Skripte</string>
+    <string name="telegram_background_check">Bei geschlossener App nach Skripten suchen</string>
 </resources>

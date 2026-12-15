@@ -9,7 +9,7 @@ All notable changes to Suflyor. Versions follow `versionName` in `app/build.grad
 - **Take review.** After a take filmed with voice following, the script screen shows its length, pace, the lines skipped and read twice, and the time of each section; the last five takes are kept.
 - **Section time left** in the window, from your pace over the last 25 seconds. Off by default.
 - **Setup step by step:** microphone, accessibility service (with the Android 13+ restricted settings), then the speech pack of the phone's language in one tap.
-- **Telegram both ways** (Suflyor online): "Send to Telegram" in a script's share menu, `/last` resends the last script, and "Delete from phone" under a delivered script removes the copy if it wasn't changed on the phone. The app can also check for scripts every 20 minutes while closed; this is on for new connections and off for phones connected before, see Settings → Telegram and PRIVACY.md.
+- **Telegram both ways** (Suflyor online): "Send to Telegram" in a script's share menu, `/last` resends the last script, and "Delete from phone" under a delivered script removes the copy if it wasn't changed on the phone. A switch in Settings → Telegram lets the app check for scripts every 20 minutes while closed; it is off until you turn it on, see PRIVACY.md.
 
 ## 0.25 — 2026-12-15
 

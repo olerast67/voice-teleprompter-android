@@ -18,4 +18,5 @@
     <string name="chat_sent">Gönderildi</string>
     <string name="send_chat">Telegram’a gönder</string>
     <string name="telegram_background">Telegram metinleri</string>
+    <string name="telegram_background_check">Uygulama kapalıyken metinleri denetle</string>
 </resources>

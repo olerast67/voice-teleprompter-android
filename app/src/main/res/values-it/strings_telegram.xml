@@ -18,4 +18,5 @@
     <string name="chat_sent">Inviato</string>
     <string name="send_chat">Invia a Telegram</string>
     <string name="telegram_background">Copioni Telegram</string>
+    <string name="telegram_background_check">Cerca copioni ad app chiusa</string>
 </resources>

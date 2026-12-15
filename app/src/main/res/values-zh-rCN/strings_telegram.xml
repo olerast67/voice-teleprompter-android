@@ -18,4 +18,5 @@
     <string name="chat_sent">已发送</string>
     <string name="send_chat">发送到 Telegram</string>
     <string name="telegram_background">Telegram 文稿</string>
+    <string name="telegram_background_check">应用关闭时检查脚本</string>
 </resources>
