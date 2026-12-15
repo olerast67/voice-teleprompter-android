@@ -53,7 +53,9 @@ object KeyBindings {
     )
 
     fun parse(s: String?): Map<Int, KeyAction> {
-        if (s.isNullOrBlank()) return DEFAULT
+        // A missing preference means first use. An empty string means the last key was removed.
+        if (s == null) return DEFAULT
+        if (s.isBlank()) return emptyMap()
         return s.split(',').mapNotNull { pair ->
             val (code, action) = pair.split(':').takeIf { it.size == 2 } ?: return@mapNotNull null
             val c = code.toIntOrNull() ?: return@mapNotNull null

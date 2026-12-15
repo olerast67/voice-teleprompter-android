@@ -20,6 +20,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,6 +35,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,6 +53,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.olerast.suflyor.App
@@ -437,7 +442,7 @@ private fun KeysPage() {
     var keyControl by remember { mutableStateOf(s.keyControl) }
     var volumeKeys by remember { mutableStateOf(s.volumeKeys) }
     @Suppress("UNUSED_VARIABLE")
-    val keyRevision = KeyLearning.revision // re-read bindings after a key is assigned
+    val keyRevision = KeyLearning.revision // re-read bindings after assignment, removal or reset
     val bindings = s.keyBindings
     DisposableEffect(Unit) { onDispose { KeyLearning.action = null } }
 
@@ -450,19 +455,30 @@ private fun KeysPage() {
         s.volumeKeys = it
     }
     KeyAction.entries.forEach { action ->
-        val keys = bindings.filterValues { it == action }.keys.map { KeyBindings.keyName(context, it) }
+        val keys = bindings.filterValues { it == action }.keys
         val learning = KeyLearning.action == action
-        Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(action.label), style = MaterialTheme.typography.bodyLarge)
+        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(action.label), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                ActionPill(stringResource(if (learning) R.string.common_cancel else R.string.settings_key_assign), highlighted = learning) {
+                    KeyLearning.action = if (learning) null else action
+                }
+            }
+            if (learning || keys.isEmpty()) {
                 Text(
-                    if (learning) stringResource(R.string.settings_key_waiting) else keys.joinToString(", ").ifEmpty { stringResource(R.string.settings_key_none) },
+                    stringResource(if (learning) R.string.settings_key_waiting else R.string.settings_key_none),
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (learning) Palette.Accent else Palette.TextMuted,
                 )
-            }
-            ActionPill(stringResource(if (learning) R.string.common_cancel else R.string.settings_key_assign), highlighted = learning) {
-                KeyLearning.action = if (KeyLearning.action == action) null else action
+            } else {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    keys.forEach { code ->
+                        KeyChip(KeyBindings.keyName(context, code)) {
+                            s.keyBindings = s.keyBindings - code
+                            KeyLearning.revision++
+                        }
+                    }
+                }
             }
         }
     }
@@ -474,6 +490,19 @@ private fun KeysPage() {
             s.keyBindings = KeyBindings.DEFAULT
             KeyLearning.revision++
         },
+    )
+}
+
+@Composable
+private fun KeyChip(name: String, onRemove: () -> Unit) {
+    val delete = stringResource(R.string.common_delete)
+    AssistChip(
+        onClick = onRemove,
+        modifier = Modifier.semantics { onClick(label = delete, action = null) },
+        label = { Text(name) },
+        trailingIcon = { Ic(R.drawable.ic_close, null, size = 18.dp) },
+        colors = AssistChipDefaults.assistChipColors(containerColor = Palette.SurfaceHigh, labelColor = Palette.Text),
+        border = null,
     )
 }
 
