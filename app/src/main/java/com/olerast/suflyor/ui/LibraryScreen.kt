@@ -40,6 +40,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.olerast.suflyor.App
@@ -121,9 +124,11 @@ fun LibraryScreen(
                     Ic(R.drawable.ic_search, null, tint = Palette.TextMuted, size = 20.dp)
                     Spacer(Modifier.width(10.dp))
                     Box(Modifier.weight(1f)) {
+                        val searchHint = stringResource(R.string.library_search_hint)
                         if (query.isEmpty()) {
                             Text(
-                                stringResource(R.string.library_search_hint),
+                                searchHint,
+                                modifier = Modifier.clearAndSetSemantics {},
                                 color = Palette.TextMuted,
                                 style = MaterialTheme.typography.bodyLarge,
                             )
@@ -134,7 +139,7 @@ fun LibraryScreen(
                             singleLine = true,
                             textStyle = MaterialTheme.typography.bodyLarge.copy(color = Palette.Text),
                             cursorBrush = SolidColor(Palette.Accent),
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().semantics { contentDescription = searchHint },
                         )
                     }
                 }

@@ -25,6 +25,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.LaunchedEffect
@@ -76,9 +79,11 @@ fun EditorScreen(
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
             Box {
+                val titleHint = stringResource(R.string.editor_hint_title)
                 if (title.isEmpty()) {
                     Text(
-                        stringResource(R.string.editor_hint_title),
+                        titleHint,
+                        modifier = Modifier.clearAndSetSemantics {},
                         style = MaterialTheme.typography.headlineSmall,
                         color = Palette.TextMuted,
                     )
@@ -89,14 +94,16 @@ fun EditorScreen(
                     singleLine = true,
                     textStyle = MaterialTheme.typography.headlineSmall.copy(color = Palette.Text),
                     cursorBrush = SolidColor(Palette.Accent),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = titleHint },
                 )
             }
             HorizontalDivider(Modifier.padding(vertical = 14.dp), color = Palette.Outline)
             Box {
+                val textHint = stringResource(R.string.editor_hint_text)
                 if (text.isEmpty()) {
                     Text(
-                        stringResource(R.string.editor_hint_text),
+                        textHint,
+                        modifier = Modifier.clearAndSetSemantics {},
                         style = MaterialTheme.typography.bodyLarge.copy(fontSize = 18.sp, lineHeight = 27.sp),
                         color = Palette.TextMuted,
                     )
@@ -106,7 +113,7 @@ fun EditorScreen(
                     onValueChange = { text = it },
                     textStyle = MaterialTheme.typography.bodyLarge.copy(color = Palette.Text, fontSize = 18.sp, lineHeight = 27.sp),
                     cursorBrush = SolidColor(Palette.Accent),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 320.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 320.dp).semantics { contentDescription = textHint },
                 )
             }
         }
