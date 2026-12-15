@@ -56,8 +56,6 @@
     <string name="script_action_overlay">Suflyor over an app</string>
     <string name="script_launch_other">Other</string>
     <string name="script_action_rehearse">Rehearse</string>
-    <string name="script_delete_title">Delete script?</string>
-    <string name="script_delete_message">“%1$s” will be removed from the library. The original file stays on your phone.</string>
 
     <!--
         Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,

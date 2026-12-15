@@ -43,4 +43,10 @@
     <string name="mic_usb">USB 마이크</string>
     <string name="mic_bluetooth">블루투스 헤드셋</string>
     <string name="mic_not_connected">%1$s(연결 안 됨)</string>
+    <string name="common_undo">실행 취소</string>
+    <string name="common_copied">복사됨</string>
+    <string name="script_copy_text">텍스트 복사</string>
+    <plurals name="library_deleted">
+        <item quantity="other">대본 %1$d개 삭제됨</item>
+    </plurals>
 </resources>

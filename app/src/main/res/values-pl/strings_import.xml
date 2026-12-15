@@ -58,8 +58,6 @@
     <string name="script_action_overlay">Suflyor nad aplikacją</string>
     <string name="script_launch_other">Inna</string>
     <string name="script_action_rehearse">Przećwicz</string>
-    <string name="script_delete_title">Usunąć scenariusz?</string>
-    <string name="script_delete_message">Scenariusz „%1$s” zostanie usunięty z biblioteki. Oryginalny plik pozostanie na telefonie.</string>
 
     <!--
         Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,

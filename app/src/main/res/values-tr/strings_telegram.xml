@@ -19,4 +19,5 @@
     <string name="send_chat">Telegram’a gönder</string>
     <string name="telegram_background">Telegram metinleri</string>
     <string name="telegram_background_check">Uygulama kapalıyken metinleri denetle</string>
+    <string name="telegram_send_rejected">Sunucu senaryoyu kabul etmedi</string>
 </resources>

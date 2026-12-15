@@ -49,4 +49,13 @@
     <string name="mic_usb">USB-мікрофон</string>
     <string name="mic_bluetooth">Bluetooth-гарнітура</string>
     <string name="mic_not_connected">%1$s (не підключено)</string>
+    <string name="common_undo">Повернути</string>
+    <string name="common_copied">Скопійовано</string>
+    <string name="script_copy_text">Копіювати текст</string>
+    <plurals name="library_deleted">
+        <item quantity="one">Видалено %1$d сценарій</item>
+        <item quantity="few">Видалено %1$d сценарії</item>
+        <item quantity="many">Видалено %1$d сценаріїв</item>
+        <item quantity="other">Видалено %1$d сценарію</item>
+    </plurals>
 </resources>

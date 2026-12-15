@@ -49,8 +49,6 @@
     <string name="script_action_overlay">Suflyor sobre um app</string>
     <string name="script_launch_other">Outro</string>
     <string name="script_action_rehearse">Ensaiar</string>
-    <string name="script_delete_title">Excluir roteiro?</string>
-    <string name="script_delete_message">“%1$s” será removido da biblioteca. O arquivo original continua no seu celular.</string>
 
     <string name="sample_title">Exemplo</string>
     <string name="sample_script"># Roteiro de exemplo\n\nOi! Hoje vou mostrar como este teleprompter segue a sua voz e rola o texto sozinho, para você nunca precisar correr atrás dele.\n\n**Leia algumas linhas**, olhe para a câmera e depois dê uma olhada no texto. Se você errar e recomeçar uma frase, o texto volta para o início dela.\n\n[Pausa, sorria] E se você ficar em silêncio, o texto simplesmente espera por você.\n\nAgora tente ler este parágrafo diante da câmera, no Instagram ou no TikTok: o teleprompter continua ouvindo você mesmo durante a gravação.</string>

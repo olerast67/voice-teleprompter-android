@@ -47,4 +47,11 @@
     <string name="mic_usb">USB-mikrofon</string>
     <string name="mic_bluetooth">Bluetooth-headset</string>
     <string name="mic_not_connected">%1$s (inte ansluten)</string>
+    <string name="common_undo">Ångra</string>
+    <string name="common_copied">Kopierat</string>
+    <string name="script_copy_text">Kopiera text</string>
+    <plurals name="library_deleted">
+        <item quantity="one">Manuset raderades</item>
+        <item quantity="other">%1$d manus raderades</item>
+    </plurals>
 </resources>

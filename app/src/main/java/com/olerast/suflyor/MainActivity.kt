@@ -16,6 +16,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -129,7 +130,14 @@ class MainActivity : ComponentActivity() {
             }
         }
         readiness = checkReadiness()
-        setContent { SuflyorTheme { Root() } }
+        setContent {
+            SuflyorTheme {
+                androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()) {
+                    Root()
+                    com.olerast.suflyor.ui.UndoBar(androidx.compose.ui.Modifier.align(androidx.compose.ui.Alignment.BottomCenter))
+                }
+            }
+        }
         if (savedInstanceState == null) {
             handleIncoming(intent)
             openScreenForScreenshot(intent)
@@ -188,6 +196,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
+        com.olerast.suflyor.ui.Trash.commit()
         TelegramInbox.onBackground()
         if (app.engine.state.mode == SessionEngine.Mode.IN_APP) app.engine.stop()
     }
@@ -313,7 +322,7 @@ class MainActivity : ComponentActivity() {
                         app.scripts.duplicate(screen.id) { getString(R.string.script_copy_title, it) }?.let(::openScript)
                     },
                     onDelete = {
-                        app.scripts.delete(screen.id)
+                        com.olerast.suflyor.ui.Trash.delete(listOf(screen.id))
                         pop()
                     },
                 )

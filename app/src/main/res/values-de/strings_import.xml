@@ -56,8 +56,6 @@
     <string name="script_action_overlay">Suflyor über einer App</string>
     <string name="script_launch_other">Andere</string>
     <string name="script_action_rehearse">Üben</string>
-    <string name="script_delete_title">Skript löschen?</string>
-    <string name="script_delete_message">„%1$s“ wird aus der Bibliothek entfernt. Die Originaldatei bleibt auf deinem Smartphone.</string>
 
     <!--
         Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,

@@ -50,8 +50,6 @@
     <string name="script_action_overlay">Суфлёр поверх приложения</string>
     <string name="script_launch_other">Другое</string>
     <string name="script_action_rehearse">Репетиция</string>
-    <string name="script_delete_title">Удалить сценарий?</string>
-    <string name="script_delete_message">«%1$s» пропадёт из библиотеки. Исходный файл на телефоне останется.</string>
 
     <string name="sample_title">Пример</string>
     <string name="sample_script"># Пример сценария\n\nПривет! Сегодня я покажу, как суфлёр следит за голосом и сам прокручивает текст, чтобы не приходилось за ним бегать.\n\n**Прочитай пару строк**, посмотри в камеру, потом снова загляни в текст. Если собьёшься и начнёшь фразу заново, текст вернётся к её началу.\n\n[Пауза, улыбка] А если замолчишь, текст просто подождёт тебя.\n\nПопробуй прочитать этот абзац поверх Instagram, TikTok или камеры. Суфлёр будет слышать тебя и во время записи.</string>

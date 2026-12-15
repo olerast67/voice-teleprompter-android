@@ -57,8 +57,6 @@
     <string name="script_action_overlay">Suflyor sobre una app</string>
     <string name="script_launch_other">Otra</string>
     <string name="script_action_rehearse">Ensayar</string>
-    <string name="script_delete_title">¿Eliminar el guion?</string>
-    <string name="script_delete_message">Se eliminará «%1$s» de la biblioteca. El archivo original seguirá en tu teléfono.</string>
 
     <!--
         Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,

@@ -19,4 +19,5 @@
     <string name="send_chat">Invia a Telegram</string>
     <string name="telegram_background">Copioni Telegram</string>
     <string name="telegram_background_check">Cerca copioni ad app chiusa</string>
+    <string name="telegram_send_rejected">Il server non ha accettato il copione</string>
 </resources>

@@ -19,4 +19,5 @@
     <string name="send_chat">Enviar ao Telegram</string>
     <string name="telegram_background">Roteiros do Telegram</string>
     <string name="telegram_background_check">Buscar roteiros com o app fechado</string>
+    <string name="telegram_send_rejected">O servidor não aceitou o roteiro</string>
 </resources>

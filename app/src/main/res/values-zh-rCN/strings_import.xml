@@ -55,8 +55,6 @@
     <string name="script_action_overlay">在应用上层显示 Suflyor</string>
     <string name="script_launch_other">其他</string>
     <string name="script_action_rehearse">排练</string>
-    <string name="script_delete_title">删除文稿？</string>
-    <string name="script_delete_message">“%1$s”将从文稿库中移除。原始文件仍保留在你的手机上。</string>
 
     <!--
         内置示例，在文稿库为空时按界面语言创建一次。轻量 Markdown：# 标题、

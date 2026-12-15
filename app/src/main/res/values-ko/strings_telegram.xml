@@ -19,4 +19,5 @@
     <string name="send_chat">텔레그램으로 보내기</string>
     <string name="telegram_background">텔레그램 대본</string>
     <string name="telegram_background_check">앱이 닫혀 있을 때 대본 확인</string>
+    <string name="telegram_send_rejected">서버가 대본을 받지 않았습니다</string>
 </resources>

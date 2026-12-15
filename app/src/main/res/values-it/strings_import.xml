@@ -57,8 +57,6 @@
     <string name="script_action_overlay">Suflyor sopra un\'app</string>
     <string name="script_launch_other">Altra</string>
     <string name="script_action_rehearse">Fai una prova</string>
-    <string name="script_delete_title">Eliminare il copione?</string>
-    <string name="script_delete_message">«%1$s» verrà rimosso dalla raccolta. Il file originale resterà sul telefono.</string>
 
     <!--
         Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,

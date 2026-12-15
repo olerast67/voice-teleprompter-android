@@ -45,4 +45,12 @@
     <string name="mic_usb">Microfone USB</string>
     <string name="mic_bluetooth">Fone Bluetooth</string>
     <string name="mic_not_connected">%1$s (não conectado)</string>
+    <string name="common_undo">Desfazer</string>
+    <string name="common_copied">Copiado</string>
+    <string name="script_copy_text">Copiar texto</string>
+    <plurals name="library_deleted">
+        <item quantity="one">%1$d roteiro excluído</item>
+        <item quantity="many">%1$d roteiros excluídos</item>
+        <item quantity="other">%1$d roteiros excluídos</item>
+    </plurals>
 </resources>

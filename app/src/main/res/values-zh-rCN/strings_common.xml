@@ -46,4 +46,10 @@
     <string name="mic_usb">USB 麦克风</string>
     <string name="mic_bluetooth">蓝牙耳机</string>
     <string name="mic_not_connected">%1$s（未连接）</string>
+    <string name="common_undo">撤销</string>
+    <string name="common_copied">已复制</string>
+    <string name="script_copy_text">复制文本</string>
+    <plurals name="library_deleted">
+        <item quantity="other">已删除 %1$d 个文稿</item>
+    </plurals>
 </resources>
