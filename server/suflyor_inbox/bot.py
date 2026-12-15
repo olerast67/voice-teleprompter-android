@@ -32,6 +32,7 @@ MAX_FILE_BYTES = 20 * 1024 * 1024  # what getFile of the Bot API can download
 MAX_ITEMS_PER_CHAT = 50
 MAX_BYTES_PER_CHAT = 100 * 1024 * 1024
 FILE_TYPES = {"docx", "odt", "rtf", "txt", "text", "md", "markdown", "html", "htm", "xhtml", "pdf", "srt", "vtt"}
+COMMANDS = {"start", "link", "help", "inbox", "devices"}
 LINK_TRIES = 10
 LINK_TRIES_WINDOW = 600
 TITLE_MAX = 60
@@ -55,6 +56,16 @@ def shorten(s: str) -> str:
         return s
     cut = s[:TITLE_MAX].rsplit(" ", 1)[0] or s[:TITLE_MAX]
     return cut.rstrip(" ,.;:-") + "…"
+
+
+def forward_key(msg: dict) -> Optional[str]:
+    """Where a forwarded message came from: the parts of one long text share the sender and the date."""
+    origin = msg.get("forward_origin")
+    if not isinstance(origin, dict):
+        return None
+    who = (origin.get("sender_user") or {}).get("id") or (origin.get("chat") or {}).get("id") \
+        or (origin.get("sender_chat") or {}).get("id") or origin.get("sender_user_name")
+    return f"{origin.get('type')}:{who}:{origin.get('date')}"
 
 
 def joiner(previous: str) -> str:
@@ -141,7 +152,9 @@ class Bot:
         lang = texts.lang_of(user)
         text = msg.get("text")
 
-        if text and text.startswith("/") and "forward_origin" not in msg:
+        # only the bot's own commands: a script may well start with "/"
+        if text and text.startswith("/") and "forward_origin" not in msg \
+                and text[1:].split(None, 1)[0].split("@", 1)[0].lower() in COMMANDS:
             await self.on_command(msg, chat_id, user, lang, text)
             return
         reply_to = (msg.get("reply_to_message") or {}).get("message_id")
@@ -179,8 +192,6 @@ class Bot:
             await self.show_inbox(chat_id, lang)
         elif command == "devices":
             await self.show_devices(chat_id, lang)
-        else:
-            await self.say(chat_id, t(lang, "help"))
 
     async def link(self, chat_id: int, user: dict, lang: str, code: str) -> None:
         now = self.clock()
@@ -193,15 +204,36 @@ class Bot:
         if not re.fullmatch(r"[A-Za-z0-9_-]{6,64}", code):
             await self.say(chat_id, t(lang, "bad_code"))
             return
-        name = "@" + user["username"] if user.get("username") else (user.get("first_name") or "Telegram")
-        device = self.store.link(code, chat_id, name[:64], lang)
+        device = self.store.device_by_link_code(code)
         if device is None:
             await self.say(chat_id, t(lang, "bad_code"))
             return
+        # A link someone else sent would otherwise hand them every script of this chat with one tap: the phone is
+        # linked only after the person reads its name and confirms.
+        lines = [t(lang, "confirm_link", model=esc(device.model))]
+        others = self.store.devices_of(chat_id)
+        if others:
+            lines.append(t(lang, "confirm_link_more", names=esc(", ".join(f"«{d.model}»" if lang == "ru" else
+                                                                         f"“{d.model}”" for d in others))))
+        await self.say(chat_id, "\n\n".join(lines), markup={"inline_keyboard": [[
+            {"text": t(lang, "btn_link"), "callback_data": f"l:{device.link_code}"},
+            {"text": t(lang, "btn_no"), "callback_data": "n:"}]]})
+
+    async def confirm_link(self, q: dict, chat_id: int, lang: str, code: str) -> Optional[str]:
+        user = q.get("from") or {}
+        name = "@" + user["username"] if user.get("username") else (user.get("first_name") or "Telegram")
+        message_id = q["message"]["message_id"]
+        device = self.store.link(code, chat_id, name[:64], lang) if code else None
+        if device is None:
+            await self.tg.quiet("editMessageText", chat_id=chat_id, message_id=message_id, text=t(lang, "bad_code"),
+                                reply_markup={"inline_keyboard": []})
+            return None
         self._link_tries.pop(chat_id, None)
         self.notifier.notify(f"device:{device.id}")
-        await self.say(chat_id, t(lang, "linked", model=esc(device.model)))
+        await self.tg.quiet("editMessageText", chat_id=chat_id, message_id=message_id, parse_mode="HTML",
+                            text=t(lang, "linked", model=esc(device.model)), reply_markup={"inline_keyboard": []})
         log.info("device linked")
+        return None
 
     def queue_full(self, chat_id: int, extra_bytes: int) -> bool:
         n, size = self.store.pending_stats(chat_id)
@@ -214,13 +246,14 @@ class Bot:
         now = self.store.now()
         ready_at = now + SETTLE if len(text) >= MERGE_MIN_PART else now
         last = self.store.last_text_item(chat_id)
-        if last is not None and self.can_merge(last, text, now):
+        if last is not None and self.can_merge(last, msg, text, now):
             body = last.text
             glue = joiner(body)
             start = len(body) + len(glue)
             parts = last.parts + [[msg["message_id"], start, start + len(text)]]
+            # the phones don't see it until it settled again
             item = self.store.update_item(last, body=(body + glue + text).encode(), parts=parts, updated=now,
-                                          ready_at=max(ready_at, last.ready_at))
+                                          ready_at=max(ready_at, last.ready_at, now + 1))
             self.store.remember_sources(item)
             await self.refresh_reply(item)
             self.wake(item)
@@ -229,14 +262,17 @@ class Bot:
             await self.say(chat_id, t(lang, "queue_full", n=MAX_ITEMS_PER_CHAT), reply_to=msg["message_id"])
             return
         await self.new_item(chat_id=chat_id, lang=lang, kind="text", title=title_of(text, lang), body=text.encode(),
-                            parts=[[msg["message_id"], 0, len(text)]], ready_at=ready_at, reply_to=msg["message_id"])
+                            parts=[[msg["message_id"], 0, len(text)]], ready_at=ready_at, reply_to=msg["message_id"],
+                            forward=forward_key(msg))
 
-    def can_merge(self, last: Item, text: str, now: int) -> bool:
-        if not last.parts or len(last.parts) >= MAX_PARTS or self.store.delivered_to(last.id):
+    def can_merge(self, last: Item, msg: dict, text: str, now: int) -> bool:
+        if not last.parts or len(last.parts) >= MAX_PARTS or last.fetched or self.store.delivered_to(last.id):
             return False
         _, start, end = last.parts[-1]
-        return (end - start >= MERGE_MIN_PART and now - last.updated <= MERGE_WINDOW
-                and len(last.text) + len(text) <= MAX_TEXT_CHARS)
+        # Before ready_at no phone could have seen it; at ready_at it is in the inbox already, so that is too late.
+        # Two forwarded texts from different senders or times are two scripts, however long.
+        return (end - start >= MERGE_MIN_PART and now - last.updated <= MERGE_WINDOW and now < last.ready_at
+                and forward_key(msg) == last.forward and len(last.text) + len(text) <= MAX_TEXT_CHARS)
 
     async def on_document(self, msg: dict, chat_id: int, lang: str) -> None:
         doc = msg["document"]
@@ -267,7 +303,7 @@ class Bot:
 
     async def new_item(self, *, chat_id: int, lang: str, kind: str, title: str, body: bytes, parts: list,
                        ready_at: int, reply_to: int, filename: Optional[str] = None, mime: Optional[str] = None,
-                       origin: Optional[str] = None, revision: int = 1) -> Item:
+                       origin: Optional[str] = None, revision: int = 1, forward: Optional[str] = None) -> Item:
         # The reply goes out before the script is stored: a phone that is waiting takes a stored script at once, and
         # its "on the phone" edit needs the reply to exist already.
         item_id = new_id()
@@ -278,7 +314,7 @@ class Bot:
                               markup=self.reply_markup(draft, []))
         item = self.store.add_item(chat_id=chat_id, kind=kind, title=title, body=body, lang=lang, ready_at=ready_at,
                                    filename=filename, mime=mime, parts=parts, origin=origin, revision=revision,
-                                   item_id=item_id, reply_msg_id=(sent or {}).get("message_id"))
+                                   item_id=item_id, reply_msg_id=(sent or {}).get("message_id"), forward=forward)
         self.store.remember_sources(item)
         self.wake(item)
         log.info("item stored: %s, %d bytes", kind, len(body))
@@ -294,7 +330,7 @@ class Bot:
 
     # the reply under each script
 
-    def reply_text(self, item: Item, delivered: list[str]) -> str:
+    def reply_text(self, item: Item, delivered: list[str], failed: Optional[list[str]] = None) -> str:
         lang = item.lang
         if item.kind == "text":
             detail = texts.stats(lang, words_in(item.text))
@@ -303,10 +339,15 @@ class Bot:
             detail = t(lang, "file_kind", ext=esc(ext), size=texts.size(lang, len(item.body)))
         lines = [f"<b>{esc(item.title)}</b>", detail]
         devices = self.store.devices_of(item.chat_id)
-        taken = [d.model for d in devices if d.id in delivered]
+        failed = set(self.store.failed_on(item.id) if failed is None else failed) if delivered else set()
+        taken = [d.model for d in devices if d.id in delivered and d.id not in failed]
+        broken = [d.model for d in devices if d.id in failed]
         waiting = [d.model for d in devices if d.id not in delivered]
         if taken:
             lines.append(t(lang, "on_phone", names=esc(", ".join(taken))))
+        if broken:
+            lines.append(t(lang, "not_opened", names=esc(", ".join(broken))))
+        if taken or broken:
             if waiting:
                 lines.append(t(lang, "still_waiting", names=esc(", ".join(waiting))))
         else:
@@ -344,6 +385,8 @@ class Bot:
             return
         origin, revision, single, title = source
         lang = texts.lang_of(msg.get("from"))
+        if not self.store.devices_of(chat_id):
+            return
         item = self.store.item_by_origin(chat_id, origin)
         if item is not None and not self.store.delivered_to(item.id):
             part = next((p for p in item.parts if p[0] == msg_id), None)
@@ -353,10 +396,21 @@ class Bot:
             _, start, end = part
             delta = len(text) - (end - start)
             parts = [[m, s + delta if s > start else s, e + delta if s >= start else e] for m, s, e in item.parts]
-            item = self.store.update_item(item, body=(body[:start] + text + body[end:]).encode(), parts=parts,
-                                          ready_at=max(item.ready_at, self.store.now()))
-            await self.refresh_reply(item)
-            self.wake(item)
+            new_body = body[:start] + text + body[end:]
+            if not item.fetched:
+                item = self.store.update_item(item, body=new_body.encode(), parts=parts,
+                                              ready_at=max(item.ready_at, self.store.now()))
+                await self.refresh_reply(item)
+                self.wake(item)
+                return
+            # A phone is downloading the old text right now and will confirm it: the edit comes after it as the next
+            # revision, which the phone puts in place of the script it just got.
+            if self.queue_full(chat_id, len(new_body.encode())):
+                await self.say(chat_id, t(lang, "queue_full", n=MAX_ITEMS_PER_CHAT), reply_to=msg_id)
+                return
+            await self.new_item(chat_id=chat_id, lang=lang, kind="text", title=item.title, body=new_body.encode(),
+                                parts=parts, ready_at=self.store.now(), reply_to=msg_id, origin=item.origin,
+                                revision=item.revision + 1, forward=item.forward)
             return
         if not single:
             await self.say(chat_id, t(lang, "edit_multi"), reply_to=msg_id)
@@ -379,7 +433,12 @@ class Bot:
         lang = texts.lang_of(q.get("from"))
         answer = None
         kind, _, ref = data.partition(":")
-        if chat_id is not None and kind in ("c", "r", "s"):
+        if chat_id is not None and kind == "l":
+            answer = await self.confirm_link(q, chat_id, lang, ref)
+        elif chat_id is not None and kind == "n":
+            await self.tg.quiet("editMessageText", chat_id=chat_id, message_id=q["message"]["message_id"],
+                                text=t(lang, "link_declined"), reply_markup={"inline_keyboard": []})
+        elif chat_id is not None and kind in ("c", "r", "s"):
             item = self.store.item(ref)
             if item is None or item.chat_id != chat_id:
                 answer = t(lang, "already_taken")
@@ -461,12 +520,13 @@ class Bot:
 
     # called by the API and the cleanup task
 
-    async def delivered(self, item: Item, device: Device) -> None:
-        self.store.mark_delivered(item, device)
+    async def delivered(self, item: Item, device: Device, failed: bool = False) -> None:
+        self.store.mark_delivered(item, device, failed)
         delivered = self.store.delivered_to(item.id)
+        failures = self.store.failed_on(item.id)  # read before the deliveries go with the item
         if self.store.fully_delivered(item):
             self.store.delete_item(item.id)
-        await self.refresh_reply(item, delivered=delivered, text=self.reply_text(item, delivered))
+        await self.refresh_reply(item, delivered=delivered, text=self.reply_text(item, delivered, failures))
 
     async def sweep(self) -> None:
         for item in self.store.expired_items():
@@ -480,3 +540,5 @@ class Bot:
                 if self.store.fully_delivered(item):
                     self.store.delete_item(item.id)
         self.store.sweep()
+        now = self.clock()
+        self._link_tries = {c: t for c, t in self._link_tries.items() if t and t[-1] > now - LINK_TRIES_WINDOW}

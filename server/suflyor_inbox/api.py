@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import asyncio
+import ipaddress
 import logging
 import time
 from collections import deque
@@ -19,6 +21,11 @@ MAX_WAIT = 25
 DEVICES_PER_IP_HOUR = 10
 REQUESTS_PER_DEVICE_MINUTE = 120
 MODEL_MAX = 40
+# A body of up to 20 MB is read into memory to be sent: few at a time, one per phone, so the 300 MB the service may
+# use are never in reach of one person's requests.
+BODIES_AT_ONCE = 3
+# long polls one phone may hold open; more answer at once
+WAITS_PER_DEVICE = 2
 
 class RateLimit:
     def __init__(self, limit: int, window: float, clock=time.monotonic):
@@ -49,17 +56,28 @@ async def headers(request: web.Request, handler):
         response = await handler(request)
     except web.HTTPException as e:
         response = web.json_response({"error": e.reason.lower().replace(" ", "_")}, status=e.status)
+    if not response.prepared:
+        secure(response)
+    return response
+
+
+def secure(response: web.StreamResponse) -> None:
     response.headers["Cache-Control"] = "no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
     response.headers["Referrer-Policy"] = "no-referrer"
-    return response
 
 
 def client_ip(request: web.Request) -> str:
     # The API listens on 127.0.0.1 behind Caddy, which appends the real address as the last X-Forwarded-For entry.
     forwarded = request.headers.get("X-Forwarded-For", "")
-    return forwarded.split(",")[-1].strip() or (request.remote or "?")
+    ip = forwarded.split(",")[-1].strip() or (request.remote or "?")
+    try:
+        address = ipaddress.ip_address(ip)
+    except ValueError:
+        return ip
+    # one IPv6 connection usually has a whole /64 to pick addresses from
+    return str(ipaddress.ip_network(f"{address}/64", strict=False)) if address.version == 6 else ip
 
 
 def clean_model(raw) -> str:
@@ -90,6 +108,9 @@ class Api:
         self.store, self.bot, self.notifier = store, bot, notifier
         self.new_devices = RateLimit(DEVICES_PER_IP_HOUR, 3600)
         self.requests = RateLimit(REQUESTS_PER_DEVICE_MINUTE, 60)
+        self.bodies = asyncio.Semaphore(BODIES_AT_ONCE)
+        self.sending: set[str] = set()
+        self.waiting: dict[str, int] = {}
 
     def app(self) -> web.Application:
         app = web.Application(middlewares=[headers], client_max_size=4096)
@@ -131,6 +152,19 @@ class Api:
         except ValueError:
             return 0.0
 
+    def may_wait(self, device: Device) -> bool:
+        return not self.notifier.full and self.waiting.get(device.id, 0) < WAITS_PER_DEVICE
+
+    def start_wait(self, device: Device) -> None:
+        self.waiting[device.id] = self.waiting.get(device.id, 0) + 1
+
+    def end_wait(self, device: Device) -> None:
+        n = self.waiting.get(device.id, 1) - 1
+        if n > 0:
+            self.waiting[device.id] = n
+        else:
+            self.waiting.pop(device.id, None)
+
     async def create_device(self, request: web.Request) -> web.Response:
         if not self.new_devices.allow(client_ip(request)):
             return error(429, "too_many_requests")
@@ -149,9 +183,13 @@ class Api:
     async def get_device(self, request: web.Request) -> web.Response:
         device = self.auth(request)
         timeout = self.wait_seconds(request)
-        if device.chat_id is None and timeout and not self.notifier.full:
-            with self.notifier.listen(f"device:{device.id}") as event:
-                await wait(event, timeout)
+        if device.chat_id is None and timeout and self.may_wait(device):
+            self.start_wait(device)
+            try:
+                with self.notifier.listen(f"device:{device.id}") as event:
+                    await wait(event, timeout)
+            finally:
+                self.end_wait(device)
             device = self.store.device(device.id)
             if device is None:
                 raise web.HTTPUnauthorized()
@@ -172,7 +210,15 @@ class Api:
 
     async def inbox(self, request: web.Request) -> web.Response:
         device = self.linked(request)
-        deadline = time.monotonic() + self.wait_seconds(request)
+        if not self.may_wait(device):
+            return web.json_response({"items": [item_json(i) for i in self.store.inbox(device)]})
+        self.start_wait(device)
+        try:
+            return await self.poll(device, time.monotonic() + self.wait_seconds(request))
+        finally:
+            self.end_wait(device)
+
+    async def poll(self, device: Device, deadline: float) -> web.Response:
         key = f"chat:{device.chat_id}"
         while True:
             if self.notifier.full or time.monotonic() >= deadline:
@@ -194,23 +240,54 @@ class Api:
         return web.json_response({"items": [item_json(i) for i in items]})
 
     def own_item(self, request: web.Request, device: Device):
-        item = self.store.item(request.match_info["id"])
-        if item is None or item.chat_id != device.chat_id:
+        item_id = request.match_info["id"]
+        owner = self.store.item_size(item_id)  # ownership first, without reading the body
+        if owner is None or owner[0] != device.chat_id:
+            raise web.HTTPNotFound()
+        item = self.store.item(item_id)
+        if item is None:
             raise web.HTTPNotFound()
         return item
 
-    async def get_item(self, request: web.Request) -> web.Response:
+    async def get_item(self, request: web.Request) -> web.StreamResponse:
         device = self.linked(request)
-        item = self.own_item(request, device)
-        # files go out as opaque bytes: the phone picks the importer by content and file name, never by this header
-        content_type = "text/plain" if item.kind == "text" else "application/octet-stream"
-        return web.Response(body=item.body, content_type=content_type, charset="utf-8" if item.kind == "text" else None)
+        if device.id in self.sending:
+            raise web.HTTPTooManyRequests()
+        self.sending.add(device.id)
+        try:
+            async with self.bodies:
+                item = self.own_item(request, device)
+                # from now on an edit of this script comes as its next revision (bot.on_edit)
+                self.store.mark_fetched(item.id)
+                # files go out as opaque bytes: the phone picks the importer by content and file name, never by
+                # this header
+                response = web.StreamResponse(headers={"Content-Length": str(len(item.body))})
+                response.content_type = "text/plain" if item.kind == "text" else "application/octet-stream"
+                if item.kind == "text":
+                    response.charset = "utf-8"
+                secure(response)  # sent here, before the middleware sees the response
+                await response.prepare(request)
+                await response.write(item.body)
+                await response.write_eof()
+                return response
+        finally:
+            self.sending.discard(device.id)
 
     async def ack(self, request: web.Request) -> web.Response:
         device = self.linked(request)
+        # {"ok": false} when the phone couldn't open the file; an empty body is a success
+        failed = False
+        if request.can_read_body:
+            try:
+                body = await request.json()
+                failed = isinstance(body, dict) and body.get("ok") is False
+            except web.HTTPException:
+                raise
+            except ValueError:
+                pass
         try:
             item = self.own_item(request, device)
         except web.HTTPNotFound:
             return web.Response(status=204)  # already gone: taken by every phone, cancelled or expired
-        await self.bot.delivered(item, device)
+        await self.bot.delivered(item, device, failed)
         return web.Response(status=204)

@@ -1,7 +1,7 @@
 # Suflyor inbox: @suflyorbot
 
-The server behind the Telegram option of Suflyor lite. A person links their phone to the bot once, then sends or
-forwards scripts to the bot as messages or files, and Suflyor lite takes them the next time it is open.
+The server behind the Telegram option of Suflyor (the online APK). A person links their phone to the bot once, then sends or
+forwards scripts to the bot as messages or files, and Suflyor takes them the next time it is open.
 
 One Python process (`python -m suflyor_inbox`): the bot by long polling, a small HTTP API for the phones and a cleanup
 every 10 minutes. One dependency, aiohttp. SQLite database.

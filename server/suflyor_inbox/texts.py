@@ -50,7 +50,7 @@ def esc(s: str) -> str:
 T = {
     "ru": {
         "welcome": ("Этот бот передаёт сценарии в приложение Суфлёр на телефоне.\n\n"
-                    "Чтобы подключить телефон, открой Суфлёр lite: Настройки, Телеграм, Подключить. "
+                    "Чтобы подключить телефон, открой Суфлёр: Настройки, Телеграм, Подключить. В версии Offline этого раздела нет, он есть в обычной. "
                     "Потом пересылай сюда сообщения или файлы, и они появятся в Суфлёре."),
         "help": ("Пришли или перешли сюда сценарий сообщением или файлом: docx, odt, rtf, txt, md, html, pdf, srt, vtt. "
                  "Длинный текст, который Телеграм разрезал на несколько сообщений, соберётся в один сценарий.\n\n"
@@ -59,9 +59,15 @@ T = {
                  "Бот хранит сценарий, пока его не заберёт телефон, и не дольше 7 дней.\n\n"
                  "/inbox что ждёт телефона\n/devices подключённые телефоны\n\n"
                  "Исходный код: github.com/olerast67/voice-teleprompter-android"),
-        "not_linked": ("Сначала подключи телефон: открой Суфлёр lite, Настройки, Телеграм, Подключить. "
+        "not_linked": ("Сначала подключи телефон: открой Суфлёр, Настройки, Телеграм, Подключить. "
                        "Если Телеграма на телефоне нет, там будет код из 6 знаков, пришли его сюда командой /link КОД."),
-        "linked": "Телефон {model} подключён. Пересылай сюда сценарии.",
+        "linked": "Подключён телефон «{model}». Пересылай сюда сценарии.",
+        "confirm_link": "Подключить телефон «{model}»? Он будет получать все сценарии, которые ты пришлёшь сюда.",
+        "confirm_link_more": "Уже подключены: {names}. Подключай только свой телефон.",
+        "btn_link": "Подключить",
+        "btn_no": "Нет",
+        "link_declined": "Не подключаю.",
+        "not_opened": "Суфлёр не смог открыть этот файл: {names}",
         "bad_code": "Код не подошёл или устарел. Нажми «Подключить» в Суфлёре ещё раз.",
         "link_usage": "Пришли код из Суфлёра так: /link 4F7K2Q",
         "too_many_tries": "Слишком много попыток. Подожди 10 минут.",
@@ -99,7 +105,7 @@ T = {
     },
     "en": {
         "welcome": ("This bot sends scripts to the Suflyor teleprompter app on your phone.\n\n"
-                    "To connect your phone, open Suflyor lite: Settings, Telegram, Connect. "
+                    "To connect your phone, open Suflyor: Settings, Telegram, Connect. Suflyor Offline doesn't have this section, the regular version does. "
                     "Then forward messages or files here, and they appear in Suflyor."),
         "help": ("Send or forward a script as a message or a file: docx, odt, rtf, txt, md, html, pdf, srt, vtt. "
                  "A long text that Telegram cut into several messages becomes one script.\n\n"
@@ -108,9 +114,15 @@ T = {
                  "The bot keeps a script until your phone takes it, 7 days at most.\n\n"
                  "/inbox what waits for the phone\n/devices connected phones\n\n"
                  "Source code: github.com/olerast67/voice-teleprompter-android"),
-        "not_linked": ("Connect your phone first: open Suflyor lite, Settings, Telegram, Connect. "
+        "not_linked": ("Connect your phone first: open Suflyor, Settings, Telegram, Connect. "
                        "If Telegram isn't on that phone, it shows a 6-character code; send it here as /link CODE."),
-        "linked": "Phone {model} is connected. Forward your scripts here.",
+        "linked": "Phone “{model}” is connected. Forward your scripts here.",
+        "confirm_link": "Connect the phone “{model}”? It will get every script you send here.",
+        "confirm_link_more": "Already connected: {names}. Connect only your own phone.",
+        "btn_link": "Connect",
+        "btn_no": "No",
+        "link_declined": "Not connected.",
+        "not_opened": "Suflyor couldn't open this file: {names}",
         "bad_code": "The code is wrong or expired. Tap Connect in Suflyor again.",
         "link_usage": "Send the code from Suflyor like this: /link 4F7K2Q",
         "too_many_tries": "Too many tries. Wait 10 minutes.",

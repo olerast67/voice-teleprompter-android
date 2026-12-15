@@ -35,14 +35,37 @@ def test_link_by_deep_link_and_short_code(env):
     async def body():
         device, _ = env.store.create_device("Pixel 7")
         await env.send(f"/start {device.link_code}")
+        # nothing is linked until the person reads the phone's name and confirms
+        assert env.store.device(device.id).chat_id is None
+        assert "«Pixel 7»" in env.tg.last_text() and "Уже подключены" not in env.tg.last_text()
+        await env.press(env.link_button())
         linked = env.store.device(device.id)
         assert linked.chat_id == CHAT and linked.tg_name == "@olerast" and linked.link_code is None
-        assert "Pixel 7" in env.tg.last_text()
+        assert "Pixel 7" in env.tg.sent("editMessageText")[-1]["text"]
 
         second, _ = env.store.create_device("Tab S9")
         await env.send(f"/link {second.link_short.lower()}")
+        assert "Уже подключены: «Pixel 7»" in env.tg.last_text()
+        await env.press(env.link_button())
         assert env.store.device(second.id).chat_id == CHAT
         assert len(env.store.devices_of(CHAT)) == 2
+    run(body())
+
+
+def test_link_can_be_declined_and_a_stranger_link_needs_a_tap(env):
+    async def body():
+        await env.linked_device()
+        # someone sends the victim a link to their own phone: one /start links nothing
+        stranger, stranger_token = env.store.create_device("Galaxy S24")
+        await env.send(f"/start {stranger.link_code}")
+        assert env.store.device(stranger.id).chat_id is None
+        await env.press("n:")
+        assert env.store.device(stranger.id).chat_id is None
+        assert env.tg.sent("editMessageText")[-1]["text"] == "Не подключаю."
+        # a forged button from another chat can't link a phone into this one
+        await env.press(f"l:{stranger.link_code}", chat=OTHER_CHAT)
+        assert env.store.device(stranger.id).chat_id == OTHER_CHAT
+        assert len(env.store.devices_of(CHAT)) == 1
     run(body())
 
 
@@ -56,8 +79,10 @@ def test_link_code_is_single_use_and_expires(env):
         assert "не подошёл" in env.tg.last_text()
 
         device = env.store.new_link_code(device.id)
-        await env.send(f"/start {device.link_code}")
+        await env.link(device.link_code)
         await env.send(f"/start {device.link_code}", chat=OTHER_CHAT)
+        assert "не подошёл" in env.tg.last_text()
+        await env.press(f"l:{device.link_code}", chat=OTHER_CHAT)
         assert env.store.device(device.id).chat_id == CHAT
     run(body())
 

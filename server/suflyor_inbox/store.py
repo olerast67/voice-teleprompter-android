@@ -56,13 +56,16 @@ CREATE TABLE IF NOT EXISTS items(
     created INTEGER NOT NULL,
     updated INTEGER NOT NULL,
     ready_at INTEGER NOT NULL,
-    expires INTEGER NOT NULL
+    expires INTEGER NOT NULL,
+    fetched INTEGER NOT NULL DEFAULT 0,
+    forward TEXT
 );
 CREATE INDEX IF NOT EXISTS items_chat ON items(chat_id, created);
 CREATE TABLE IF NOT EXISTS deliveries(
     item_id TEXT NOT NULL REFERENCES items(id) ON DELETE CASCADE,
     device_id TEXT NOT NULL,
     delivered_at INTEGER NOT NULL,
+    failed INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (item_id, device_id)
 );
 CREATE TABLE IF NOT EXISTS sources(
@@ -120,6 +123,8 @@ class Item:
     updated: int
     ready_at: int
     expires: int
+    fetched: int = 0  # a phone has downloaded it: from then on an edit makes a new revision, never a silent change
+    forward: Optional[str] = None  # who the forwarded message came from: parts of one text share it
 
     @property
     def text(self) -> str:
@@ -128,7 +133,7 @@ class Item:
 
 DEVICE_COLS = "id, model, chat_id, tg_name, lang, link_code, link_short, link_expires, created, linked_at, last_seen"
 ITEM_COLS = ("id, origin, revision, chat_id, kind, title, filename, mime, body, parts, lang, reply_msg_id, "
-             "rename_prompt_id, created, updated, ready_at, expires")
+             "rename_prompt_id, created, updated, ready_at, expires, fetched, forward")
 
 
 def _device(row) -> Optional[Device]:
@@ -153,6 +158,10 @@ class Store:
             # deleted scripts are overwritten on disk, not just unlinked from the b-tree
             self.db.execute("PRAGMA secure_delete = ON")
         self.db.executescript(SCHEMA)
+        for table, name, ddl in (("items", "fetched", "INTEGER NOT NULL DEFAULT 0"), ("items", "forward", "TEXT"),
+                                 ("deliveries", "failed", "INTEGER NOT NULL DEFAULT 0")):
+            if name not in {r[1] for r in self.db.execute(f"PRAGMA table_info({table})")}:
+                self.db.execute(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}")  # a database from before it
 
     def now(self) -> int:
         return int(self.clock())
@@ -208,13 +217,16 @@ class Store:
             self.db.execute("UPDATE devices SET last_seen = ? WHERE id = ?", (now, device.id))
             device.last_seen = now
 
-    def link(self, code: str, chat_id: int, tg_name: str, lang: str) -> Optional[Device]:
-        """Links the phone holding [code] (the long deep-link code or the 6-letter one) to a chat."""
-        now = self.now()
-        row = self.db.execute(
+    def device_by_link_code(self, code: str) -> Optional[Device]:
+        """The phone waiting to be linked with [code]: the long deep-link code or the 6-letter one."""
+        return _device(self.db.execute(
             f"SELECT {DEVICE_COLS} FROM devices WHERE (link_code = ? OR link_short = ?) AND link_expires >= ? "
-            "AND chat_id IS NULL", (code, code.upper(), now)).fetchone()
-        device = _device(row)
+            "AND chat_id IS NULL", (code, code.upper(), self.now())).fetchone())
+
+    def link(self, code: str, chat_id: int, tg_name: str, lang: str) -> Optional[Device]:
+        """Links the phone holding [code] to a chat."""
+        now = self.now()
+        device = self.device_by_link_code(code)
         if device is None:
             return None
         self.db.execute(
@@ -227,8 +239,13 @@ class Store:
         return [_device(r) for r in rows]
 
     def delete_device(self, device_id: str) -> None:
+        device = self.device(device_id)
         self.db.execute("DELETE FROM deliveries WHERE device_id = ?", (device_id,))
         self.db.execute("DELETE FROM devices WHERE id = ?", (device_id,))
+        if device is not None and device.chat_id is not None and not self.devices_of(device.chat_id):
+            # the last phone of this chat is gone: nothing is kept for nobody
+            self.db.execute("DELETE FROM items WHERE chat_id = ?", (device.chat_id,))
+            self.db.execute("DELETE FROM sources WHERE chat_id = ?", (device.chat_id,))
 
     def forget_chat(self, chat_id: int) -> None:
         """The person blocked the bot: everything of theirs goes."""
@@ -242,14 +259,15 @@ class Store:
     def add_item(self, *, chat_id: int, kind: str, title: str, body: bytes, lang: str, ready_at: int,
                  filename: Optional[str] = None, mime: Optional[str] = None, parts: Optional[list] = None,
                  origin: Optional[str] = None, revision: int = 1, item_id: Optional[str] = None,
-                 reply_msg_id: Optional[int] = None) -> Item:
+                 reply_msg_id: Optional[int] = None, forward: Optional[str] = None) -> Item:
         now = self.now()
         item_id = item_id or new_id()
         self.db.execute(
             "INSERT INTO items(id, origin, revision, chat_id, kind, title, filename, mime, body, parts, lang, "
-            "reply_msg_id, created, updated, ready_at, expires) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "reply_msg_id, created, updated, ready_at, expires, forward) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (item_id, origin or item_id, revision, chat_id, kind, title, filename, mime, body, json.dumps(parts or []),
-             lang, reply_msg_id, now, now, ready_at, now + ITEM_TTL))
+             lang, reply_msg_id, now, now, ready_at, now + ITEM_TTL, forward))
         return self.item(item_id)
 
     def item(self, item_id: str) -> Optional[Item]:
@@ -261,6 +279,14 @@ class Store:
         sets = ", ".join(f"{k} = ?" for k in fields)
         self.db.execute(f"UPDATE items SET {sets} WHERE id = ?", (*fields.values(), item.id))
         return self.item(item.id)
+
+    def mark_fetched(self, item_id: str) -> None:
+        self.db.execute("UPDATE items SET fetched = 1 WHERE id = ?", (item_id,))
+
+    def item_size(self, item_id: str) -> Optional[tuple[int, str]]:
+        """(chat_id, kind) and nothing else: the API checks ownership before it reads a body of up to 20 MB."""
+        row = self.db.execute("SELECT chat_id, kind FROM items WHERE id = ?", (item_id,)).fetchone()
+        return (row[0], row[1]) if row else None
 
     def delete_item(self, item_id: str) -> None:
         self.db.execute("DELETE FROM items WHERE id = ?", (item_id,))
@@ -298,9 +324,14 @@ class Store:
                               (chat_id, self.now())).fetchone()
         return row[0]
 
-    def mark_delivered(self, item: Item, device: Device) -> None:
-        self.db.execute("INSERT OR IGNORE INTO deliveries(item_id, device_id, delivered_at) VALUES (?, ?, ?)",
-                        (item.id, device.id, self.now()))
+    def mark_delivered(self, item: Item, device: Device, failed: bool = False) -> None:
+        self.db.execute("INSERT OR IGNORE INTO deliveries(item_id, device_id, delivered_at, failed) VALUES (?, ?, ?, ?)",
+                        (item.id, device.id, self.now(), 1 if failed else 0))
+
+    def failed_on(self, item_id: str) -> list[str]:
+        """The phones that took the script but couldn't open it."""
+        return [r[0] for r in self.db.execute("SELECT device_id FROM deliveries WHERE item_id = ? AND failed = 1",
+                                              (item_id,))]
 
     def fully_delivered(self, item: Item) -> bool:
         devices = {d.id for d in self.devices_of(item.chat_id)}

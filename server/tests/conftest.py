@@ -78,9 +78,26 @@ class Env:
         await self.bot.handle({"update_id": 1, "message": m})
         return m
 
+    async def press(self, data, chat=CHAT, message_id=1, lang="ru"):
+        q = {"id": "q1", "data": data, "from": {"id": chat, "first_name": "Егор", "username": "olerast",
+                                                "language_code": lang},
+             "message": {"message_id": message_id, "chat": {"id": chat, "type": "private"}}}
+        await self.bot.handle({"update_id": 2, "callback_query": q})
+
+    def link_button(self):
+        """The callback data of the Connect button in the last message the bot sent."""
+        markup = self.tg.sent()[-1].get("reply_markup") or {}
+        return next(b["callback_data"] for row in markup.get("inline_keyboard", []) for b in row
+                    if b["callback_data"].startswith("l:"))
+
+    async def link(self, code, chat=CHAT, command="start"):
+        """/start or /link with [code], then the Connect button the bot answers with."""
+        await self.send(f"/{command} {code}", chat=chat)
+        await self.press(self.link_button(), chat=chat)
+
     async def linked_device(self, chat=CHAT, model="Galaxy S24 FE"):
         device, token = self.store.create_device(model)
-        await self.send(f"/start {device.link_code}", chat=chat)
+        await self.link(device.link_code, chat=chat)
         return self.store.device(device.id), token
 
 

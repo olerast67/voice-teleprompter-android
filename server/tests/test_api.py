@@ -36,7 +36,7 @@ def test_create_and_link_device(env):
 
         waiting = asyncio.create_task(c.get("/v1/devices/me?wait=5", headers=auth(token)))
         await asyncio.sleep(0.1)
-        await env.send(f"/start {data['link']['code']}")
+        await env.link(data['link']['code'])
         r = await waiting
         me = await r.json()
         assert me == {"linked": True, "telegram": "@olerast", "model": "Galaxy S24 FE"}

@@ -1,4 +1,4 @@
-# /etc/systemd/system/suflyor-inbox.service: @suflyorbot and the API for Suflyor lite (suflyor.olerast.com).
+# /etc/systemd/system/suflyor-inbox.service: @suflyorbot and the API for Suflyor (suflyor.olerast.com).
 # Code /opt/suflyor/app and the venv /opt/suflyor/.venv belong to root: the bot can't rewrite itself.
 # Token: /etc/suflyor/bot.env (root:suflyor 640), set with `ssh -t artel-vps set-bot-token BOT_TOKEN /etc/suflyor/bot.env`.
 # Database: /var/lib/suflyor-inbox/inbox.db, scripts live there only until the phone takes them (7 days at most).
