@@ -93,6 +93,7 @@ T = {
         "file_too_big": "Файл больше 20 МБ, бот не может его скачать.",
         "not_text": "Я принимаю только текст и файлы.",
         "queue_full": "У телефона уже {n} сценариев в очереди. Открой Суфлёр, чтобы он их забрал.",
+        "server_full": "На сервере бота сейчас нет места. Попробуй прислать через несколько часов.",
         "download_failed": "Не получилось скачать файл у Телеграма. Попробуй прислать ещё раз.",
         "empty_text": "В сообщении нет текста.",
         "edit_multi": ("Этот сценарий уже на телефоне и собран из нескольких сообщений. "
@@ -153,6 +154,7 @@ T = {
         "file_too_big": "The file is larger than 20 MB, so the bot can't download it.",
         "not_text": "I take only text and files.",
         "queue_full": "{n} scripts are already waiting for the phone. Open Suflyor so it takes them.",
+        "server_full": "The bot's server has no room right now. Try again in a few hours.",
         "download_failed": "Couldn't download the file from Telegram. Try sending it again.",
         "empty_text": "There is no text in this message.",
         "edit_multi": ("This script is already on the phone and was built from several messages. "
