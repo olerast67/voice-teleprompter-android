@@ -2,14 +2,17 @@
 <resources>
     <string name="settings_section_telegram">Telegram</string>
     <string name="settings_sum_telegram">Skripte von einem Telegram-Bot</string>
-    <string name="telegram_about">Sende oder leite ein Skript als Nachricht oder Datei an %1$s in Telegram weiter, und es erscheint in der Bibliothek, solange Suflyor geöffnet ist. Skripte laufen über den Server des Bots %2$s und werden dort gelöscht, sobald dieses Telefon sie abgeholt hat.</string>
+    <string name="telegram_about">An %1$s gesendete Skripte laufen über den Server %2$s. Er löscht ein Skript, sobald alle verbundenen Telefone es abgeholt haben, spätestens nach 7 Tagen.</string>
     <string name="telegram_connect">Telegram verbinden</string>
     <string name="telegram_open">Telegram öffnen</string>
     <string name="telegram_code">Telegram auf einem anderen Gerät: sende dem Bot /link %1$s</string>
     <string name="telegram_working">Verbinde mit dem Server</string>
     <string name="telegram_connected">Verbunden: %1$s</string>
     <string name="telegram_disconnect">Trennen</string>
-    <string name="telegram_problem">Keine Verbindung zum Server: %1$s</string>
+    <string name="telegram_offline">Keine Internetverbindung</string>
+    <string name="telegram_server_down">Der Server antwortet nicht</string>
+    <string name="telegram_busy">Zu viele Anfragen, neuer Versuch in einer Minute</string>
+    <string name="telegram_unlinked">In Telegram getrennt</string>
     <string name="telegram_received">Von Telegram: „%1$s“</string>
     <string name="telegram_import_failed">„%1$s“ von Telegram ließ sich nicht öffnen: %2$s</string>
 </resources>

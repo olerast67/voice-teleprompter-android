@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The Telegram bot behind Suflyor lite's "scripts from Telegram" (server/).
+  # The Telegram bot behind the online build's "scripts from Telegram" (server/).
   server:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -73,7 +73,7 @@ jobs:
       - name: Build, test and lint
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace assembleDebug assembleLite testDebugUnitTest lintDebug
+          ./gradlew --no-daemon --stacktrace assembleDebug assembleOnline testDebugUnitTest lintDebug
 
       # Contributors and testers can install a pull request's build without building it: it installs next to the
       # regular app (applicationIdSuffix .debug), so the real script library stays untouched.

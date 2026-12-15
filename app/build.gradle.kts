@@ -38,9 +38,9 @@ android {
                 .split(",")
                 .map { it.trim() }
         }
-        // Russian, English and Turkish models are inside the APK; the lite build leaves them out (see below).
+        // Russian, English and Turkish models are inside the APK; the online build leaves them out (see below).
         buildConfigField("boolean", "BUNDLED_MODELS", "true")
-        // Only the lite build may connect (speech packs and app updates, on a tap); see src/lite/AndroidManifest.xml.
+        // Only the online build may connect (speech packs, app updates, scripts from Telegram); see src/online/AndroidManifest.xml.
         buildConfigField("boolean", "NETWORK", "false")
     }
 
@@ -70,14 +70,15 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
         }
-        // Suflyor-<version>-lite.apk: the release build without speech models (about 100 MB smaller). Every language,
-        // Russian, English and Turkish too, is a speech pack downloaded from Settings with one tap, and the app checks
-        // for its own updates when asked: this build has the internet permission (src/lite/AndroidManifest.xml), the
-        // full one doesn't. Same package and key as the full APK, so either installs over the other and keeps the scripts.
-        create("lite") {
+        // Suflyor-<version>-online.apk, the main download: the release build without speech models (about 100 MB
+        // smaller) and with the internet permission (src/online/AndroidManifest.xml). Every language, Russian, English
+        // and Turkish too, is a speech pack downloaded from Settings with one tap; the app installs its own updates and
+        // takes scripts from the Telegram bot. The release build is Suflyor-<version>-offline.apk: models inside, no
+        // network. Same package and key, so either installs over the other and keeps the scripts.
+        create("online") {
             initWith(getByName("release"))
             matchingFallbacks += "release"
-            versionNameSuffix = "-lite"
+            versionNameSuffix = "-online"
             buildConfigField("boolean", "BUNDLED_MODELS", "false")
             buildConfigField("boolean", "NETWORK", "true")
         }
@@ -248,9 +249,9 @@ val fetchSpeechAssets by tasks.registering {
 
 tasks.named("preBuild") { dependsOn(fetchSpeechAssets) }
 
-// The lite build packs no model folders (asr-ru, asr-en, asr-tr); they stay in src/main/assets for the other builds.
+// The online build packs no model folders (asr-ru, asr-en, asr-tr); they stay in src/main/assets for the other builds.
 androidComponents {
-    onVariants(selector().withBuildType("lite")) { variant ->
+    onVariants(selector().withBuildType("online")) { variant ->
         variant.androidResources.ignoreAssetsPatterns.add("<dir>asr-*")
     }
 }

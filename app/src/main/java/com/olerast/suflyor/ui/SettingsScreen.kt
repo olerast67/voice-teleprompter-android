@@ -62,6 +62,7 @@ import com.olerast.suflyor.overlay.OverlayController
 import com.olerast.suflyor.overlay.PrompterTileService
 import com.olerast.suflyor.script.SpeechLang
 import com.olerast.suflyor.speech.SpeechPack
+import com.olerast.suflyor.inbox.InboxProblem
 import com.olerast.suflyor.inbox.InboxState
 import com.olerast.suflyor.inbox.TelegramInbox
 import com.olerast.suflyor.net.Http
@@ -83,7 +84,7 @@ enum class SettingsPage(val key: String, @StringRes val title: Int, @DrawableRes
     TEXT("text", R.string.settings_section_text, R.drawable.ic_text),
     KEYS("keys", R.string.settings_section_keys, R.drawable.ic_remote),
     SCRIPTS("scripts", R.string.settings_section_scripts, R.drawable.ic_file),
-    /** Lite build only (it has the network): scripts sent to the Telegram bot. */
+    /** Online build only (it has the network): scripts sent to the Telegram bot. */
     TELEGRAM("telegram", R.string.settings_section_telegram, R.drawable.ic_send),
     HELP("help", R.string.settings_section_help, R.drawable.ic_heart),
     ADVANCED("advanced", R.string.settings_section_advanced, R.drawable.ic_settings),
@@ -233,7 +234,7 @@ private fun ReadinessPage(readiness: Readiness, onRequestPermissions: () -> Unit
         )
     }
     if (!com.olerast.suflyor.BuildConfig.BUNDLED_MODELS) {
-        // The lite APK has no speech model inside until a pack is installed.
+        // The online APK has no speech model inside until a pack is installed.
         ReadyRow(
             ok = readiness.speechModel,
             title = stringResource(R.string.settings_packs_title),
@@ -581,12 +582,12 @@ private fun AboutPage(onJournal: () -> Unit) {
     }
     Hint(stringResource(R.string.settings_about_license))
     Hint(stringResource(R.string.settings_about_version, BuildConfig.VERSION_NAME))
-    // The lite build has no models inside; the licenses of the packs it downloads are behind the Licenses link.
+    // The online build has no models inside; the licenses of the packs it downloads are behind the Licenses link.
     if (BuildConfig.BUNDLED_MODELS) Hint(stringResource(R.string.settings_about_models))
 }
 
 /**
- * Lite build only. Connecting opens Telegram on the bot with a one-time code; the code is also shown for a phone
+ * Online build only. Connecting opens Telegram on the bot with a one-time code; the code is also shown for a phone
  * without Telegram (it is sent to the bot from another device).
  */
 @Composable
@@ -633,7 +634,14 @@ private fun TelegramPage() {
         }
         TelegramInbox.problem?.let {
             Text(
-                stringResource(R.string.telegram_problem, it),
+                stringResource(
+                    when (it) {
+                        InboxProblem.OFFLINE -> R.string.telegram_offline
+                        InboxProblem.SERVER -> R.string.telegram_server_down
+                        InboxProblem.BUSY -> R.string.telegram_busy
+                        InboxProblem.UNLINKED -> R.string.telegram_unlinked
+                    },
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Palette.Accent,
                 modifier = Modifier.padding(horizontal = 4.dp),
@@ -645,7 +653,7 @@ private fun TelegramPage() {
 private const val BOT_NAME = "@suflyorbot"
 
 /**
- * Lite build only: checks GitHub for a newer lite release on a tap, then downloads and installs it on the next tap.
+ * Online build only: checks GitHub for a newer release on a tap, then downloads and installs it on the next tap.
  * The full build has no internet permission and gets updates from Obtainium or the browser.
  */
 @Composable

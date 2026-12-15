@@ -245,7 +245,7 @@
     <string name="pack_no_space">Yer yetersiz: paketin %1$s alana ihtiyacı var</string>
     <string name="pack_failed">Paket yüklenemedi: %1$s</string>
     <string name="pack_deleted">%1$s kaldırıldı</string>
-    <string name="settings_packs_hint_lite">Bu hafif sürümde konuşma modeli yok. Okuduğun dilin paketini bir kez indir: paket, Suflyor\'un GitHub sürümlerinden gelir ve yalnızca uygulamadaki sağlama toplamıyla eşleşirse kurulur.</string>
-    <string name="settings_ready_pack_hint">Hafif sürüm, dilinizin konuşma paketine ihtiyaç duyar</string>
-    <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%2$d adımdan %1$d tanesi tamamlandı: mikrofon, Suflyor hizmeti ve bir konuşma paketi gerekiyor</string>
+    <string name="settings_packs_hint_online">Bu sürümde konuşma modeli yok. Okuduğun dilin paketini bir kez indir: paket, Suflyor\'un GitHub sürümlerinden gelir ve yalnızca uygulamadaki sağlama toplamıyla eşleşirse kurulur.</string>
+    <string name="settings_ready_pack_hint">Dilinizin konuşma paketi gerekiyor</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%2$d adımdan %1$d tanesi tamamlandı: mikrofon, Suflyor hizmeti ve bir konuşma paketi gerekiyor</string>
 </resources>

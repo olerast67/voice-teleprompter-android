@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Only the lite build connects, and only when the user taps: "Download" next to a speech pack, or "Check for updates".
-  It talks to GitHub and nothing else (see net/Http.kt); the full build has none of this (see PRIVACY.md).
-  The release workflow fails if the lite APK asks for any permission beyond these two and the main manifest's.
+  Only the online build connects: to GitHub when the user taps "Download" next to a speech pack or "Check for updates",
+  and to the Telegram bot's server after the user connected Telegram (see net/Http.kt). The offline build has none of
+  this (see PRIVACY.md). The release workflow fails if the online APK asks for any permission beyond these two and the
+  main manifest's.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 

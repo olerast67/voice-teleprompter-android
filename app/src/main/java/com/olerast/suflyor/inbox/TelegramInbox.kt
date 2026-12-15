@@ -24,6 +24,9 @@ import com.olerast.suflyor.session.SessionEngine
 import com.olerast.suflyor.ui.text
 import org.json.JSONObject
 import java.io.IOException
+import java.net.ConnectException
+import java.net.NoRouteToHostException
+import java.net.UnknownHostException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicReference
@@ -37,8 +40,14 @@ sealed interface InboxState {
     data class Linked(val telegram: String) : InboxState
 }
 
+/** What went wrong last, shown under the state in words of the app's language. */
+enum class InboxProblem { OFFLINE, SERVER, BUSY, UNLINKED }
+
+/** An answer of the bot's server other than the expected one. */
+class InboxHttpError(val code: Int) : IOException("HTTP $code")
+
 /**
- * Lite build only: scripts sent to @suflyorbot in Telegram come into the library. Nothing happens until the user taps
+ * Online build only: scripts sent to @suflyorbot in Telegram come into the library. Nothing happens until the user taps
  * "Connect"; after that, the app asks the bot's server for new scripts while it is open (a long poll, so a script
  * shows up within a second or two) and never in the background.
  *
@@ -49,7 +58,7 @@ object TelegramInbox {
     var state by mutableStateOf<InboxState>(InboxState.Off)
         private set
     /** The last connection problem, shown under the state; cleared by the next success. */
-    var problem by mutableStateOf<String?>(null)
+    var problem by mutableStateOf<InboxProblem?>(null)
         private set
 
     private const val PREFS = "telegram"
@@ -58,6 +67,8 @@ object TelegramInbox {
     private const val KEY_SEEN = "seen"
     private const val KNOWN_PREFIX = "o:"
     private const val POLL_SECONDS = 25
+    /** An empty answer that came back sooner than this (the server is busy) is followed by a pause of this length. */
+    private const val MIN_POLL_MS = 2_000L
     private const val MAX_JSON = 256L * 1024
     private val MAX_ITEM = DocumentImporter.MAX_BYTES.toLong() + 1024
 
@@ -83,7 +94,38 @@ object TelegramInbox {
     fun onForeground() {
         if (!BuildConfig.NETWORK) return
         foreground = true
+        // A token without a name: Android closed the app while the person was in Telegram pressing Start. The server
+        // may have linked this phone meanwhile; asking it keeps the phone from being linked a second time.
+        if (state == InboxState.Off && token != null && prefs.getString(KEY_NAME, null) == null) {
+            commands.execute { runCatching { checkLink() } }
+        }
         startLoop()
+    }
+
+    /** Asks the server whether this phone's token is linked; saves the name if so, forgets a token it doesn't know. */
+    private fun checkLink(): Boolean {
+        val saved = token ?: return false
+        val r = Http.call("GET", "${InboxProtocol.BASE}/devices/me", MAX_JSON, token = saved)
+        if (r.code == 401) {
+            main.post { forget() }
+            return false
+        }
+        if (r.code != 200) return false
+        val info = InboxProtocol.device(String(r.body))
+        if (!info.linked) return false
+        linked(info.telegram)
+        return true
+    }
+
+    private fun linked(telegram: String?) {
+        val name = telegram ?: "Telegram"
+        prefs.edit { putString(KEY_NAME, name) }
+        DiagLog.i("Telegram: connected")
+        main.post {
+            problem = null
+            state = InboxState.Linked(name)
+            startLoop()
+        }
     }
 
     fun onBackground() {
@@ -106,6 +148,8 @@ object TelegramInbox {
                 val reply = if (saved != null) {
                     Http.call("POST", "${InboxProtocol.BASE}/devices/me/link", MAX_JSON, token = saved)
                 } else null
+                // already linked: the Start in Telegram went through while Android had closed the app
+                if (reply?.code == 409 && checkLink()) return@execute
                 val (newToken, body) = when {
                     reply != null && reply.code == 200 -> saved to reply.body
                     else -> {
@@ -113,7 +157,7 @@ object TelegramInbox {
                             "POST", "${InboxProtocol.BASE}/devices", MAX_JSON,
                             json = JSONObject().put("model", Build.MODEL).toString(),
                         )
-                        if (created.code != 201) throw IOException(httpError(created))
+                        if (created.code != 201) throw InboxHttpError(created.code)
                         val text = String(created.body)
                         (InboxProtocol.token(text) ?: throw IOException("no token")) to created.body
                     }
@@ -145,9 +189,9 @@ object TelegramInbox {
         }
     }
 
-    private fun forget() {
+    private fun forget(reason: InboxProblem? = null) {
         prefs.edit { clear() }
-        problem = null
+        problem = reason
         state = InboxState.Off
         openCall.getAndSet(null)?.disconnect()
     }
@@ -160,12 +204,16 @@ object TelegramInbox {
     private fun fail(e: Throwable, next: InboxState) {
         DiagLog.e("Telegram: ${e.javaClass.simpleName}: ${e.message}")
         main.post {
-            problem = e.message ?: e.javaClass.simpleName
+            problem = problemOf(e)
             state = next
         }
     }
 
-    private fun httpError(r: Http.Reply) = "HTTP ${r.code}"
+    private fun problemOf(e: Throwable): InboxProblem = when {
+        e is UnknownHostException || e is ConnectException || e is NoRouteToHostException -> InboxProblem.OFFLINE
+        e is InboxHttpError && e.code == 429 -> InboxProblem.BUSY
+        else -> InboxProblem.SERVER
+    }
 
     // ---- the loop: waits for the link, then for scripts ----------------------------------------------------------
 
@@ -191,7 +239,8 @@ object TelegramInbox {
                 // IOException from the network, JSONException from a broken answer: wait and try again
                 if (!foreground || e is InterruptedException) return
                 DiagLog.e("Telegram: ${e.javaClass.simpleName}: ${e.message}")
-                main.post { problem = e.message ?: e.javaClass.simpleName }
+                val p = problemOf(e)
+                main.post { problem = p }
                 Thread.sleep(backoff)
                 backoff = (backoff * 2).coerceAtMost(60_000L)
             }
@@ -210,49 +259,55 @@ object TelegramInbox {
         }
         val r = get("/devices/me?wait=$POLL_SECONDS", saved, POLL_SECONDS)
         if (r.code == 401) { main.post { forget() }; return }
-        if (r.code != 200) throw IOException(httpError(r))
+        if (r.code != 200) throw InboxHttpError(r.code)
         val info = InboxProtocol.device(String(r.body))
-        if (info.linked) {
-            val name = info.telegram ?: "Telegram"
-            prefs.edit { putString(KEY_NAME, name) }
-            DiagLog.i("Telegram: connected")
-            main.post { state = InboxState.Linked(name) }
-        }
+        if (info.linked) linked(info.telegram)
     }
 
     private fun takeScripts(saved: String) {
+        val started = System.currentTimeMillis()
         val r = get("/inbox?wait=$POLL_SECONDS", saved, POLL_SECONDS)
         when (r.code) {
             200 -> {}
-            // disconnected from the bot (/devices or a block), or by the server after 90 days
+            // disconnected in the bot (/devices or a block), or by the server after 90 days
             401, 403 -> {
                 DiagLog.i("Telegram: the server no longer knows this phone")
-                main.post { forget() }
+                main.post { forget(InboxProblem.UNLINKED) }
                 return
             }
-            else -> throw IOException(httpError(r))
+            else -> throw InboxHttpError(r.code)
         }
-        for (item in InboxProtocol.inbox(String(r.body))) {
+        val items = InboxProtocol.inbox(String(r.body))
+        if (items.isEmpty()) {
+            val early = MIN_POLL_MS - (System.currentTimeMillis() - started)
+            if (early > 0) Thread.sleep(early)
+        }
+        for (item in items) {
             if (!foreground) return
-            if (item.id !in seen()) take(saved, item)
-            val ack = Http.call("POST", "${InboxProtocol.BASE}/items/${item.id}/ack", MAX_JSON, token = saved)
-            if (ack.code != 204) throw IOException(httpError(ack))
+            val opened = if (item.id !in seen()) take(saved, item) else true
+            // a file that didn't open is confirmed too, so that it doesn't come back; the bot says so under it
+            val ack = Http.call(
+                "POST", "${InboxProtocol.BASE}/items/${item.id}/ack", MAX_JSON, token = saved,
+                json = if (opened) null else JSONObject().put("ok", false).toString(),
+            )
+            if (ack.code != 204) throw InboxHttpError(ack.code)
         }
     }
 
-    /** Downloads, imports and saves one script; a script that can't be imported is reported and still confirmed. */
-    private fun take(saved: String, item: InboxProtocol.Item) {
+    /** Downloads, imports and saves one script. False when it couldn't be imported: that is reported here. */
+    private fun take(saved: String, item: InboxProtocol.Item): Boolean {
         val r = get("/items/${item.id}", saved, max = MAX_ITEM)
-        if (r.code != 200) throw IOException(httpError(r))
+        if (r.code != 200) throw InboxHttpError(r.code)
         val doc = runCatching { parse(item, r.body) }.getOrElse {
             val detail = if (it is ImportException) it.error.text(app) else (it.message ?: it.javaClass.simpleName)
             DiagLog.e("Telegram: script didn't import (${it.javaClass.simpleName})")
             toast(app.getString(R.string.telegram_import_failed, item.title, detail))
             remember(item.id)
-            return
+            return false
         }
         onMain { save(item, doc) }
         remember(item.id)
+        return true
     }
 
     private fun parse(item: InboxProtocol.Item, body: ByteArray): ScriptDocument {

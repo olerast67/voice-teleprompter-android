@@ -2,14 +2,17 @@
 <resources>
     <string name="settings_section_telegram">Телеграм</string>
     <string name="settings_sum_telegram">Сценарии из Телеграм-бота</string>
-    <string name="telegram_about">Пришли или перешли сценарий боту %1$s в Телеграме сообщением или файлом, и он появится в библиотеке, пока Суфлёр открыт. Сценарии проходят через сервер бота %2$s и удаляются там, как только телефон их забрал.</string>
+    <string name="telegram_about">Сценарии, присланные %1$s, проходят через сервер %2$s. Он удаляет сценарий, как только его забрали все подключённые телефоны, и не позже чем через 7 дней.</string>
     <string name="telegram_connect">Подключить Телеграм</string>
     <string name="telegram_open">Открыть Телеграм</string>
     <string name="telegram_code">Телеграм на другом устройстве: отправь боту /link %1$s</string>
     <string name="telegram_working">Подключаюсь к серверу</string>
     <string name="telegram_connected">Подключён: %1$s</string>
     <string name="telegram_disconnect">Отключить</string>
-    <string name="telegram_problem">Нет связи с сервером: %1$s</string>
+    <string name="telegram_offline">Нет подключения к интернету</string>
+    <string name="telegram_server_down">Сервер не отвечает</string>
+    <string name="telegram_busy">Слишком много запросов, повторю через минуту</string>
+    <string name="telegram_unlinked">Отключено в Телеграме</string>
     <string name="telegram_received">Из Телеграма: «%1$s»</string>
     <string name="telegram_import_failed">«%1$s» из Телеграма не открылся: %2$s</string>
 </resources>

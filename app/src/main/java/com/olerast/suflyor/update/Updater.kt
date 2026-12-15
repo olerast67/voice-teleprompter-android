@@ -26,14 +26,14 @@ sealed interface UpdateState {
     data object Idle : UpdateState
     data object Checking : UpdateState
     data object UpToDate : UpdateState
-    data class Available(val release: LiteRelease) : UpdateState
-    data class Downloading(val release: LiteRelease, val read: Long) : UpdateState
+    data class Available(val release: AppRelease) : UpdateState
+    data class Downloading(val release: AppRelease, val read: Long) : UpdateState
     data object Installing : UpdateState
     data class Failed(val detail: String) : UpdateState
 }
 
 /**
- * The lite build's self-update, only on a tap: [check] reads GitHub's release list, [install] downloads the lite APK,
+ * The online build's self-update, only on a tap: [check] reads GitHub's release list, [install] downloads the online APK,
  * checks its SHA-256 against the release's SHA256SUMS.txt and hands it to Android's package installer, which asks the
  * user to confirm and refuses an APK signed with another key.
  */
@@ -51,7 +51,7 @@ object Updater {
         Thread {
             val current = AppUpdate.currentVersion(BuildConfig.VERSION_NAME)
             // 30 releases with their assets are about 150 KB; a far larger answer is not GitHub's release list.
-            val next = runCatching { AppUpdate.newerLite(Http.readText(AppUpdate.RELEASES_API, 4L shl 20, "application/vnd.github+json"), current) }
+            val next = runCatching { AppUpdate.newer(Http.readText(AppUpdate.RELEASES_API, 4L shl 20, "application/vnd.github+json"), current) }
             next.onSuccess {
                 DiagLog.i("Update check: ${it?.version ?: "up to date"} (running $current)")
                 post(if (it == null) UpdateState.UpToDate else UpdateState.Available(it))
@@ -62,7 +62,7 @@ object Updater {
         }.start()
     }
 
-    fun install(context: Context, release: LiteRelease) {
+    fun install(context: Context, release: AppRelease) {
         if (!BuildConfig.NETWORK || state is UpdateState.Downloading || state == UpdateState.Installing) return
         val app = context.applicationContext
         state = UpdateState.Downloading(release, 0)
@@ -184,7 +184,7 @@ object Updater {
     }
 }
 
-/** Declared only in the lite build's manifest (src/lite/AndroidManifest.xml), which is the only one that updates itself. */
+/** Declared only in the online build's manifest (src/online/AndroidManifest.xml), which is the only one that updates itself. */
 class UpdateInstallReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) = Updater.onInstallStatus(context, intent)
 }

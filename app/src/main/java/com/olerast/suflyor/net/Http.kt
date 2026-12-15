@@ -8,7 +8,7 @@ import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 
 /**
- * The lite build's only way out, over HTTPS:
+ * The online build's only way out, over HTTPS:
  * - GET requests to GitHub, made when the user taps "Download" next to a speech pack or "Check for updates" (no
  *   account, no identifiers; the User-Agent names the app version, which GitHub's API asks for);
  * - calls to the Telegram bot's server ([INBOX_HOST]) after the user tapped "Connect" on the Telegram settings page,
@@ -17,7 +17,7 @@ import javax.net.ssl.HttpsURLConnection
  *
  * What it guards against:
  * - another server: every request and every redirect goes only to [allowed] hosts, over HTTPS with Android's own
- *   certificate checks (no cleartext, no user-added CAs: res/xml/network_security_config.xml of the lite build);
+ *   certificate checks (no cleartext, no user-added CAs: res/xml/network_security_config.xml of the online build);
  * - an endless or oversized answer: reading stops after `maxBytes`, so a broken or hostile server can't fill
  *   the storage or the memory.
  * What the downloaded bytes are worth is decided by their callers: speech packs by the SHA-256 list inside the APK,

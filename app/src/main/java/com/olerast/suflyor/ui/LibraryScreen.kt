@@ -299,7 +299,7 @@ private fun ReadinessBanner(readiness: Readiness, onSetup: () -> Unit) {
                 Text(stringResource(R.string.library_setup_title), style = MaterialTheme.typography.titleMedium)
                 Text(
                     stringResource(
-                        if (com.olerast.suflyor.BuildConfig.BUNDLED_MODELS) R.string.library_setup_progress else R.string.library_setup_progress_lite,
+                        if (com.olerast.suflyor.BuildConfig.BUNDLED_MODELS) R.string.library_setup_progress else R.string.library_setup_progress_online,
                         readiness.doneCount,
                         readiness.total,
                     ),

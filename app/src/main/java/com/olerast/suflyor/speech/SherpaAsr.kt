@@ -114,7 +114,7 @@ class SherpaAsr private constructor(
          * @param hotwords boost script words ([setBiasWords]); the app setting unless a caller (the benchmark) overrides it.
          */
         fun create(context: Context, lang: SpeechLang = SpeechLang.RU, hotwords: Boolean = App.instance.settings.useHotwords): SherpaAsr {
-            // The lite APK has no models inside: every language, Russian too, comes from its speech pack.
+            // The online APK has no models inside: every language, Russian too, comes from its speech pack.
             val model = modelFor(lang)?.takeIf { SpeechPacks.isBundled(lang) } ?: return createFromPack(context, lang, hotwords)
             val dir = model.dir
             // A model without a vocabulary can't encode hotwords: it runs as with the setting off.

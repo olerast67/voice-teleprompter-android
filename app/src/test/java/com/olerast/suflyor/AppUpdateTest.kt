@@ -12,8 +12,8 @@ import java.net.URL
 class AppUpdateTest {
     private val downloads = "https://github.com/olerast67/voice-teleprompter-android/releases/download"
 
-    private fun release(tag: String, vararg assets: String, draft: Boolean = false, base: String = downloads, size: Long = 30118425) = """
-        {"tag_name":"$tag","draft":$draft,"assets":[${assets.joinToString(",") { """{"name":"$it","size":$size,"browser_download_url":"$base/$tag/$it"}""" }}]}
+    private fun release(tag: String, vararg assets: String, draft: Boolean = false, prerelease: Boolean = false, base: String = downloads, size: Long = 30118425) = """
+        {"tag_name":"$tag","draft":$draft,"prerelease":$prerelease,"assets":[${assets.joinToString(",") { """{"name":"$it","size":$size,"browser_download_url":"$base/$tag/$it"}""" }}]}
     """.trimIndent()
 
     @Test
@@ -22,38 +22,43 @@ class AppUpdateTest {
         assertTrue(AppUpdate.compare("0.20", "0.20.1") < 0)
         assertEquals(0, AppUpdate.compare("1.0", "1"))
         assertEquals("0.20", AppUpdate.currentVersion("0.20-lite"))
+        assertEquals("0.25", AppUpdate.currentVersion("0.25-online"))
     }
 
     @Test
-    fun picksTheNewestLiteReleaseAndIgnoresFullOnes() {
+    fun picksTheNewestOnlineApk() {
         val json = "[" + listOf(
-            release("v0.22", "Suflyor-0.22.apk", "SHA256SUMS.txt"),
-            release("lite-v0.21", "Suflyor-0.21-lite.apk", "SHA256SUMS.txt"),
-            release("lite-v0.20", "Suflyor-0.20-lite.apk", "SHA256SUMS.txt"),
-            release("speech-packs-3", "suflyor-speech-he-1.zip"),
+            release("v0.26", "Suflyor-0.26-online.apk", "Suflyor-0.26-offline.apk", "SHA256SUMS.txt"),
+            release("v0.25", "Suflyor-0.25-online.apk", "Suflyor-0.25-offline.apk", "SHA256SUMS.txt"),
+            release("lite-v0.25", "Suflyor-0.25-lite.apk", "SHA256SUMS.txt", prerelease = true),
+            release("v0.24", "Suflyor-0.24.apk", "SHA256SUMS.txt"),
+            release("speech-packs-3", "suflyor-speech-he-1.zip", prerelease = true),
         ).joinToString(",") + "]"
-        val r = AppUpdate.newerLite(json, "0.20")!!
-        assertEquals("0.21", r.version)
-        assertEquals("Suflyor-0.21-lite.apk", r.apkName)
+        val r = AppUpdate.newer(json, "0.25")!!
+        assertEquals("0.26", r.version)
+        assertEquals("Suflyor-0.26-online.apk", r.apkName)
         assertEquals(30118425L, r.apkBytes)
-        assertTrue(r.sumsUrl.endsWith("lite-v0.21/SHA256SUMS.txt"))
+        assertTrue(r.sumsUrl.endsWith("v0.26/SHA256SUMS.txt"))
     }
 
     @Test
     fun nothingWhenUpToDateOrTheUploadIsIncomplete() {
-        assertNull(AppUpdate.newerLite("[" + release("lite-v0.20", "Suflyor-0.20-lite.apk", "SHA256SUMS.txt") + "]", "0.20"))
-        // The workflow uploads the APK and the checksums together; until both are there, there is nothing to offer.
-        assertNull(AppUpdate.newerLite("[" + release("lite-v0.21", "Suflyor-0.21-lite.apk") + "]", "0.20"))
-        assertNull(AppUpdate.newerLite("[" + release("lite-v0.21", "Suflyor-0.21-lite.apk", "SHA256SUMS.txt", draft = true) + "]", "0.20"))
+        assertNull(AppUpdate.newer("[" + release("v0.25", "Suflyor-0.25-online.apk", "SHA256SUMS.txt") + "]", "0.25"))
+        // The workflow uploads the APKs and the checksums together; until all are there, there is nothing to offer.
+        assertNull(AppUpdate.newer("[" + release("v0.26", "Suflyor-0.26-online.apk") + "]", "0.25"))
+        assertNull(AppUpdate.newer("[" + release("v0.26", "Suflyor-0.26-online.apk", "SHA256SUMS.txt", draft = true) + "]", "0.25"))
+        assertNull(AppUpdate.newer("[" + release("v0.26", "Suflyor-0.26-online.apk", "SHA256SUMS.txt", prerelease = true) + "]", "0.25"))
+        // a release with only the offline APK has nothing for the online app
+        assertNull(AppUpdate.newer("[" + release("v0.26", "Suflyor-0.26-offline.apk", "SHA256SUMS.txt") + "]", "0.25"))
     }
 
     @Test
     fun filesOutsideThisRepositoryOrOddTagsAreIgnored() {
         // A copycat's files, even if the list pointed to them.
-        assertNull(AppUpdate.newerLite("[" + release("lite-v0.21", "Suflyor-0.21-lite.apk", "SHA256SUMS.txt", base = "https://github.com/copycat/voice-teleprompter-android/releases/download") + "]", "0.20"))
-        assertNull(AppUpdate.newerLite("[" + release("lite-v0.21", "Suflyor-0.21-lite.apk", "SHA256SUMS.txt", base = "https://raw.githubusercontent.com/x/y/main") + "]", "0.20"))
-        assertNull(AppUpdate.newerLite("[" + release("lite-v0.21/../x", "Suflyor-0.21/../x-lite.apk", "SHA256SUMS.txt") + "]", "0.20"))
-        assertNull(AppUpdate.newerLite("[" + release("lite-v0.21", "Suflyor-0.21-lite.apk", "SHA256SUMS.txt", size = 900L shl 20) + "]", "0.20"))
+        assertNull(AppUpdate.newer("[" + release("v0.26", "Suflyor-0.26-online.apk", "SHA256SUMS.txt", base = "https://github.com/copycat/voice-teleprompter-android/releases/download") + "]", "0.25"))
+        assertNull(AppUpdate.newer("[" + release("v0.26", "Suflyor-0.26-online.apk", "SHA256SUMS.txt", base = "https://raw.githubusercontent.com/x/y/main") + "]", "0.25"))
+        assertNull(AppUpdate.newer("[" + release("v0.26/../x", "Suflyor-0.26/../x-online.apk", "SHA256SUMS.txt") + "]", "0.25"))
+        assertNull(AppUpdate.newer("[" + release("v0.26", "Suflyor-0.26-online.apk", "SHA256SUMS.txt", size = 900L shl 20) + "]", "0.25"))
     }
 
     @Test
@@ -67,10 +72,10 @@ class AppUpdateTest {
     @Test
     fun checksumLineIsFoundByExactName() {
         val hash = "a".repeat(64)
-        val sums = "${"b".repeat(64)}  Suflyor-0.21.apk\n${hash.uppercase()} *Suflyor-0.21-lite.apk\n"
-        assertEquals(hash, AppUpdate.sha256For(sums, "Suflyor-0.21-lite.apk"))
-        assertNull(AppUpdate.sha256For(sums, "Suflyor-0.22-lite.apk"))
-        assertNull(AppUpdate.sha256For("short  Suflyor-0.21-lite.apk", "Suflyor-0.21-lite.apk"))
+        val sums = "${"b".repeat(64)}  Suflyor-0.26-offline.apk\n${hash.uppercase()} *Suflyor-0.26-online.apk\n"
+        assertEquals(hash, AppUpdate.sha256For(sums, "Suflyor-0.26-online.apk"))
+        assertNull(AppUpdate.sha256For(sums, "Suflyor-0.27-online.apk"))
+        assertNull(AppUpdate.sha256For("short  Suflyor-0.26-online.apk", "Suflyor-0.26-online.apk"))
     }
 
     @Test

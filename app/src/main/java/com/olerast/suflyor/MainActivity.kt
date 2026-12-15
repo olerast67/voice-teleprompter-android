@@ -552,7 +552,7 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Lite build only: the pack comes straight from GitHub Releases into the same check as a picked file, so the hash
+     * Online build only: the pack comes straight from GitHub Releases into the same check as a picked file, so the hash
      * in the APK's catalog still decides what gets installed.
      */
     private fun downloadSpeechPack(pack: SpeechPack) {
