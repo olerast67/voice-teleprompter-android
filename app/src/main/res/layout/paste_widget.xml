@@ -1,0 +1,5 @@
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/paste_script" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:padding="10dp"
+    android:background="@drawable/paste_background" android:src="@drawable/ic_paste"
+    android:contentDescription="@string/library_add_paste" />
