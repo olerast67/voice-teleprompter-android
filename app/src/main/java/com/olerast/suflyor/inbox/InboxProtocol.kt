@@ -61,7 +61,8 @@ object InboxProtocol {
             val id = o.optString("id")
             val origin = o.optString("origin")
             val kind = o.optString("kind")
-            if (!ID.matches(id) || !ID.matches(origin) || kind !in setOf("text", "file")) return@mapNotNull null
+            if (!ID.matches(id) || !ID.matches(origin) || kind !in setOf("text", "file", "delete")) return@mapNotNull null
+            if (kind == "delete" && o.optInt("revision", 0) <= 0) return@mapNotNull null
             Item(
                 id = id,
                 origin = origin,

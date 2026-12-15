@@ -38,6 +38,14 @@ All calls but the first need `Authorization: Bearer <token>`.
 
 A script edited in the bot chat after delivery comes again with the same `origin` and a higher `revision`.
 
+## Resending and removal
+
+The bot uses the original message IDs for `/last`. Telegram forwards them into the same chat and the bot
+queues a fresh copy. Deleted or protected originals may be unavailable. No extra body is retained after delivery.
+Phones that request `GET /v1/inbox?commands=1` also receive pending delete records with an origin and revision.
+The phone checks its local snapshot and acknowledges the command through the existing item endpoint.
+Commands expire after seven days or when the device is unlinked.
+
 ## Tests
 
 ```

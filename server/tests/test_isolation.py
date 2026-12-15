@@ -31,6 +31,39 @@ def button(env, data, chat, message_chat=None):
         "message": {"message_id": 1, "chat": {"id": message_chat if message_chat is not None else chat}}}})
 
 
+def test_remove_and_last(env, monkeypatch):
+    async def scenario(c):
+        device, token = await env.linked_device(CHAT)
+        _, other = await env.linked_device(OTHER_CHAT)
+        await env.send("original")
+        [item] = env.store.items_of(CHAT)
+        await env.bot.delivered(item, device)
+        assert not env.store.items_of(CHAT)
+        data = env.tg.calls[-1][1]["reply_markup"]["inline_keyboard"][0][0]["callback_data"]
+        assert data.startswith("d:")
+        await env.press(data, chat=OTHER_CHAT)
+        assert not env.store.removals(device)
+        await env.press(data)
+        assert not (await (await c.get("/v1/inbox", headers=auth(token))).json())["items"]
+        [cmd] = (await (await c.get("/v1/inbox?commands=1", headers=auth(token))).json())["items"]
+        assert cmd["kind"] == "delete"
+        path = "/v1/items/" + cmd["id"] + "/ack"
+        await c.post(path, headers=auth(other))
+        assert env.store.removals(device)
+        await c.post(path, headers=auth(token))
+        assert not env.store.removals(device)
+        old = env.tg.quiet
+        async def forward(method, **kw):
+            if method == "forwardMessage":
+                assert kw["from_chat_id"] == kw["chat_id"] == CHAT
+                return dict(text="original", message_id=1234)
+            return await old(method, **kw)
+        monkeypatch.setattr(env.tg, "quiet", forward)
+        await env.send("/last")
+        assert env.store.items_of(CHAT)[0].text == "original"
+    run(env, scenario)
+
+
 def test_outgoing_is_bound_to_device_chat(env):
     async def scenario(c):
         _, token = await env.linked_device(CHAT)

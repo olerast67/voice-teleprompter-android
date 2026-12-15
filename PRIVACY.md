@@ -29,6 +29,8 @@
 
 The online APK only, and only after you tap **Connect Telegram** in Settings → Telegram.
 
+- The bot uses message IDs to forward originals into the same chat on `/last`. A removal request stores a command per linked phone for up to seven days. Updated clients remove only copies that still match a local snapshot. Take reviews include script text and remain on the phone until replaced by newer takes or deleted with the script.
+
 - The app asks the server `suflyor.olerast.com` for a token, sending the phone's model name (for example `SM-S721B`). The bot shows that name and asks you to confirm; only then the server links the token to your Telegram chat. It stores the chat id, your @username (or first name, if you have no username), the model name and the SHA-256 of the token. The token itself stays on the phone, in the app's private storage; it isn't moved to a new phone with Android's transfer.
 - A script you send to the bot (a message or a file) waits on the server until every connected phone has taken it, 7 days at most, and is deleted then. Telegram delivers messages to bots unencrypted, so the server sees the script while it waits. For 30 days the server keeps which message became which script (message ids and the title), so that an edit of the message can update the script on the phone.
 - While linked, the app checks for scripts while open and about every 20 minutes in the background when online. Background checks can be disabled in Telegram settings. The phone's requests carry its token. The server sees the IP address and keeps it in memory for up to an hour, to limit how many phones one address can connect; it is not written to disk, and the server keeps no access log. Send to Telegram forwards the selected text via the server to your chat. The relay does not archive outgoing scripts.
@@ -69,6 +71,8 @@ Questions: open an issue on GitHub.
 ## Сценарии из Телеграма
 
 Только в версии online и только после нажатия **«Подключить Телеграм»** в Настройках → Телеграм.
+
+- По команде `/last` бот пересылает исходные сообщения в тот же чат по их идентификаторам. Команда удаления хранится для каждого подключённого телефона до семи дней. Новая версия удаляет только копии, которые совпадают с сохранённым на телефоне отпечатком. Разборы дублей содержат текст и остаются на телефоне до замены новыми дублями или удаления сценария.
 
 - Приложение получает у сервера `suflyor.olerast.com` токен и отправляет ему модель телефона (например `SM-S721B`). Бот показывает это название и спрашивает подтверждение, и только после него сервер связывает токен с твоим чатом в Телеграме. Сервер хранит id чата, твой @username (или имя, если username нет), модель телефона и SHA-256 токена. Сам токен лежит на телефоне в закрытой папке приложения и при штатном переносе Android на новый телефон не переезжает.
 - Сценарий, присланный боту сообщением или файлом, ждёт на сервере, пока его не заберут все подключённые телефоны, но не дольше 7 дней, и после этого удаляется. Телеграм передаёт сообщения ботам без шифрования, поэтому, пока сценарий ждёт, сервер его видит. 30 дней сервер помнит, какое сообщение стало каким сценарием (id сообщений и название), чтобы правка сообщения обновила сценарий на телефоне.

@@ -14,6 +14,12 @@ import org.junit.Test
 import java.net.URL
 
 class InboxProtocolTest {
+    @Test fun deleteNeedsRevision() {
+        val item = """{"id":"AAAAAAAAAAAA","origin":"BBBBBBBBBBBB","kind":"delete","revision":2}"""
+        val json = """{"items":[$item]}"""
+        assertEquals("delete", InboxProtocol.inbox(json).single().kind)
+        assertTrue(InboxProtocol.inbox(json.replace(":2", ":0")).isEmpty())
+    }
     @Test
     fun deviceWithLink() {
         val info = InboxProtocol.device(

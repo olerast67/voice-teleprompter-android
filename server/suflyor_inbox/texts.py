@@ -269,6 +269,13 @@ COMMANDS = {
     "uk": [("inbox", "Що чекає на телефон"), ("devices", "Підключені телефони"), ("help", "Як користуватися")],
     "en": [("inbox", "What waits for the phone"), ("devices", "Connected phones"), ("help", "How it works")],
 }
+COMMANDS["ru"].append(("last", "Повторить последний сценарий"))
+COMMANDS["en"].append(("last", "Resend the last script"))
+COMMANDS["uk"].append(("last", "Повторити останній сценарій"))
+T["ru"].update(remove="Удалить с телефона", missing="Исходное сообщение недоступно", queued="Удаление в очереди")
+T["en"].update(remove="Delete from phone", missing="Original message unavailable", queued="Removal queued")
+T["uk"].update(remove="Видалити з телефона", missing="Вихідне повідомлення недоступне",
+               queued="Видалення в черзі")
 
 
 def t(lang: str, key: str, **kw) -> str:

@@ -4,6 +4,8 @@ All notable changes to Suflyor. Versions follow `versionName` in `app/build.grad
 
 ## Unreleased
 
+- Telegram can resend the last script and request deletion of unchanged copies.
+
 - Send a script from the share menu to the linked Telegram chat.
 
 - Online can collect Telegram scripts in the background with a single notification.

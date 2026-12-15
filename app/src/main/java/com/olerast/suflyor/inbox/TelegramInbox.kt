@@ -296,7 +296,7 @@ object TelegramInbox {
         if (names != null && (foreground || !background || saved != token)) return
         val started = System.currentTimeMillis()
         val wait = if (names == null) POLL_SECONDS else 0
-        val r = get("/inbox?wait=$wait", saved, wait)
+        val r = get("/inbox?wait=$wait&commands=1", saved, wait)
         when (r.code) {
             200 -> {}
             // disconnected in the bot (/devices or a block), or by the server after 90 days
@@ -314,7 +314,27 @@ object TelegramInbox {
         }
         for (item in items) {
             if (saved != token || (if (names == null) !foreground else !background || foreground)) return
-            val failure = if (item.id !in seen()) take(saved, item, names) else null
+            val failure = if (item.kind == "delete") {
+                var busy = false
+                onMain {
+                    if (token != saved) return@onMain
+                    val key = KNOWN_PREFIX + item.origin
+                    val known = InboxProtocol.Known.decode(prefs.getString(key, null)) ?: return@onMain
+                    val scripts = App.instance.scripts
+                    val doc = scripts.documentOf(known.scriptId) ?: return@onMain
+                    if (known.revision != item.revision || prefs.getString("snapshot:" + item.origin, null) != fingerprint(doc)) return@onMain
+                    busy = scripts.currentId == known.scriptId && App.instance.engine.state.mode != SessionEngine.Mode.IDLE
+                    if (!busy) {
+                        scripts.delete(known.scriptId)
+                        prefs.edit { remove(key); remove("snapshot:" + item.origin) }
+                    }
+                }
+                if (busy) {
+                    Thread.sleep(MIN_POLL_MS)
+                    continue
+                }
+                null
+            } else if (item.id !in seen()) take(saved, item, names) else null
             // a file that didn't open is confirmed too, so that it doesn't come back; the bot says why under it
             val ack = Http.call(
                 "POST", "${InboxProtocol.BASE}/items/${item.id}/ack", MAX_JSON, token = saved,
@@ -380,10 +400,14 @@ object TelegramInbox {
         val written = scripts.documentOf(id) ?: doc
         prefs.edit {
             putString(KNOWN_PREFIX + item.origin, InboxProtocol.Known(id, item.revision, InboxProtocol.hash(textOf(written))).encode())
+            putString("snapshot:" + item.origin, fingerprint(written))
         }
         DiagLog.i("Telegram: script received (${item.kind}, revision ${item.revision})")
         if (names == null) toast(app.getString(R.string.telegram_received, doc.title)) else names.add(doc.title)
     }
+
+    private fun fingerprint(doc: ScriptDocument) =
+        InboxProtocol.hash(listOf(doc.title, doc.speechLang, doc.paragraphs).toString())
 
     private fun textOf(doc: ScriptDocument) = doc.paragraphs.joinToString("\n") { it.text }
 
