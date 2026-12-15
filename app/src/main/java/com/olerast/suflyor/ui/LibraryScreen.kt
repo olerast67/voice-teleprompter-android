@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
@@ -58,6 +59,7 @@ import android.provider.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.semantics.Role
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -189,7 +191,7 @@ fun LibraryScreen(
             items(items, key = { it.id }) { meta ->
                 if (choosing) {
                     val position = queue.order.indexOf(meta.id)
-                    Row(Modifier.fillMaxWidth().clickable {
+                    Row(Modifier.fillMaxWidth().toggleable(value = position >= 0, role = Role.Checkbox) {
                         app.scripts.saveQueue(queue.toggle(meta.id))
                     }.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(if (position < 0) "+" else (position + 1).toString(), Modifier.width(40.dp), color = Palette.Accent)
@@ -253,7 +255,7 @@ fun LibraryScreen(
 
         Box(
             Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(20.dp).size(62.dp)
-                .clip(RoundedCornerShape(20.dp)).background(Palette.Accent).clickable { showAdd = true },
+                .clip(RoundedCornerShape(20.dp)).background(Palette.Accent).clickable(role = Role.Button) { showAdd = true },
             contentAlignment = Alignment.Center,
         ) { Ic(R.drawable.ic_plus, stringResource(R.string.library_cd_add), tint = Palette.OnAccent, size = 30.dp) }
     }
@@ -395,7 +397,7 @@ private fun SelectionBar(
 @Composable
 private fun SheetAction(icon: Int, title: String, subtitle: String, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Palette.SurfaceHigh).clickable(onClick = onClick)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Palette.SurfaceHigh).clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
