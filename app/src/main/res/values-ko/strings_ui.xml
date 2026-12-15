@@ -254,6 +254,8 @@
     <string name="pack_deleted">%1$s 삭제됨</string>
     <string name="settings_packs_hint_online">이 버전에는 음성 모델이 들어 있지 않습니다. 읽는 언어의 팩을 한 번 내려받으세요. 팩은 GitHub의 Suflyor 릴리스에서 받으며, 앱에 들어 있는 체크섬과 일치할 때만 설치됩니다.</string>
     <string name="settings_ready_pack_hint">사용하는 언어의 음성 팩이 필요합니다</string>
+    <string name="settings_ready_state_done">완료</string>
+    <string name="settings_ready_state_todo">조치 필요</string>
     <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%2$d단계 중 %1$d단계 완료: 마이크, Suflyor 서비스, 음성 팩이 필요합니다</string>
     <string name="shoot_queue">촬영 대기열</string>
     <string name="take_repeat">반복</string>

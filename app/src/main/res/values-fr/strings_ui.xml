@@ -263,6 +263,8 @@
     <string name="pack_deleted">Pack vocal supprimé (%1$s)</string>
     <string name="settings_packs_hint_online">Cette version ne contient aucun modèle vocal. Téléchargez une fois le pack de la langue dans laquelle vous lisez : il vient des versions de Suflyor sur GitHub et n\'est installé que s\'il correspond à la somme de contrôle intégrée à l\'app.</string>
     <string name="settings_ready_pack_hint">Nécessite un pack vocal dans votre langue</string>
+    <string name="settings_ready_state_done">Terminé</string>
+    <string name="settings_ready_state_todo">Action requise</string>
     <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d étapes sur %2$d terminées. Le microphone, le service Suflyor et un pack vocal sont nécessaires.</string>
     <string name="shoot_queue">File de tournage</string>
     <string name="take_repeat">Répétitions</string>

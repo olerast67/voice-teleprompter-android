@@ -265,6 +265,8 @@
     <string name="pack_deleted">%1$s removed</string>
     <string name="settings_packs_hint_online">This version has no speech models inside. Download the pack of the language you read in, once: it comes from Suflyor\'s releases on GitHub and is installed only if it matches the checksum built into the app.</string>
     <string name="settings_ready_pack_hint">Needs the speech pack of your language</string>
+    <string name="settings_ready_state_done">Done</string>
+    <string name="settings_ready_state_todo">Needs action</string>
     <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d of %2$d done: needs the microphone, the Suflyor service and a speech pack</string>
     <string name="shoot_queue">Shooting queue</string>
     <string name="take_repeat">Repeated</string>
