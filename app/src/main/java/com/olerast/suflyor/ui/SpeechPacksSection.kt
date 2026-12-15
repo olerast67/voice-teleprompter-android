@@ -43,6 +43,32 @@ object SpeechPackUi {
 
     /** The button's text while a pack is downloaded, copied or checked ("Downloading… 45 MB of 150 MB"), null otherwise. */
     var installing by mutableStateOf<String?>(null)
+
+    private var deleting by mutableStateOf(false)
+    val busy: Boolean get() = installing != null || deleting
+
+    // Deletion can finish after the user leaves Settings. Refresh the other screens and recognizer too.
+    fun delete(lang: SpeechLang, name: String) {
+        if (busy) return
+        deleting = true
+        val app = App.instance
+        Thread {
+            val removed = runCatching { SpeechPacks.delete(app, lang) }
+            app.mainExecutor.execute {
+                deleting = false
+                version++
+                app.engine.onRecognizerSettingChanged()
+                val message = if (removed.getOrDefault(false)) {
+                    DiagLog.i("Speech pack ${lang.code} deleted")
+                    app.getString(R.string.pack_deleted, name)
+                } else {
+                    DiagLog.e("Could not delete speech pack ${lang.code}", removed.exceptionOrNull())
+                    app.getString(R.string.pack_delete_failed, name)
+                }
+                Toast.makeText(app, message, Toast.LENGTH_SHORT).show()
+            }
+        }.start()
+    }
 }
 
 /** A language's name for running text, in the app's language: "Portuguese", "португальский". */
@@ -79,7 +105,7 @@ fun SpeechPacksSection(onInstallFile: () -> Unit, onDownload: (SpeechPack) -> Un
         color = if (installing != null) Palette.TextMuted else Palette.OnAccent,
         modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp).clip(RoundedCornerShape(14.dp))
             .background(if (installing != null) Palette.SurfaceHigh else Palette.Accent)
-            .clickable(enabled = installing == null, onClick = onInstallFile).padding(horizontal = 16.dp, vertical = 12.dp),
+            .clickable(enabled = !SpeechPackUi.busy, onClick = onInstallFile).padding(horizontal = 16.dp, vertical = 12.dp),
     )
 }
 
@@ -87,6 +113,7 @@ fun SpeechPacksSection(onInstallFile: () -> Unit, onDownload: (SpeechPack) -> Un
 private fun PackRow(pack: SpeechPack, installedVersion: Int?, context: Context, onDownload: (SpeechPack) -> Unit) {
     val size = Formatter.formatShortFileSize(context, pack.bytes)
     val name = speechLangDisplayName(pack.lang)
+    var confirmDelete by remember(pack, SpeechPackUi.version) { mutableStateOf(false) }
     val status = when {
         installedVersion == null -> stringResource(R.string.settings_pack_not_installed, size)
         installedVersion < pack.version -> stringResource(R.string.settings_pack_update, size)
@@ -103,7 +130,7 @@ private fun PackRow(pack: SpeechPack, installedVersion: Int?, context: Context, 
             SmallButton(stringResource(R.string.settings_pack_download), Palette.AccentSoft, Palette.Accent) {
                 if (com.olerast.suflyor.BuildConfig.NETWORK) {
                     // While another pack is on its way the tap does nothing: the button below shows the progress.
-                    if (SpeechPackUi.installing == null) onDownload(pack)
+                    if (!SpeechPackUi.busy) onDownload(pack)
                 } else {
                     DiagLog.i("Speech pack ${pack.lang.code}: opening the download in the browser")
                     openInBrowser(context, SpeechPacks.downloadUrl(pack))
@@ -111,13 +138,17 @@ private fun PackRow(pack: SpeechPack, installedVersion: Int?, context: Context, 
             }
         } else {
             SmallButton(stringResource(R.string.settings_pack_delete), Palette.SurfaceHigh, Palette.Text) {
-                SpeechPacks.delete(context, pack.lang)
-                DiagLog.i("Speech pack ${pack.lang.code} deleted")
-                SpeechPackUi.version++
-                App.instance.engine.onRecognizerSettingChanged()
-                Toast.makeText(context, context.getString(R.string.pack_deleted, name), Toast.LENGTH_SHORT).show()
+                if (!SpeechPackUi.busy) confirmDelete = true
             }
         }
+    }
+    if (confirmDelete) {
+        ConfirmDeletionDialog(
+            title = stringResource(R.string.settings_pack_confirm_delete, name, size),
+            action = stringResource(R.string.settings_pack_delete),
+            onDismiss = { confirmDelete = false },
+            onConfirm = { SpeechPackUi.delete(pack.lang, name) },
+        )
     }
 }
 

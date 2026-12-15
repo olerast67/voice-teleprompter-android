@@ -41,6 +41,7 @@
     <string name="journal_share_title">Skicka logg</string>
     <string name="journal_cd_share">Dela</string>
     <string name="journal_cd_clear">Rensa</string>
+    <string name="journal_confirm_clear">Rensa loggen?</string>
 
     <!-- −/+ buttons of a setting; %1$s is the setting's name -->
     <string name="stepper_cd_decrease">Minska %1$s</string>
@@ -234,6 +235,8 @@
     <string name="settings_pack_update">Ny version, %1$s att ladda ned</string>
     <string name="settings_pack_download">Ladda ned</string>
     <string name="settings_pack_delete">Ta bort</string>
+    <string name="settings_pack_confirm_delete">Ta bort språkpaketet för %1$s (%2$s)?</string>
+    <string name="pack_delete_failed">Det gick inte att ta bort språkpaketet för %1$s.</string>
     <string name="settings_pack_install_file">Installera nedladdat paket</string>
     <string name="settings_pack_installing">Installerar paketet… %1$s</string>
     <string name="settings_pack_downloading">Laddar ner… %1$s av %2$s</string>

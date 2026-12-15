@@ -564,7 +564,7 @@ class MainActivity : ComponentActivity() {
 
     /** Runs [open] and the install off the main thread; [progress] turns the bytes read into the button's text. */
     private fun installSpeechPackFrom(progress: (Long) -> String, open: () -> InputStream?) {
-        if (SpeechPackUi.installing != null) return
+        if (SpeechPackUi.busy) return
         SpeechPackUi.installing = progress(0)
         Thread {
             val result = runCatching {

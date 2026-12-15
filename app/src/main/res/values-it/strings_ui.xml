@@ -41,6 +41,7 @@
     <string name="journal_share_title">Invia registro</string>
     <string name="journal_cd_share">Condividi</string>
     <string name="journal_cd_clear">Svuota</string>
+    <string name="journal_confirm_clear">Cancellare il registro?</string>
 
     <!-- −/+ buttons of a setting; %1$s is the setting's name -->
     <string name="stepper_cd_decrease">Diminuisci %1$s</string>
@@ -235,6 +236,8 @@
     <string name="settings_pack_update">Nuova versione, %1$s da scaricare</string>
     <string name="settings_pack_download">Scarica</string>
     <string name="settings_pack_delete">Elimina</string>
+    <string name="settings_pack_confirm_delete">Eliminare il pacchetto vocale per %1$s (%2$s)?</string>
+    <string name="pack_delete_failed">Impossibile eliminare il pacchetto vocale per %1$s.</string>
     <string name="settings_pack_install_file">Installa pacchetto scaricato</string>
     <string name="settings_pack_installing">Installazione del pacchetto… %1$s</string>
     <string name="settings_pack_downloading">Download… %1$s di %2$s</string>

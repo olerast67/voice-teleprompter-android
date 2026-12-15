@@ -41,6 +41,7 @@
     <string name="journal_share_title">로그 보내기</string>
     <string name="journal_cd_share">공유</string>
     <string name="journal_cd_clear">지우기</string>
+    <string name="journal_confirm_clear">로그를 지울까요?</string>
 
     <string name="stepper_cd_decrease">%1$s 줄이기</string>
     <string name="stepper_cd_increase">%1$s 늘리기</string>
@@ -226,6 +227,8 @@
     <string name="settings_pack_update">새 버전, %1$s 다운로드</string>
     <string name="settings_pack_download">다운로드</string>
     <string name="settings_pack_delete">삭제</string>
+    <string name="settings_pack_confirm_delete">%1$s 음성 팩(%2$s)을 삭제할까요?</string>
+    <string name="pack_delete_failed">%1$s 음성 팩을 삭제할 수 없습니다.</string>
     <string name="settings_pack_install_file">내려받은 팩 설치</string>
     <string name="settings_pack_installing">팩 설치 중… %1$s</string>
     <string name="settings_pack_downloading">다운로드 중… %1$s / %2$s</string>
