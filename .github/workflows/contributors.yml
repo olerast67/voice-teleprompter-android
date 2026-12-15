@@ -136,6 +136,9 @@ jobs:
           echo "merged before: $merged"
           [ "$merged" = "0" ] || exit 0
           marker="<!-- suflyor-welcome -->"
-          if gh api "repos/$GH_REPO/issues/$num/comments?per_page=100" --jq '.[].body' | grep -qF "$marker"; then exit 0; fi
+          # One welcome per person: three pull requests opened before the first merge got three (#145-#147).
+          for other in $(gh api -X GET search/issues -f q="repo:$GH_REPO is:pr author:$who" --jq '.items[].number') "$num"; do
+            if gh api "repos/$GH_REPO/issues/$other/comments?per_page=100" --jq '.[].body' | grep -qF "$marker"; then exit 0; fi
+          done
           gh pr comment "$num" --body "$marker
           Thank you for your first pull request, @$who! The CI build passed. The test APK is on [the build's page]($RUN_URL) under **Artifacts**; it installs next to the regular app as \"Suflyor debug\". I'll review within a few days."
