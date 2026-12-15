@@ -73,7 +73,14 @@ jobs:
       - name: Build, test and lint
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace assembleDebug assembleOnline testDebugUnitTest lintDebug
+          # Maven Central sometimes answers 429 Too Many Requests to GitHub's runners: then one more try a minute later.
+          set -o pipefail
+          gradle_build() { ./gradlew --no-daemon --stacktrace assembleDebug assembleOnline testDebugUnitTest lintDebug 2>&1 | tee gradle.log; }
+          if ! gradle_build; then
+            grep -q "status code 429" gradle.log || exit 1
+            sleep 60
+            gradle_build
+          fi
 
       # Contributors and testers can install a pull request's build without building it: it installs next to the
       # regular app (applicationIdSuffix .debug), so the real script library stays untouched.
