@@ -1,7 +1,7 @@
 [project]
 name = "suflyor-inbox"
 version = "1.0.0"
-description = "Telegram bot that passes scripts to the Suflyor lite teleprompter app"
+description = "Telegram bot that passes scripts to the Suflyor teleprompter app"
 license = { text = "GPL-3.0-or-later" }
 requires-python = ">=3.10"
 dependencies = ["aiohttp>=3.9,<4"]

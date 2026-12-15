@@ -91,6 +91,9 @@ class Bot:
         for lang, scope_lang in (("en", None), ("ru", "ru")):
             commands = [{"command": c, "description": d} for c, d in texts.COMMANDS[lang]]
             await self.tg.quiet("setMyCommands", commands=commands, language_code=scope_lang)
+            await self.tg.quiet("setMyDescription", description=texts.DESCRIPTIONS[lang], language_code=scope_lang)
+            await self.tg.quiet("setMyShortDescription", short_description=texts.SHORT_DESCRIPTIONS[lang],
+                                language_code=scope_lang)
 
     async def poll(self) -> None:
         offset = int(self.store.get_meta("offset") or 0)

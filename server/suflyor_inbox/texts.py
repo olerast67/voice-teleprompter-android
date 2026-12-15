@@ -56,7 +56,7 @@ T = {
                  "Длинный текст, который Телеграм разрезал на несколько сообщений, соберётся в один сценарий.\n\n"
                  "Сценарий появится в Суфлёре, когда откроешь приложение. Если поправить сообщение здесь, "
                  "сценарий на телефоне тоже обновится. Правки в Избранном до бота не доходят.\n\n"
-                 "Бот хранит сценарий, пока его не заберёт телефон, и не дольше 7 дней.\n\n"
+                 "Бот хранит сценарий, пока его не заберут все подключённые телефоны, и не дольше 7 дней.\n\n"
                  "/inbox что ждёт телефона\n/devices подключённые телефоны\n\n"
                  "Исходный код: github.com/olerast67/voice-teleprompter-android"),
         "not_linked": ("Сначала подключи телефон: открой Суфлёр, Настройки, Телеграм, Подключить. "
@@ -116,7 +116,7 @@ T = {
                  "A long text that Telegram cut into several messages becomes one script.\n\n"
                  "The script appears in Suflyor when you open the app. If you edit a message here, the script on the "
                  "phone is updated too. Edits in Saved Messages don't reach the bot.\n\n"
-                 "The bot keeps a script until your phone takes it, 7 days at most.\n\n"
+                 "The bot keeps a script until every connected phone takes it, 7 days at most.\n\n"
                  "/inbox what waits for the phone\n/devices connected phones\n\n"
                  "Source code: github.com/olerast67/voice-teleprompter-android"),
         "not_linked": ("Connect your phone first: open Suflyor, Settings, Telegram, Connect. "
@@ -168,6 +168,24 @@ T = {
         "split_done": "Split into {n} {word}.",
         "split_word": ("script", "scripts", "scripts"),
     },
+}
+
+# The bot's profile in Telegram: the description shows in an empty chat before /start, the short one on the profile.
+DESCRIPTIONS = {
+    "ru": ("Пришли или перешли сюда сценарий сообщением или файлом (docx, odt, rtf, txt, md, html, pdf, srt, vtt), "
+           "и он появится в приложении Суфлёр на телефоне.\n\n"
+           "Чтобы подключить телефон, открой Суфлёр: Настройки, Телеграм, Подключить.\n\n"
+           "Бот хранит сценарий, пока его не заберут все подключённые телефоны, и не дольше 7 дней. "
+           "Исходный код: github.com/olerast67/voice-teleprompter-android"),
+    "en": ("Send or forward a script as a message or a file (docx, odt, rtf, txt, md, html, pdf, srt, vtt), "
+           "and it appears in the Suflyor teleprompter app on your phone.\n\n"
+           "To connect your phone, open Suflyor: Settings, Telegram, Connect.\n\n"
+           "The bot keeps a script until every connected phone takes it, 7 days at most. "
+           "Source code: github.com/olerast67/voice-teleprompter-android"),
+}
+SHORT_DESCRIPTIONS = {
+    "ru": "Перешли сюда сценарий, и он откроется в Суфлёре на телефоне.",
+    "en": "Forward a script here and it opens in the Suflyor teleprompter on your phone.",
 }
 
 COMMANDS = {
