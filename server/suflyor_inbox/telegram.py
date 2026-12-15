@@ -50,7 +50,10 @@ class Telegram:
         try:
             return await self.call(method, **params)
         except (TelegramError, aiohttp.ClientError, asyncio.TimeoutError) as e:
-            log.info("%s failed: %s", method, getattr(e, "description", type(e).__name__))
+            description = getattr(e, "description", type(e).__name__)
+            # an edit that changes nothing (a part was edited back to the same word count) is not a failure
+            if "message is not modified" not in description:
+                log.info("%s failed: %s", method, description)
             return None
 
     async def download(self, file_id: str, max_bytes: int) -> bytes:
