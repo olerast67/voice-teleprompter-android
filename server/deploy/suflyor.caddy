@@ -1,0 +1,28 @@
+# suflyor.olerast.com: the API Suflyor lite talks to after the person connects @suflyorbot.
+# Process suflyor-inbox on 127.0.0.1:8120. DNS: the *.olerast.com record in REG.RU already points here.
+# The log has addresses and paths (ids, no script text); Authorization is masked by Caddy itself.
+suflyor.olerast.com {
+	import access_log suflyor.olerast.com
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	# requests to the API are a few hundred bytes of JSON
+	request_body {
+		max_size 8KB
+	}
+
+	@hidden path_regexp /\.
+	handle @hidden {
+		respond 404
+	}
+
+	@api path / /v1/*
+	handle @api {
+		reverse_proxy 127.0.0.1:8120
+	}
+
+	handle {
+		respond 404
+	}
+}

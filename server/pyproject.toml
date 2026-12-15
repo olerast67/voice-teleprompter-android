@@ -1,0 +1,20 @@
+[project]
+name = "suflyor-inbox"
+version = "1.0.0"
+description = "Telegram bot that passes scripts to the Suflyor lite teleprompter app"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.10"
+dependencies = ["aiohttp>=3.9,<4"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["suflyor_inbox"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

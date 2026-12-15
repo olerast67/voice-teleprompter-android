@@ -30,3 +30,8 @@ keystore.properties
 # Built apps
 *.apk
 *.aab
+
+# Python (server/)
+__pycache__/
+.pytest_cache/
+.venv/
