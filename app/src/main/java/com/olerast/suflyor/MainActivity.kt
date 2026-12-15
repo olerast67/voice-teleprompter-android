@@ -567,15 +567,12 @@ class MainActivity : ComponentActivity() {
         if (SpeechPackUi.installing != null) return
         SpeechPackUi.installing = progress(0)
         Thread {
-            val result = runCatching {
-                open()?.use { input ->
-                    SpeechPacks.install(this, input) { read ->
-                        runOnUiThread { SpeechPackUi.installing = progress(read) }
-                    }
-                } ?: error("can't open the file")
-            }.getOrElse {
-                DiagLog.e("Cannot open speech pack", it)
-                SpeechPacks.InstallResult.CannotOpen
+            val input = runCatching { open() ?: error("can't open the file") }
+                .onFailure { DiagLog.e("Cannot open speech pack", it) }.getOrNull()
+            val result = if (input == null) SpeechPacks.InstallResult.CannotOpen else {
+                SpeechPacks.install(this, input) { read ->
+                    runOnUiThread { SpeechPackUi.installing = progress(read) }
+                }
             }
             runOnUiThread {
                 SpeechPackUi.installing = null

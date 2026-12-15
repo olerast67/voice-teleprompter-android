@@ -15,6 +15,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
@@ -186,6 +187,40 @@ class SpeechPackTest {
         val wrong = zip(goodFiles + ("manifest.json" to """{"format":1,"lang":"es","version":1}"""))
         assertEquals(InstallResult.BadContents, SpeechPacks.installInto(root, wrong.inputStream(), listOf(packFor(wrong))))
         assertEquals(emptySet<String>(), root.list()!!.toSet())
+    }
+
+    @Test
+    fun closingTheStreamCannotUndoAnInstall() {
+        val root = tmp.newFolder("speech")
+        val bytes = zip(goodFiles)
+        val input = object : ByteArrayInputStream(bytes) {
+            override fun close() = throw IOException("close failed")
+        }
+        var diagnostic: String? = null
+        val result = SpeechPacks.installInto(root, input, listOf(packFor(bytes)), onError = { diagnostic = it.message })
+        assertTrue(result is InstallResult.Installed)
+        assertEquals("close failed", diagnostic)
+        assertEquals("e", File(root, "pt/encoder.onnx").readText())
+    }
+
+    @Test
+    fun failedReplacementAndRollbackKeepTheOldPackAvailableUntilRetry() {
+        val root = tmp.newFolder("speech")
+        val bytes = zip(goodFiles)
+        SpeechPacks.installInto(root, bytes.inputStream(), listOf(packFor(bytes)))
+        val update = zip(goodFiles + ("encoder.onnx" to "updated"))
+        val pack = packFor(update)
+        repeat(2) {
+            val result = SpeechPacks.installInto(root, update.inputStream(), listOf(pack), rename = { from, to ->
+                to.name != "pt" && from.renameTo(to)
+            })
+            assertEquals(InstallResult.MoveFailed, result)
+            assertEquals("e", File(SpeechPacks.installedDir(root, pack.lang), "encoder.onnx").readText())
+            assertEquals(setOf("pt.old"), root.list()!!.toSet())
+        }
+        assertTrue(SpeechPacks.installInto(root, update.inputStream(), listOf(pack)) is InstallResult.Installed)
+        assertEquals("updated", File(root, "pt/encoder.onnx").readText())
+        assertEquals(setOf("pt"), root.list()!!.toSet())
     }
 
     @Test
