@@ -146,24 +146,10 @@ jobs:
           fi
           cat notes.md
 
-      - name: Package the bridge for 0.24 lite
-        if: env.VERSION == '0.25'
-        run: |
-          # The update check of 0.24 lite reads only pre-releases "lite-vX" with Suflyor-X-lite.apk. This one carries
-          # the online APK under that name, so 0.24 lite updates to 0.25, whose update check reads the new releases.
-          # Published once, for 0.25 only.
-          mkdir dist-bridge
-          cp "dist/Suflyor-$VERSION-online.apk" "dist-bridge/Suflyor-$VERSION-lite.apk"
-          (cd dist-bridge && sha256sum "Suflyor-$VERSION-lite.apk" > SHA256SUMS.txt)
-          cat > notes-bridge.md <<NOTES
-          The update for Suflyor 0.24 lite. Since 0.25 the small version is called Suflyor, and both APKs are in one release: [Suflyor $VERSION](https://github.com/$GITHUB_REPOSITORY/releases/tag/v$VERSION). This file is \`Suflyor-$VERSION-online.apk\` from there under the old name.
-          NOTES
-
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: |
             dist/Suflyor-*.apk
-            ${{ env.VERSION == '0.25' && 'dist-bridge/Suflyor-*.apk' || '' }}
 
       # Created as a draft first: with immutable releases turned on, assets can't be added after publishing.
       - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
@@ -176,26 +162,7 @@ jobs:
             dist/SHA256SUMS.txt
           fail_on_unmatched_files: true
 
-      - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
-        if: env.VERSION == '0.25'
-        with:
-          draft: true
-          prerelease: true
-          make_latest: false
-          tag_name: lite-${{ github.ref_name }}
-          target_commitish: ${{ github.sha }}
-          name: Suflyor ${{ env.VERSION }} lite
-          body_path: notes-bridge.md
-          files: |
-            dist-bridge/Suflyor-*.apk
-            dist-bridge/SHA256SUMS.txt
-          fail_on_unmatched_files: true
-
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --latest
-          if [ "$VERSION" = "0.25" ]; then
-            gh release edit "lite-$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false
-          fi
+        run: gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --latest

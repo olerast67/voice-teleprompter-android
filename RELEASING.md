@@ -80,7 +80,7 @@ The release workflow builds `assembleOnline` next to `assembleRelease`: the same
 
 Neither APK is named plain `Suflyor-<version>.apk`, the name of the offline APK up to 0.24: Obtainium, set up on that name, asks once which file to take, so nobody gets the network without choosing it.
 
-Up to 0.24 the online APK was "lite" in separate pre-releases `lite-v<version>`, and the update check of those versions reads only them. The workflow therefore publishes 0.25 once more as the pre-release `lite-v0.25` with the online APK named `Suflyor-0.25-lite.apk`: 0.24 lite updates to it, and 0.25 reads the new releases. Remove that step (`if: env.VERSION == '0.25'` in `release.yml`) after 0.25.
+Up to 0.24 the online APK was "lite" in separate pre-releases `lite-v<version>`, and the update check of those versions reads only them. The 0.25 release workflow therefore published 0.25 once more as the pre-release `lite-v0.25` with the online APK named `Suflyor-0.25-lite.apk`: 0.24 lite updates to it, and 0.25 reads the new releases. Keep that pre-release: it is the way up for anyone still on 0.24 lite.
 
 ## The Telegram bot server
 
