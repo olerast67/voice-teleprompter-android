@@ -1,6 +1,7 @@
 # Less waiting for new contributors:
 #   - a comment asking to work on an open task ("/take", "I'll take it", "Can I work on this?", "Please assign this to me",
-#     "беру"...) assigns the task to the person who wrote it. .github/scripts/is-claim.sh decides what is such a request;
+#     "беру"...) assigns the task to the person who wrote it, unless they already have MAX_OPEN_TASKS open tasks.
+#     .github/scripts/is-claim.sh decides what is such a request;
 #   - any other comment from outside the project marks the issue "needs reply" until the maintainer answers, so no
 #     question waits unnoticed;
 #   - once a day, a task assigned 7 days ago with no pull request gets a friendly question, and after 14 days it goes
@@ -42,6 +43,7 @@ jobs:
       BODY: ${{ github.event.comment.body }}
       ASSIGNEES: ${{ join(github.event.issue.assignees.*.login, ' ') }}
       LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+      MAX_OPEN_TASKS: 2
     steps:
       # The default branch's own scripts: an issue comment can't bring code of its own.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -65,6 +67,13 @@ jobs:
             if [ -n "$ASSIGNEES" ]; then
               for a in $ASSIGNEES; do [ "$a" = "$WHO" ] && exit 0; done
               gh issue comment "$ISSUE" --body "@$WHO this issue is already assigned to @${ASSIGNEES// /, @}. The [Start here](https://github.com/$GH_REPO/issues/39) list has other open tasks."
+              exit 0
+            fi
+            # A few tasks per person at a time, so that newcomers find something left to take.
+            mine=$(gh issue list --assignee "$WHO" --state open --json number --jq '[.[].number | "#\(.)"] | join(", ")')
+            count=$(gh issue list --assignee "$WHO" --state open --json number --jq 'length')
+            if [ "$count" -ge "$MAX_OPEN_TASKS" ]; then
+              gh issue comment "$ISSUE" --body "@$WHO thank you! You already have $count open tasks ($mine). Please finish one of them first, then ask here again: the rest stay for other contributors."
               exit 0
             fi
             gh issue edit "$ISSUE" --add-assignee "$WHO" --remove-label "needs reply" 2>/dev/null || gh issue edit "$ISSUE" --add-assignee "$WHO"
