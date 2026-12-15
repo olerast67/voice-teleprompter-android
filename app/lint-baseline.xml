@@ -24,17 +24,6 @@
     </issue>
 
     <issue
-        id="InternalInsetResource"
-        message="Using internal inset dimension resource `status_bar_height` is not supported"
-        errorLine1="        val id = context.resources.getIdentifier(&quot;status_bar_height&quot;, &quot;dimen&quot;, &quot;android&quot;)"
-        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/olerast/suflyor/overlay/OverlayController.kt"
-            line="395"
-            column="18"/>
-    </issue>
-
-    <issue
         id="NewApi"
         message="Call requires API level 35 (current min is 29): `android.graphics.pdf.PdfRenderer.Page#getTextContents`"
         errorLine1="        readPages(r.pageCount) { i -> r.openPage(i).use { page -> page.textContents.joinToString(&quot;\n&quot;) { it.text } } }"
@@ -156,17 +145,6 @@
     </issue>
 
     <issue
-        id="WrongConstant"
-        message="Must be one of: LineBreaker.BREAK_STRATEGY_SIMPLE, LineBreaker.BREAK_STRATEGY_HIGH_QUALITY, LineBreaker.BREAK_STRATEGY_BALANCED"
-        errorLine1="            .setBreakStrategy(Layout.BREAK_STRATEGY_HIGH_QUALITY)"
-        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/olerast/suflyor/overlay/PrompterView.kt"
-            line="148"
-            column="31"/>
-    </issue>
-
-    <issue
         id="AppBundleLocaleChanges"
         message="Found dynamic locale changes, but did not find corresponding Play Core library calls for downloading languages and splitting by language is not disabled in the `bundle` configuration"
         errorLine1="    config.setLocales(Resources.getSystem().configuration.locales)"
@@ -233,17 +211,6 @@
     </issue>
 
     <issue
-        id="DiscouragedApi"
-        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`)."
-        errorLine1="        val id = context.resources.getIdentifier(&quot;status_bar_height&quot;, &quot;dimen&quot;, &quot;android&quot;)"
-        errorLine2="                                   ~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/olerast/suflyor/overlay/OverlayController.kt"
-            line="395"
-            column="36"/>
-    </issue>
-
-    <issue
         id="ChromeOsAbiSupport"
         message="Missing x86_64 ABI support for ChromeOS"
         errorLine1="            abiFilters += &quot;arm64-v8a&quot;"
@@ -263,24 +230,6 @@
             file="src/debug/AndroidManifest.xml"
             line="7"
             column="10"/>
-    </issue>
-
-    <issue
-        id="DataExtractionRules"
-        message="The attribute `android:dataExtractionRules` only applies for Android 12 and higher; since `minSdkVersion` is API 29 you should also set `android:fullBackupContent`"
-        errorLine1="        android:dataExtractionRules=&quot;@xml/data_extraction_rules&quot;"
-        errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/AndroidManifest.xml"
-            line="27"
-            column="38"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        message="This folder configuration (`v26`) is unnecessary; `minSdkVersion` is 29. Merge all the resources in this folder into `mipmap-anydpi`.">
-        <location
-            file="src/main/res/mipmap-anydpi-v26"/>
     </issue>
 
     <issue
