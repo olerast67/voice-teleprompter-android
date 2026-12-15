@@ -34,7 +34,7 @@
     <string name="rehearsal_status_paused">paused</string>
     <string name="rehearsal_status_auto">speed %1$d wpm</string>
     <string name="rehearsal_status_mic_busy">another app is using the mic</string>
-    <string name="rehearsal_status_fallback">can\'t hear you — scrolling on my own</string>
+    <string name="rehearsal_status_fallback">can\'t hear you, scrolling on my own</string>
     <string name="rehearsal_status_listening">listening</string>
 
     <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
@@ -61,7 +61,7 @@
     <!-- Quotes the choice in Android's own permission dialog. -->
     <string name="settings_mic_hint">Best choice: “While using the app”</string>
     <string name="settings_a11y_title">Suflyor accessibility service</string>
-    <string name="settings_a11y_not_running">On but not running — turn it off and on again</string>
+    <string name="settings_a11y_not_running">On but not running. Turn it off and on again</string>
     <string name="settings_a11y_hint">Without it, Android mutes the mic while another app records video</string>
     <!-- %1$s is the app name as Android lists it. -->
     <string name="settings_a11y_restricted">If the switch is greyed out: Settings → Apps → %1$s → ⋮ → “Allow restricted settings”.</string>
@@ -71,7 +71,7 @@
 
     <string name="settings_section_voice">Voice following</string>
     <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
-    <string name="settings_speech_lang_auto_hint">Auto picks it from the script\'s text — now: %1$s</string>
+    <string name="settings_speech_lang_auto_hint">Auto picks it from the script\'s text, now: %1$s</string>
     <string name="settings_speech_lang_name_ru">Russian</string>
     <string name="settings_speech_lang_name_en">English</string>
     <string name="settings_speech_lang_name_tr">Turkish</string>
@@ -94,7 +94,7 @@
     <string name="settings_font_title">Text size</string>
 
     <string name="settings_section_tile">Quick Settings tile</string>
-    <string name="settings_tile_hint">Pull down the shade and tap “Suflyor” — a window with the current script appears over the open app. Tap again to stop.</string>
+    <string name="settings_tile_hint">Pull down the shade and tap “Suflyor”. A window with the current script appears over the open app. Tap again to stop.</string>
     <string name="settings_tile_add">Add tile to Quick Settings</string>
     <string name="settings_tile_manual">Pull the shade all the way down → ✎ (edit) → drag the “Suflyor” tile up.</string>
     <!-- Name of the tile in Android's "add tile" dialog. -->
@@ -113,7 +113,7 @@
 
     <string name="settings_section_overlay">Floating window</string>
     <string name="settings_rotate_title">Rotate for landscape recording</string>
-    <string name="settings_rotate_hint">Phone on its side — the text moves next to the lens and turns</string>
+    <string name="settings_rotate_hint">Phone on its side: the text moves next to the lens and turns</string>
     <string name="settings_lines_title">Lines in the window</string>
     <string name="settings_side_width_title">Window width sideways</string>
     <string name="settings_margin_start_title">Left text margin</string>

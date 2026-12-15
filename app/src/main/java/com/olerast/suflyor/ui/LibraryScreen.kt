@@ -358,6 +358,7 @@ private fun ReadinessBanner(
                     style = MaterialTheme.typography.bodyMedium,
                     color = Palette.TextSecondary,
                 )
+                if (step != SetupStep.DONE) Spacer(Modifier.height(12.dp))
                 when (step) {
                     SetupStep.MIC -> Button(onClick = requestMic) { Text(stringResource(R.string.settings_mic_title)) }
                     SetupStep.SERVICE -> {

@@ -29,7 +29,7 @@
     <string name="rehearsal_status_paused">pausado</string>
     <string name="rehearsal_status_auto">veloc. %1$d ppm</string>
     <string name="rehearsal_status_mic_busy">outro app está usando o mic</string>
-    <string name="rehearsal_status_fallback">não ouço você — rolando sozinho</string>
+    <string name="rehearsal_status_fallback">não ouço você, rolando sozinho</string>
     <string name="rehearsal_status_listening">ouvindo</string>
 
     <string name="journal_title">Registro</string>

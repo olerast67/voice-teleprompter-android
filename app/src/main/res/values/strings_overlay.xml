@@ -33,7 +33,7 @@
     <string name="session_error_recorder_create">Couldn\'t create AudioRecord: %1$s</string>
     <string name="session_error_recorder_init">AudioRecord didn\'t initialize (no microphone permission?)</string>
     <string name="session_error_record_start">Couldn\'t start recording: %1$s</string>
-    <string name="session_error_mic_busy">Android wouldn\'t start recording — another app is using the microphone</string>
+    <string name="session_error_mic_busy">Android wouldn\'t start recording: another app is using the microphone</string>
     <string name="session_error_mic_read">Microphone read error: %1$d</string>
     <string name="session_error_audio_failed">Audio processing stopped: %1$s</string>
 

@@ -33,7 +33,7 @@
     <string name="rehearsal_status_paused">duraklatıldı</string>
     <string name="rehearsal_status_auto">hız %1$d kelime/dk</string>
     <string name="rehearsal_status_mic_busy">başka bir uygulama mikrofonu kullanıyor</string>
-    <string name="rehearsal_status_fallback">sizi duyamıyor — kendi kendine kaydırıyor</string>
+    <string name="rehearsal_status_fallback">sizi duyamıyor, kendi kendine kaydırıyor</string>
     <string name="rehearsal_status_listening">dinliyor</string>
 
     <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
@@ -59,7 +59,7 @@
     <string name="settings_mic_title">Mikrofon</string>
     <string name="settings_mic_hint">En iyi seçenek: “Uygulamayı kullanırken”</string>
     <string name="settings_a11y_title">Suflyor erişilebilirlik hizmeti</string>
-    <string name="settings_a11y_not_running">Açık ancak çalışmıyor — kapatıp tekrar açın</string>
+    <string name="settings_a11y_not_running">Açık ancak çalışmıyor. Kapatıp tekrar açın</string>
     <string name="settings_a11y_hint">Bu olmadan, başka bir uygulama video kaydederken Android mikrofonun sesini keser</string>
     <string name="settings_a11y_restricted">Anahtar gri renkteyse: Ayarlar → Uygulamalar → %1$s → ⋮ → “Kısıtlanmış ayarlara izin ver”.</string>
     <string name="settings_app_info">Uygulama bilgisi</string>
@@ -67,7 +67,7 @@
     <string name="settings_notifications_hint">Suflyor dinlerken bildirim panelinde Durdur düğmeli bir simge görünür</string>
 
     <string name="settings_section_voice">Ses takibi</string>
-    <string name="settings_speech_lang_auto_hint">Senaryonun metnine göre otomatik seçer — şu an: %1$s</string>
+    <string name="settings_speech_lang_auto_hint">Senaryonun metnine göre otomatik seçer, şu an: %1$s</string>
     <string name="settings_speech_lang_name_ru">Rusça</string>
     <string name="settings_speech_lang_name_en">İngilizce</string>
     <string name="settings_speech_lang_name_tr">Türkçe</string>
@@ -90,7 +90,7 @@
     <string name="settings_font_title">Metin boyutu</string>
 
     <string name="settings_section_tile">Hızlı Ayarlar kutucuğu</string>
-    <string name="settings_tile_hint">Bildirim panelini indirin ve “Suflyor”a dokunun — açık uygulamanın üzerinde geçerli senaryoyu içeren bir pencere açılır. Durdurmak için tekrar dokunun.</string>
+    <string name="settings_tile_hint">Bildirim panelini indirin ve “Suflyor”a dokunun. Açık uygulamanın üzerinde geçerli senaryoyu içeren bir pencere açılır. Durdurmak için tekrar dokunun.</string>
     <string name="settings_tile_add">Hızlı Ayarlara kutucuk ekle</string>
     <string name="settings_tile_manual">Bildirim panelini tamamen aşağı çekin → ✎ (düzenle) → “Suflyor” kutucuğunu yukarı sürükleyin.</string>
     <string name="settings_tile_added">Kutucuk Hızlı Ayarlara eklendi</string>
