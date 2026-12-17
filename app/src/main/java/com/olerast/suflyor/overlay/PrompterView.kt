@@ -55,6 +55,15 @@ class PrompterView(context: Context) : View(context) {
             applyProgress(false)
         }
 
+    /** Line spacing multiplier (1.0 to 1.6), set from the settings. */
+    var lineSpacing: Float = 1.12f
+        set(v) {
+            if (field == v) return
+            field = v
+            rebuildLayout()
+            invalidate()
+        }
+
     var wordHighlight = false
         set(v) {
             if (field == v) return
@@ -94,7 +103,7 @@ class PrompterView(context: Context) : View(context) {
         rebuildLayout()
     }
 
-    val lineHeightPx: Int get() = (paint.fontMetricsInt.let { it.descent - it.ascent } * LINE_SPACING).toInt()
+    val lineHeightPx: Int get() = (paint.fontMetricsInt.let { it.descent - it.ascent } * lineSpacing).toInt()
 
     /** Padding changes the width available for text: re-wrap, not just shift the canvas. */
     override fun setPadding(left: Int, top: Int, right: Int, bottom: Int) {
@@ -161,7 +170,7 @@ class PrompterView(context: Context) : View(context) {
         }
         layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, w)
             .setAlignment(Layout.Alignment.ALIGN_NORMAL)
-            .setLineSpacing(0f, LINE_SPACING)
+            .setLineSpacing(0f, lineSpacing)
             .setIncludePad(false)
             .setBreakStrategy(LineBreaker.BREAK_STRATEGY_HIGH_QUALITY)
             .build()
@@ -192,7 +201,7 @@ class PrompterView(context: Context) : View(context) {
             canvas.translate(textLeft.toFloat(), paddingTop - posY)
             if (model.tokens.isNotEmpty() && nextToken < model.tokens.size) {
                 val top = l.getLineTop(currentLine).toFloat()
-                val bottom = l.getLineBottom(currentLine).toFloat() - (LINE_SPACING - 1f) * lineHeightPx / LINE_SPACING
+                val bottom = l.getLineBottom(currentLine).toFloat() - (lineSpacing - 1f) * lineHeightPx / lineSpacing
                 // The bar stands where the line starts: on the right for Hebrew and other right-to-left text.
                 val rtl = l.getParagraphDirection(currentLine) == android.text.Layout.DIR_RIGHT_TO_LEFT
                 val x = if (rtl) l.width + dp(9f) - dp(3.5f) else -dp(9f)
@@ -248,7 +257,6 @@ class PrompterView(context: Context) : View(context) {
     }
 
     companion object {
-        const val LINE_SPACING = 1.12f
         const val SMOOTH_MS = 150f
         const val MANUAL_HOLD_MS = 3000L
         val ACCENT: Int = Color.rgb(255, 176, 32)

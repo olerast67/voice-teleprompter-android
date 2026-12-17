@@ -90,6 +90,7 @@
     <string name="settings_max_words_title">每行词数</string>
     <string name="settings_max_words_value">最多 %1$d</string>
     <string name="settings_font_title">文字大小</string>
+    <string name="settings_line_spacing_title">行距</string>
 
     <string name="settings_section_tile">快捷设置图块</string>
     <string name="settings_tile_hint">下拉通知栏并点按“Suflyor”。当前文稿的窗口会显示在打开的应用上方。再次点按即可停止。</string>

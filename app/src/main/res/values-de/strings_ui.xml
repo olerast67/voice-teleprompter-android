@@ -91,6 +91,7 @@
     <string name="settings_max_words_title">Wörter pro Zeile</string>
     <string name="settings_max_words_value">bis zu %1$d</string>
     <string name="settings_font_title">Textgröße</string>
+    <string name="settings_line_spacing_title">Zeilenabstand</string>
 
     <string name="settings_section_tile">Kachel in den Schnelleinstellungen</string>
     <string name="settings_tile_hint">Ziehe den Benachrichtigungsbereich nach unten und tippe auf „Suflyor“. Über der geöffneten App erscheint ein Fenster mit dem aktuellen Skript. Tippe erneut, um es zu schließen.</string>

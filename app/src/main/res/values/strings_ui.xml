@@ -92,6 +92,7 @@
     <string name="settings_max_words_title">Words per line</string>
     <string name="settings_max_words_value">up to %1$d</string>
     <string name="settings_font_title">Text size</string>
+    <string name="settings_line_spacing_title">Line spacing</string>
 
     <string name="settings_section_tile">Quick Settings tile</string>
     <string name="settings_tile_hint">Pull down the shade and tap “Suflyor”. A window with the current script appears over the open app. Tap again to stop.</string>

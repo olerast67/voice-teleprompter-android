@@ -139,6 +139,7 @@ class OverlayController(private val context: Context, private val windowType: In
             setTextSizeSp(fontSp.toFloat())
             linesAbove = 0f
             wordHighlight = app.settings.wordHighlight
+            lineSpacing = app.settings.lineSpacingPct / 100f
             onWordTap = { app.engine.jumpToToken(it) }
         }
         countdown = TextView(context).apply {
@@ -948,7 +949,7 @@ class OverlayController(private val context: Context, private val windowType: In
     }
 
     private fun prompterHeight(): Int {
-        val probe = PrompterView(context).apply { setTextSizeSp(fontSp.toFloat()) }
+        val probe = PrompterView(context).apply { setTextSizeSp(fontSp.toFloat()); lineSpacing = app.settings.lineSpacingPct / 100f }
         return probe.lineHeightPx * app.settings.overlayLines + dp(8)
     }
 
