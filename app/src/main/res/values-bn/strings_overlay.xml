@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="overlay_cd_lock">লক: ছোঁয়া নিচের অ্যাপে যাবে</string>
+    <string name="overlay_cd_close">বন্ধ করুন</string>
+    <string name="overlay_cd_unlock">উইন্ডো খুলুন</string>
+
+    <string name="overlay_status_starting">শুরু হচ্ছে…</string>
+    <string name="overlay_status_stopped">থেমেছে</string>
+    <string name="overlay_status_paused">বিরতি</string>
+    <string name="overlay_status_auto">গতি</string>
+    <string name="overlay_status_mic_busy">মাইক ব্যস্ত</string>
+    <string name="overlay_status_cant_hear">শোনা যাচ্ছে না</string>
+    <string name="overlay_status_listening">শুনছে</string>
+
+    <string name="overlay_toast_closed_a11y_off">Suflyor উইন্ডো বন্ধ হয়েছে: অ্যাক্সেসিবিলিটি সার্ভিস বন্ধ করা হয়েছিল</string>
+
+    <string name="tile_label">Suflyor</string>
+    <string name="tile_subtitle_listening">শুনছে</string>
+
+    <string name="notification_channel_session">Suflyor চলছে</string>
+    <string name="notification_session_title">Suflyor শুনছে</string>
+    <string name="notification_session_text">ভাসমান উইন্ডো চালু আছে</string>
+    <string name="notification_action_stop">থামান</string>
+
+    <string name="session_error_asr_failed">কণ্ঠ শনাক্তকরণ লোড হয়নি: %1$s</string>
+    <string name="session_error_rate_unsupported">মাইক্রোফোন %1$d Hz সমর্থন করে না</string>
+    <string name="session_error_recorder_create">AudioRecord তৈরি করা যায়নি: %1$s</string>
+    <string name="session_error_recorder_init">AudioRecord চালু হয়নি (মাইক্রোফোনের অনুমতি নেই?)</string>
+    <string name="session_error_record_start">রেকর্ডিং শুরু করা যায়নি: %1$s</string>
+    <string name="session_error_mic_busy">Android রেকর্ডিং শুরু করেনি: অন্য অ্যাপ মাইক্রোফোন ব্যবহার করছে</string>
+    <string name="session_error_mic_read">মাইক্রোফোন পড়ায় ত্রুটি: %1$d</string>
+    <string name="session_error_audio_failed">অডিও প্রক্রিয়াকরণ থেমে গেছে: %1$s</string>
+
+    <string name="key_name_volume_up">ভলিউম +</string>
+    <string name="key_name_volume_down">ভলিউম −</string>
+    <string name="key_name_space">স্পেস</string>
+    <string name="key_name_dpad_center">ডি-প্যাড মাঝখান</string>
+    <string name="key_name_next_track">পরের ট্র্যাক</string>
+    <string name="key_name_previous_track">আগের ট্র্যাক</string>
+    <string name="key_name_headset">হেডসেট বোতাম</string>
+    <string name="key_name_fast_forward">দ্রুত এগোনো</string>
+    <string name="key_name_rewind">পিছিয়ে নেওয়া</string>
+    <string name="key_name_gamepad_a">গেমপ্যাড A</string>
+    <string name="overlay_status_error">ত্রুটি</string>
+    <string name="overlay_status_sound">শব্দে</string>
+    <string name="overlay_cd_tune">লেখার আকার, লাইন, পটভূমি, গতি</string>
+    <string name="overlay_tune_font">লেখা</string>
+    <string name="overlay_tune_lines">লাইন</string>
+    <string name="overlay_tune_width">প্রস্থ</string>
+    <string name="overlay_tune_background">পটভূমি</string>
+    <string name="overlay_tune_speed">গতি</string>
+    <string name="overlay_tune_margin_start">বাঁয়ে</string>
+    <string name="overlay_tune_margin_end">ডানে</string>
+
+    <string name="session_error_pack_missing">%1$s-এর জন্য কণ্ঠ প্যাক দরকার: সেটিংস → কণ্ঠ অনুসরণ → কণ্ঠের ভাষা</string>
+    <string name="section_eta">অংশের বাকি সময়</string>
+</resources>
