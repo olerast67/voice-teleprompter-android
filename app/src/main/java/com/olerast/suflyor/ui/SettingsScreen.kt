@@ -56,6 +56,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.olerast.suflyor.App
@@ -819,7 +820,13 @@ private fun openAppLanguageSettings(context: Context) {
 
 @Composable
 private fun ReadyRow(ok: Boolean, title: String, subtitle: String, action: String, onAction: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+    // The icon alone shows whether the step is done; TalkBack reads the state with the title instead.
+    val state = stringResource(if (ok) R.string.settings_ready_state_done else R.string.settings_ready_state_todo)
+    Row(
+        Modifier.fillMaxWidth().semantics(mergeDescendants = true) { stateDescription = state }
+            .padding(horizontal = 20.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Ic(if (ok) R.drawable.ic_check else R.drawable.ic_warning, null, tint = if (ok) Palette.Success else Palette.Accent, size = 22.dp)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
