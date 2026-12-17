@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">ไฟล์ว่างเปล่า</string>
+    <string name="import_error_file_too_big">ไฟล์มีขนาดเกิน %1$d MB แน่ใจหรือไม่ว่าเป็นสคริปต์?</string>
+    <string name="import_error_text_file_too_big">ไฟล์ข้อความนี้ใหญ่เกินไปสำหรับสคริปต์</string>
+    <string name="import_error_legacy_doc">ระบบไม่รองรับรูปแบบ .doc แบบเก่า (Word 97–2003) โปรดบันทึกไฟล์เป็น .docx หรือ .pdf</string>
+    <string name="import_error_encrypted">เอกสารนี้มีการป้องกันด้วยรหัสผ่าน แก้ไขหรือลบรหัสผ่านออกแล้วเปิดอีกครั้ง</string>
+    <string name="import_error_unknown_zip">ไฟล์นี้เป็นไฟล์บีบอัด แต่ไม่ใช่ไฟล์ DOCX หรือ ODT</string>
+    <string name="import_error_no_text">ไม่พบข้อความในไฟล์</string>
+    <string name="import_error_not_text">ไฟล์นี้ไม่ใช่ไฟล์ข้อความ</string>
+    <string name="import_error_pasted_too_long">ข้อความยาวเกินไปสำหรับสคริปต์</string>
+    <string name="import_error_text_too_long_count">ข้อความยาวเกินไป: %1$dK ตัวอักษร Suflyor รองรับได้สูงสุด %2$dK</string>
+    <string name="import_error_text_too_long_max">ข้อความยาวเกินไป: Suflyor รองรับได้สูงสุด %1$dK ตัวอักษร</string>
+    <string name="import_error_not_rtf">ไฟล์นี้ไม่ใช่ไฟล์ RTF</string>
+    <string name="import_error_zip_too_many_files">ไฟล์บีบอัดมีไฟล์มากเกินไป</string>
+    <string name="import_error_zip_too_large">ไฟล์บีบอัดนี้เมื่อแตกออกมาแล้วมีข้อมูลมากเกินไป</string>
+    <string name="import_error_unsafe">เอกสารเสียหายหรือไม่ปลอดภัย</string>
+    <string name="import_error_not_docx">ไม่พบ word/document.xml อยู่ข้างใน ไฟล์นี้ไม่ใช่เอกสาร Word</string>
+    <string name="import_error_not_odt">ไม่พบ content.xml อยู่ข้างใน ไฟล์นี้ไม่ใช่เอกสาร ODT</string>
+    <string name="import_error_pdf_unsupported">Android เวอร์ชันนี้ไม่สามารถอ่านข้อความจาก PDF ได้ โปรดเปิดไฟล์ DOCX หรือ TXT แทน</string>
+    <string name="import_error_pdf_password">ไฟล์ PDF นี้มีการป้องกันด้วยรหัสผ่าน</string>
+    <string name="import_error_pdf_scan">PDF นี้ไม่มีชั้นข้อความ ดูเหมือนจะเป็นไฟล์สแกน ระบบจะรองรับไฟล์สแกนในภายหลัง</string>
+    <string name="import_error_open_failed">เปิดไฟล์ไม่ได้</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">อ่านไฟล์ไม่ได้: %1$s</string>
+    <string name="import_error_generic">นำเข้าไม่สำเร็จ</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">ระบบสร้างย่อหน้าขึ้นใหม่จากบรรทัดใน PDF โปรดตรวจสอบว่าข้อความถูกแบ่งอย่างไร</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="other">เอกสารมีตาราง %1$d ตาราง เซลล์ในตารางจะแสดงตามลำดับเป็นข้อความธรรมดา</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">ข้อความที่แชร์มา</string>
+    <string name="import_title_clipboard">จากคลิปบอร์ด</string>
+
+    <string name="import_opening">กำลังเปิด…</string>
+    <string name="import_nothing">ไม่มีอะไรให้นำเข้า</string>
+    <string name="import_clipboard_empty">ไม่มีข้อความในคลิปบอร์ด</string>
+
+    <string name="main_mic_blocked">ไมโครโฟนถูกปิดกั้น โปรดเปิดในการอนุญาตของแอป</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">เปิด %1$s ไม่ได้</string>
+    <string name="main_no_words">ไม่มีคำในข้อความ</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">แก้ไข</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
+    <string name="script_setup_mic">อนุญาตให้ใช้ไมโครโฟนเพื่อให้ Suflyor ได้ยินเสียงคุณ</string>
+    <string name="script_setup_a11y">เปิดบริการ Suflyor ในการช่วยเหลือพิเศษ ไม่เช่นนั้น Suflyor จะไม่ได้ยินเสียงคุณระหว่างบันทึก</string>
+    <string name="script_action_overlay">Suflyor ทับแอปอื่น</string>
+    <string name="script_launch_other">อื่นๆ</string>
+    <string name="script_action_rehearse">ซ้อม</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">ตัวอย่าง</string>
+    <string name="sample_script"># สคริปต์ตัวอย่าง\n\nสวัสดี! วันนี้ผมจะแสดงให้ดูว่าเครื่องบอกบทนี้ฟังเสียงคุณแล้วเลื่อนข้อความให้เองอย่างไร คุณจะได้ไม่ต้องคอยเลื่อนตาม\n\n**ลองอ่านสักสองสามบรรทัด** มองไปที่กล้อง แล้วเหลือบมองกลับมาที่ข้อความ ถ้าคุณอ่านพลาดแล้วเริ่มประโยคใหม่ ข้อความจะกระโดดกลับไปที่จุดเริ่มต้นของประโยคนั้น\n\n[หยุด พร้อมยิ้ม] และถ้าคุณเงียบไป ข้อความก็จะรอคุณเฉยๆ\n\nทีนี้ลองอ่านย่อหน้านี้ทับแอปกล้อง Instagram หรือ TikTok ดูสิ เครื่องบอกบทจะยังฟังเสียงคุณอยู่แม้ระหว่างที่คุณบันทึกวิดีโอ</string>
+</resources>
