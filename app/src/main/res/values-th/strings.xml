@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: หน้าต่างลอยและเสียง</string>
+    <string name="a11y_description">ให้ Suflyor ได้ยินเสียงคุณขณะที่แอปอื่นกำลังบันทึกวิดีโอ และแสดงข้อความของคุณทับหน้ากล้อง โดยทำงานในเฉพาะระหว่างที่ Suflyor กำลังทำงานอยู่ โดยจะดูว่าแอปใดอยู่บนหน้าจอ (เพื่อบันทึกล็อก) และรับปุ่มปรับระดับเสียง รีโมต Bluetooth และแป้นพิมพ์ที่ตั้งไว้ในการตั้งค่า ไม่ได้อ่านเนื้อหาบนหน้าจอ และไม่ส่งข้อมูลไปที่ใดเลย สิ่งที่เห็นและได้ยินจะอยู่บนโทรศัพท์ของคุณเท่านั้น</string>
+</resources>

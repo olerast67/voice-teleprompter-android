@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">กลับ</string>
+    <string name="common_cd_restart">กลับไปจุดเริ่มต้น</string>
+    <string name="common_cd_line_back">บรรทัดก่อนหน้า</string>
+    <string name="common_cd_line_forward">บรรทัดถัดไป</string>
+    <string name="common_cd_pause">หยุดชั่วคราว</string>
+    <string name="common_cd_resume">เล่นต่อ</string>
+    <string name="common_cd_scroll_mode">โหมดเลื่อนข้อความ: ตามเสียงพูด ความเร็ว หรือเสียง</string>
+    <string name="common_cancel">ยกเลิก</string>
+    <string name="common_delete">ลบ</string>
+    <string name="common_untitled">ไม่มีชื่อ</string>
+
+    <plurals name="words_count">
+        <item quantity="other">%d คำ</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">ข้อความ</string>
+    <string name="format_sample">มีมาในตัวอยู่แล้ว</string>
+
+    <string name="key_action_pause">หยุดชั่วคราว / เล่นต่อ</string>
+    <string name="key_action_back">บรรทัดก่อนหน้า</string>
+    <string name="key_action_forward">บรรทัดถัดไป</string>
+    <string name="key_action_restart">กลับไปจุดเริ่มต้น</string>
+    <string name="camera_target_camera">กล้อง</string>
+    <string name="camera_target_window_only">เฉพาะหน้าต่าง</string>
+
+    <string name="start_problem_no_host">เปิดบริการการช่วยเหลือพิเศษของ Suflyor หรืออนุญาตให้แสดงทับแอปอื่น</string>
+    <string name="start_problem_window_failed">แสดงหน้าต่าง Suflyor ไม่ได้ โปรดตรวจสอบบริการการช่วยเหลือพิเศษของ Suflyor</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">อัตโนมัติ</string>
+
+    <!-- Script sections (by headings) and the choice of microphone. -->
+    <string name="sections_title">ส่วน</string>
+    <string name="sections_chip">ส่วน %1$d/%2$d</string>
+    <string name="section_filmed">ถ่ายแล้ว</string>
+    <string name="sections_clear">ล้างเครื่องหมาย</string>
+    <string name="key_action_next_section">ส่วนถัดไป</string>
+    <string name="key_action_previous_section">ต้นส่วน / ส่วนก่อนหน้า</string>
+    <string name="mic_chip">ไมโครโฟน: %1$s</string>
+    <string name="mic_phone">โทรศัพท์</string>
+    <string name="mic_wired">หูฟังแบบมีสาย</string>
+    <string name="mic_usb">ไมโครโฟน USB</string>
+    <string name="mic_bluetooth">หูฟัง Bluetooth</string>
+    <string name="mic_not_connected">%1$s (ไม่ได้เชื่อมต่อ)</string>
+    <string name="common_undo">เลิกทำ</string>
+    <string name="common_copied">คัดลอกแล้ว</string>
+    <string name="script_copy_text">คัดลอกข้อความ</string>
+    <plurals name="library_deleted">
+        <item quantity="other">ลบสคริปต์แล้ว %1$d รายการ</item>
+    </plurals>
+</resources>

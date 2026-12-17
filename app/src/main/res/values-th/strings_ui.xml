@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">สคริปต์</string>
+    <string name="library_search_hint">ค้นหา</string>
+    <string name="library_search_empty">ไม่พบรายการ</string>
+    <string name="library_empty">ยังไม่มีสคริปต์</string>
+    <string name="library_cd_add">เพิ่มสคริปต์</string>
+    <string name="library_add_title">สคริปต์ใหม่</string>
+    <string name="library_add_file">เปิดไฟล์</string>
+    <string name="library_add_paste">วางจากคลิปบอร์ด</string>
+    <string name="library_add_paste_hint">ข้อความที่คัดลอกไว้จากแอปใดก็ได้</string>
+    <string name="library_add_write">เขียนเอง</string>
+    <string name="library_add_write_hint">พิมพ์หรือวางข้อความด้วยตัวเอง</string>
+    <string name="library_setup_title">ตั้งค่าการบันทึกทับแอปอื่น</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">เสร็จแล้ว %1$d จาก %2$d: ต้องใช้ไมโครโฟนและบริการ Suflyor</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">สคริปต์ใหม่</string>
+    <string name="editor_title_edit">แก้ไขสคริปต์</string>
+    <string name="editor_action_done">เสร็จ</string>
+    <string name="editor_discard_title">ทิ้งการเปลี่ยนแปลงที่ยังไม่ได้บันทึกไหม?</string>
+    <string name="editor_action_discard">ทิ้ง</string>
+    <string name="editor_keep_editing">แก้ไขต่อ</string>
+    <string name="editor_hint_title">ชื่อเรื่อง</string>
+    <string name="editor_hint_text">วางหรือพิมพ์ข้อความของคุณ ขึ้นย่อหน้าใหม่ในบรรทัดใหม่</string>
+    <string name="editor_syntax_help">**ตัวหนา**: เน้นข้อความ, # หัวข้อ, [หมายเหตุ]: แสดงบนจอ แต่จะไม่อ่านออกเสียง</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">กำลังเริ่ม…</string>
+    <string name="rehearsal_status_idle">ไม่ได้ฟังอยู่</string>
+    <string name="rehearsal_status_paused">หยุดชั่วคราว</string>
+    <string name="rehearsal_status_auto">ความเร็ว %1$d คำ/นาที</string>
+    <string name="rehearsal_status_mic_busy">มีแอปอื่นใช้ไมค์อยู่</string>
+    <string name="rehearsal_status_fallback">ไม่ได้ยินเสียงคุณ กำลังเลื่อนเอง</string>
+    <string name="rehearsal_status_listening">กำลังฟัง</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">ล็อก</string>
+    <string name="journal_clip_label">ล็อกของ Suflyor</string>
+    <string name="journal_toast_copied">คัดลอกล็อกแล้ว</string>
+    <string name="journal_cd_copy">คัดลอก</string>
+    <string name="journal_share_title">ส่งล็อก</string>
+    <string name="journal_cd_share">แชร์</string>
+    <string name="journal_cd_clear">ล้าง</string>
+    <string name="journal_confirm_clear">ล้างล็อกไหม?</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">ลด%1$s</string>
+    <string name="stepper_cd_increase">เพิ่ม%1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">การตั้งค่า</string>
+    <string name="settings_action_allow">อนุญาต</string>
+    <string name="settings_action_open">เปิด</string>
+
+    <string name="settings_section_readiness">พร้อมทำงานทับแอปอื่น</string>
+    <string name="settings_mic_title">ไมโครโฟน</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">แนะนำ: “ขณะใช้แอป”</string>
+    <string name="settings_a11y_title">บริการการช่วยเหลือพิเศษของ Suflyor</string>
+    <string name="settings_a11y_not_running">เปิดอยู่แต่ไม่ทำงาน โปรดปิดแล้วเปิดใหม่อีกครั้ง</string>
+    <string name="settings_a11y_hint">ถ้าไม่มีบริการนี้ Android จะปิดเสียงไมค์ขณะที่แอปอื่นกำลังบันทึกวิดีโอ</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">ถ้าสวิตช์เป็นสีเทา: การตั้งค่า → แอป → %1$s → ⋮ → “อนุญาตการตั้งค่าที่ถูกจำกัด”</string>
+    <string name="settings_app_info">ข้อมูลแอป</string>
+    <string name="settings_notifications_title">การแจ้งเตือน</string>
+    <string name="settings_notifications_hint">แสดงไอคอนในแถบการแจ้งเตือนขณะที่ Suflyor ฟังอยู่ พร้อมปุ่มหยุด</string>
+
+    <string name="settings_section_voice">การตามเสียงพูด</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">โหมดอัตโนมัติจะเลือกภาษาจากข้อความในสคริปต์ ตอนนี้: %1$s</string>
+    <string name="settings_speech_lang_name_ru">รัสเซีย</string>
+    <string name="settings_speech_lang_name_en">อังกฤษ</string>
+    <string name="settings_speech_lang_name_tr">ตุรกี</string>
+    <string name="settings_lead_title">เลื่อนนำหน้า</string>
+    <plurals name="settings_lead_value">
+        <item quantity="other">%d คำ</item>
+    </plurals>
+    <string name="settings_lead_hint">ข้อความจะเลื่อนนำหน้าส่วนที่รู้จำได้ไปไกลแค่ไหนขณะที่คุณพูด</string>
+    <string name="settings_highlight_title">เน้นคำถัดไป</string>
+    <string name="settings_highlight_hint">ถ้าปิด จะเน้นเฉพาะบรรทัดปัจจุบัน</string>
+    <string name="settings_hotwords_title">ช่วยให้รู้จำคำในสคริปต์ได้ดีขึ้น</string>
+    <string name="settings_hotwords_hint">รู้จักคำที่ไม่ค่อยพบบ่อยได้ดีขึ้น จะมีผลเมื่อเปิดแอปครั้งถัดไป</string>
+
+    <string name="settings_section_text">ข้อความ</string>
+    <string name="settings_phrase_title">หนึ่งวลีต่อหนึ่งบรรทัด</string>
+    <string name="settings_phrase_hint">แบ่งข้อความเป็นวลีที่พูดได้ในหนึ่งลมหายใจ</string>
+    <string name="settings_max_words_title">จำนวนคำต่อบรรทัด</string>
+    <string name="settings_max_words_value">ไม่เกิน %1$d</string>
+    <string name="settings_font_title">ขนาดตัวอักษร</string>
+
+    <string name="settings_section_tile">ไทล์ในการตั้งค่าด่วน</string>
+    <string name="settings_tile_hint">ดึงแถบการแจ้งเตือนลงมาแล้วแตะ “Suflyor” หน้าต่างที่มีสคริปต์ปัจจุบันจะขึ้นมาทับแอปที่เปิดอยู่ แตะอีกครั้งเพื่อหยุด</string>
+    <string name="settings_tile_add">เพิ่มไทล์ในการตั้งค่าด่วน</string>
+    <string name="settings_tile_manual">ดึงแถบการแจ้งเตือนลงมาจนสุด → ✎ (แก้ไข) → ลากไทล์ “Suflyor” ขึ้นไปไว้ด้านบน</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">เพิ่มไทล์ในการตั้งค่าด่วนแล้ว</string>
+    <string name="settings_tile_already_added">ไทล์นี้อยู่ในการตั้งค่าด่วนแล้ว</string>
+
+    <string name="settings_section_keys">รีโมตและปุ่ม</string>
+    <string name="settings_keys_title">ควบคุมด้วยปุ่ม</string>
+    <string name="settings_keys_hint">ปุ่มปรับระดับเสียง รีโมต Bluetooth แหวนรีโมต แป้นพิมพ์: ใช้ได้ทั้งในหน้าต่างลอยและเครื่องบอกบทแบบเต็มจอ</string>
+    <string name="settings_volume_keys_title">ใช้ปุ่มปรับระดับเสียงด้วย</string>
+    <string name="settings_volume_keys_hint">ปิดตัวเลือกนี้ ถ้ารีโมตของคุณใช้ปุ่มปรับระดับเสียงเพื่อเริ่มบันทึกกล้อง</string>
+    <string name="settings_key_waiting">กดปุ่มบนรีโมต…</string>
+    <string name="settings_key_none">ยังไม่ได้กำหนด</string>
+    <string name="settings_key_assign">กำหนด</string>
+    <string name="settings_keys_reset">คืนค่าปุ่มเป็นค่าเริ่มต้น</string>
+
+    <string name="settings_section_overlay">หน้าต่างลอย</string>
+    <string name="settings_rotate_title">หมุนเมื่อบันทึกแนวนอน</string>
+    <string name="settings_rotate_hint">เมื่อวางโทรศัพท์แนวนอน ข้อความจะย้ายไปอยู่ข้างเลนส์กล้องและหมุนตาม</string>
+    <string name="settings_lines_title">จำนวนบรรทัดในหน้าต่าง</string>
+    <string name="settings_side_width_title">ความกว้างหน้าต่างเมื่อวางแนวนอน</string>
+    <string name="settings_margin_start_title">ระยะขอบข้อความด้านซ้าย</string>
+    <string name="settings_margin_end_title">ระยะขอบข้อความด้านขวา</string>
+    <string name="settings_opacity_title">ความทึบของพื้นหลัง</string>
+    <string name="settings_opacity_hint">ยิ่งค่าต่ำ ยิ่งมองเห็นตัวคุณผ่านหน้าต่างได้ชัดขึ้น</string>
+    <string name="settings_diag_title">ข้อมูลวินิจฉัยในหน้าต่าง</string>
+    <string name="settings_diag_hint">แสดงสิ่งที่ Suflyor ได้ยิน และบอกว่ามีแอปใดบันทึกเสียงอยู่ด้วย</string>
+
+    <string name="settings_section_autoscroll">เลื่อนข้อความโดยไม่ใช้เสียง</string>
+    <string name="settings_wpm_title">ความเร็ว</string>
+    <string name="settings_wpm_hint">จำนวนคำต่อนาที: ใช้กับการเลื่อนอัตโนมัติและการประมาณเวลา</string>
+    <string name="settings_countdown_title">นับถอยหลังก่อนเริ่ม</string>
+    <string name="settings_countdown_off">ปิด</string>
+    <string name="settings_countdown_value">%1$d วินาที</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">นับ 3-2-1 ก่อนเริ่มเลื่อนอัตโนมัติ</string>
+
+    <string name="settings_section_mic">ไมโครโฟน</string>
+    <string name="settings_audio_source">แหล่งเสียง</string>
+    <string name="settings_source_speech">เสียงพูด</string>
+    <string name="settings_source_standard">มาตรฐาน</string>
+    <string name="settings_source_raw">ไม่ผ่านการประมวลผล</string>
+    <string name="settings_sample_rate">อัตราสุ่มตัวอย่าง</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">ช่วยเหลือโปรเจกต์</string>
+    <string name="settings_sum_help">ทดสอบบนโทรศัพท์ แปลภาษา งานที่ช่วยได้</string>
+    <string name="settings_section_about">เกี่ยวกับแอป</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">ภาษาของแอป</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">อังกฤษ</string>
+    <string name="settings_log_hint">สิ่งที่เกิดขึ้นกับไมโครโฟนและการรู้จำเสียง</string>
+    <string name="settings_about_version">Suflyor %1$s, ระบบรู้จำเสียงพูด: sherpa-onnx</string>
+    <string name="settings_about_models">โมเดลเสียงพูดที่มาในตัว: alphacep (ภาษารัสเซีย) และ icefall LibriSpeech (ภาษาอังกฤษ) ภายใต้สัญญาอนุญาต Apache-2.0 และ seda-v0.2-tiny โดย atasoglu (ภาษาตุรกี) ภายใต้ CC BY-SA 4.0</string>
+    <string name="rehearsal_status_error">เกิดข้อผิดพลาด ดูด้านล่าง</string>
+    <string name="rehearsal_status_sound">เลื่อนขณะที่คุณพูด %1$d คำ/นาที</string>
+    <string name="library_save_failed">บันทึกสคริปต์ไม่ได้: %1$s</string>
+    <string name="script_copy_title">%1$s (สำเนา)</string>
+    <string name="script_cd_share">แชร์ข้อความ</string>
+    <string name="script_cd_duplicate">ทำสำเนา</string>
+    <string name="script_share_title">ส่งสคริปต์</string>
+    <string name="backup_saved">บันทึกสคริปต์ลงไฟล์เก็บถาวรแล้ว: %1$d</string>
+    <string name="backup_failed">บันทึกไฟล์เก็บถาวรไม่ได้: %1$s</string>
+    <string name="backup_restored">กู้คืนสคริปต์แล้ว: %1$d</string>
+    <string name="backup_skipped">ข้าม (ว่างเปล่าหรือยาวเกินไป): %1$d</string>
+    <string name="backup_duplicates">ข้ามรายการที่ซ้ำ: %1$d</string>
+    <string name="backup_write_failed">บันทึกไม่ได้: %1$d</string>
+    <string name="settings_section_fullscreen">เครื่องบอกบทแบบเต็มจอ</string>
+    <string name="settings_mirror_title">กลับด้านข้อความ</string>
+    <string name="settings_section_scripts">สคริปต์</string>
+    <string name="settings_backup_title">บันทึกสคริปต์ทั้งหมด</string>
+    <string name="settings_backup_hint">ไฟล์ zip ที่มีไฟล์ Markdown หนึ่งไฟล์ต่อหนึ่งสคริปต์: ใช้ย้ายไปโทรศัพท์เครื่องใหม่หรือติดตั้งใหม่</string>
+    <string name="settings_restore_title">กู้คืนจากไฟล์เก็บถาวร</string>
+    <string name="settings_restore_hint">เพิ่มสคริปต์จากไฟล์ zip แบบนั้น โดยสคริปต์ที่คุณมีอยู่จะยังอยู่ครบ</string>
+    <string name="settings_link_site">เว็บไซต์</string>
+    <string name="settings_link_code">ซอร์สโค้ด</string>
+    <string name="settings_link_licenses">สัญญาอนุญาต</string>
+    <string name="settings_link_licenses_hint">ระบบรู้จำเสียงพูด โมเดล และไลบรารี</string>
+    <string name="settings_link_issue">รายงานปัญหา</string>
+    <string name="settings_link_issue_hint">บน GitHub โดยแนบล็อกจาก การตั้งค่า → เกี่ยวกับแอป → ล็อก → แชร์</string>
+    <string name="settings_link_phone_report">รายงานว่าแอปทำงานบนโทรศัพท์ของคุณเป็นอย่างไร</string>
+    <string name="settings_link_phone_report_hint">แบบฟอร์มบน GitHub ที่กรอกรุ่นโทรศัพท์และเวอร์ชัน Android ของเครื่องนี้ไว้ให้แล้ว</string>
+    <string name="settings_link_translate">แปล Suflyor</string>
+    <string name="settings_link_translate_hint">แปลเป็นภาษาของคุณบน GitHub แก้ไขข้อความได้ในเบราว์เซอร์</string>
+    <string name="settings_link_tasks">ช่วยเขียนโค้ด</string>
+    <string name="settings_link_tasks_hint">งานสำหรับผู้ร่วมพัฒนาใหม่บน GitHub</string>
+    <string name="settings_link_donate">สนับสนุนโปรเจกต์</string>
+    <string name="settings_link_donate_hint">Boosty, คริปโต: เงินบริจาคใช้เพิ่มภาษาใหม่และซื้อโทรศัพท์สำหรับทดสอบ</string>
+    <string name="settings_about_license">ซอฟต์แวร์เสรีภายใต้ GPL-3.0 ให้มาโดยไม่มีการรับประกัน</string>
+    <string name="editor_stats">%1$s, ≈%2$s ที่ %3$d คำ/นาที</string>
+    <string name="journal_crash_title">การทำงานครั้งล่าสุดจบลงด้วยการขัดข้อง</string>
+    <string name="journal_crash_hint">รายงานถูกเก็บไว้ในโทรศัพท์เครื่องนี้ และไม่มีเสียงที่ระบุตัวบุคคลได้ ชื่อแอป หรือชื่อสคริปต์อยู่ในรายงาน</string>
+    <string name="journal_crash_share">แชร์รายงาน</string>
+    <string name="settings_section_advanced">สำหรับผู้ใช้ขั้นสูง</string>
+    <string name="settings_sum_ready_all">ตั้งค่าครบแล้ว</string>
+    <string name="settings_sum_ready_part">เสร็จแล้ว %1$d จาก %2$d: แตะเพื่อตั้งค่าต่อให้เสร็จ</string>
+    <string name="settings_sum_overlay">บรรทัด: %1$d, ตัวอักษร %2$d, พื้นหลัง %3$d%%</string>
+    <string name="settings_sum_fullscreen">ตัวอักษร %1$d, กลับด้าน: %2$s</string>
+    <string name="settings_sum_voice">ภาษาของเสียงพูด: %1$s</string>
+    <string name="settings_sum_timed">%1$d คำ/นาที, นับถอยหลัง: %2$s</string>
+    <string name="settings_sum_text_phrases">วลีละไม่เกิน %1$d คำ</string>
+    <string name="settings_sum_text_paragraphs">แบ่งย่อหน้าตามข้อความต้นฉบับ</string>
+    <string name="settings_sum_keys_on">เปิด</string>
+    <string name="settings_sum_keys_off">ปิด</string>
+    <string name="settings_sum_scripts">บันทึกทั้งหมดเป็นไฟล์เก็บถาวร หรือกู้คืน</string>
+    <string name="settings_sum_advanced">แหล่งเสียงและอัตราสุ่มตัวอย่างของไมโครโฟน บรรทัดข้อมูลวินิจฉัย</string>
+    <string name="settings_sum_about">เวอร์ชัน %1$s, ล็อก, ลิงก์</string>
+    <string name="settings_overlay_page_hint">ปรับค่าเดียวกันนี้ได้ในหน้าต่างลอยด้วยปุ่ม Aa</string>
+    <string name="settings_fullscreen_page_hint">หน้าจอซ้อม: ใช้สำหรับฝึก หรือใช้กับโทรศัพท์ที่วางใต้กระจกเครื่องบอกบท ปรับค่าเดียวกันนี้ได้ที่เมนูมุมมองบนหน้าจอซ้อม</string>
+    <string name="settings_mirror_pick_hint">เลือกแบบที่ทำให้ข้อความในกระจกอ่านได้ถูกทิศ</string>
+    <string name="settings_speech_lang_default_title">ภาษาของเสียงพูดเริ่มต้น</string>
+    <string name="settings_speech_lang_default_hint">ใช้กับสคริปต์ที่ไม่ได้เลือกภาษาไว้ในหน้าสคริปต์</string>
+    <string name="settings_timed_page_hint">ใช้กับโหมดความเร็วและโหมดเสียง รวมถึงการประมาณความยาว ปรับความเร็วได้จากหน้าสคริปต์และในหน้าต่างด้วย</string>
+    <string name="settings_scripts_page_hint">เมนูเดียวกันนี้อยู่ในเมนู ⋮ ของรายการสคริปต์</string>
+    <string name="mirror_off">ปิด</string>
+    <string name="mirror_horizontal">แนวนอน</string>
+    <string name="mirror_vertical">แนวตั้ง</string>
+    <string name="mirror_both">ทั้งสองแบบ</string>
+    <string name="speed_value">%1$d คำ/นาที</string>
+    <string name="script_lang_chip">เสียงพูด: %1$s</string>
+    <string name="script_lang_sheet_title">ภาษาของเสียงพูดสำหรับสคริปต์นี้</string>
+    <string name="script_lang_sheet_hint">ระบบจะใช้โมเดลเสียงพูดของภาษานี้ในการฟัง และจับคู่กับนับคำตามกฎของภาษานั้น</string>
+    <string name="script_lang_follow">ตามการตั้งค่า (ตอนนี้คือ %1$s)</string>
+    <string name="script_speed_sheet_title">ความเร็วเมื่อไม่ใช้เสียง</string>
+    <string name="script_speed_sheet_hint">ใช้กับโหมดความเร็วและโหมดเสียง รวมถึงการประมาณความยาว</string>
+    <string name="library_cd_menu">เพิ่มเติม</string>
+    <string name="library_add_archive">จากไฟล์สำรอง</string>
+    <string name="library_add_archive_hint">ไฟล์ zip ที่บันทึกด้วย “บันทึกสคริปต์ทั้งหมด”</string>
+    <string name="rehearsal_view">มุมมอง</string>
+    <string name="rehearsal_hide_controls">ซ่อนปุ่มควบคุม</string>
+    <string name="rehearsal_show_controls">แสดงปุ่มควบคุม</string>
+    <string name="scroll_mode_voice">เสียงพูด</string>
+    <string name="scroll_mode_auto">ความเร็ว</string>
+    <string name="scroll_mode_sound">เสียง</string>
+    <string name="speed_unit">คำต่อนาที</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">ภาษาของเสียงพูด</string>
+    <string name="settings_packs_hint">ภาษารัสเซีย อังกฤษ และตุรกีมีมาในตัว ส่วนภาษาอื่นต้องดาวน์โหลดครั้งเดียว: เบราว์เซอร์จะบันทึกชุดเสียงพูด จากนั้นแตะ “ติดตั้งชุดที่ดาวน์โหลดแล้ว” แล้วเลือกไฟล์ หรือเปิดไฟล์ด้วย Suflyor จากรายการดาวน์โหลด ตัวแอป Suflyor เองไม่ได้เชื่อมต่ออินเทอร์เน็ต</string>
+    <string name="settings_pack_installed">ติดตั้งแล้ว, %1$s</string>
+    <string name="settings_pack_not_installed">ยังไม่ได้ติดตั้ง, ดาวน์โหลด %1$s</string>
+    <string name="settings_pack_update">มีเวอร์ชันใหม่, ดาวน์โหลด %1$s</string>
+    <string name="settings_pack_download">ดาวน์โหลด</string>
+    <string name="settings_pack_delete">ลบ</string>
+    <string name="settings_pack_confirm_delete">ลบชุดเสียงพูดภาษา%1$s (%2$s) ไหม?</string>
+    <string name="pack_delete_failed">ลบชุดเสียงพูดภาษา%1$s ไม่ได้</string>
+    <string name="settings_pack_install_file">ติดตั้งชุดที่ดาวน์โหลดแล้ว</string>
+    <string name="settings_pack_installing">กำลังติดตั้งชุดเสียงพูด… %1$s</string>
+    <string name="settings_pack_downloading">กำลังดาวน์โหลด… %1$s จาก %2$s</string>
+    <string name="settings_update_title">ตรวจสอบอัปเดต</string>
+    <string name="settings_update_installed">ติดตั้งอยู่: %1$s</string>
+    <string name="settings_update_checking">กำลังตรวจสอบบน GitHub…</string>
+    <string name="settings_update_latest">%1$s เป็นเวอร์ชันล่าสุดแล้ว</string>
+    <string name="settings_update_to">อัปเดตเป็น %1$s</string>
+    <string name="settings_update_size">%1$s จาก GitHub</string>
+    <string name="settings_update_installing">กำลังติดตั้ง…</string>
+    <string name="settings_update_failed">ไม่สำเร็จ: %1$s</string>
+    <string name="script_lang_pack_missing">ต้องดาวน์โหลด</string>
+    <string name="pack_installed">ติดตั้ง %1$s แล้ว</string>
+    <string name="pack_unknown_file">ไฟล์นี้ไม่ใช่ชุดเสียงพูดของ Suflyor หรือดาวน์โหลดมาไม่ครบ โปรดดาวน์โหลดใหม่</string>
+    <string name="pack_no_space">พื้นที่ไม่พอ: ชุดเสียงพูดต้องใช้ %1$s</string>
+    <string name="pack_cannot_open">เปิดชุดเสียงพูดไม่ได้</string>
+    <string name="pack_bad_contents">เนื้อหาในชุดเสียงพูดไม่ถูกต้อง</string>
+    <string name="pack_read_write_failed">อ่านหรือเขียนชุดเสียงพูดไม่ได้</string>
+    <string name="pack_move_failed">ย้ายชุดเสียงพูดไปยังตำแหน่งที่ต้องใช้ไม่ได้</string>
+    <string name="pack_deleted">ลบ %1$s แล้ว</string>
+    <string name="settings_packs_hint_online">เวอร์ชันนี้ไม่มีโมเดลเสียงพูดมาในตัว ให้ดาวน์โหลดชุดเสียงพูดของภาษาที่คุณอ่านเพียงครั้งเดียว ไฟล์มาจากรุ่นที่เผยแพร่ของ Suflyor บน GitHub และจะติดตั้งได้ก็ต่อเมื่อค่าตรวจสอบตรงกับค่าที่ฝังไว้ในแอป</string>
+    <string name="settings_ready_pack_hint">ต้องใช้ชุดเสียงพูดของภาษาที่คุณใช้</string>
+    <string name="settings_ready_state_done">เสร็จแล้ว</string>
+    <string name="settings_ready_state_todo">ต้องดำเนินการ</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">เสร็จแล้ว %1$d จาก %2$d: ต้องใช้ไมโครโฟน บริการ Suflyor และชุดเสียงพูด</string>
+    <string name="shoot_queue">คิวถ่ายทำ</string>
+    <string name="take_repeat">อ่านซ้ำ</string>
+    <string name="take_review">ทบทวนเทคที่ถ่าย</string>
+    <string name="take_skip">ข้าม</string>
+</resources>
