@@ -263,6 +263,8 @@
     <string name="pack_deleted">Sprachpaket für %1$s entfernt</string>
     <string name="settings_packs_hint_online">Diese Version enthält keine Spracherkennungsmodelle. Lade das Sprachpaket für die Sprache, in der du liest, einmal herunter: Es kommt aus den Suflyor-Releases auf GitHub und wird nur installiert, wenn es zur Prüfsumme in der App passt.</string>
     <string name="settings_ready_pack_hint">Benötigt das Sprachpaket für deine Sprache</string>
+    <string name="settings_ready_state_done">Erledigt</string>
+    <string name="settings_ready_state_todo">Aktion erforderlich</string>
     <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d von %2$d Schritten erledigt. Mikrofon, Suflyor-Dienst und ein Sprachpaket erforderlich.</string>
     <string name="shoot_queue">Drehreihenfolge</string>
     <string name="take_repeat">Wiederholt</string>

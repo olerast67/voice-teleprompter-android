@@ -251,6 +251,8 @@
     <string name="pack_deleted">%1$s removido</string>
     <string name="settings_packs_hint_online">Esta versão não tem modelos de voz. Baixe uma vez o pacote do idioma em que você lê: ele vem das versões do Suflyor no GitHub e só é instalado se corresponder à soma de verificação incluída no app.</string>
     <string name="settings_ready_pack_hint">Precisa do pacote de fala do seu idioma</string>
+    <string name="settings_ready_state_done">Concluído</string>
+    <string name="settings_ready_state_todo">Requer ação</string>
     <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d de %2$d concluídos: precisa do microfone, do serviço do Suflyor e de um pacote de fala</string>
     <string name="shoot_queue">Fila de gravação</string>
     <string name="take_repeat">Repetidas</string>

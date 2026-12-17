@@ -53,8 +53,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.olerast.suflyor.App
@@ -233,7 +235,7 @@ private fun ReadinessPage(readiness: Readiness, onRequestPermissions: () -> Unit
             stringResource(R.string.settings_app_info),
             style = MaterialTheme.typography.labelMedium,
             color = Palette.Accent,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp).clickable {
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp).clickable(role = Role.Button) {
                 context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri()))
             },
         )
@@ -264,7 +266,7 @@ private fun ReadinessPage(readiness: Readiness, onRequestPermissions: () -> Unit
             style = MaterialTheme.typography.labelMedium,
             color = Palette.OnAccent,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp).clip(RoundedCornerShape(12.dp))
-                .background(Palette.Accent).clickable { requestAddTile(context) }
+                .background(Palette.Accent).clickable(role = Role.Button) { requestAddTile(context) }
                 .padding(horizontal = 16.dp, vertical = 10.dp),
         )
     } else {
@@ -513,7 +515,7 @@ private fun KeysPage() {
         stringResource(R.string.settings_keys_reset),
         style = MaterialTheme.typography.labelMedium,
         color = Palette.Accent,
-        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp).clickable {
+        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp).clickable(role = Role.Button) {
             s.keyBindings = KeyBindings.DEFAULT
             KeyLearning.revision++
         },
@@ -774,7 +776,7 @@ private fun openUrl(context: Context, url: String) {
 
 @Composable
 private fun LinkRow(title: String, subtitle: String, onClick: () -> Unit) {
-    Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 10.dp)) {
+    Column(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(horizontal = 20.dp, vertical = 10.dp)) {
         Text(title, style = MaterialTheme.typography.bodyLarge)
         Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Palette.TextMuted)
     }
@@ -834,7 +836,13 @@ private fun openAppLanguageSettings(context: Context) {
 
 @Composable
 private fun ReadyRow(ok: Boolean, title: String, subtitle: String, action: String, onAction: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+    // The icon alone shows whether the step is done; TalkBack reads the state with the title instead.
+    val state = stringResource(if (ok) R.string.settings_ready_state_done else R.string.settings_ready_state_todo)
+    Row(
+        Modifier.fillMaxWidth().semantics(mergeDescendants = true) { stateDescription = state }
+            .padding(horizontal = 20.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Ic(if (ok) R.drawable.ic_check else R.drawable.ic_warning, null, tint = if (ok) Palette.Success else Palette.Accent, size = 22.dp)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
@@ -847,7 +855,7 @@ private fun ReadyRow(ok: Boolean, title: String, subtitle: String, action: Strin
                 style = MaterialTheme.typography.labelMedium,
                 color = Palette.OnAccent,
                 modifier = Modifier.padding(start = 10.dp).clip(RoundedCornerShape(12.dp)).background(Palette.Accent)
-                    .clickable(onClick = onAction).padding(horizontal = 14.dp, vertical = 8.dp),
+                    .clickable(role = Role.Button, onClick = onAction).padding(horizontal = 14.dp, vertical = 8.dp),
             )
         }
     }

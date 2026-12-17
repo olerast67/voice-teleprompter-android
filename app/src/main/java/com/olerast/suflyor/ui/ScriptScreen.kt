@@ -17,9 +17,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.clickable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
@@ -39,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -235,7 +237,8 @@ fun ScriptScreen(
             containerColor = Palette.Surface,
             contentColor = Palette.Text,
         ) {
-            Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
+            // A radio group, so TalkBack says which language is chosen: the check mark alone is silent.
+            Column(Modifier.verticalScroll(rememberScrollState()).selectableGroup().padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
                 Text(stringResource(R.string.script_lang_sheet_title), style = MaterialTheme.typography.titleLarge)
                 Text(
                     stringResource(R.string.script_lang_sheet_hint),
@@ -253,7 +256,7 @@ fun ScriptScreen(
                     }
                 ).forEach { (code, label) ->
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable {
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).selectable(selected = doc.speechLang == code, role = Role.RadioButton) {
                             showLang = false
                             app.scripts.setSpeechLang(scriptId, code)
                         }.padding(horizontal = 12.dp, vertical = 14.dp),

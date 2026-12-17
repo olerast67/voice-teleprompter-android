@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">รับสคริปต์จากบอต Telegram</string>
+    <string name="telegram_about">สคริปต์ที่ส่งไปยัง %1$s จะผ่านเซิร์ฟเวอร์ %2$s เซิร์ฟเวอร์จะลบสคริปต์เมื่อโทรศัพท์ที่เชื่อมต่อทุกเครื่องรับไปแล้ว หรืออย่างช้าที่สุดภายใน 7 วัน</string>
+    <string name="telegram_connect">เชื่อมต่อ Telegram</string>
+    <string name="telegram_open">เปิด Telegram</string>
+    <string name="telegram_code">ถ้าใช้ Telegram บนอุปกรณ์อื่น: ส่ง /link %1$s ไปที่บอต</string>
+    <string name="telegram_working">กำลังเชื่อมต่อเซิร์ฟเวอร์</string>
+    <string name="telegram_connected">เชื่อมต่อแล้ว: %1$s</string>
+    <string name="telegram_disconnect">ยกเลิกการเชื่อมต่อ</string>
+    <string name="telegram_offline">ไม่มีการเชื่อมต่ออินเทอร์เน็ต</string>
+    <string name="telegram_server_down">เซิร์ฟเวอร์ไม่ตอบสนอง</string>
+    <string name="telegram_busy">มีคำขอมากเกินไป จะลองใหม่ในอีกหนึ่งนาที</string>
+    <string name="telegram_unlinked">ยกเลิกการเชื่อมต่อใน Telegram แล้ว</string>
+    <string name="telegram_received">จาก Telegram: “%1$s”</string>
+    <string name="telegram_import_failed">เปิด “%1$s” จาก Telegram ไม่ได้: %2$s</string>
+    <string name="chat_sent">ส่งแล้ว</string>
+    <string name="send_chat">ส่งไปยัง Telegram</string>
+    <string name="telegram_background">สคริปต์จาก Telegram</string>
+    <string name="telegram_background_check">ตรวจสอบสคริปต์ใหม่ขณะปิดแอปอยู่</string>
+    <string name="telegram_send_rejected">เซิร์ฟเวอร์ไม่รับสคริปต์นี้</string>
+</resources>

@@ -258,6 +258,8 @@
     <string name="pack_deleted">%1$s: пакет удалён</string>
     <string name="settings_packs_hint_online">В этой версии моделей речи внутри нет. Один раз скачай пакет языка, на котором читаешь: он придёт из релизов Суфлёра на GitHub и установится, только если совпадёт с контрольной суммой, записанной в приложении.</string>
     <string name="settings_ready_pack_hint">Нужен пакет речи твоего языка</string>
+    <string name="settings_ready_state_done">Готово</string>
+    <string name="settings_ready_state_todo">Нужно сделать</string>
     <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">Готово %1$d из %2$d: нужны микрофон, служба «Суфлёр» и пакет речи</string>
     <string name="shoot_queue">Очередь съёмки</string>
     <string name="take_repeat">Повторы</string>
