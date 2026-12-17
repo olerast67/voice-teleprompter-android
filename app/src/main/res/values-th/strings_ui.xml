@@ -90,6 +90,7 @@
     <string name="settings_max_words_title">จำนวนคำต่อบรรทัด</string>
     <string name="settings_max_words_value">ไม่เกิน %1$d</string>
     <string name="settings_font_title">ขนาดตัวอักษร</string>
+    <string name="settings_line_spacing_title">ระยะห่างบรรทัด</string>
 
     <string name="settings_section_tile">ไทล์ในการตั้งค่าด่วน</string>
     <string name="settings_tile_hint">ดึงแถบการแจ้งเตือนลงมาแล้วแตะ “Suflyor” หน้าต่างที่มีสคริปต์ปัจจุบันจะขึ้นมาทับแอปที่เปิดอยู่ แตะอีกครั้งเพื่อหยุด</string>
