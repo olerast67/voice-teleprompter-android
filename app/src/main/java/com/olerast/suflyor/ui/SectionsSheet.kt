@@ -70,7 +70,7 @@ fun SectionsSheet(nextToken: Int, onDismiss: () -> Unit) {
             itemsIndexed(model.sections, key = { _, s -> s.key }) { i, section ->
                 val filmed = section.key in scripts.filmed
                 Row(
-                    Modifier.fillMaxWidth().clickable {
+                    Modifier.fillMaxWidth().clickable(role = Role.Button) {
                         app.engine.jumpToSection(section.first)
                         onDismiss()
                     }.padding(start = 20.dp, end = 8.dp),

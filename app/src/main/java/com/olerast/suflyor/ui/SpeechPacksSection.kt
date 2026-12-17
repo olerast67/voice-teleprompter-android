@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
@@ -105,7 +106,7 @@ fun SpeechPacksSection(onInstallFile: () -> Unit, onDownload: (SpeechPack) -> Un
         color = if (installing != null) Palette.TextMuted else Palette.OnAccent,
         modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp).clip(RoundedCornerShape(14.dp))
             .background(if (installing != null) Palette.SurfaceHigh else Palette.Accent)
-            .clickable(enabled = !SpeechPackUi.busy, onClick = onInstallFile).padding(horizontal = 16.dp, vertical = 12.dp),
+            .clickable(enabled = !SpeechPackUi.busy, role = Role.Button, onClick = onInstallFile).padding(horizontal = 16.dp, vertical = 12.dp),
     )
 }
 
@@ -159,7 +160,7 @@ private fun SmallButton(text: String, background: Color, foreground: Color, onCl
         style = MaterialTheme.typography.labelMedium,
         color = foreground,
         modifier = Modifier.padding(start = 10.dp).clip(RoundedCornerShape(12.dp)).background(background)
-            .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp),
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp),
     )
 }
 

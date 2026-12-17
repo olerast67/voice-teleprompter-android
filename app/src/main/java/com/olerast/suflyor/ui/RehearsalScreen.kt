@@ -43,6 +43,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -288,7 +289,7 @@ private fun ViewPart(state: SessionEngine.State, mirror: MirrorMode, onView: () 
             "${App.instance.scripts.model.sectionAt(state.nextToken) + 1}/${sections.size}",
             style = MaterialTheme.typography.labelLarge,
             modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(Palette.SurfaceHigh)
-                .clickable(onClick = onSections).semantics { contentDescription = title }
+                .clickable(role = Role.Button, onClick = onSections).semantics { contentDescription = title }
                 .padding(horizontal = 14.dp, vertical = 8.dp),
         )
         Spacer(Modifier.width(8.dp))
@@ -298,7 +299,7 @@ private fun ViewPart(state: SessionEngine.State, mirror: MirrorMode, onView: () 
         style = MaterialTheme.typography.labelLarge,
         color = if (mirror != MirrorMode.OFF) Palette.Accent else Palette.Text,
         modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(Palette.SurfaceHigh)
-            .clickable(onClick = onView).padding(horizontal = 14.dp, vertical = 8.dp),
+            .clickable(role = Role.Button, onClick = onView).padding(horizontal = 14.dp, vertical = 8.dp),
     )
     Spacer(Modifier.width(8.dp))
     RoundIcon(R.drawable.ic_fullscreen, stringResource(R.string.rehearsal_hide_controls), onHide, size = 36.dp)

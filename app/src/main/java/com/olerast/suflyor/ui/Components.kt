@@ -121,7 +121,7 @@ fun Card(
     Surface(
         color = color,
         shape = shape,
-        modifier = modifier.clip(shape).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
+        modifier = modifier.clip(shape).then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier),
     ) { content() }
 }
 
@@ -140,7 +140,7 @@ fun ActionButton(
     val bg = if (primary) Palette.Accent else Palette.Surface
     val fg = if (primary) Palette.OnAccent else Palette.Text
     Row(
-        modifier.fillMaxWidth().height(58.dp).clip(shape).background(bg).clickable(onClick = onClick).padding(horizontal = 20.dp),
+        modifier.fillMaxWidth().height(58.dp).clip(shape).background(bg).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 20.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Ic(icon, null, tint = fg)
@@ -215,7 +215,7 @@ fun RoundIcon(
     tint: Color = Palette.Text,
 ) {
     Box(
-        modifier.size(size).clip(CircleShape).background(bg).clickable(onClick = onClick),
+        modifier.size(size).clip(CircleShape).background(bg).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Ic(res, description, tint = tint, size = size * 0.55f) }
 }
