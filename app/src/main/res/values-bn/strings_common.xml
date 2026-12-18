@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cd_back">পিছনে</string>
+    <string name="common_cd_restart">শুরুতে ফিরে যান</string>
+    <string name="common_cd_line_back">আগের লাইন</string>
+    <string name="common_cd_line_forward">পরের লাইন</string>
+    <string name="common_cd_pause">বিরতি</string>
+    <string name="common_cd_resume">আবার চালু করুন</string>
+    <string name="common_cd_scroll_mode">স্ক্রল মোড: কণ্ঠ, গতি বা শব্দ</string>
+    <string name="common_cancel">বাতিল</string>
+    <string name="common_delete">মুছে ফেলুন</string>
+    <string name="common_untitled">শিরোনামহীন</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d শব্দ</item>
+        <item quantity="other">%d শব্দ</item>
+    </plurals>
+
+    <string name="format_typed">টেক্সট</string>
+    <string name="format_sample">বিল্ট-ইন</string>
+
+    <string name="key_action_pause">বিরতি / আবার চালু</string>
+    <string name="key_action_back">আগের লাইন</string>
+    <string name="key_action_forward">পরের লাইন</string>
+    <string name="key_action_restart">শুরুতে ফিরে যান</string>
+    <string name="camera_target_camera">ক্যামেরা</string>
+    <string name="camera_target_window_only">শুধু উইন্ডো</string>
+
+    <string name="start_problem_no_host">Suflyor অ্যাক্সেসিবিলিটি সার্ভিস চালু করুন অথবা অন্য অ্যাপের ওপর দেখানোর অনুমতি দিন</string>
+    <string name="start_problem_window_failed">Suflyor উইন্ডো দেখানো যায়নি। Suflyor অ্যাক্সেসিবিলিটি সার্ভিসটি দেখুন।</string>
+
+    <string name="speech_lang_auto">স্বয়ংক্রিয়</string>
+
+    <string name="sections_title">অংশসমূহ</string>
+    <string name="sections_chip">অংশ %1$d/%2$d</string>
+    <string name="section_filmed">ধারণ করা হয়েছে</string>
+    <string name="sections_clear">চিহ্ন মুছুন</string>
+    <string name="key_action_next_section">পরের অংশ</string>
+    <string name="key_action_previous_section">অংশের শুরু / আগের অংশ</string>
+    <string name="mic_chip">মাইক্রোফোন: %1$s</string>
+    <string name="mic_phone">ফোন</string>
+    <string name="mic_wired">তারযুক্ত হেডসেট</string>
+    <string name="mic_usb">USB মাইক্রোফোন</string>
+    <string name="mic_bluetooth">ব্লুটুথ হেডসেট</string>
+    <string name="mic_not_connected">%1$s (সংযুক্ত নয়)</string>
+    <string name="common_undo">ফিরিয়ে আনুন</string>
+    <string name="common_copied">কপি হয়েছে</string>
+    <string name="script_copy_text">লেখা কপি করুন</string>
+    <plurals name="library_deleted">
+        <item quantity="one">%1$dটি স্ক্রিপ্ট মুছে ফেলা হয়েছে</item>
+        <item quantity="other">%1$dটি স্ক্রিপ্ট মুছে ফেলা হয়েছে</item>
+    </plurals>
+</resources>
