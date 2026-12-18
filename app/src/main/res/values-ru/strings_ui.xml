@@ -89,6 +89,7 @@
     <string name="settings_max_words_title">Слов в строке</string>
     <string name="settings_max_words_value">до %1$d</string>
     <string name="settings_font_title">Размер текста</string>
+    <string name="settings_line_spacing_title">Межстрочный интервал</string>
 
     <string name="settings_section_tile">Плитка в шторке</string>
     <string name="settings_tile_hint">Опусти шторку и нажми «Суфлёр». Окно с текущим сценарием появится поверх открытого приложения. Нажми ещё раз, чтобы остановить.</string>

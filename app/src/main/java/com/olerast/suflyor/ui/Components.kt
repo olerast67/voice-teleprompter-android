@@ -293,6 +293,7 @@ fun Prompter(
             }
             v.linesAbove = linesAbove
             v.wordHighlight = highlight
+            v.lineSpacing = App.instance.settings.lineSpacingPct / 100f
             v.mirrorX = mirrorX
             v.mirrorY = mirrorY
             v.setProgress(nextToken)

@@ -86,6 +86,7 @@
     <string name="settings_max_words_title">줄당 단어 수</string>
     <string name="settings_max_words_value">최대 %1$d개</string>
     <string name="settings_font_title">글자 크기</string>
+    <string name="settings_line_spacing_title">줄 간격</string>
 
     <string name="settings_section_tile">빠른 설정 타일</string>
     <string name="settings_tile_hint">알림창을 내리고 “Suflyor”를 누르면 열려 있는 앱 위에 현재 원고 창이 나타납니다. 다시 누르면 중지됩니다.</string>

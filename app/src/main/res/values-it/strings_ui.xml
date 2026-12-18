@@ -92,6 +92,7 @@
     <string name="settings_max_words_title">Parole per riga</string>
     <string name="settings_max_words_value">fino a %1$d</string>
     <string name="settings_font_title">Dimensione del testo</string>
+    <string name="settings_line_spacing_title">Interlinea</string>
 
     <string name="settings_section_tile">Riquadro delle impostazioni rapide</string>
     <string name="settings_tile_hint">Abbassa il pannello delle notifiche e tocca «Suflyor». Sopra l\'app aperta compare una finestra con il copione corrente. Tocca di nuovo per chiuderla.</string>

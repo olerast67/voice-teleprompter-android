@@ -93,6 +93,7 @@
     <string name="settings_max_words_title">Słowa w wierszu</string>
     <string name="settings_max_words_value">do %1$d</string>
     <string name="settings_font_title">Rozmiar tekstu</string>
+    <string name="settings_line_spacing_title">Interlinia</string>
 
     <string name="settings_section_tile">Kafelek szybkich ustawień</string>
     <string name="settings_tile_hint">Rozwiń panel powiadomień i dotknij kafelka „Suflyor”. Nad otwartą aplikacją pojawi się okno z bieżącym scenariuszem. Dotknij ponownie, aby je zamknąć.</string>

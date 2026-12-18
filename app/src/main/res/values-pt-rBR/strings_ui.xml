@@ -82,6 +82,7 @@
     <string name="settings_max_words_title">Palavras por linha</string>
     <string name="settings_max_words_value">até %1$d</string>
     <string name="settings_font_title">Tamanho do texto</string>
+    <string name="settings_line_spacing_title">Espaçamento entre linhas</string>
 
     <string name="settings_section_tile">Bloco das Configurações rápidas</string>
     <string name="settings_tile_hint">Puxe a barra de notificações e toque em “Suflyor”: uma janela com o roteiro atual aparece sobre o app aberto. Toque de novo para parar.</string>

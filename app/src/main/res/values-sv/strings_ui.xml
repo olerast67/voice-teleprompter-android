@@ -91,6 +91,7 @@
     <string name="settings_max_words_title">Ord per rad</string>
     <string name="settings_max_words_value">upp till %1$d</string>
     <string name="settings_font_title">Textstorlek</string>
+    <string name="settings_line_spacing_title">Radavstånd</string>
 
     <string name="settings_section_tile">Knapp i snabbinställningarna</string>
     <string name="settings_tile_hint">Dra ned aviseringspanelen och tryck på ”Suflyor”. Ett fönster med det aktuella manuset visas ovanpå den öppna appen. Tryck igen för att stoppa.</string>

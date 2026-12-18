@@ -285,6 +285,7 @@ private fun OverlayPage() {
     var lines by remember { mutableIntStateOf(s.overlayLines) }
     var sideWidth by remember { mutableIntStateOf(s.overlaySideWidthPct) }
     var font by remember { mutableIntStateOf(s.fontSp) }
+    var spacing by remember { mutableIntStateOf(s.lineSpacingPct) }
     var alpha by remember { mutableIntStateOf(s.overlayAlpha) }
     var autoRotate by remember { mutableStateOf(s.autoRotate) }
     Hint(stringResource(R.string.settings_overlay_page_hint))
@@ -312,6 +313,13 @@ private fun OverlayPage() {
         onPlus = { font = (font + 2).coerceAtMost(48); s.fontSp = font },
     )
     StepperRow(
+        stringResource(R.string.settings_line_spacing_title),
+        stringResource(R.string.settings_percent_value, spacing),
+        null,
+        onMinus = { spacing = (spacing - 10).coerceAtLeast(100); s.lineSpacingPct = spacing },
+        onPlus = { spacing = (spacing + 10).coerceAtMost(160); s.lineSpacingPct = spacing },
+    )
+    StepperRow(
         stringResource(R.string.settings_opacity_title),
         stringResource(R.string.settings_percent_value, alpha),
         stringResource(R.string.settings_opacity_hint),
@@ -328,12 +336,20 @@ private fun OverlayPage() {
 private fun FullScreenPage() {
     val s = App.instance.settings
     var font by remember { mutableIntStateOf(s.fullScreenFontSp) }
+    var spacing by remember { mutableIntStateOf(s.lineSpacingPct) }
     val mirror by s.mirrorMode.collectAsState()
     Hint(stringResource(R.string.settings_fullscreen_page_hint))
     StepperRow(
         stringResource(R.string.settings_font_title), "$font", null,
         onMinus = { font = (font - 4).coerceAtLeast(FULLSCREEN_MIN_FONT_SP); s.fullScreenFontSp = font },
         onPlus = { font = (font + 4).coerceAtMost(FULLSCREEN_MAX_FONT_SP); s.fullScreenFontSp = font },
+    )
+    StepperRow(
+        stringResource(R.string.settings_line_spacing_title),
+        stringResource(R.string.settings_percent_value, spacing),
+        null,
+        onMinus = { spacing = (spacing - 10).coerceAtLeast(100); s.lineSpacingPct = spacing },
+        onPlus = { spacing = (spacing + 10).coerceAtMost(160); s.lineSpacingPct = spacing },
     )
     Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
         Text(stringResource(R.string.settings_mirror_title), style = MaterialTheme.typography.bodyLarge)

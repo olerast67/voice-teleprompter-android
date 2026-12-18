@@ -101,6 +101,10 @@ class Settings(context: Context) {
     var fontSp: Int
         get() = prefs.getInt("fontSp", 26)
         set(v) = prefs.edit { putInt("fontSp", v) }
+    /** Line spacing of the prompter text in percent (100 to 160, step 10). */
+    var lineSpacingPct: Int
+        get() = prefs.getInt("lineSpacingPct", 112)
+        set(v) = prefs.edit { putInt("lineSpacingPct", v) }
     var overlayLines: Int
         get() = prefs.getInt("overlayLines", 3)
         set(v) = prefs.edit { putInt("overlayLines", v) }

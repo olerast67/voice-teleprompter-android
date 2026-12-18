@@ -93,6 +93,7 @@
     <string name="settings_max_words_title">Слів у рядку</string>
     <string name="settings_max_words_value">до %1$d</string>
     <string name="settings_font_title">Розмір тексту</string>
+    <string name="settings_line_spacing_title">Міжрядковий інтервал</string>
 
     <string name="settings_section_tile">Плитка швидких налаштувань</string>
     <string name="settings_tile_hint">Опустіть шторку й торкніться «Suflyor». Поверх відкритого застосунку з’явиться вікно з поточним сценарієм. Торкніться ще раз, щоб зупинити.</string>

@@ -92,6 +92,7 @@
     <string name="settings_max_words_title">Palabras por línea</string>
     <string name="settings_max_words_value">hasta %1$d</string>
     <string name="settings_font_title">Tamaño del texto</string>
+    <string name="settings_line_spacing_title">Interlineado</string>
 
     <string name="settings_section_tile">Botón de ajustes rápidos</string>
     <string name="settings_tile_hint">Desliza el panel hacia abajo y toca «Suflyor» para abrir una ventana con el guion actual sobre la aplicación que estés usando. Toca de nuevo para detenerlo.</string>

@@ -88,6 +88,7 @@
     <string name="settings_max_words_title">Satır başına kelime</string>
     <string name="settings_max_words_value">en fazla %1$d</string>
     <string name="settings_font_title">Metin boyutu</string>
+    <string name="settings_line_spacing_title">Satır aralığı</string>
 
     <string name="settings_section_tile">Hızlı Ayarlar kutucuğu</string>
     <string name="settings_tile_hint">Bildirim panelini indirin ve “Suflyor”a dokunun. Açık uygulamanın üzerinde geçerli senaryoyu içeren bir pencere açılır. Durdurmak için tekrar dokunun.</string>

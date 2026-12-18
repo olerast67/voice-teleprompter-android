@@ -92,6 +92,7 @@
     <string name="settings_max_words_title">Mots par ligne</string>
     <string name="settings_max_words_value">jusqu\'à %1$d</string>
     <string name="settings_font_title">Taille du texte</string>
+    <string name="settings_line_spacing_title">Interligne</string>
 
     <string name="settings_section_tile">Tuile des paramètres rapides</string>
     <string name="settings_tile_hint">Déroulez le volet des notifications et touchez la tuile « Suflyor ». Une fenêtre contenant le script en cours s\'affiche par-dessus l\'application ouverte. Touchez à nouveau pour la fermer.</string>
