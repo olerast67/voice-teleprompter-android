@@ -81,6 +81,7 @@
     <string name="settings_max_words_title">প্রতি লাইনে শব্দ</string>
     <string name="settings_max_words_value">সর্বোচ্চ %1$d</string>
     <string name="settings_font_title">লেখার আকার</string>
+    <string name="settings_line_spacing_title">লাইনের ব্যবধান</string>
 
     <string name="settings_section_tile">দ্রুত সেটিংস টাইল</string>
     <string name="settings_tile_hint">ওপর থেকে টেনে “Suflyor”-এ ছুঁয়ে দিন। চলতি স্ক্রিপ্টসহ একটি উইন্ডো খোলা অ্যাপের ওপর আসবে। থামাতে আবার ছুঁয়ে দিন।</string>
