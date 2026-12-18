@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Floating window, Quick Settings tile, session notification, microphone errors, key names. -->
+<resources>
+    <!-- Floating window buttons (read by TalkBack). The A−/A+ buttons show their label as text. -->
+    <string name="overlay_cd_lock">Blocare: atingerile ajung la aplicația de dedesubt</string>
+    <string name="overlay_cd_close">Închide</string>
+    <string name="overlay_cd_unlock">Deblochează fereastra</string>
+
+    <!-- Status next to the level meter. It shares a row with eight buttons: keep it to about 10 characters. -->
+    <string name="overlay_status_starting">pornire…</string>
+    <string name="overlay_status_stopped">oprit</string>
+    <string name="overlay_status_paused">pauză</string>
+    <string name="overlay_status_auto">viteză</string>
+    <string name="overlay_status_mic_busy">micr. ocupat</string>
+    <string name="overlay_status_cant_hear">nu aude</string>
+    <string name="overlay_status_listening">ascultă</string>
+
+    <string name="overlay_toast_closed_a11y_off">Fereastra Suflyor s-a închis: serviciul de accesibilitate a fost dezactivat</string>
+
+    <!-- Quick Settings tile. The subtitle shows the script title when not running. -->
+    <string name="tile_label">Suflyor</string>
+    <string name="tile_subtitle_listening">Ascultă</string>
+
+    <!-- Notification while the window is over other apps -->
+    <string name="notification_channel_session">Suflyor rulează</string>
+    <string name="notification_session_title">Suflyor ascultă</string>
+    <string name="notification_session_text">Fereastra plutitoare este activă</string>
+    <string name="notification_action_stop">Oprește</string>
+
+    <!-- Why listening failed; shown in the window's diagnostics line -->
+    <string name="session_error_asr_failed">Recunoașterea vorbirii nu s-a încărcat: %1$s</string>
+    <string name="session_error_rate_unsupported">Microfonul nu acceptă %1$d Hz</string>
+    <string name="session_error_recorder_create">AudioRecord nu a putut fi creat: %1$s</string>
+    <string name="session_error_recorder_init">AudioRecord nu s-a inițializat (lipsește permisiunea pentru microfon?)</string>
+    <string name="session_error_record_start">Înregistrarea nu a putut porni: %1$s</string>
+    <string name="session_error_mic_busy">Android nu a pornit înregistrarea: altă aplicație folosește microfonul</string>
+    <string name="session_error_mic_read">Eroare la citirea microfonului: %1$d</string>
+    <string name="session_error_audio_failed">Procesarea audio s-a oprit: %1$s</string>
+
+    <!-- Hardware keys in Settings → Remote and buttons. Enter, Page Up/Down, arrows and Play/Pause are not translated. -->
+    <string name="key_name_volume_up">Volum +</string>
+    <string name="key_name_volume_down">Volum −</string>
+    <string name="key_name_space">Spațiu</string>
+    <string name="key_name_dpad_center">Centrul D-pad</string>
+    <string name="key_name_next_track">Piesa următoare</string>
+    <string name="key_name_previous_track">Piesa anterioară</string>
+    <string name="key_name_headset">Butonul căștilor</string>
+    <string name="key_name_fast_forward">Derulare înainte</string>
+    <string name="key_name_rewind">Derulare înapoi</string>
+    <string name="key_name_gamepad_a">Gamepad A</string>
+    <string name="overlay_status_error">eroare</string>
+    <string name="overlay_status_sound">după sunet</string>
+    <string name="overlay_cd_tune">Mărimea textului, rânduri, fundal, viteză</string>
+    <string name="overlay_tune_font">Text</string>
+    <string name="overlay_tune_lines">Rânduri</string>
+    <string name="overlay_tune_width">Lățime</string>
+    <string name="overlay_tune_background">Fundal</string>
+    <string name="overlay_tune_speed">Viteză</string>
+    <string name="overlay_tune_margin_start">Stânga</string>
+    <string name="overlay_tune_margin_end">Dreapta</string>
+
+    <!-- Speech packs -->
+    <string name="session_error_pack_missing">Este necesar un pachet de vorbire pentru %1$s: Setări → Urmărirea vocii → Limbi de vorbire</string>
+    <string name="section_eta">Timp rămas din secțiune</string>
+</resources>
