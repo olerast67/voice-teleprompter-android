@@ -2,6 +2,10 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## Unreleased
+
+- For developers: an APK built on a computer with the Android NDK is now the same as the one from GitHub. Before, `libonnxruntime.so` differed in its section name table.
+
 ## 0.28 — 2026-12-18
 
 - **Line spacing** from 100% to 160% for the window over apps and for the full-screen prompter, in Settings. Thanks to @kumarideepika07345-collab (#176).

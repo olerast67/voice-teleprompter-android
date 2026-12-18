@@ -107,6 +107,9 @@ android {
         jniLibs {
             // The JNI library links only onnxruntime; sherpa-onnx's C and C++ API libraries are not used.
             excludes += listOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so")
+            // The libraries come already stripped. A computer with the NDK would strip them again and change
+            // libonnxruntime.so, so the APK would differ from the one GitHub builds without the NDK.
+            keepDebugSymbols += "**/*.so"
         }
     }
 
