@@ -279,6 +279,9 @@ private fun ReadinessPage(readiness: Readiness, onRequestPermissions: () -> Unit
     }
 }
 
+/** Steps of the line spacing setting; 112 is the default, so it stays reachable after a change. */
+private val LINE_SPACINGS = listOf(100, 112, 120, 130, 140, 150, 160)
+
 @Composable
 private fun OverlayPage() {
     val s = App.instance.settings
@@ -316,8 +319,8 @@ private fun OverlayPage() {
         stringResource(R.string.settings_line_spacing_title),
         stringResource(R.string.settings_percent_value, spacing),
         null,
-        onMinus = { spacing = (spacing - 10).coerceAtLeast(100); s.lineSpacingPct = spacing },
-        onPlus = { spacing = (spacing + 10).coerceAtMost(160); s.lineSpacingPct = spacing },
+        onMinus = { spacing = LINE_SPACINGS.lastOrNull { it < spacing } ?: spacing; s.lineSpacingPct = spacing },
+        onPlus = { spacing = LINE_SPACINGS.firstOrNull { it > spacing } ?: spacing; s.lineSpacingPct = spacing },
     )
     StepperRow(
         stringResource(R.string.settings_opacity_title),
@@ -348,8 +351,8 @@ private fun FullScreenPage() {
         stringResource(R.string.settings_line_spacing_title),
         stringResource(R.string.settings_percent_value, spacing),
         null,
-        onMinus = { spacing = (spacing - 10).coerceAtLeast(100); s.lineSpacingPct = spacing },
-        onPlus = { spacing = (spacing + 10).coerceAtMost(160); s.lineSpacingPct = spacing },
+        onMinus = { spacing = LINE_SPACINGS.lastOrNull { it < spacing } ?: spacing; s.lineSpacingPct = spacing },
+        onPlus = { spacing = LINE_SPACINGS.firstOrNull { it > spacing } ?: spacing; s.lineSpacingPct = spacing },
     )
     Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
         Text(stringResource(R.string.settings_mirror_title), style = MaterialTheme.typography.bodyLarge)

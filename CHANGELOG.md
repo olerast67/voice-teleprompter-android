@@ -2,6 +2,12 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.28 — 2026-12-18
+
+- **Line spacing** from 100% to 160% for the window over apps and for the full-screen prompter, in Settings. Thanks to @kumarideepika07345-collab (#176).
+- **Interface in Thai**, thanks to @Thakonkert (#174), **and in Bengali**, thanks to @XD4RK-W4RR10R (#175). The menus are now in 15 languages.
+- TalkBack announces the app's own buttons as buttons, reads which scripts are in the shooting queue and which speech language is chosen, and says which setup steps are done. Thanks to @FayazNoor (#172, #173).
+
 ## 0.27 — 2026-12-15
 
 - **Swipe a script left to delete it**, with "Undo" for 8 seconds instead of a confirmation.
