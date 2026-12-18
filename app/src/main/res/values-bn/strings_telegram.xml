@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Telegram বট থেকে স্ক্রিপ্ট</string>
+    <string name="telegram_about">%1$s-এ পাঠানো স্ক্রিপ্ট %2$s সার্ভার দিয়ে আসে। সংযুক্ত সব ফোন নিয়ে নিলে সার্ভার স্ক্রিপ্টটি মুছে ফেলে, সর্বোচ্চ 7 দিন পর।</string>
+    <string name="telegram_connect">Telegram সংযুক্ত করুন</string>
+    <string name="telegram_open">Telegram খুলুন</string>
+    <string name="telegram_code">অন্য ডিভাইসে Telegram: বটকে পাঠান /link %1$s</string>
+    <string name="telegram_working">সার্ভারে সংযুক্ত হচ্ছে</string>
+    <string name="telegram_connected">সংযুক্ত: %1$s</string>
+    <string name="telegram_disconnect">সংযোগ বিচ্ছিন্ন করুন</string>
+    <string name="telegram_offline">ইন্টারনেট সংযোগ নেই</string>
+    <string name="telegram_server_down">সার্ভার সাড়া দিচ্ছে না</string>
+    <string name="telegram_busy">অনুরোধ অনেক বেশি, এক মিনিট পর আবার চেষ্টা করা হচ্ছে</string>
+    <string name="telegram_unlinked">Telegram-এ সংযোগ বিচ্ছিন্ন করা হয়েছে</string>
+    <string name="telegram_received">Telegram থেকে: “%1$s”</string>
+    <string name="telegram_import_failed">Telegram থেকে “%1$s” খোলেনি: %2$s</string>
+    <string name="chat_sent">পাঠানো হয়েছে</string>
+    <string name="send_chat">Telegram-এ পাঠান</string>
+    <string name="telegram_background">Telegram স্ক্রিপ্ট</string>
+    <string name="telegram_background_check">অ্যাপ বন্ধ থাকলেও স্ক্রিপ্ট খুঁজুন</string>
+    <string name="telegram_send_rejected">সার্ভার স্ক্রিপ্টটি গ্রহণ করেনি</string>
+</resources>
