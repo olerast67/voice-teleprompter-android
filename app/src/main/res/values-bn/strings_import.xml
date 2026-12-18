@@ -26,7 +26,7 @@
 
     <string name="import_warning_pdf_paragraphs">PDF-এর লাইন থেকে অনুচ্ছেদ আবার তৈরি করা হয়েছে। লেখা কীভাবে ভাগ হয়েছে দেখে নিন।</string>
     <plurals name="import_warning_docx_tables">
-        <item quantity="one">নথিতে একটি টেবিল আছে: এর ঘরগুলো ক্রম অনুযায়ী সাধারণ লেখা হিসেবে দেখানো হচ্ছে।</item>
+        <item quantity="one">নথিতে %1$dটি টেবিল আছে: এর ঘরগুলো ক্রম অনুযায়ী সাধারণ লেখা হিসেবে দেখানো হচ্ছে।</item>
         <item quantity="other">নথিতে %1$dটি টেবিল আছে: সেগুলোর ঘর ক্রম অনুযায়ী সাধারণ লেখা হিসেবে দেখানো হচ্ছে।</item>
     </plurals>
 

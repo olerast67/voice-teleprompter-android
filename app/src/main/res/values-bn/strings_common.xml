@@ -47,7 +47,7 @@
     <string name="common_copied">কপি হয়েছে</string>
     <string name="script_copy_text">লেখা কপি করুন</string>
     <plurals name="library_deleted">
-        <item quantity="one">স্ক্রিপ্ট মুছে ফেলা হয়েছে</item>
+        <item quantity="one">%1$dটি স্ক্রিপ্ট মুছে ফেলা হয়েছে</item>
         <item quantity="other">%1$dটি স্ক্রিপ্ট মুছে ফেলা হয়েছে</item>
     </plurals>
 </resources>
