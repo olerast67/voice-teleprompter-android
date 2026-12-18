@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">Scenarii</string>
+    <string name="library_search_hint">Căutare</string>
+    <string name="library_search_empty">Nu s-a găsit nimic</string>
+    <string name="library_empty">Încă nu există scenarii.</string>
+    <string name="library_cd_add">Adaugă un scenariu</string>
+    <string name="library_add_title">Scenariu nou</string>
+    <string name="library_add_file">Deschide un fișier</string>
+    <string name="library_add_paste">Lipește din clipboard</string>
+    <string name="library_add_paste_hint">Text copiat în orice aplicație</string>
+    <string name="library_add_write">Scrie</string>
+    <string name="library_add_write_hint">Tastați sau lipiți textul</string>
+    <string name="library_setup_title">Configurați înregistrarea peste alte aplicații</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">Gata %1$d din %2$d: sunt necesare microfonul și serviciul Suflyor</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">Scenariu nou</string>
+    <string name="editor_title_edit">Editare scenariu</string>
+    <string name="editor_action_done">Gata</string>
+    <string name="editor_discard_title">Renunțați la modificările nesalvate?</string>
+    <string name="editor_action_discard">Renunță</string>
+    <string name="editor_keep_editing">Continuă editarea</string>
+    <string name="editor_hint_title">Titlu</string>
+    <string name="editor_hint_text">Lipiți sau tastați textul. Începeți fiecare paragraf pe un rând nou.</string>
+    <string name="editor_syntax_help">**aldin**: accent, # titlu, [notă]: afișată, nu citită cu voce tare</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">pornire…</string>
+    <string name="rehearsal_status_idle">nu ascultă</string>
+    <string name="rehearsal_status_paused">pauză</string>
+    <string name="rehearsal_status_auto">viteză %1$d cuvinte/min</string>
+    <string name="rehearsal_status_mic_busy">altă aplicație folosește microfonul</string>
+    <string name="rehearsal_status_fallback">nu vă aud, derulez singur</string>
+    <string name="rehearsal_status_listening">ascultă</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">Jurnal</string>
+    <string name="journal_clip_label">Jurnal Suflyor</string>
+    <string name="journal_toast_copied">Jurnal copiat</string>
+    <string name="journal_cd_copy">Copiază</string>
+    <string name="journal_share_title">Trimite jurnalul</string>
+    <string name="journal_cd_share">Partajează</string>
+    <string name="journal_cd_clear">Golește</string>
+    <string name="journal_confirm_clear">Goliți jurnalul?</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">Micșorează %1$s</string>
+    <string name="stepper_cd_increase">Mărește %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Setări</string>
+    <string name="settings_action_allow">Permite</string>
+    <string name="settings_action_open">Deschide</string>
+
+    <string name="settings_section_readiness">Pregătit pentru lucrul peste alte aplicații</string>
+    <string name="settings_mic_title">Microfon</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">Cea mai bună alegere: „În timp ce folosiți aplicația”</string>
+    <string name="settings_a11y_title">Serviciul de accesibilitate Suflyor</string>
+    <string name="settings_a11y_not_running">Activat, dar nu rulează. Dezactivați-l și activați-l din nou</string>
+    <string name="settings_a11y_hint">Fără el, Android oprește microfonul cât timp altă aplicație filmează</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">Dacă butonul este gri: Setări → Aplicații → %1$s → ⋮ → „Permiteți setările restricționate”.</string>
+    <string name="settings_app_info">Informații despre aplicație</string>
+    <string name="settings_notifications_title">Notificări</string>
+    <string name="settings_notifications_hint">O pictogramă în bara de notificări cât timp Suflyor ascultă, cu un buton Oprește</string>
+
+    <string name="settings_section_voice">Urmărirea vocii</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">Automat o alege după textul scenariului, acum: %1$s</string>
+    <string name="settings_speech_lang_name_ru">rusă</string>
+    <string name="settings_speech_lang_name_en">engleză</string>
+    <string name="settings_speech_lang_name_tr">turcă</string>
+    <string name="settings_lead_title">Anticipare</string>
+    <plurals name="settings_lead_value">
+        <item quantity="one">%d cuvânt</item>
+        <item quantity="few">%d cuvinte</item>
+        <item quantity="other">%d de cuvinte</item>
+    </plurals>
+    <string name="settings_lead_hint">Cât de mult o ia textul înaintea celor recunoscute în timp ce vorbiți</string>
+    <string name="settings_highlight_title">Evidențiază cuvântul următor</string>
+    <string name="settings_highlight_hint">Altfel este marcat doar rândul curent</string>
+    <string name="settings_hotwords_title">Prioritate pentru cuvintele din scenariu</string>
+    <string name="settings_hotwords_hint">Mai bun la cuvintele rare. Intră în vigoare la următoarea pornire a aplicației</string>
+
+    <string name="settings_section_text">Text</string>
+    <string name="settings_phrase_title">O frază pe rând</string>
+    <string name="settings_phrase_hint">Împarte textul în fraze pe care le puteți spune dintr-o suflare</string>
+    <string name="settings_max_words_title">Cuvinte pe rând</string>
+    <string name="settings_max_words_value">până la %1$d</string>
+    <string name="settings_font_title">Mărimea textului</string>
+    <string name="settings_line_spacing_title">Spațiere între rânduri</string>
+
+    <string name="settings_section_tile">Comandă în Setări rapide</string>
+    <string name="settings_tile_hint">Trageți în jos bara de notificări și atingeți „Suflyor”. Peste aplicația deschisă apare o fereastră cu scenariul curent. Atingeți din nou pentru a opri.</string>
+    <string name="settings_tile_add">Adaugă comanda în Setări rapide</string>
+    <string name="settings_tile_manual">Trageți bara de notificări până jos → ✎ (editare) → mutați comanda „Suflyor” în sus.</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">Comanda a fost adăugată în Setări rapide</string>
+    <string name="settings_tile_already_added">Comanda este deja în Setări rapide</string>
+
+    <string name="settings_section_keys">Telecomandă și butoane</string>
+    <string name="settings_keys_title">Control cu butoane</string>
+    <string name="settings_keys_hint">Volum, telecomandă Bluetooth, inel, tastatură: în fereastra plutitoare și în prompterul pe tot ecranul</string>
+    <string name="settings_volume_keys_title">Și butoanele de volum</string>
+    <string name="settings_volume_keys_hint">Dezactivați dacă telecomanda pornește filmarea cu un buton de volum</string>
+    <string name="settings_key_waiting">Apăsați un buton pe telecomandă…</string>
+    <string name="settings_key_none">neatribuit</string>
+    <string name="settings_key_assign">Atribuie</string>
+    <string name="settings_keys_reset">Resetează butoanele la valorile implicite</string>
+
+    <string name="settings_section_overlay">Fereastra plutitoare</string>
+    <string name="settings_rotate_title">Rotire pentru filmare orizontală</string>
+    <string name="settings_rotate_hint">Telefon așezat pe o parte: textul se mută lângă obiectiv și se rotește</string>
+    <string name="settings_lines_title">Rânduri în fereastră</string>
+    <string name="settings_side_width_title">Lățimea ferestrei în modul orizontal</string>
+    <string name="settings_margin_start_title">Marginea din stânga a textului</string>
+    <string name="settings_margin_end_title">Marginea din dreapta a textului</string>
+    <string name="settings_opacity_title">Opacitatea fundalului</string>
+    <string name="settings_opacity_hint">O valoare mai mică vă permite să vă vedeți prin fereastră</string>
+    <string name="settings_diag_title">Diagnostic în fereastră</string>
+    <string name="settings_diag_hint">Ce aude Suflyor și cine altcineva înregistrează audio</string>
+
+    <string name="settings_section_autoscroll">Derulare fără voce</string>
+    <string name="settings_wpm_title">Viteză</string>
+    <string name="settings_wpm_hint">Cuvinte pe minut: pentru derularea automată și estimarea duratei</string>
+    <string name="settings_countdown_title">Numărătoare inversă la pornire</string>
+    <string name="settings_countdown_off">dezactivată</string>
+    <string name="settings_countdown_value">%1$d s</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">3-2-1 înainte de pornirea derulării automate</string>
+
+    <string name="settings_section_mic">Microfon</string>
+    <string name="settings_audio_source">Sursă audio</string>
+    <string name="settings_source_speech">Vorbire</string>
+    <string name="settings_source_standard">Standard</string>
+    <string name="settings_source_raw">Neprocesat</string>
+    <string name="settings_sample_rate">Rata de eșantionare</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">Ajutați proiectul</string>
+    <string name="settings_sum_help">Test pe telefon, traducere, sarcini</string>
+    <string name="settings_section_about">Despre</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">Limba aplicației</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">Română</string>
+    <string name="settings_log_hint">Ce s-a întâmplat cu microfonul și recunoașterea</string>
+    <string name="settings_about_version">Suflyor %1$s, recunoașterea vorbirii: sherpa-onnx</string>
+    <string name="settings_about_models">Modele de vorbire incluse: alphacep (rusă) și icefall LibriSpeech (engleză) sub Apache-2.0, seda-v0.2-tiny de atasoglu (turcă) sub CC BY-SA 4.0.</string>
+    <string name="rehearsal_status_error">eroare, vedeți mai jos</string>
+    <string name="rehearsal_status_sound">cât vorbiți, %1$d cuvinte/min</string>
+    <string name="library_save_failed">Scenariul nu a putut fi salvat: %1$s</string>
+    <string name="script_copy_title">%1$s (copie)</string>
+    <string name="script_cd_share">Partajează textul</string>
+    <string name="script_cd_duplicate">Duplică</string>
+    <string name="script_share_title">Trimite scenariul</string>
+    <string name="backup_saved">Scenarii salvate în arhivă: %1$d</string>
+    <string name="backup_failed">Arhiva nu a putut fi salvată: %1$s</string>
+    <string name="backup_restored">Scenarii restaurate: %1$d.</string>
+    <string name="backup_skipped">Omise (goale sau prea lungi): %1$d.</string>
+    <string name="backup_duplicates">Duplicate omise: %1$d.</string>
+    <string name="backup_write_failed">Nu s-au putut salva: %1$d.</string>
+    <string name="settings_section_fullscreen">Prompter pe tot ecranul</string>
+    <string name="settings_mirror_title">Text în oglindă</string>
+    <string name="settings_section_scripts">Scenarii</string>
+    <string name="settings_backup_title">Salvează toate scenariile</string>
+    <string name="settings_backup_hint">Un zip cu câte un fișier Markdown pentru fiecare scenariu: pentru un telefon nou sau o reinstalare</string>
+    <string name="settings_restore_title">Restaurează din arhivă</string>
+    <string name="settings_restore_hint">Adaugă scenariile dintr-un astfel de zip; cele existente rămân</string>
+    <string name="settings_link_site">Site web</string>
+    <string name="settings_link_code">Cod sursă</string>
+    <string name="settings_link_licenses">Licențe</string>
+    <string name="settings_link_licenses_hint">Recunoașterea vorbirii, modele și biblioteci</string>
+    <string name="settings_link_issue">Raportați o problemă</string>
+    <string name="settings_link_issue_hint">Pe GitHub; atașați jurnalul din Setări, Despre, Jurnal, Partajează</string>
+    <string name="settings_link_phone_report">Spuneți cum funcționează pe telefonul dvs.</string>
+    <string name="settings_link_phone_report_hint">Un formular GitHub cu modelul acestui telefon și versiunea Android deja completate</string>
+    <string name="settings_link_translate">Traduceți Suflyor</string>
+    <string name="settings_link_translate_hint">În limba dvs., pe GitHub; textele pot fi editate în browser</string>
+    <string name="settings_link_tasks">Ajutați cu codul</string>
+    <string name="settings_link_tasks_hint">Sarcini pentru contribuitori noi pe GitHub</string>
+    <string name="settings_link_donate">Susțineți proiectul</string>
+    <string name="settings_link_donate_hint">Boosty, cripto: donațiile plătesc limbi noi și telefoane de test</string>
+    <string name="settings_about_license">Software liber sub GPL-3.0, oferit fără garanție.</string>
+    <string name="editor_stats">%1$s, ≈%2$s la %3$d cuvinte/min</string>
+    <string name="journal_crash_title">Data trecută aplicația s-a închis neașteptat</string>
+    <string name="journal_crash_hint">Raportul este păstrat pe acest telefon. Vorbirea recunoscută, numele aplicațiilor și titlurile scenariilor nu sunt incluse.</string>
+    <string name="journal_crash_share">Partajează raportul</string>
+    <string name="settings_section_advanced">Pentru utilizatori avansați</string>
+    <string name="settings_sum_ready_all">Totul este configurat</string>
+    <string name="settings_sum_ready_part">Gata %1$d din %2$d: atingeți pentru a finaliza</string>
+    <string name="settings_sum_overlay">Rânduri: %1$d, text %2$d, fundal %3$d%%</string>
+    <string name="settings_sum_fullscreen">Text %1$d, oglindă: %2$s</string>
+    <string name="settings_sum_voice">Limba vorbirii: %1$s</string>
+    <string name="settings_sum_timed">%1$d cuvinte/min, numărătoare inversă: %2$s</string>
+    <string name="settings_sum_text_phrases">Fraze de până la %1$d cuvinte</string>
+    <string name="settings_sum_text_paragraphs">Paragrafe ca în text</string>
+    <string name="settings_sum_keys_on">Activat</string>
+    <string name="settings_sum_keys_off">Dezactivat</string>
+    <string name="settings_sum_scripts">Salvați totul într-o arhivă sau restaurați</string>
+    <string name="settings_sum_advanced">Sursa și rata microfonului, linia de diagnostic</string>
+    <string name="settings_sum_about">Versiunea %1$s, jurnal, linkuri</string>
+    <string name="settings_overlay_page_hint">Aceleași setări pot fi schimbate direct în fereastra plutitoare, cu butonul Aa.</string>
+    <string name="settings_fullscreen_page_hint">Ecranul de repetiție: pentru exersare sau pentru telefonul pus sub sticla teleprompterului. Aceleași setări sunt și la Vizualizare pe ecranul de repetiție.</string>
+    <string name="settings_mirror_pick_hint">Alegeți varianta în care textul se citește corect în sticlă.</string>
+    <string name="settings_speech_lang_default_title">Limba implicită a vorbirii</string>
+    <string name="settings_speech_lang_default_hint">Pentru scenariile la care nu este aleasă nicio limbă pe ecranul scenariului.</string>
+    <string name="settings_timed_page_hint">Pentru modurile Viteză și Sunet și pentru estimarea duratei. Viteza se schimbă și pe ecranul scenariului și în fereastră.</string>
+    <string name="settings_scripts_page_hint">Același lucru este în meniul ⋮ al listei de scenarii.</string>
+    <string name="mirror_off">Dezactivată</string>
+    <string name="mirror_horizontal">Orizontală</string>
+    <string name="mirror_vertical">Verticală</string>
+    <string name="mirror_both">Ambele</string>
+    <string name="speed_value">%1$d cuvinte/min</string>
+    <string name="script_lang_chip">Vorbire: %1$s</string>
+    <string name="script_lang_sheet_title">Limba vorbirii pentru acest scenariu</string>
+    <string name="script_lang_sheet_hint">Ascultă modelul de vorbire al acestei limbi, iar cuvintele sunt potrivite și numărate după regulile ei.</string>
+    <string name="script_lang_follow">Ca în Setări (acum %1$s)</string>
+    <string name="script_speed_sheet_title">Viteza fără voce</string>
+    <string name="script_speed_sheet_hint">Pentru modurile Viteză și Sunet și pentru estimarea duratei.</string>
+    <string name="library_cd_menu">Mai multe</string>
+    <string name="library_add_archive">Dintr-o copie de rezervă</string>
+    <string name="library_add_archive_hint">Un zip salvat cu Salvează toate scenariile</string>
+    <string name="rehearsal_view">Vizualizare</string>
+    <string name="rehearsal_hide_controls">Ascunde comenzile</string>
+    <string name="rehearsal_show_controls">Arată comenzile</string>
+    <string name="scroll_mode_voice">Voce</string>
+    <string name="scroll_mode_auto">Viteză</string>
+    <string name="scroll_mode_sound">Sunet</string>
+    <string name="speed_unit">cuvinte pe minut</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">Limbi de vorbire</string>
+    <string name="settings_packs_hint">Rusa, engleza și turca sunt incluse. Celelalte limbi se descarcă o singură dată: browserul salvează pachetul, apoi atingeți „Instalează pachetul descărcat” și alegeți fișierul sau deschideți-l cu Suflyor din descărcări. Suflyor însuși nu are acces la internet.</string>
+    <string name="settings_pack_installed">Instalat, %1$s</string>
+    <string name="settings_pack_not_installed">Neinstalat, descărcare de %1$s</string>
+    <string name="settings_pack_update">Versiune nouă, descărcare de %1$s</string>
+    <string name="settings_pack_download">Descarcă</string>
+    <string name="settings_pack_delete">Șterge</string>
+    <string name="settings_pack_confirm_delete">Ștergeți pachetul de vorbire %1$s (%2$s)?</string>
+    <string name="pack_delete_failed">Pachetul de vorbire %1$s nu a putut fi șters.</string>
+    <string name="settings_pack_install_file">Instalează pachetul descărcat</string>
+    <string name="settings_pack_installing">Se instalează pachetul… %1$s</string>
+    <string name="settings_pack_downloading">Se descarcă… %1$s din %2$s</string>
+    <string name="settings_update_title">Verifică actualizările</string>
+    <string name="settings_update_installed">Instalat: %1$s</string>
+    <string name="settings_update_checking">Se verifică GitHub…</string>
+    <string name="settings_update_latest">%1$s este cea mai nouă versiune</string>
+    <string name="settings_update_to">Actualizează la %1$s</string>
+    <string name="settings_update_size">%1$s, de pe GitHub</string>
+    <string name="settings_update_installing">Se instalează…</string>
+    <string name="settings_update_failed">Nu a funcționat: %1$s</string>
+    <string name="script_lang_pack_missing">necesită descărcare</string>
+    <string name="pack_installed">%1$s instalat</string>
+    <string name="pack_unknown_file">Acest fișier nu este un pachet de vorbire Suflyor sau descărcarea este incompletă. Descărcați-l din nou.</string>
+    <string name="pack_no_space">Spațiu insuficient: pachetul necesită %1$s</string>
+    <string name="pack_cannot_open">Pachetul de vorbire nu a putut fi deschis.</string>
+    <string name="pack_bad_contents">Pachetul de vorbire are un conținut nevalid.</string>
+    <string name="pack_read_write_failed">Pachetul de vorbire nu a putut fi citit sau scris.</string>
+    <string name="pack_move_failed">Pachetul de vorbire nu a putut fi mutat la locul lui.</string>
+    <string name="pack_deleted">%1$s eliminat</string>
+    <string name="settings_packs_hint_online">Această versiune nu conține modele de vorbire. Descărcați o singură dată pachetul limbii în care citiți: vine din versiunile Suflyor de pe GitHub și se instalează doar dacă suma de control corespunde celei incluse în aplicație.</string>
+    <string name="settings_ready_pack_hint">Este necesar pachetul de vorbire al limbii dvs.</string>
+    <string name="settings_ready_state_done">Gata</string>
+    <string name="settings_ready_state_todo">Necesită acțiune</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">Gata %1$d din %2$d: sunt necesare microfonul, serviciul Suflyor și un pachet de vorbire</string>
+    <string name="shoot_queue">Coada de filmare</string>
+    <string name="take_repeat">Repetată</string>
+    <string name="take_review">Revizuirea dublei</string>
+    <string name="take_skip">Omisă</string>
+</resources>
