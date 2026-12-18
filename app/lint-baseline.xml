@@ -13,17 +13,6 @@
     </issue>
 
     <issue
-        id="InlinedApi"
-        message="Field requires API level 33 (current min is 29): `android.content.Context#RECEIVER_NOT_EXPORTED`"
-        errorLine1="        appContext.registerReceiver(receiver, IntentFilter(Intent.ACTION_SCREEN_OFF), Context.RECEIVER_NOT_EXPORTED)"
-        errorLine2="                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/olerast/suflyor/overlay/OverlayHost.kt"
-            line="115"
-            column="87"/>
-    </issue>
-
-    <issue
         id="NewApi"
         message="Call requires API level 35 (current min is 29): `android.graphics.pdf.PdfRenderer.Page#getTextContents`"
         errorLine1="        readPages(r.pageCount) { i -> r.openPage(i).use { page -> page.textContents.joinToString(&quot;\n&quot;) { it.text } } }"
@@ -109,39 +98,6 @@
             file="src/main/java/com/olerast/suflyor/doc/PdfTextExtractor.kt"
             line="47"
             column="109"/>
-    </issue>
-
-    <issue
-        id="StartActivityAndCollapseDeprecated"
-        message="TileService#startActivityAndCollapse(Intent) is deprecated. Use TileService#startActivityAndCollapse(PendingIntent) instead."
-        errorLine1="            startActivityAndCollapse(intent)"
-        errorLine2="                                     ~~~~~~">
-        <location
-            file="src/main/java/com/olerast/suflyor/overlay/PrompterTileService.kt"
-            line="43"
-            column="38"/>
-    </issue>
-
-    <issue
-        id="UnusedAttribute"
-        message="Attribute `localeConfig` is only used in API level 33 and higher (current min is 29)"
-        errorLine1="        android:localeConfig=&quot;@xml/locales_config&quot;"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/AndroidManifest.xml"
-            line="28"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="UnusedAttribute"
-        message="Attribute `isAccessibilityTool` is only used in API level 31 and higher (current min is 29)"
-        errorLine1="    android:isAccessibilityTool=&quot;false&quot;"
-        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/xml/accessibility_service.xml"
-            line="11"
-            column="5"/>
     </issue>
 
     <issue
@@ -241,28 +197,6 @@
             file="src/main/java/com/olerast/suflyor/overlay/OverlayHost.kt"
             line="31"
             column="5"/>
-    </issue>
-
-    <issue
-        id="ByteOrderMark"
-        message="Found byte-order-mark in the middle of a file"
-        errorLine1="                    ch == &apos;⁠&apos; || ch == &apos;﻿&apos; -> Unit"
-        errorLine2="                                        ~">
-        <location
-            file="src/main/java/com/olerast/suflyor/doc/ScriptDocument.kt"
-            line="43"
-            column="41"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
-        message="Number formatting does not take into account locale settings. Consider using `String.format` instead."
-        errorLine1="            countdown.text = s.countdown.toString()"
-        errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/olerast/suflyor/overlay/OverlayController.kt"
-            line="500"
-            column="30"/>
     </issue>
 
 </issues>

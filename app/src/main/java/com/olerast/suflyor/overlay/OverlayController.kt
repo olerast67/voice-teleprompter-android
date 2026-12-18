@@ -29,6 +29,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.annotation.StringRes
+import java.util.Locale
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -559,7 +560,7 @@ class OverlayController(private val context: Context, private val windowType: In
         prompter.setProgress(s.nextToken)
         renderSection(s)
         if (s.countdown > 0) {
-            countdown.text = s.countdown.toString()
+            countdown.text = String.format(Locale.getDefault(), "%d", s.countdown)
             countdown.visibility = View.VISIBLE
         } else {
             countdown.visibility = View.GONE
