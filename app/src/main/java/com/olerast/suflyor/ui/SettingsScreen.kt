@@ -350,7 +350,7 @@ private fun FullScreenPage() {
         null,
         onMinus = { spacing = (spacing - 10).coerceAtLeast(100); s.lineSpacingPct = spacing },
         onPlus = { spacing = (spacing + 10).coerceAtMost(160); s.lineSpacingPct = spacing },
-)
+    )
     Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
         Text(stringResource(R.string.settings_mirror_title), style = MaterialTheme.typography.bodyLarge)
         Text(stringResource(R.string.settings_mirror_pick_hint), style = MaterialTheme.typography.bodyMedium, color = Palette.TextMuted)

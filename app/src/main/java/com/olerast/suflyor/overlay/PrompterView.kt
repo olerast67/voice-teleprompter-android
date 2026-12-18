@@ -201,7 +201,8 @@ class PrompterView(context: Context) : View(context) {
             canvas.translate(textLeft.toFloat(), paddingTop - posY)
             if (model.tokens.isNotEmpty() && nextToken < model.tokens.size) {
                 val top = l.getLineTop(currentLine).toFloat()
-                val bottom = l.getLineBottom(currentLine).toFloat() - (lineSpacing - 1f) * lineHeightPx / lineSpacing
+                // Not getLineBottom: it includes the line spacing on every line but the last.
+                val bottom = top + paint.fontMetricsInt.let { it.descent - it.ascent }
                 // The bar stands where the line starts: on the right for Hebrew and other right-to-left text.
                 val rtl = l.getParagraphDirection(currentLine) == android.text.Layout.DIR_RIGHT_TO_LEFT
                 val x = if (rtl) l.width + dp(9f) - dp(3.5f) else -dp(9f)
