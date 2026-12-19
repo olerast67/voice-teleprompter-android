@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">سيناريوهات</string>
+    <string name="library_search_hint">بحث</string>
+    <string name="library_search_empty">لم يتم العثور على شيء</string>
+    <string name="library_empty">لا توجد سيناريوهات بعد.</string>
+    <string name="library_cd_add">إضافة سيناريو</string>
+    <string name="library_add_title">سيناريو جديد</string>
+    <string name="library_add_file">فتح ملف</string>
+    <string name="library_add_paste">لصق من الحافظة</string>
+    <string name="library_add_paste_hint">نص منسوخ في أي تطبيق</string>
+    <string name="library_add_write">كتابة</string>
+    <string name="library_add_write_hint">اكتب أو الصق النص بنفسك</string>
+    <string name="library_setup_title">إعداد التسجيل فوق التطبيقات الأخرى</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d من %2$d اكتمل: يحتاج ميكروفون وخدمة Suflyor</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">سيناريو جديد</string>
+    <string name="editor_title_edit">تحرير سيناريو</string>
+    <string name="editor_action_done">تم</string>
+    <string name="editor_discard_title">التخلص من التغييرات غير المحفوظة؟</string>
+    <string name="editor_action_discard">تخلص</string>
+    <string name="editor_keep_editing">متابعة التحرير</string>
+    <string name="editor_hint_title">عنوان</string>
+    <string name="editor_hint_text">الصق أو اكتب نصك. ابدأ كل فقرة في سطر جديد.</string>
+    <string name="editor_syntax_help">**عريض**: تأكيد، # عنوان، [ملاحظة]: يعرض، لا يقرأ</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">بدء…</string>
+    <string name="rehearsal_status_idle">لا يستمع</string>
+    <string name="rehearsal_status_paused">متوقف مؤقتاً</string>
+    <string name="rehearsal_status_auto">سرعة %1$d wpm</string>
+    <string name="rehearsal_status_mic_busy">تطبيق آخر يستخدم الميكروفون</string>
+    <string name="rehearsal_status_fallback">لا أسمعك، أمرر ذاتياً</string>
+    <string name="rehearsal_status_listening">جاري الاستماع</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">سجل</string>
+    <string name="journal_clip_label">سجل Suflyor</string>
+    <string name="journal_toast_copied">تم نسخ السجل</string>
+    <string name="journal_cd_copy">نسخ</string>
+    <string name="journal_share_title">إرسال السجل</string>
+    <string name="journal_cd_share">مشاركة</string>
+    <string name="journal_cd_clear">مسح</string>
+    <string name="journal_confirm_clear">مسح السجل؟</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">تقليل %1$s</string>
+    <string name="stepper_cd_increase">زيادة %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">إعدادات</string>
+    <string name="settings_action_allow">سماح</string>
+    <string name="settings_action_open">فتح</string>
+
+    <string name="settings_section_readiness">جاهز للعمل فوق التطبيقات الأخرى</string>
+    <string name="settings_mic_title">ميكروفون</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">أفضل خيار: "أثناء استخدام التطبيق"</string>
+    <string name="settings_a11y_title">خدمة وصول Suflyor</string>
+    <string name="settings_a11y_not_running">مفعل لكن لا يعمل. أوقفه وشغله مرة أخرى</string>
+    <string name="settings_a11y_hint">بدونه، Android يكتم الميكروفون بينما تطبيق آخر يسجل فيديو</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">إذا كان المفتاح رمادي: الإعدادات → التطبيقات → %1$s → ⋮ → "السماح بالإعدادات المقيدة".</string>
+    <string name="settings_app_info">معلومات التطبيق</string>
+    <string name="settings_notifications_title">إشعارات</string>
+    <string name="settings_notifications_hint">أيقونة في لوحة الإشعارات بينما Suflyor يستمع، مع زر إيقاف</string>
+
+    <string name="settings_section_voice">متابعة الصوت</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">يختار تلقائياً من نص السيناريو، الآن: %1$s</string>
+    <string name="settings_speech_lang_name_ru">روسية</string>
+    <string name="settings_speech_lang_name_en">إنجليزية</string>
+    <string name="settings_speech_lang_name_tr">تركية</string>
+    <string name="settings_lead_title">تقدم</string>
+    <plurals name="settings_lead_value">
+        <item quantity="zero">%d كلمة</item>
+        <item quantity="one">%d كلمة</item>
+        <item quantity="two">%d كلمتين</item>
+        <item quantity="few">%d كلمات</item>
+        <item quantity="many">%d كلمة</item>
+        <item quantity="other">%d كلمة</item>
+    </plurals>
+    <string name="settings_lead_hint">إلى أي مدى يسبق النص ما تم التعرف عليه أثناء التحدث</string>
+    <string name="settings_highlight_title">تمييز الكلمة التالية</string>
+    <string name="settings_highlight_hint">إلا ذلك، فقط السطر الحالي يُعلَّم</string>
+    <string name="settings_hotwords_title">تعزيز كلمات السيناريو</string>
+    <string name="settings_hotwords_hint">أفضل للكلمات النادرة. يسري عند إعادة تشغيل التطبيق</string>
+
+    <string name="settings_section_text">نص</string>
+    <string name="settings_phrase_title">عبارة واحدة لكل سطر</string>
+    <string name="settings_phrase_hint">قسّم النص إلى عبارات يمكنك قولها في نفس واحد</string>
+    <string name="settings_max_words_title">كلمات لكل سطر</string>
+    <string name="settings_max_words_value">حتى %1$d</string>
+    <string name="settings_font_title">حجم النص</string>
+    <string name="settings_line_spacing_title">تباعد الأسطر</string>
+
+    <string name="settings_section_tile">بلاطة الإعدادات السريعة</string>
+    <string name="settings_tile_hint">اسحب الظل للأسفل واضغط "Suflyor". نافذة بالسيناريو الحالي تظهر فوق التطبيق المفتوح. اضغط مرة أخرى للإيقاف.</string>
+    <string name="settings_tile_add">إضافة بلاطة للإعدادات السريعة</string>
+    <string name="settings_tile_manual">اسحب الظل بالكامل للأسفل → ✎ (تحرير) → اسحب بلاطة "Suflyor" لأعلى.</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">تمت إضافة بلاطة للإعدادات السريعة</string>
+    <string name="settings_tile_already_added">البلاطة موجودة بالفعل في الإعدادات السريعة</string>
+
+    <string name="settings_section_keys">تحكم عن بعد وأزرار</string>
+    <string name="settings_keys_title">تحكم بالأزرار</string>
+    <string name="settings_keys_hint">صوت، تحكم عن بعد بلوتوث، رنين، لوحة مفاتيح: في النافذة العائمة وعلى الملقن بملء الشاشة</string>
+    <string name="settings_volume_keys_title">أزرار الصوت أيضاً</string>
+    <string name="settings_volume_keys_hint">أوقف إذا كان جهاز التحكم يبدأ تسجيل الكاميرا بزر الصوت</string>
+    <string name="settings_key_waiting">اضغط زراً على جهاز التحكم…</string>
+    <string name="settings_key_none">غير معين</string>
+    <string name="settings_key_assign">عين</string>
+    <string name="settings_keys_reset">إعادة تعيين الأزرار للافتراضي</string>
+
+    <string name="settings_section_overlay">نافذة عائمة</string>
+    <string name="settings_rotate_title">تدوير للتسجيل الأفقي</string>
+    <string name="settings_rotate_hint">الهاتف على جانبه: النص يتحرك بجانب العدسة ويدور</string>
+    <string name="settings_lines_title">أسطر في النافذة</string>
+    <string name="settings_side_width_title">عرض النافذة أفقياً</string>
+    <string name="settings_margin_start_title">هامش نص أيسر</string>
+    <string name="settings_margin_end_title">هامش نص أيمن</string>
+    <string name="settings_opacity_title">عتامة الخلفية</string>
+    <string name="settings_opacity_hint">أقل يسمح برؤية نفسك عبر النافذة</string>
+    <string name="settings_diag_title">تشخيصات في النافذة</string>
+    <string name="settings_diag_hint">ماذا يسمع Suflyor ومن يسجل صوت آخر</string>
+
+    <string name="settings_section_autoscroll">تمرير بدون صوت</string>
+    <string name="settings_wpm_title">سرعة</string>
+    <string name="settings_wpm_hint">كلمات في الدقيقة: للتمرير التلقائي وتقديرات الوقت</string>
+    <string name="settings_countdown_title">عد تنازلي قبل البدء</string>
+    <string name="settings_countdown_off">إيقاف</string>
+    <string name="settings_countdown_value">%1$d ث</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">3-2-1 قبل بدء التمرير التلقائي</string>
+
+    <string name="settings_section_mic">ميكروفون</string>
+    <string name="settings_audio_source">مصدر الصوت</string>
+    <string name="settings_source_speech">كلام</string>
+    <string name="settings_source_standard">قياسي</string>
+    <string name="settings_source_raw">غير معالج</string>
+    <string name="settings_sample_rate">معدل العينة</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">ساعد المشروع</string>
+    <string name="settings_sum_help">اختبار الهاتف، ترجمة، مهام</string>
+    <string name="settings_section_about">حول</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">لغة التطبيق</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">العربية</string>
+    <string name="settings_log_hint">ماذا حدث مع الميكروفون والتعرف</string>
+    <string name="settings_about_version">Suflyor %1$s، التعرف على الكلام: sherpa-onnx</string>
+    <string name="settings_about_models">نماذج كلام مدمجة: alphacep (روسية) و icefall LibriSpeech (إنجليزية) تحت Apache-2.0، seda-v0.2-tiny من atasoglu (تركية) تحت CC BY-SA 4.0.</string>
+    <string name="rehearsal_status_error">خطأ، انظر بالأسفل</string>
+    <string name="rehearsal_status_sound">أثناء الكلام، %1$d wpm</string>
+    <string name="library_save_failed">تعذر حفظ السيناريو: %1$s</string>
+    <string name="script_copy_title">%1$s (نسخة)</string>
+    <string name="script_cd_share">مشاركة النص</string>
+    <string name="script_cd_duplicate">تكرار</string>
+    <string name="script_share_title">إرسال السيناريو</string>
+    <string name="backup_saved">تم حفظ السيناريوهات في الأرشيف: %1$d</string>
+    <string name="backup_failed">تعذر حفظ الأرشيف: %1$s</string>
+    <string name="backup_restored">تم استعادة السيناريوهات: %1$d.</string>
+    <string name="backup_skipped">تم تخطي (فارغ أو طويل جداً): %1$d.</string>
+    <string name="backup_duplicates">مكررات تم تخطيها: %1$d.</string>
+    <string name="backup_write_failed">تعذر الحفظ: %1$d.</string>
+    <string name="settings_section_fullscreen">ملقن بملء الشاشة</string>
+    <string name="settings_mirror_title">نص معكوس</string>
+    <string name="settings_section_scripts">سيناريوهات</string>
+    <string name="settings_backup_title">حفظ جميع السيناريوهات</string>
+    <string name="settings_backup_hint">ملف zip مع ملف Markdown لكل سيناريو: لهاتف جديد أو إعادة تثبيت</string>
+    <string name="settings_restore_title">استعادة من أرشيف</string>
+    <string name="settings_restore_hint">يضيف السيناريوهات من مثل هذا zip؛ التي لديك تبقى</string>
+    <string name="settings_link_site">موقع ويب</string>
+    <string name="settings_link_code">كود المصدر</string>
+    <string name="settings_link_licenses">تراخيص</string>
+    <string name="settings_link_licenses_hint">التعرف على الكلام، نماذج، مكتبات</string>
+    <string name="settings_link_issue">الإبلاغ عن مشكلة</string>
+    <string name="settings_link_issue_hint">على GitHub؛ أرفق السجل من الإعدادات، حول، السجل، مشاركة</string>
+    <string name="settings_link_phone_report">الإبلاغ عن كيفية عمله على هاتفك</string>
+    <string name="settings_link_phone_report_hint">نموذج GitHub مع موديل هذا الهاتف وإصدار Android مملوء</string>
+    <string name="settings_link_translate">ترجمة Suflyor</string>
+    <string name="settings_link_translate_hint">بلغتك، على GitHub؛ يمكن تعديل السلاسل في المتصفح</string>
+    <string name="settings_link_tasks">مساعدة بالكود</string>
+    <string name="settings_link_tasks_hint">مهام للمساهمين الجدد على GitHub</string>
+    <string name="settings_link_donate">دعم المشروع</string>
+    <string name="settings_link_donate_hint">Boosty، عملات رقمية: التبرعات تدفع للغات جديدة وهواتف اختبار</string>
+    <string name="settings_about_license">برنامج حر تحت GPL-3.0، مقدم بدون ضمان.</string>
+    <string name="editor_stats">%1$s، ≈%2$s (%3$d wpm)</string>
+    <string name="journal_crash_title">آخر تشغيل انتهى بانهيار</string>
+    <string name="journal_crash_hint">التقرير يبقى على هذا الهاتف. الكلام المعرف، أسماء التطبيقات وعناوين السيناريوهات ليست فيه.</string>
+    <string name="journal_crash_share">مشاركة التقرير</string>
+    <string name="settings_section_advanced">للمستخدمين المتقدمين</string>
+    <string name="settings_sum_ready_all">كل شيء جاهز</string>
+    <string name="settings_sum_ready_part">تم %1$d من %2$d: اضغط للإكمال</string>
+    <string name="settings_sum_overlay">أسطر: %1$d، نص %2$d، خلفية %3$d%%</string>
+    <string name="settings_sum_fullscreen">نص %1$d، مرآة: %2$s</string>
+    <string name="settings_sum_voice">لغة الكلام: %1$s</string>
+    <string name="settings_sum_timed">%1$d wpm، عد تنازلي: %2$s</string>
+    <string name="settings_sum_text_phrases">عبارات حتى %1$d كلمة</string>
+    <string name="settings_sum_text_paragraphs">فقرات كما في النص</string>
+    <string name="settings_sum_keys_on">تشغيل</string>
+    <string name="settings_sum_keys_off">إيقاف</string>
+    <string name="settings_sum_scripts">احفظ الكل في أرشيف أو استعد</string>
+    <string name="settings_sum_advanced">مصدر ميكروفون ومعدل، سطر تشخيص</string>
+    <string name="settings_sum_about">إصدار %1$s، سجل، روابط</string>
+    <string name="settings_overlay_page_hint">نفس الشيء يمكن تغييره في النافذة العائمة بزر Aa.</string>
+    <string name="settings_fullscreen_page_hint">شاشة التمرين: للتمرين، أو للهاتف تحت زجاج الملقن. نفس الشيء تحت عرض على شاشة التمرين.</string>
+    <string name="settings_mirror_pick_hint">اختر الذي يقرأ النص بشكل صحيح في الزجاج.</string>
+    <string name="settings_speech_lang_default_title">لغة كلام افتراضية</string>
+    <string name="settings_speech_lang_default_hint">للسيناريوهات التي لم يُختار فيها لغة على شاشة السيناريو.</string>
+    <string name="settings_timed_page_hint">لأوضاع السرعة والصوت وتقدير الطول. السرعة تتغير أيضاً على شاشة السيناريو وفي النافذة.</string>
+    <string name="settings_scripts_page_hint">نفس الشيء في قائمة ⋮ قائمة السيناريوهات.</string>
+    <string name="mirror_off">إيقاف</string>
+    <string name="mirror_horizontal">أفقي</string>
+    <string name="mirror_vertical">عمودي</string>
+    <string name="mirror_both">كلاهما</string>
+    <string name="speed_value">%1$d wpm</string>
+    <string name="script_lang_chip">كلام: %1$s</string>
+    <string name="script_lang_sheet_title">لغة كلام هذا السيناريو</string>
+    <string name="script_lang_sheet_hint">نموذج كلام هذه اللغة يستمع، والكلمات تتم مطابقتها وحسابها حسب قواعده.</string>
+    <string name="script_lang_follow">كما في الإعدادات (%1$s الآن)</string>
+    <string name="script_speed_sheet_title">سرعة بدون صوت</string>
+    <string name="script_speed_sheet_hint">لأوضاع السرعة والصوت وتقدير الطول.</string>
+    <string name="library_cd_menu">المزيد</string>
+    <string name="library_add_archive">من نسخة احتياطية</string>
+    <string name="library_add_archive_hint">ملف zip محفوظ مع حفظ جميع السيناريوهات</string>
+    <string name="rehearsal_view">عرض</string>
+    <string name="rehearsal_hide_controls">إخفاء عناصر التحكم</string>
+    <string name="rehearsal_show_controls">إظهار عناصر التحكم</string>
+    <string name="scroll_mode_voice">صوت</string>
+    <string name="scroll_mode_auto">سرعة</string>
+    <string name="scroll_mode_sound">صوت</string>
+    <string name="speed_unit">words per minute</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">لغات الكلام</string>
+    <string name="settings_packs_hint">الروسية والإنجليزية والتركية مدمجة. اللغات الأخرى تحميل مرة واحدة: المتصفح يحفظ الحزمة، ثم اضغط "تثبيت الحزمة المحملة" واختر الملف، أو افتحها بـ Suflyor من التنزيلات. Suflyor نفسه لا يملك وصول إنترنت.</string>
+    <string name="settings_pack_installed">مثبت، %1$s</string>
+    <string name="settings_pack_not_installed">غير مثبت، %1$s تحميل</string>
+    <string name="settings_pack_update">إصدار جديد، %1$s تحميل</string>
+    <string name="settings_pack_download">تحميل</string>
+    <string name="settings_pack_delete">حذف</string>
+    <string name="settings_pack_confirm_delete">حذف حزمة كلام %1$s (%2$s)؟</string>
+    <string name="pack_delete_failed">تعذر حذف حزمة كلام %1$s.</string>
+    <string name="settings_pack_install_file">تثبيت حزمة محملة</string>
+    <string name="settings_pack_installing">جاري تثبيت الحزمة… %1$s</string>
+    <string name="settings_pack_downloading">جاري التحميل… %1$s من %2$s</string>
+    <string name="settings_update_title">التحقق من التحديثات</string>
+    <string name="settings_update_installed">مثبت: %1$s</string>
+    <string name="settings_update_checking">جاري التحقق من GitHub…</string>
+    <string name="settings_update_latest">%1$s هو أحدث إصدار</string>
+    <string name="settings_update_to">تحديث إلى %1$s</string>
+    <string name="settings_update_size">%1$s، من GitHub</string>
+    <string name="settings_update_installing">جاري التثبيت…</string>
+    <string name="settings_update_failed">لم ينجح: %1$s</string>
+    <string name="script_lang_pack_missing">يحتاج تحميل</string>
+    <string name="pack_installed">%1$s مثبت</string>
+    <string name="pack_unknown_file">هذا الملف ليس حزمة كلام Suflyor، أو التحميل غير كامل. حمّله مرة أخرى.</string>
+    <string name="pack_no_space">مساحة غير كافية: الحزمة تحتاج %1$s</string>
+    <string name="pack_cannot_open">تعذر فتح حزمة الكلام.</string>
+    <string name="pack_bad_contents">حزمة الكلام لها محتويات غير صالحة.</string>
+    <string name="pack_read_write_failed">تعذر قراءة أو كتابة حزمة الكلام.</string>
+    <string name="pack_move_failed">تعذر نقل حزمة الكلام للمكان.</string>
+    <string name="pack_deleted">%1$s تمت إزالته</string>
+    <string name="settings_packs_hint_online">هذا الإصدار لا يحتوي نماذج كلام مدمجة. حمّل حزمة لغتك مرة واحدة: تأتي من إصدارات Suflyor على GitHub وتثبت فقط إذا تطابقت مع التحقق المدمج في التطبيق.</string>
+    <string name="settings_ready_pack_hint">يحتاج حزمة كلام لغتك</string>
+    <string name="settings_ready_state_done">تم</string>
+    <string name="settings_ready_state_todo">يحتاج إجراء</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d من %2$d اكتمل: يحتاج ميكروفون، خدمة Suflyor وحزمة كلام</string>
+    <string name="shoot_queue">طابور التصوير</string>
+    <string name="take_repeat">مكرر</string>
+    <string name="take_review">مراجعة اللقطة</string>
+    <string name="take_skip">متخطى</string>
+</resources>

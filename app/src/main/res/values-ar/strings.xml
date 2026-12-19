@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: نافذة عائمة وصوت</string>
+    <string name="a11y_description">يسمح لـ Suflyor بسماع صوتك بينما تطبيق آخر يسجل الفيديو، وعرض نصك فوق الكاميرا. يعمل فقط خلال جلسة Suflyor: يرى أي تطبيق على الشاشة (للسجل) ويستقبل الصوت، وجهاز التحكم عن بعد البلوتوث، وأزرار لوحة المفاتيح المحددة في الإعدادات. لا يقرأ محتوى الشاشة. لا يرسل أي شيء إلى أي مكان: ما يراه ويسمعه يبقى على هاتفك.</string>
+</resources>
