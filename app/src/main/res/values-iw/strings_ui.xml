@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">תסריטים</string>
+    <string name="library_search_hint">חיפוש</string>
+    <string name="library_search_empty">לא נמצא דבר</string>
+    <string name="library_empty">אין תסריטים עדיין.</string>
+    <string name="library_cd_add">הוסף תסריט</string>
+    <string name="library_add_title">תסריט חדש</string>
+    <string name="library_add_file">פתח קובץ</string>
+    <string name="library_add_paste">הדבק מהלוח</string>
+    <string name="library_add_paste_hint">טקסט שהועתק בכל אפליקציה</string>
+    <string name="library_add_write">כתוב</string>
+    <string name="library_add_write_hint">הקלד או הדבק את הטקסט בעצמך</string>
+    <string name="library_setup_title">הגדר הקלטה מעל אפליקציות אחרות</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d מתוך %2$d הושלם: צריך מיקרופון ושירות Suflyor</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">תסריט חדש</string>
+    <string name="editor_title_edit">ערוך תסריט</string>
+    <string name="editor_action_done">בוצע</string>
+    <string name="editor_discard_title">לבטל שינויים שלא נשמרו?</string>
+    <string name="editor_action_discard">בטל</string>
+    <string name="editor_keep_editing">המשך עריכה</string>
+    <string name="editor_hint_title">כותרת</string>
+    <string name="editor_hint_text">הדבק או הקלד את הטקסט שלך. התחל כל פסקה בשורה חדשה.</string>
+    <string name="editor_syntax_help">**מודגש**: הדגשה, # כותרת, [הערה]: מוצג, לא נקרא</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">מתחיל…</string>
+    <string name="rehearsal_status_idle">לא מאזין</string>
+    <string name="rehearsal_status_paused">מושהה</string>
+    <string name="rehearsal_status_auto">מהירות %1$d wpm</string>
+    <string name="rehearsal_status_mic_busy">אפליקציה אחרת משתמשת במיקרופון</string>
+    <string name="rehearsal_status_fallback">לא שומע אותך, גולל בעצמי</string>
+    <string name="rehearsal_status_listening">מאזין</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">יומן</string>
+    <string name="journal_clip_label">יומן Suflyor</string>
+    <string name="journal_toast_copied">הועתק היומן</string>
+    <string name="journal_cd_copy">העתק</string>
+    <string name="journal_share_title">שלח יומן</string>
+    <string name="journal_cd_share">שתף</string>
+    <string name="journal_cd_clear">נקה</string>
+    <string name="journal_confirm_clear">נקה יומן?</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">הקטן %1$s</string>
+    <string name="stepper_cd_increase">הגדל %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">הגדרות</string>
+    <string name="settings_action_allow">אפשר</string>
+    <string name="settings_action_open">פתח</string>
+
+    <string name="settings_section_readiness">מוכן לעבודה מעל אפליקציות אחרות</string>
+    <string name="settings_mic_title">מיקרופון</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">הבחירה הטובה ביותר: "בעת שימוש באפליקציה"</string>
+    <string name="settings_a11y_title">שירות נגישות Suflyor</string>
+    <string name="settings_a11y_not_running">פועל אבל לא רץ. כבה והדלק שוב</string>
+    <string name="settings_a11y_hint">בלעדיו, Android משתיק מיקרופון כשאפליקציה אחרת מקליטה וידאו</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">אם המתג אפור: הגדרות → אפליקציות → %1$s → ⋮ → "אפשר הגדרות מוגבלות".</string>
+    <string name="settings_app_info">מידע על האפליקציה</string>
+    <string name="settings_notifications_title">התראות</string>
+    <string name="settings_notifications_hint">סמל במגירת ההתראות כש-Suflyor מאזין, עם כפתור עצירה</string>
+
+    <string name="settings_section_voice">מעקב קולי</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">בוחר אוטומטית מטקסט התסריט, כעת: %1$s</string>
+    <string name="settings_speech_lang_name_ru">רוסית</string>
+    <string name="settings_speech_lang_name_en">אנגלית</string>
+    <string name="settings_speech_lang_name_tr">טורקית</string>
+    <string name="settings_lead_title">הובלה</string>
+    <plurals name="settings_lead_value">
+        <item quantity="one">%d מילה</item>
+        <item quantity="two">%d מילים</item>
+        <item quantity="many">%d מילים</item>
+        <item quantity="other">%d מילים</item>
+    </plurals>
+    <string name="settings_lead_hint">כמה רחוק הטקסט רץ לפני מה שזוהה בזמן שאתה מדבר</string>
+    <string name="settings_highlight_title">הדגש מילה הבאה</string>
+    <string name="settings_highlight_hint">אחרת רק השורה הנוכחית מסומנת</string>
+    <string name="settings_hotwords_title">חזק מילות תסריט</string>
+    <string name="settings_hotwords_hint">טוב יותר במילים נדירות. נכנס לתוקף בהפעלה הבאה</string>
+
+    <string name="settings_section_text">טקסט</string>
+    <string name="settings_phrase_title">ביטוי אחד בכל שורה</string>
+    <string name="settings_phrase_hint">חלק את הטקסט לביטויים שאתה יכול לומר בנשימה אחת</string>
+    <string name="settings_max_words_title">מילים בכל שורה</string>
+    <string name="settings_max_words_value">עד %1$d</string>
+    <string name="settings_font_title">גודל טקסט</string>
+    <string name="settings_line_spacing_title">רווח בין שורות</string>
+
+    <string name="settings_section_tile">אריח הגדרות מהירות</string>
+    <string name="settings_tile_hint">משוך את הווילון למטה ולחץ "Suflyor". חלון עם התסריט הנוכחי מופיע מעל האפליקציה הפתוחה. לחץ שוב כדי לעצור.</string>
+    <string name="settings_tile_add">הוסף אריח להגדרות מהירות</string>
+    <string name="settings_tile_manual">משוך את הווילון עד הסוף למטה → ✎ (עריכה) → גרור את אריח "Suflyor" למעלה.</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">אריח נוסף להגדרות מהירות</string>
+    <string name="settings_tile_already_added">האריח כבר בהגדרות מהירות</string>
+
+    <string name="settings_section_keys">שלט רחוק וכפתורים</string>
+    <string name="settings_keys_title">שליטה בכפתורים</string>
+    <string name="settings_keys_hint">עוצמת קול, Bluetooth שלט רחוק, צלצול, מקלדת: בחלון הצף ובטלפרומפטר במסך מלא</string>
+    <string name="settings_volume_keys_title">כפתורי עוצמת קול גם</string>
+    <string name="settings_volume_keys_hint">כבה אם השלט מתחיל הקלטת מצלמה עם כפתור עוצמת קול</string>
+    <string name="settings_key_waiting">לחץ כפתור בשלט…</string>
+    <string name="settings_key_none">לא מוקצה</string>
+    <string name="settings_key_assign">הקצה</string>
+    <string name="settings_keys_reset">אפס כפתורים לברירת מחדל</string>
+
+    <string name="settings_section_overlay">חלון צף</string>
+    <string name="settings_rotate_title">סובב להקלטה אופקית</string>
+    <string name="settings_rotate_hint">טלפון על הצד: הטקסט זז ליד העדשה ומסתובב</string>
+    <string name="settings_lines_title">שורות בחלון</string>
+    <string name="settings_side_width_title">רוחב חלון לרוחב</string>
+    <string name="settings_margin_start_title">שוליים שמאליים לטקסט</string>
+    <string name="settings_margin_end_title">שוליים ימניים לטקסט</string>
+    <string name="settings_opacity_title">אטימות רקע</string>
+    <string name="settings_opacity_hint">נמוך יותר מאפשר לראות את עצמך דרך החלון</string>
+    <string name="settings_diag_title">אבחון בחלון</string>
+    <string name="settings_diag_hint">מה Suflyor שומע ומי עוד מקליט שמע</string>
+
+    <string name="settings_section_autoscroll">גלילה ללא קול</string>
+    <string name="settings_wpm_title">מהירות</string>
+    <string name="settings_wpm_hint">מילים לדקה: לגלילה אוטומטית ואומדני זמן</string>
+    <string name="settings_countdown_title">ספירה לאחור לפני התחלה</string>
+    <string name="settings_countdown_off">כבוי</string>
+    <string name="settings_countdown_value">%1$d שנ׳</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">3-2-1 לפני התחלת גלילה אוטומטית</string>
+
+    <string name="settings_section_mic">מיקרופון</string>
+    <string name="settings_audio_source">מקור שמע</string>
+    <string name="settings_source_speech">דיבור</string>
+    <string name="settings_source_standard">רגיל</string>
+    <string name="settings_source_raw">לא מעובד</string>
+    <string name="settings_sample_rate">קצב דגימה</string>
+    <string name="settings_rate_khz">%1$d קה״ץ</string>
+
+    <string name="settings_section_help">עזור לפרויקט</string>
+    <string name="settings_sum_help">בדיקת טלפון, תרגום, משימות</string>
+    <string name="settings_section_about">אודות</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">שפת אפליקציה</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">עברית</string>
+    <string name="settings_log_hint">מה קרה עם המיקרופון והזיהוי</string>
+    <string name="settings_about_version">Suflyor %1$s, זיהוי דיבור: sherpa-onnx</string>
+    <string name="settings_about_models">מודלי דיבור מובנים: alphacep (רוסית) ו-icefall LibriSpeech (אנגלית) תחת Apache-2.0, seda-v0.2-tiny של atasoglu (טורקית) תחת CC BY-SA 4.0.</string>
+    <string name="rehearsal_status_error">שגיאה, ראה למטה</string>
+    <string name="rehearsal_status_sound">כשאתה מדבר, %1$d wpm</string>
+    <string name="library_save_failed">לא הצליח לשמור תסריט: %1$s</string>
+    <string name="script_copy_title">%1$s (עותק)</string>
+    <string name="script_cd_share">שתף טקסט</string>
+    <string name="script_cd_duplicate">שכפל</string>
+    <string name="script_share_title">שלח תסריט</string>
+    <string name="backup_saved">תסריטים נשמרו בארכיון: %1$d</string>
+    <string name="backup_failed">לא הצליח לשמור ארכיון: %1$s</string>
+    <string name="backup_restored">תסריטים שוחזרו: %1$d.</string>
+    <string name="backup_skipped">דולג (ריק או ארוך מדי): %1$d.</string>
+    <string name="backup_duplicates">כפילויות דולגו: %1$d.</string>
+    <string name="backup_write_failed">לא הצליח לשמור: %1$d.</string>
+    <string name="settings_section_fullscreen">טלפרומפטר מסך מלא</string>
+    <string name="settings_mirror_title">טקסט משוקף</string>
+    <string name="settings_section_scripts">תסריטים</string>
+    <string name="settings_backup_title">שמור את כל התסריטים</string>
+    <string name="settings_backup_hint">קובץ zip עם קובץ Markdown לכל תסריט: לטלפון חדש או התקנה מחדש</string>
+    <string name="settings_restore_title">שחזר מארכיון</string>
+    <string name="settings_restore_hint">מוסיף את התסריטים מזה zip; שלך נשארים</string>
+    <string name="settings_link_site">אתר</string>
+    <string name="settings_link_code">קוד מקור</string>
+    <string name="settings_link_licenses">רישיונות</string>
+    <string name="settings_link_licenses_hint">זיהוי דיבור, מודלים, ספריות</string>
+    <string name="settings_link_issue">דווח על בעיה</string>
+    <string name="settings_link_issue_hint">ב-GitHub; צרף יומן מהגדרות, אודות, יומן, שתף</string>
+    <string name="settings_link_phone_report">דווח איך זה עובד בטלפון שלך</string>
+    <string name="settings_link_phone_report_hint">טופס GitHub עם דגם הטלפון הזה וגרסת Android ממולא</string>
+    <string name="settings_link_translate">תרגם את Suflyor</string>
+    <string name="settings_link_translate_hint">לשפה שלך, ב-GitHub; המחרוזות ניתנות לעריכה בדפדפן</string>
+    <string name="settings_link_tasks">עזור עם הקוד</string>
+    <string name="settings_link_tasks_hint">משימות לתורמים חדשים ב-GitHub</string>
+    <string name="settings_link_donate">תמוך בפרויקט</string>
+    <string name="settings_link_donate_hint">Boosty, קריפטו: תרומות משלמות עבור שפות חדשות וטלפוני בדיקה</string>
+    <string name="settings_about_license">תוכנה חופשית תחת GPL-3.0, מסופקת ללא אחריות.</string>
+    <string name="editor_stats">%1$s, ≈%2$s (%3$d wpm)</string>
+    <string name="journal_crash_title">הריצה האחרונה הסתיימה בקריסה</string>
+    <string name="journal_crash_hint">הדוח נשאר בטלפון זה. דיבור מזוהה, שמות אפליקציות וכותרות תסריטים לא בו.</string>
+    <string name="journal_crash_share">שתף דוח</string>
+    <string name="settings_section_advanced">למשתמשים מתקדמים</string>
+    <string name="settings_sum_ready_all">הכל מוגדר</string>
+    <string name="settings_sum_ready_part">בוצע %1$d מתוך %2$d: הקש כדי לסיים</string>
+    <string name="settings_sum_overlay">שורות: %1$d, טקסט %2$d, רקע %3$d%%</string>
+    <string name="settings_sum_fullscreen">טקסט %1$d, מראה: %2$s</string>
+    <string name="settings_sum_voice">שפת דיבור: %1$s</string>
+    <string name="settings_sum_timed">%1$d wpm, ספירה לאחור: %2$s</string>
+    <string name="settings_sum_text_phrases">ביטויים עד %1$d מילים</string>
+    <string name="settings_sum_text_paragraphs">פסקאות כמו בטקסט</string>
+    <string name="settings_sum_keys_on">מופעל</string>
+    <string name="settings_sum_keys_off">כבוי</string>
+    <string name="settings_sum_scripts">שמור הכל בארכיון או שחזר</string>
+    <string name="settings_sum_advanced">מקור מיקרופון וקצב, שורת אבחון</string>
+    <string name="settings_sum_about">גרסה %1$s, יומן, קישורים</string>
+    <string name="settings_overlay_page_hint">אותו דבר ניתן לשנות ישירות בחלון הצף עם כפתור Aa.</string>
+    <string name="settings_fullscreen_page_hint">מסך חזרה: לאימון, או לטלפון מתחת לזכוכית הטלפרומפטר. אותו דבר תחת תצוגה במסך החזרה.</string>
+    <string name="settings_mirror_pick_hint">בחר את זה שהטקסט נקרא נכון בזכוכית.</string>
+    <string name="settings_speech_lang_default_title">שפת דיבור ברירת מחדל</string>
+    <string name="settings_speech_lang_default_hint">לתסריטים שבהם לא נבחרה שפה במסך התסריט.</string>
+    <string name="settings_timed_page_hint">למצבי מהירות וצליל ואומדן אורך. מהירות משתנה גם במסך התסריט ובחלון.</string>
+    <string name="settings_scripts_page_hint">אותו דבר בתפריט ⋮ של רשימת התסריטים.</string>
+    <string name="mirror_off">כבוי</string>
+    <string name="mirror_horizontal">אופקי</string>
+    <string name="mirror_vertical">אנכי</string>
+    <string name="mirror_both">שניהם</string>
+    <string name="speed_value">%1$d wpm</string>
+    <string name="script_lang_chip">דיבור: %1$s</string>
+    <string name="script_lang_sheet_title">שפת דיבור של תסריט זה</string>
+    <string name="script_lang_sheet_hint">מודל הדיבור של שפה זו מאזין, והמילים מתאימות ונספרות לפי הכללים שלה.</string>
+    <string name="script_lang_follow">כמו בהגדרות (%1$s עכשיו)</string>
+    <string name="script_speed_sheet_title">מהירות בלי קול</string>
+    <string name="script_speed_sheet_hint">למצבי מהירות וצליל ואומדן אורך.</string>
+    <string name="library_cd_menu">עוד</string>
+    <string name="library_add_archive">מגיבוי</string>
+    <string name="library_add_archive_hint">קובץ zip שנשמר עם שמירת כל התסריטים</string>
+    <string name="rehearsal_view">תצוגה</string>
+    <string name="rehearsal_hide_controls">הסתר בקרות</string>
+    <string name="rehearsal_show_controls">הצג בקרות</string>
+    <string name="scroll_mode_voice">קול</string>
+    <string name="scroll_mode_auto">מהירות</string>
+    <string name="scroll_mode_sound">צליל</string>
+    <string name="speed_unit">words per minute</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">שפות דיבור</string>
+    <string name="settings_packs_hint">רוסית, אנגלית וטורקית מובנות. שפות אחרות הורדה חד-פעמית: הדפדפן שומר את החבילה, ואז לחץ "התקן חבילה שהורדה" ובחר את הקובץ, או פתח אותה עם Suflyor מההורדות. ל-Suflyor עצמו אין גישה לאינטרנט.</string>
+    <string name="settings_pack_installed">מותקן, %1$s</string>
+    <string name="settings_pack_not_installed">לא מותקן, %1$s הורדה</string>
+    <string name="settings_pack_update">גרסה חדשה, %1$s הורדה</string>
+    <string name="settings_pack_download">הורדה</string>
+    <string name="settings_pack_delete">מחק</string>
+    <string name="settings_pack_confirm_delete">מחק חבילת דיבור %1$s (%2$s)?</string>
+    <string name="pack_delete_failed">לא הצליח למחוק חבילת דיבור %1$s.</string>
+    <string name="settings_pack_install_file">התקן חבילה שהורדה</string>
+    <string name="settings_pack_installing">מתקין חבילה… %1$s</string>
+    <string name="settings_pack_downloading">מוריד… %1$s מתוך %2$s</string>
+    <string name="settings_update_title">בדוק עדכונים</string>
+    <string name="settings_update_installed">מותקן: %1$s</string>
+    <string name="settings_update_checking">בודק GitHub…</string>
+    <string name="settings_update_latest">%1$s היא הגרסה האחרונה</string>
+    <string name="settings_update_to">עדכן ל-%1$s</string>
+    <string name="settings_update_size">%1$s, מ-GitHub</string>
+    <string name="settings_update_installing">מתקין…</string>
+    <string name="settings_update_failed">לא הצליח: %1$s</string>
+    <string name="script_lang_pack_missing">צריך הורדה</string>
+    <string name="pack_installed">%1$s מותקן</string>
+    <string name="pack_unknown_file">קובץ זה אינו חבילת דיבור של Suflyor, או שההורדה לא הושלמה. הורד שוב.</string>
+    <string name="pack_no_space">אין מספיק מקום: החבילה צריכה %1$s</string>
+    <string name="pack_cannot_open">לא הצליח לפתוח חבילת דיבור.</string>
+    <string name="pack_bad_contents">לחבילת דיבור תוכן לא תקין.</string>
+    <string name="pack_read_write_failed">לא הצליח לקרוא או לכתוב חבילת דיבור.</string>
+    <string name="pack_move_failed">לא הצליח להזיז חבילת דיבור למקומה.</string>
+    <string name="pack_deleted">%1$s הוסר</string>
+    <string name="settings_packs_hint_online">לגרסה זו אין מודלי דיבור מובנים. הורד את חבילת השפה שאתה קורא בה, פעם אחת: היא מגיעה מההפצות של Suflyor ב-GitHub ומתקינה רק אם היא תואמת את סכום הבדיקה המובנה באפליקציה.</string>
+    <string name="settings_ready_pack_hint">צריך חבילת דיבור של השפה שלך</string>
+    <string name="settings_ready_state_done">בוצע</string>
+    <string name="settings_ready_state_todo">נדרשת פעולה</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d מתוך %2$d הושלם: צריך מיקרופון, שירות Suflyor וחבילת דיבור</string>
+    <string name="shoot_queue">תור צילום</string>
+    <string name="take_repeat">חוזר</string>
+    <string name="take_review">סקירת טייק</string>
+    <string name="take_skip">דולג</string>
+</resources>
