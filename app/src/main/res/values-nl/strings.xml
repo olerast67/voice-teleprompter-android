@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: zwevend venster en stem</string>
+    <string name="a11y_description">Laat Suflyor jouw stem horen terwijl een andere app video opneemt, en toon je tekst over de camera. Werkt alleen tijdens een Suflyor-sessie: het ziet welke app er op het scherm is (voor de log) en ontvangt het volume, de Bluetooth-afstandsbediening en de toetsenbordinstellingen die zijn ingesteld in Instellingen. Het leest de schermcontent niet. Het stuurt niets ergens naartoe: wat het ziet en hoort blijft op je telefoon.</string>
+</resources>
