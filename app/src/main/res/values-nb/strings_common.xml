@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">Tilbake</string>
+    <string name="common_cd_restart">Tilbake til start</string>
+    <string name="common_cd_line_back">Forrige linje</string>
+    <string name="common_cd_line_forward">Neste linje</string>
+    <string name="common_cd_pause">Pause</string>
+    <string name="common_cd_resume">Fortsett</string>
+    <string name="common_cd_scroll_mode">Scroll-modus: stemme, hastighet eller lyd</string>
+    <string name="common_cancel">Avbryt</string>
+    <string name="common_delete">Slett</string>
+    <string name="common_untitled">Uten tittel</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d ord</item>
+        <item quantity="other">%d ord</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">tekst</string>
+    <string name="format_sample">innebygd</string>
+
+    <string name="key_action_pause">Pause / fortsett</string>
+    <string name="key_action_back">Forrige linje</string>
+    <string name="key_action_forward">Neste linje</string>
+    <string name="key_action_restart">Tilbake til start</string>
+    <string name="camera_target_camera">Kamera</string>
+    <string name="camera_target_window_only">Bare vindu</string>
+
+    <string name="start_problem_no_host">Slå på tilgjengelighetstjenesten for Suflyor eller tillat visning over andre apper</string>
+    <string name="start_problem_window_failed">Kunne ikke vise Suflyor-vinduet. Sjekk tilgjengelighetstjenesten for Suflyor.</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">Auto</string>
+
+    <!-- Script sections (by headings) and the choice of microphone. -->
+    <string name="sections_title">Seksjoner</string>
+    <string name="sections_chip">Seksjoner %1$d/%2$d</string>
+    <string name="section_filmed">Filmet</string>
+    <string name="sections_clear">Fjern merker</string>
+    <string name="key_action_next_section">Neste seksjon</string>
+    <string name="key_action_previous_section">Seksjonsstart / forrige seksjon</string>
+    <string name="mic_chip">Mikrofon: %1$s</string>
+    <string name="mic_phone">Telefon</string>
+    <string name="mic_wired">Kabled headset</string>
+    <string name="mic_usb">USB-mikrofon</string>
+    <string name="mic_bluetooth">Bluetooth-headset</string>
+    <string name="mic_not_connected">%1$s (ikke koblet)</string>
+    <string name="common_undo">Angre</string>
+    <string name="common_copied">Kopiert</string>
+    <string name="script_copy_text">Kopier tekst</string>
+    <plurals name="library_deleted">
+        <item quantity="one">Manus slettet</item>
+        <item quantity="other">%1$d manuser slettet</item>
+    </plurals>
+</resources>

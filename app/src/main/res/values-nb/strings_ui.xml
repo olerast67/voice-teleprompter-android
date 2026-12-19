@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">Manuser</string>
+    <string name="library_search_hint">Søk</string>
+    <string name="library_search_empty">Ingenting funnet</string>
+    <string name="library_empty">Ingen manuser enda.</string>
+    <string name="library_cd_add">Legg til manus</string>
+    <string name="library_add_title">Nytt manus</string>
+    <string name="library_add_file">Åpne fil</string>
+    <string name="library_add_paste">Lim inn fra utklippstavle</string>
+    <string name="library_add_paste_hint">Tekst kopiert i en hvilken som helst app</string>
+    <string name="library_add_write">Skriv</string>
+    <string name="library_add_write_hint">Skriv inn eller lim inn teksten selv</string>
+    <string name="library_setup_title">Konfigurer opptak over andre apper</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d av %2$d ferdig: trenger mikrofon og Suflyor-tjenesten</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">Nytt manus</string>
+    <string name="editor_title_edit">Rediger manus</string>
+    <string name="editor_action_done">Ferdig</string>
+    <string name="editor_discard_title">Forkast ulagrede endringer?</string>
+    <string name="editor_action_discard">Forkast</string>
+    <string name="editor_keep_editing">Fortsett å redigere</string>
+    <string name="editor_hint_title">Tittel</string>
+    <string name="editor_hint_text">Lim inn eller skriv teksten din. Start hvert avsnitt på ny linje.</string>
+    <string name="editor_syntax_help">**fet**: vektlegging, # overskrift, [note]: vises, ikke lest opp</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">starter…</string>
+    <string name="rehearsal_status_idle">lytter ikke</string>
+    <string name="rehearsal_status_paused">pause</string>
+    <string name="rehearsal_status_auto">hastighet %1$d o/min</string>
+    <string name="rehearsal_status_mic_busy">en annen app bruker mikrofonen</string>
+    <string name="rehearsal_status_fallback">hører deg ikke, scroller på egenhånd</string>
+    <string name="rehearsal_status_listening">lytter</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">Logg</string>
+    <string name="journal_clip_label">Suflyor-logg</string>
+    <string name="journal_toast_copied">Logg kopiert</string>
+    <string name="journal_cd_copy">Kopier</string>
+    <string name="journal_share_title">Send logg</string>
+    <string name="journal_cd_share">Del</string>
+    <string name="journal_cd_clear">Tøm</string>
+    <string name="journal_confirm_clear">Tøm loggen?</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">Reduser %1$s</string>
+    <string name="stepper_cd_increase">Øk %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Innstillinger</string>
+    <string name="settings_action_allow">Tillat</string>
+    <string name="settings_action_open">Åpne</string>
+
+    <string name="settings_section_readiness">Klar til å jobbe over andre apper</string>
+    <string name="settings_mic_title">Mikrofon</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">Beste valg: «Mens appen brukes»</string>
+    <string name="settings_a11y_title">Tilgjengelighetstjeneste for Suflyor</string>
+    <string name="settings_a11y_not_running">På men kjører ikke. Slå av og på igjen</string>
+    <string name="settings_a11y_hint">Uten den demper Android mikrofonen mens en annen app opptar video</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">Hvis bryteren er gråtonet: Innstillinger → Apper → %1$s → ⋮ → «Tillat begrensede innstillinger».</string>
+    <string name="settings_app_info">App-informasjon</string>
+    <string name="settings_notifications_title">Varslinger</string>
+    <string name="settings_notifications_hint">Et ikon i varslingsruten mens Suflyor lytter, med en Stopp-knapp</string>
+
+    <string name="settings_section_voice">Stemmefølging</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">Auto velger det fra manuskriptets tekst, nå: %1$s</string>
+    <string name="settings_speech_lang_name_ru">Russisk</string>
+    <string name="settings_speech_lang_name_en">Engelsk</string>
+    <string name="settings_speech_lang_name_tr">Tyrkisk</string>
+    <string name="settings_lead_title">Forhånd</string>
+    <plurals name="settings_lead_value">
+        <item quantity="one">%d ord</item>
+        <item quantity="other">%d ord</item>
+    </plurals>
+    <string name="settings_lead_hint">Hvor langt teksten kjører foran det som kjennes igjen mens du snakker</string>
+    <string name="settings_highlight_title">Fremhev neste ord</string>
+    <string name="settings_highlight_hint">Ellers merkes bare nåværende linje</string>
+    <string name="settings_hotwords_title">Forsterk manusord</string>
+    <string name="settings_hotwords_hint">Bedre på sjeldne ord. Trer i kraft neste gang appen starter</string>
+
+    <string name="settings_section_text">Tekst</string>
+    <string name="settings_phrase_title">En frase per linje</string>
+    <string name="settings_phrase_hint">Del teksten i fraser du kan si i ett pust</string>
+    <string name="settings_max_words_title">Ord per linje</string>
+    <string name="settings_max_words_value">opp til %1$d</string>
+    <string name="settings_font_title">Tekststørrelse</string>
+    <string name="settings_line_spacing_title">Linjeavstand</string>
+
+    <string name="settings_section_tile">Hurtiginnstillinger-flise</string>
+    <string name="settings_tile_hint">Dra ned skjermen og trykk «Suflyor». Et vindu med nåværende manus vises over den åpne appen. Trykk igjen for å stoppe.</string>
+    <string name="settings_tile_add">Legg til flis i Hurtiginnstillinger</string>
+    <string name="settings_tile_manual">Dra skjermen helt ned → ✎ (rediger) → dra «Suflyor»-flisen opp.</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">Flis lagt til i Hurtiginnstillinger</string>
+    <string name="settings_tile_already_added">Flisen er allerede i Hurtiginnstillinger</string>
+
+    <string name="settings_section_keys">Fjernkontroll og knapper</string>
+    <string name="settings_keys_title">Styr med knapper</string>
+    <string name="settings_keys_hint">Volum, Bluetooth-fjernkontroll, ring, tastatur: i det flytende vinduet og på fullskjerm-prompteren</string>
+    <string name="settings_volume_keys_title">Volumknapper også</string>
+    <string name="settings_volume_keys_hint">Slå av hvis fjernkontrollen starter kameraopptak med en volumknapp</string>
+    <string name="settings_key_waiting">Trykk en knapp på fjernkontrollen…</string>
+    <string name="settings_key_none">ikke tilordnet</string>
+    <string name="settings_key_assign">Tilordne</string>
+    <string name="settings_keys_reset">Nullstill knapper til standard</string>
+
+    <string name="settings_section_overlay">Flytende vindu</string>
+    <string name="settings_rotate_title">Rotér for landskapsopptak</string>
+    <string name="settings_rotate_hint">Telefon på siden: teksten flytter ved siden av objektivet og roterer</string>
+    <string name="settings_lines_title">Linjer i vinduet</string>
+    <string name="settings_side_width_title">Vindubredde sidveis</string>
+    <string name="settings_margin_start_title">Venstre tekstmargin</string>
+    <string name="settings_margin_end_title">Høyre tekstmargin</string>
+    <string name="settings_opacity_title">Bakgrunnsopasitet</string>
+    <string name="settings_opacity_hint">La lavere se deg selv gjennom vinduet</string>
+    <string name="settings_diag_title">Diagnostikk i vinduet</string>
+    <string name="settings_diag_hint">Hva Suflyor hører og hvem som ellers opptar lyd</string>
+
+    <string name="settings_section_autoscroll">Scrolling uten stemme</string>
+    <string name="settings_wpm_title">Hastighet</string>
+    <string name="settings_wpm_hint">Ord per minutt: for auto-scroll og tidsestimat</string>
+    <string name="settings_countdown_title">Nedtelling før start</string>
+    <string name="settings_countdown_off">av</string>
+    <string name="settings_countdown_value">%1$d s</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">3-2-1 før auto-scroll starter</string>
+
+    <string name="settings_section_mic">Mikrofon</string>
+    <string name="settings_audio_source">Lydkilde</string>
+    <string name="settings_source_speech">Tale</string>
+    <string name="settings_source_standard">Standard</string>
+    <string name="settings_source_raw">Ubehandlet</string>
+    <string name="settings_sample_rate">Samplerate</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">Hjelp prosjektet</string>
+    <string name="settings_sum_help">Telefontest, oversettelse, oppgaver</string>
+    <string name="settings_section_about">Om</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">Apps språk</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">Norsk (bokmål)</string>
+    <string name="settings_log_hint">Hva som skjedde med mikrofonen og kjenningen</string>
+    <string name="settings_about_version">Suflyor %1$s, talekjenning: sherpa-onnx</string>
+    <string name="settings_about_models">Innebygde talemodeller: alphacep (Russisk) og icefall LibriSpeech (Engelsk) under Apache-2.0, seda-v0.2-tiny av atasoglu (Tyrkisk) under CC BY-SA 4.0.</string>
+    <string name="rehearsal_status_error">feil, se nedenfor</string>
+    <string name="rehearsal_status_sound">mens du snakker, %1$d o/min</string>
+    <string name="library_save_failed">Kunne ikke lagre manuset: %1$s</string>
+    <string name="script_copy_title">%1$s (kopi)</string>
+    <string name="script_cd_share">Del tekst</string>
+    <string name="script_cd_duplicate">Dupliser</string>
+    <string name="script_share_title">Send manus</string>
+    <string name="backup_saved">Manuser lagret i arkivet: %1$d</string>
+    <string name="backup_failed">Kunne ikke lagre arkivet: %1$s</string>
+    <string name="backup_restored">Manuser gjenopprettet: %1$d.</string>
+    <string name="backup_skipped">Hoppet over (tom eller for lang): %1$d.</string>
+    <string name="backup_duplicates">Duplikater hoppet over: %1$d.</string>
+    <string name="backup_write_failed">Kunne ikke lagre: %1$d.</string>
+    <string name="settings_section_fullscreen">Fullskjerm-prompter</string>
+    <string name="settings_mirror_title">Speilet tekst</string>
+    <string name="settings_section_scripts">Manuser</string>
+    <string name="settings_backup_title">Lagre alle manuser</string>
+    <string name="settings_backup_hint">En zip med en Markdown-fil per manus: for ny telefon eller reinstallasjon</string>
+    <string name="settings_restore_title">Gjenopprett fra arkiv</string>
+    <string name="settings_restore_hint">Legger til manuser fra en slik zip; de du har blir der de er</string>
+    <string name="settings_link_site">Nettsted</string>
+    <string name="settings_link_code">Kildekode</string>
+    <string name="settings_link_licenses">Lisenser</string>
+    <string name="settings_link_licenses_hint">Talekjenning, modeller og biblioteker</string>
+    <string name="settings_link_issue">Rapporter et problem</string>
+    <string name="settings_link_issue_hint">På GitHub; vedlegg loggen fra Innstillinger, Om, Logg, Del</string>
+    <string name="settings_link_phone_report">Rapporter hvordan det fungerer på din telefon</string>
+    <string name="settings_link_phone_report_hint">Et GitHub-skjema med denne telefonens modell og Android-versjon fylt inn</string>
+    <string name="settings_link_translate">Oversett Suflyor</string>
+    <string name="settings_link_translate_hint">Til ditt språk, på GitHub; strengene kan redigeres i nettleseren</string>
+    <string name="settings_link_tasks">Hjelp med koden</string>
+    <string name="settings_link_tasks_hint">Oppgaver for nye bidragsytere på GitHub</string>
+    <string name="settings_link_donate">Støtt prosjektet</string>
+    <string name="settings_link_donate_hint">Boosty, krypto: donasjoner betaler for nye språk og testtelefoner</string>
+    <string name="settings_about_license">Fri programvare under GPL-3.0, levert uten garanti.</string>
+    <string name="editor_stats">%1$s, ≈%2$s ved %3$d o/min</string>
+    <string name="journal_crash_title">Siste kjøring endte med krasj</string>
+    <string name="journal_crash_hint">Rapporten lagres på denne telefonen. Kjent tale, appnavn og manustitler er ikke i den.</string>
+    <string name="journal_crash_share">Del rapport</string>
+    <string name="settings_section_advanced">For avanserte brukere</string>
+    <string name="settings_sum_ready_all">Alt er satt opp</string>
+    <string name="settings_sum_ready_part">Ferdig %1$d av %2$d: trykk for å fullføre</string>
+    <string name="settings_sum_overlay">Linjer: %1$d, tekst %2$d, bakgrunn %3$d%%</string>
+    <string name="settings_sum_fullscreen">Tekst %1$d, speil: %2$s</string>
+    <string name="settings_sum_voice">Talemål: %1$s</string>
+    <string name="settings_sum_timed">%1$d o/min, nedtelling: %2$s</string>
+    <string name="settings_sum_text_phrases">Fraser på opp til %1$d ord</string>
+    <string name="settings_sum_text_paragraphs">Avsnitt som i teksten</string>
+    <string name="settings_sum_keys_on">På</string>
+    <string name="settings_sum_keys_off">Av</string>
+    <string name="settings_sum_scripts">Lagre alle i arkiv eller gjenopprett</string>
+    <string name="settings_sum_advanced">Mikrofonkilde og rate, diagnostikk-linje</string>
+    <string name="settings_sum_about">Versjon %1$s, logg, lenker</string>
+    <string name="settings_overlay_page_hint">Det samme kan endres rett i det flytende vinduet med Aa-knappen.</string>
+    <string name="settings_fullscreen_page_hint">Øvingsskjermen: for øving, eller for telefonen under teleprompter-glass. Det samme finnes under Visning på øvingsskjermen.</string>
+    <string name="settings_mirror_pick_hint">Velg den der teksten leses riktig vei i glasset.</string>
+    <string name="settings_speech_lang_default_title">Standard talemål</string>
+    <string name="settings_speech_lang_default_hint">For manuser hvor intet språk er valgt på manuskjermen.</string>
+    <string name="settings_timed_page_hint">For hastighets- og lydmodus og lengdeestimat. Hastighet endres også på manusskjermen og i vinduet.</string>
+    <string name="settings_scripts_page_hint">Det samme finnes i ⋮-menyen i manuslisten.</string>
+    <string name="mirror_off">Av</string>
+    <string name="mirror_horizontal">Horisontal</string>
+    <string name="mirror_vertical">Vertikal</string>
+    <string name="mirror_both">Begge</string>
+    <string name="speed_value">%1$d o/min</string>
+    <string name="script_lang_chip">Tale: %1$s</string>
+    <string name="script_lang_sheet_title">Talemål for dette manuset</string>
+    <string name="script_lang_sheet_hint">Talekjenneren for dette språket lytter, og ordene matches og telles etter dets regler.</string>
+    <string name="script_lang_follow">Som i Innstillinger (%1$s nå)</string>
+    <string name="script_speed_sheet_title">Hastighet uten stemme</string>
+    <string name="script_speed_sheet_hint">For hastighets- og lydmodus og lengdeestimat.</string>
+    <string name="library_cd_menu">Mer</string>
+    <string name="library_add_archive">Fra en sikkerhetskopi</string>
+    <string name="library_add_archive_hint">En zip lagret med Lagre alle manuser</string>
+    <string name="rehearsal_view">Visning</string>
+    <string name="rehearsal_hide_controls">Skjul kontroller</string>
+    <string name="rehearsal_show_controls">Vis kontroller</string>
+    <string name="scroll_mode_voice">Stemme</string>
+    <string name="scroll_mode_auto">Hastighet</string>
+    <string name="scroll_mode_sound">Lyd</string>
+    <string name="speed_unit">ord per minutt</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">Talemål</string>
+    <string name="settings_packs_hint">Russisk, engelsk og tyrkisk er innebygget. Andre språk er ett enkelt nedlasting: nettleseren lagrer pakken, så trykk «Installer lastet ned pakke» og velg filen, eller åpne den med Suflyor fra nedlastinger. Suflyor har ingen internettilgang.</string>
+    <string name="settings_pack_installed">Installert, %1$s</string>
+    <string name="settings_pack_not_installed">Ikke installert, %1$s nedlasting</string>
+    <string name="settings_pack_update">Ny versjon, %1$s nedlasting</string>
+    <string name="settings_pack_download">Last ned</string>
+    <string name="settings_pack_delete">Slett</string>
+    <string name="settings_pack_confirm_delete">Slett %1$s talepakke (%2$s)?</string>
+    <string name="pack_delete_failed">Kunne ikke slette %1$s talepakke.</string>
+    <string name="settings_pack_install_file">Installer lastet ned pakke</string>
+    <string name="settings_pack_installing">Installerer pakke… %1$s</string>
+    <string name="settings_pack_downloading">Laster ned… %1$s av %2$s</string>
+    <string name="settings_update_title">Sjekk etter oppdateringer</string>
+    <string name="settings_update_installed">Installert: %1$s</string>
+    <string name="settings_update_checking">Sjekker GitHub…</string>
+    <string name="settings_update_latest">%1$s er nyeste versjon</string>
+    <string name="settings_update_to">Oppdater til %1$s</string>
+    <string name="settings_update_size">%1$s, fra GitHub</string>
+    <string name="settings_update_installing">Installerer…</string>
+    <string name="settings_update_failed">Fungerte ikke: %1$s</string>
+    <string name="script_lang_pack_missing">trenger nedlasting</string>
+    <string name="pack_installed">%1$s installert</string>
+    <string name="pack_unknown_file">Denne filen er ingen Suflyor-talepakke, eller nedlastingen er ufullstendig. Last den ned på nytt.</string>
+    <string name="pack_no_space">Ikke nok plass: pakken trenger %1$s</string>
+    <string name="pack_cannot_open">Kunne ikke åpne talepakken.</string>
+    <string name="pack_bad_contents">Talepakken har ugyldig innhold.</string>
+    <string name="pack_read_write_failed">Kunne ikke lese eller skrive talepakken.</string>
+    <string name="pack_move_failed">Kunne ikke flytte talepakken på plass.</string>
+    <string name="pack_deleted">%1$s fjernet</string>
+    <string name="settings_packs_hint_online">Denne versjonen har ingen talemodeller innebygd. Last ned pakken for språket du leser på, én gang: den kommer fra Suflyors utgivelser på GitHub og installeres bare hvis den matcher sjekksummen bygget inn i appen.</string>
+    <string name="settings_ready_pack_hint">Trenger talepakken for ditt språk</string>
+    <string name="settings_ready_state_done">Ferdig</string>
+    <string name="settings_ready_state_todo">Trenger handling</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d av %2$d ferdig: trenger mikrofon, Suflyor-tjenesten og en talepakke</string>
+    <string name="shoot_queue">Opptaksqueue</string>
+    <string name="take_repeat">Repetert</string>
+    <string name="take_review">Gjennomgang av take</string>
+    <string name="take_skip">Hoppet over</string>
+</resources>
