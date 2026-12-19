@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor：懸浮視窗與語音</string>
+    <string name="a11y_description">讓 Suflyor 在其他應用程式錄製影片時聽取您的聲音，並在相機上顯示您的文字。僅在 Suflyor 工作階段期間運作：它會查看螢幕上的應用程式（供記錄用途），並接收您在設定中設定的音量、Bluetooth 遙控器和鍵盤按鈕。它不會讀取螢幕內容。它不會將任何資料發送到任何地方：它所看見和聽到的內容都會留在您的手機上。</string>
+</resources>

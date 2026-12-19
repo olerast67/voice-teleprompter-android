@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">來自 Telegram 機器人的劇本</string>
+    <string name="telegram_about">發送給 %1$s 的劇本會經由伺服器 %2$s 傳遞。當所有連線的手機都取得劇本後，最多 7 天會刪除劇本。</string>
+    <string name="telegram_connect">連線 Telegram</string>
+    <string name="telegram_open">開啟 Telegram</string>
+    <string name="telegram_code">另一裝置的 Telegram: 傳送 /link %1$s 給機器人</string>
+    <string name="telegram_working">連線伺服器中</string>
+    <string name="telegram_connected">已連線: %1$s</string>
+    <string name="telegram_disconnect">斷開連線</string>
+    <string name="telegram_offline">無網路連線</string>
+    <string name="telegram_server_down">伺服器無回應</string>
+    <string name="telegram_busy">要求過多，一分鐘後重試</string>
+    <string name="telegram_unlinked">在 Telegram 中已斷開連線</string>
+    <string name="telegram_received">來自 Telegram: “%1$s”</string>
+    <string name="telegram_import_failed">來自 Telegram 的 “%1$s” 無法開啟: %2$s</string>
+    <string name="chat_sent">已發送</string>
+    <string name="send_chat">發送到 Telegram</string>
+    <string name="telegram_background">Telegram 劇本</string>
+    <string name="telegram_background_check">應用程式關閉時也檢查劇本</string>
+    <string name="telegram_send_rejected">伺服器未接受劇本</string>
+</resources>

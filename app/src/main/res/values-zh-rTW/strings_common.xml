@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">返回</string>
+    <string name="common_cd_restart">回到開頭</string>
+    <string name="common_cd_line_back">上一行</string>
+    <string name="common_cd_line_forward">下一行</string>
+    <string name="common_cd_pause">暫停</string>
+    <string name="common_cd_resume">繼續</string>
+    <string name="common_cd_scroll_mode">捲動模式：語音、速度或聲音</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_delete">刪除</string>
+    <string name="common_untitled">無標題</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d 字</item>
+        <item quantity="other">%d 字</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">文字</string>
+    <string name="format_sample">內建</string>
+
+    <string name="key_action_pause">暫停 / 繼續</string>
+    <string name="key_action_back">上一行</string>
+    <string name="key_action_forward">下一行</string>
+    <string name="key_action_restart">回到開頭</string>
+    <string name="camera_target_camera">相機</string>
+    <string name="camera_target_window_only">僅視窗</string>
+
+    <string name="start_problem_no_host">開啟 Suflyor 無障礙服務或允許顯示在其他應用程式上方</string>
+    <string name="start_problem_window_failed">無法顯示 Suflyor 視窗。請檢查 Suflyor 無障礙服務。</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">自動</string>
+
+    <!-- Script sections (by headings) and the choice of microphone. -->
+    <string name="sections_title">區段</string>
+    <string name="sections_chip">區段 %1$d/%2$d</string>
+    <string name="section_filmed">已拍攝</string>
+    <string name="sections_clear">清除標記</string>
+    <string name="key_action_next_section">下一區段</string>
+    <string name="key_action_previous_section">區段開頭 / 上一區段</string>
+    <string name="mic_chip">麥克風: %1$s</string>
+    <string name="mic_phone">手機</string>
+    <string name="mic_wired">有線耳機</string>
+    <string name="mic_usb">USB 麥克風</string>
+    <string name="mic_bluetooth">Bluetooth 耳機</string>
+    <string name="mic_not_connected">%1$s (未連線)</string>
+    <string name="common_undo">復原</string>
+    <string name="common_copied">已複製</string>
+    <string name="script_copy_text">複製文字</string>
+    <plurals name="library_deleted">
+        <item quantity="one">劇本已刪除</item>
+        <item quantity="other">已刪除 %1$d 個劇本</item>
+    </plurals>
+</resources>
