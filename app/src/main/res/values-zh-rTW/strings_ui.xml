@@ -103,7 +103,7 @@
 
     <string name="settings_section_keys">遙控器與按鈕</string>
     <string name="settings_keys_title">按鈕控制</string>
-    <string name="settings_keys_hint">音量、Bluetooth 遙控器、來電、鍵盤：在懸浮視窗與全螢幕提詞機中使用</string>
+    <string name="settings_keys_hint">音量、Bluetooth 遙控器、戒指遙控器、鍵盤：在懸浮視窗與全螢幕提詞機中使用</string>
     <string name="settings_volume_keys_title">音量鍵也使用</string>
     <string name="settings_volume_keys_hint">若遙控器的音量鍵會啟動相機錄影，請關閉此項</string>
     <string name="settings_key_waiting">請按下遙控器上的按鈕…</string>
@@ -229,7 +229,7 @@
     <string name="scroll_mode_voice">語音</string>
     <string name="scroll_mode_auto">速度</string>
     <string name="scroll_mode_sound">聲音</string>
-    <string name="speed_unit">words per minute</string>
+    <string name="speed_unit">每分鐘字數</string>
 
     <!-- Speech packs -->
     <string name="settings_packs_title">語音語言</string>
