@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">Szkriptek</string>
+    <string name="library_search_hint">Keresés</string>
+    <string name="library_search_empty">Nem található semmi</string>
+    <string name="library_empty">Még nincsenek szkriptek.</string>
+    <string name="library_cd_add">Szkript hozzáadása</string>
+    <string name="library_add_title">Új szkript</string>
+    <string name="library_add_file">Fájl megnyitása</string>
+    <string name="library_add_paste">Beillesztés vágólapról</string>
+    <string name="library_add_paste_hint">Bármelyik alkalmazásban másolt szöveg</string>
+    <string name="library_add_write">Írás</string>
+    <string name="library_add_write_hint">Írja be vagy illessze be a szöveget magát</string>
+    <string name="library_setup_title">Rögzítés beállítása más alkalmazások felett</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d / %2$d kész: mikrofon és Suflyor-szolgáltatás szükséges</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">Új szkript</string>
+    <string name="editor_title_edit">Szkript szerkesztése</string>
+    <string name="editor_action_done">Kész</string>
+    <string name="editor_discard_title">Mentetlen változások elvetése?</string>
+    <string name="editor_action_discard">Elvetés</string>
+    <string name="editor_keep_editing">Szerkesztés folytatása</string>
+    <string name="editor_hint_title">Cím</string>
+    <string name="editor_hint_text">Illessze be vagy írja be a szövegét. Minden bekezdést új sorban kezdjen.</string>
+    <string name="editor_syntax_help">**vastag**: hangsúly, # cím, [jegyzet]: megjelenik, nem olvassák fel</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">indítás…</string>
+    <string name="rehearsal_status_idle">nem hallgat</string>
+    <string name="rehearsal_status_paused">szüneteltetve</string>
+    <string name="rehearsal_status_auto">sebesség %1$d wpm</string>
+    <string name="rehearsal_status_mic_busy">egy másik alkalmazás használja a mikrofont</string>
+    <string name="rehearsal_status_fallback">nem hall téged, saját magam görgetek</string>
+    <string name="rehearsal_status_listening">hallgat</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">Napló</string>
+    <string name="journal_clip_label">Suflyor-napló</string>
+    <string name="journal_toast_copied">Napló másolva</string>
+    <string name="journal_cd_copy">Másolás</string>
+    <string name="journal_share_title">Napló küldése</string>
+    <string name="journal_cd_share">Megosztás</string>
+    <string name="journal_cd_clear">Törlés</string>
+    <string name="journal_confirm_clear">Napló törlése?</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">Csökkentés %1$s</string>
+    <string name="stepper_cd_increase">Növelés %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Beállítások</string>
+    <string name="settings_action_allow">Engedélyezés</string>
+    <string name="settings_action_open">Megnyitás</string>
+
+    <string name="settings_section_readiness">Készen áll más alkalmazások felett való működésre</string>
+    <string name="settings_mic_title">Mikrofon</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">Legjobb választás: „Amikor az alkalmazást használom“</string>
+    <string name="settings_a11y_title">Suflyor akadálymentesítési szolgáltatás</string>
+    <string name="settings_a11y_not_running">Bekapcsolva, de nem fut. Kapcsolja ki és be újra</string>
+    <string name="settings_a11y_hint">Nélküle az Android némítja a mikrofont, miközben egy másik alkalmazás videót rögzít</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">Ha a kapcsoló szürke: Beállítások → Alkalmazások → %1$s → ⋮ → „Korlátozott beállítások engedélyezése“.</string>
+    <string name="settings_app_info">Alkalmazásinformációk</string>
+    <string name="settings_notifications_title">Értesítések</string>
+    <string name="settings_notifications_hint">Egy ikon az értesítési árnyékban, amíg a Suflyor hallgat, Stop-gombbal</string>
+
+    <string name="settings_section_voice">Hangkövetés</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">Automatikusan választja a szkript szövegeből, most: %1$s</string>
+    <string name="settings_speech_lang_name_ru">Orosz</string>
+    <string name="settings_speech_lang_name_en">Angol</string>
+    <string name="settings_speech_lang_name_tr">Török</string>
+    <string name="settings_lead_title">Előreolvasás</string>
+    <plurals name="settings_lead_value">
+        <item quantity="one">%d szó</item>
+        <item quantity="other">%d szó</item>
+    </plurals>
+    <string name="settings_lead_hint">Mennyire megy előre a szöveg a felismerthez képest, amíg beszélsz</string>
+    <string name="settings_highlight_title">Következő szó kiemelése</string>
+    <string name="settings_highlight_hint">Egyébként csak az aktuális sor jelölt</string>
+    <string name="settings_hotwords_title">Szkript-szavak erősítése</string>
+    <string name="settings_hotwords_hint">Jobban kezeli a ritka szavakat. Következő indításkor hatályba lép</string>
+
+    <string name="settings_section_text">Szöveg</string>
+    <string name="settings_phrase_title">Egy kifejezés soronként</string>
+    <string name="settings_phrase_hint">Bontsa a szöveget olyan kifejezésekre, amelyeket egy lélegzetben ki tud mondani</string>
+    <string name="settings_max_words_title">Szavak soronként</string>
+    <string name="settings_max_words_value">legfeljebb %1$d</string>
+    <string name="settings_font_title">Szövegméret</string>
+    <string name="settings_line_spacing_title">Sorköz</string>
+
+    <string name="settings_section_tile">Gyorsbeállítások csempe</string>
+    <string name="settings_tile_hint">Húzza le a árnyékot, és koppintson a „Suflyor” gombra. Az aktuális szkript ablak meg jelenik a nyitott alkalmazás felett. Újra koppintva leállít.</string>
+    <string name="settings_tile_add">Csempe hozzáadása a gyorsbeállításokhoz</string>
+    <string name="settings_tile_manual">Húzza le teljesen az árnyékot → ✎ (szerkesztés) → húzza fel a „Suflyor” csempét.</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">Csempe hozzáadva a gyorsbeállításokhoz</string>
+    <string name="settings_tile_already_added">A csempe már a gyorsbeállításokban van</string>
+
+    <string name="settings_section_keys">Távirányító és gombok</string>
+    <string name="settings_keys_title">Gombokkal irányítás</string>
+    <string name="settings_keys_hint">Hangerő, Bluetooth-távirányító, hívás, billentyűzet: a lebegő ablakban és a teljes képernyős prompterben</string>
+    <string name="settings_volume_keys_title">Hangerógombok is</string>
+    <string name="settings_volume_keys_hint">Kapcsolja ki, ha a távirányító hangerógombbal indít kamerafelvételt</string>
+    <string name="settings_key_waiting">Nyomjon meg egy gombot a távirányítón…</string>
+    <string name="settings_key_none">nem hozzárendelve</string>
+    <string name="settings_key_assign">Hozzárendelés</string>
+    <string name="settings_keys_reset">Gombok visszaállítása alapértelmezettre</string>
+
+    <string name="settings_section_overlay">Lebegő ablak</string>
+    <string name="settings_rotate_title">Forgatás tájorientált felvételhez</string>
+    <string name="settings_rotate_hint">Telefon oldalt: a szöveg az objektív mellé mozog és elforgódik</string>
+    <string name="settings_lines_title">Sorok az ablakban</string>
+    <string name="settings_side_width_title">Ablak szélessége tájorientáltban</string>
+    <string name="settings_margin_start_title">Bal szövegmargó</string>
+    <string name="settings_margin_end_title">Jobb szövegmargó</string>
+    <string name="settings_opacity_title">Háttér átlátszóság</string>
+    <string name="settings_opacity_hint">Alacsonyabb értékkel láthatja önmagát az ablak travésen</string>
+    <string name="settings_diag_title">Diagnosztika az ablakban</string>
+    <string name="settings_diag_hint">Mit hall a Suflyor, és ki rögzít hangot még</string>
+
+    <string name="settings_section_autoscroll">Görgetés hang nélkül</string>
+    <string name="settings_wpm_title">Sebesség</string>
+    <string name="settings_wpm_hint">Szavak percenként: automatikus görgetéshez és időbecsléshez</string>
+    <string name="settings_countdown_title">Visszaszámlálás indulás előtt</string>
+    <string name="settings_countdown_off">ki</string>
+    <string name="settings_countdown_value">%1$d mp</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">3-2-1 az automatikus görgetés indulása előtt</string>
+
+    <string name="settings_section_mic">Mikrofon</string>
+    <string name="settings_audio_source">Hangforrás</string>
+    <string name="settings_source_speech">Beszéd</string>
+    <string name="settings_source_standard">Standard</string>
+    <string name="settings_source_raw">Feldolgozatlan</string>
+    <string name="settings_sample_rate">Mintavételezési frekvencia</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">Segítse a projektet</string>
+    <string name="settings_sum_help">Telefonteszt, fordítás, feladatok</string>
+    <string name="settings_section_about">Névjegy</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">Alkalmazás nyelve</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">Magyar</string>
+    <string name="settings_log_hint">Mi történt a mikrofonnal és a felismeréssel</string>
+    <string name="settings_about_version">Suflyor %1$s, beszédfelismerés: sherpa-onnx</string>
+    <string name="settings_about_models">Beépített beszédmodellek: alphacep (orosz) és icefall LibriSpeech (angol) Apache-2.0 alatt, atasoglu seda-v0.2-tiny (török) CC BY-SA 4.0 alatt.</string>
+    <string name="rehearsal_status_error">hiba, lásd lent</string>
+    <string name="rehearsal_status_sound">amíg beszélsz, %1$d wpm</string>
+    <string name="library_save_failed">Nem sikerült menteni a szkriptet: %1$s</string>
+    <string name="script_copy_title">%1$s (másolat)</string>
+    <string name="script_cd_share">Szöveg megosztása</string>
+    <string name="script_cd_duplicate">Duplikálás</string>
+    <string name="script_share_title">Szkript küldése</string>
+    <string name="backup_saved">Szkriptek mentve az archívumba: %1$d</string>
+    <string name="backup_failed">Nem sikerült menteni az archívumot: %1$s</string>
+    <string name="backup_restored">Szkriptek visszaállítva: %1$d.</string>
+    <string name="backup_skipped">Átugorva (üres vagy túl hosszú): %1$d.</string>
+    <string name="backup_duplicates">Duplikátumok átugorva: %1$d.</string>
+    <string name="backup_write_failed">Nem sikerült menteni: %1$d.</string>
+    <string name="settings_section_fullscreen">Teljes képernyős prompter</string>
+    <string name="settings_mirror_title">Tükrözött szöveg</string>
+    <string name="settings_section_scripts">Szkriptek</string>
+    <string name="settings_backup_title">Minden szkript mentése</string>
+    <string name="settings_backup_hint">Egy zip, amelyben minden szkripthez egy Markdown-fájl: új telefon vagy újratelepítéshez</string>
+    <string name="settings_restore_title">Visszaállítás archívumból</string>
+    <string name="settings_restore_hint">Hozzáadja az ilyen zip szkriptjeit; az enyémek megmaradnak</string>
+    <string name="settings_link_site">Weboldal</string>
+    <string name="settings_link_code">Forráskód</string>
+    <string name="settings_link_licenses">Licencek</string>
+    <string name="settings_link_licenses_hint">Beszédfelismerés, modellek és könyvtárak</string>
+    <string name="settings_link_issue">Probléma jelentése</string>
+    <string name="settings_link_issue_hint">GitHubon; csatolja a naplót a Beállításokból, Névjegy, Napló, Megosztás</string>
+    <string name="settings_link_phone_report">Jelentse, hogyan működik a telefonján</string>
+    <string name="settings_link_phone_report_hint">GitHub-űrlap ezzel a telefonmodellel és Android-verzióval kitöltve</string>
+    <string name="settings_link_translate">Suflyor fordítása</string>
+    <string name="settings_link_translate_hint">A saját nyelvén, GitHubon; a sztringeket böngészőben szerkesztheti</string>
+    <string name="settings_link_tasks">Segítség a kóddal</string>
+    <string name="settings_link_tasks_hint">Új közreműködők feladatai a GitHubon</string>
+    <string name="settings_link_donate">Támogassa a projektet</string>
+    <string name="settings_link_donate_hint">Boosty, kripto: adományok az új nyelvekért és teszttelefonokért</string>
+    <string name="settings_about_license">GPL-3.0 ingyenes szoftver, garancia nélkül.</string>
+    <string name="editor_stats">%1$s, ≈%2$s (%3$d wpm)</string>
+    <string name="journal_crash_title">Az utolsó futás összeomlásban végződött</string>
+    <string name="journal_crash_hint">A jelentés ezen a telefonon marad. Felismert beszéd, alkalmazásnevek és szkriptcímek nincsenek benne.</string>
+    <string name="journal_crash_share">Jelentés megosztása</string>
+    <string name="settings_section_advanced">Haladó felhasználóknak</string>
+    <string name="settings_sum_ready_all">Minden be van állítva</string>
+    <string name="settings_sum_ready_part">Kész %1$d / %2$d: koppintson a befejezéshez</string>
+    <string name="settings_sum_overlay">Sorok: %1$d, szöveg %2$d, háttér %3$d%%</string>
+    <string name="settings_sum_fullscreen">Szöveg %1$d, tükör: %2$s</string>
+    <string name="settings_sum_voice">Beszédnyelv: %1$s</string>
+    <string name="settings_sum_timed">%1$d wpm, visszaszámlálás: %2$s</string>
+    <string name="settings_sum_text_phrases">Kifejezések legfeljebb %1$d szóval</string>
+    <string name="settings_sum_text_paragraphs">Bekezdések a szöveg szerint</string>
+    <string name="settings_sum_keys_on">Be</string>
+    <string name="settings_sum_keys_off">Ki</string>
+    <string name="settings_sum_scripts">Mindent archívumba mentés vagy visszaállítás</string>
+    <string name="settings_sum_advanced">Mikrofonforrás és ráta, diagnosztikasor</string>
+    <string name="settings_sum_about">Verzió %1$s, napló, linkek</string>
+    <string name="settings_overlay_page_hint">Ugyanaz módosítható közvetlenül a lebegő ablak Aa gombjával.</string>
+    <string name="settings_fullscreen_page_hint">Gyakorlóképernyő: gyakorláshoz, vagy a teleprompter-üveg alatti telefonhoz. Ugyanaz a Gyakorlás képernyő Nézet menüjében is.</string>
+    <string name="settings_mirror_pick_hint">Válassza azt, ahol a szöveg az üvegben helyesen olvasható.</string>
+    <string name="settings_speech_lang_default_title">Alapértelmezett beszédnyelv</string>
+    <string name="settings_speech_lang_default_hint">Azokhoz a szkriptekhez, ahol a szkriptképernyőn nincs nyelv kiválasztva.</string>
+    <string name="settings_timed_page_hint">A sebesség és hang módokhoz és a hosszúságbecsléshez. A sebesség a szkriptképernyőn és az ablakban is változtatható.</string>
+    <string name="settings_scripts_page_hint">Ugyanaz a szkriptlista ⋮ menüjében is.</string>
+    <string name="mirror_off">Ki</string>
+    <string name="mirror_horizontal">Vízszintes</string>
+    <string name="mirror_vertical">Függőleges</string>
+    <string name="mirror_both">Mindkettő</string>
+    <string name="speed_value">%1$d wpm</string>
+    <string name="script_lang_chip">Beszéd: %1$s</string>
+    <string name="script_lang_sheet_title">Ezen szkript beszédnyelve</string>
+    <string name="script_lang_sheet_hint">Ez a nyelv beszédmodellje hallgat, és a szavakat a szabályai szerint egyezteti és számolja.</string>
+    <string name="script_lang_follow">Mint a Beállításokban (%1$s most)</string>
+    <string name="script_speed_sheet_title">Hang nélküli sebesség</string>
+    <string name="script_speed_sheet_hint">A sebesség és hang módokhoz és a hosszúságbecsléshez.</string>
+    <string name="library_cd_menu">Több</string>
+    <string name="library_add_archive">Biztonsági mentésből</string>
+    <string name="library_add_archive_hint">Egy zip, amit a Minden szkript mentésével mentettek</string>
+    <string name="rehearsal_view">Nézet</string>
+    <string name="rehearsal_hide_controls">Vezérlők elrejtése</string>
+    <string name="rehearsal_show_controls">Vezérlők megjelenítése</string>
+    <string name="scroll_mode_voice">Hang</string>
+    <string name="scroll_mode_auto">Sebesség</string>
+    <string name="scroll_mode_sound">Hang</string>
+    <string name="speed_unit">words per minute</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">Beszédnyelvek</string>
+    <string name="settings_packs_hint">Orosz, angol és török beépített. A többi nyelv egyszeri letöltés: a böngésző elmenti a csomagot, utána koppintson a „Letöltött csomag telepítése” gombra, és válassza ki a fájlt, vagy nyissa meg a Suflyorral a letöltésekből. A Suflyor saját magának nincs internet-hozzáférése.</string>
+    <string name="settings_pack_installed">Telepítve, %1$s</string>
+    <string name="settings_pack_not_installed">Nem telepítve, %1$s letöltés</string>
+    <string name="settings_pack_update">Új verzió, %1$s letöltés</string>
+    <string name="settings_pack_download">Letöltés</string>
+    <string name="settings_pack_delete">Törlés</string>
+    <string name="settings_pack_confirm_delete">Törli a %1$s beszédcsomagot (%2$s)?</string>
+    <string name="pack_delete_failed">Nem sikerült törölni a %1$s beszédcsomagot.</string>
+    <string name="settings_pack_install_file">Letöltött csomag telepítése</string>
+    <string name="settings_pack_installing">Csomag telepítése… %1$s</string>
+    <string name="settings_pack_downloading">Letöltés… %1$s / %2$s</string>
+    <string name="settings_update_title">Frissítés keresése</string>
+    <string name="settings_update_installed">Telepítve: %1$s</string>
+    <string name="settings_update_checking">GitHub ellenőrzése…</string>
+    <string name="settings_update_latest">%1$s a legfrissebb verzió</string>
+    <string name="settings_update_to">Frissítés %1$s-re</string>
+    <string name="settings_update_size">%1$s, GitHubról</string>
+    <string name="settings_update_installing">Telepítés…</string>
+    <string name="settings_update_failed">Nem sikerült: %1$s</string>
+    <string name="script_lang_pack_missing">letöltés szükséges</string>
+    <string name="pack_installed">%1$s telepítve</string>
+    <string name="pack_unknown_file">Ez a fájl nem egy Suflyor-beszédcsomag, vagy a letöltés nem teljes. Töltsd le újra.</string>
+    <string name="pack_no_space">Nincs elég hely: a csomag %1$s-re van szüksége</string>
+    <string name="pack_cannot_open">Nem sikerült megnyitni a beszédcsomagot.</string>
+    <string name="pack_bad_contents">A beszédcsomag tartalma érvénytelen.</string>
+    <string name="pack_read_write_failed">Nem sikerült olvasni vagy írni a beszédcsomagot.</string>
+    <string name="pack_move_failed">Nem sikerült áthelyezni a beszédcsomagot a helyére.</string>
+    <string name="pack_deleted">%1$s eltávolítva</string>
+    <string name="settings_packs_hint_online">Ez a verzió nem tartalmaz beépített beszédmodelleket. Töltsd le az olvasott nyelv csomagját egyszer: a Suflyor GitHub-kiadásairól származik, és csak akkor települ, ha megegyezik az alkalmazásba épített ellenőrzőösszeggel.</string>
+    <string name="settings_ready_pack_hint">A nyelv beszédcsomagja szükséges</string>
+    <string name="settings_ready_state_done">Kész</string>
+    <string name="settings_ready_state_todo">Cselekvés szükséges</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d / %2$d kész: mikrofon, Suflyor-szolgáltatás és beszédcsomag szükséges</string>
+    <string name="shoot_queue">Felvétel-sor</string>
+    <string name="take_repeat">Újrafelvétel</string>
+    <string name="take_review">Felvétel áttekintése</string>
+    <string name="take_skip">Átugrás</string>
+</resources>

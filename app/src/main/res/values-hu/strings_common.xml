@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">Vissza</string>
+    <string name="common_cd_restart">Vissza az elejére</string>
+    <string name="common_cd_line_back">Előző sor</string>
+    <string name="common_cd_line_forward">Következő sor</string>
+    <string name="common_cd_pause">Szünet</string>
+    <string name="common_cd_resume">Folytatás</string>
+    <string name="common_cd_scroll_mode">Görgetési mód: hang, sebesség vagy hang</string>
+    <string name="common_cancel">Mégse</string>
+    <string name="common_delete">Törlés</string>
+    <string name="common_untitled">Névtelen</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d szó</item>
+        <item quantity="other">%d szó</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">szöveg</string>
+    <string name="format_sample">beépített</string>
+
+    <string name="key_action_pause">Szünet / folytatás</string>
+    <string name="key_action_back">Előző sor</string>
+    <string name="key_action_forward">Következő sor</string>
+    <string name="key_action_restart">Vissza az elejére</string>
+    <string name="camera_target_camera">Kamera</string>
+    <string name="camera_target_window_only">Csak ablak</string>
+
+    <string name="start_problem_no_host">Kapcsolja be a Suflyor akadálymentesítési szolgáltatást, vagy engedélyezze a megjelenítést más alkalmazások felett</string>
+    <string name="start_problem_window_failed">Nem sikerült megjeleníteni a Suflyor-ablakot. Ellenőrizze a Suflyor akadálymentesítési szolgáltatását.</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">Auto</string>
+
+    <!-- Script sections (by headings) and the choice of microphone. -->
+    <string name="sections_title">Szakaszok</string>
+    <string name="sections_chip">Szakaszok %1$d/%2$d</string>
+    <string name="section_filmed">Felvétel kész</string>
+    <string name="sections_clear">Jelölések törlése</string>
+    <string name="key_action_next_section">Következő szakasz</string>
+    <string name="key_action_previous_section">Szakasz eleje / előző szakasz</string>
+    <string name="mic_chip">Mikrofon: %1$s</string>
+    <string name="mic_phone">Telefon</string>
+    <string name="mic_wired">Bedrótozott fülhallgató</string>
+    <string name="mic_usb">USB-mikrofon</string>
+    <string name="mic_bluetooth">Bluetooth fülhallgató</string>
+    <string name="mic_not_connected">%1$s (nem csatlakoztatva)</string>
+    <string name="common_undo">Visszavonás</string>
+    <string name="common_copied">Másolva</string>
+    <string name="script_copy_text">Szöveg másolása</string>
+    <plurals name="library_deleted">
+        <item quantity="one">Szkript törölve</item>
+        <item quantity="other">%1$d szkript törölve</item>
+    </plurals>
+</resources>

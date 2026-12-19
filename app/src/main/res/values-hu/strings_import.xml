@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">A fájl üres</string>
+    <string name="import_error_file_too_big">A fájl nagyobb, mint %1$d MB. Valóban szkript?</string>
+    <string name="import_error_text_file_too_big">Ez a szöveges fájl túl nagy egy szkripthez</string>
+    <string name="import_error_legacy_doc">A régi .doc formátum (Word 97–2003) nem támogatott. Mentse el a fájlt .docx vagy .pdf formátumban.</string>
+    <string name="import_error_encrypted">A dokumentum jelszóval van védve. Távolítsa el a jelszót, és nyissa meg újra.</string>
+    <string name="import_error_unknown_zip">Ez egy archívum, de nem DOCX vagy ODT fájl</string>
+    <string name="import_error_no_text">Nem található szöveg a fájlban</string>
+    <string name="import_error_not_text">Ez nem egy szöveges fájl</string>
+    <string name="import_error_pasted_too_long">A szöveg túl hosszú egy szkripthez</string>
+    <string name="import_error_text_too_long_count">A szöveg túl hosszú: %1$dK karakter. A Suflyor legfeljebb %2$dK-ig fogad.</string>
+    <string name="import_error_text_too_long_max">A szöveg túl hosszú: a Suflyor legfeljebb %1$dK karaktert fogad.</string>
+    <string name="import_error_not_rtf">Ez nem egy RTF fájl</string>
+    <string name="import_error_zip_too_many_files">Az archívum túl sok fájlt tartalmaz</string>
+    <string name="import_error_zip_too_large">Az archívum kicsomagolva túl sok adatot produkál</string>
+    <string name="import_error_unsafe">A dokumentum sérült vagy nem biztonságos</string>
+    <string name="import_error_not_docx">Nincs word/document.xml benne. Ez nem egy Word-dokumentum</string>
+    <string name="import_error_not_odt">Nincs content.xml benne. Ez nem egy ODT-dokumentum</string>
+    <string name="import_error_pdf_unsupported">Ez az Android-verzió még nem tud olvasni PDF-szöveget. Nyisson meg egy DOCX vagy TXT fájlt helyette.</string>
+    <string name="import_error_pdf_password">A PDF jelszóval van védve</string>
+    <string name="import_error_pdf_scan">Ennek a PDF-nek nincs szövegrétege. Úgy néz ki, mintha szkennelt volna. A szkennelés támogatása később jön.</string>
+    <string name="import_error_open_failed">Nem sikerült megnyitni a fájlt</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">Nem sikerült olvasni a fájlt: %1$s</string>
+    <string name="import_error_generic">Import sikertelen</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">A bekezdéseket a PDF sorai alapján építettük újra. Ellenőrizze, hogyan lett a szöveg darabolva.</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">A dokumentum tartalmaz egy táblázatot: a cellák sorrendben jelennek meg, sima szövegként.</item>
+        <item quantity="other">A dokumentum %1$d táblázatot tartalmaz: azok cellái sorrendben jelennek meg, sima szövegként.</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">Megosztott szöveg</string>
+    <string name="import_title_clipboard">Vágólapról</string>
+
+    <string name="import_opening">Megnyitás…</string>
+    <string name="import_nothing">Nincs mit importálni</string>
+    <string name="import_clipboard_empty">A vágólapban nincs szöveg</string>
+
+    <string name="main_mic_blocked">A mikrofon tiltva van. Kapcsolja be az alkalmazás engedélyeiben</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">Nem sikerült megnyitni a %1$s alkalmazást</string>
+    <string name="main_no_words">Nincsenek szavak a szövegben</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">Szerkesztés</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
+    <string name="script_setup_mic">Engedélyezze a mikrofont, hogy a Suflyor hallja Önt</string>
+    <string name="script_setup_a11y">Kapcsolja be a Suflyor-szolgáltatást az Akadálymentesítésben. Egyébként a Suflyor nem hallja Önt felvétel közben</string>
+    <string name="script_action_overlay">Suflyor egy alkalmazás felett</string>
+    <string name="script_launch_other">Egyéb</string>
+    <string name="script_action_rehearse">Gyakorlás</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">Minta</string>
+    <string name="sample_script"># Mintaszkript\n\nSzia! Ma bemutatom, hogyan követi ez a teleprompter a hangodat, és automatikusan görgeti a szöveget, így sosem kell utána futnod.\n\n**Olvass el néhány sort**, nézz a kamerába, aztán pillants vissza a szövegre. Ha eltévedsz és újrakezdesz egy mondatot, a szöveg visszaugrik ahhoz a ponthoz, ahonnan a mondat kezdődik.\n\n[Szünet, mosoly] És ha behallgatsz, a szöveg csak vár rád.\n\nPróbáld most ki ezt a bekezdést a kamera, az Instagram vagy a TikTok felett. A prompter továbbra is hallgat rád, miközben felvezel.</string>
+</resources>

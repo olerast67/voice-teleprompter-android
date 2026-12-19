@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Szkriptek egy Telegram-botból</string>
+    <string name="telegram_about">A %1$s-nek küldött szkriptek a %2$s szerveren keresztül érkeznek. Törli a szkriptet, ha minden csatlakoztatott telefon átvette, legkésőbb 7 nap múlva.</string>
+    <string name="telegram_connect">Telegram csatlakoztatása</string>
+    <string name="telegram_open">Telegram megnyitása</string>
+    <string name="telegram_code">Telegram egy másik eszközön: küldd el a botnak /link %1$s</string>
+    <string name="telegram_working">Csatlakozás a szerverhez</string>
+    <string name="telegram_connected">Csatlakozva: %1$s</string>
+    <string name="telegram_disconnect">Leválasztás</string>
+    <string name="telegram_offline">Nincs internetkapcsolat</string>
+    <string name="telegram_server_down">A szerver nem válaszol</string>
+    <string name="telegram_busy">Túl sok kérés, újrapróbálkozás egy perc múlva</string>
+    <string name="telegram_unlinked">Leválasztva a Telegramon</string>
+    <string name="telegram_received">Telegramról: “%1$s”</string>
+    <string name="telegram_import_failed">A(z) “%1$s” a Telegramról nem nyílt meg: %2$s</string>
+    <string name="chat_sent">Elküldve</string>
+    <string name="send_chat">Küldés Telegramra</string>
+    <string name="telegram_background">Telegram-szkriptek</string>
+    <string name="telegram_background_check">Szkriptek keresése, amíg az alkalmazás bezárva van</string>
+    <string name="telegram_send_rejected">A szerver nem fogadta el a szkriptet</string>
+</resources>
