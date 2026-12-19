@@ -1,5 +1,6 @@
 package com.olerast.suflyor.overlay
 
+import android.annotation.SuppressLint
 import android.Manifest
 import android.app.PendingIntent
 import android.content.ComponentName
@@ -25,6 +26,7 @@ import com.olerast.suflyor.session.SessionEngine
 class PrompterTileService : TileService() {
     override fun onStartListening() = refresh()
 
+    @SuppressLint("StartActivityAndCollapseDeprecated")
     override fun onClick() {
         val app = App.instance
         if (app.engine.state.mode == SessionEngine.Mode.OVERLAY) {
