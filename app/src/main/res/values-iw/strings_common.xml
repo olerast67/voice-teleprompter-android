@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">חזור</string>
+    <string name="common_cd_restart">חזור להתחלה</string>
+    <string name="common_cd_line_back">שורה קודמת</string>
+    <string name="common_cd_line_forward">שורה הבאה</string>
+    <string name="common_cd_pause">השהה</string>
+    <string name="common_cd_resume">המשך</string>
+    <string name="common_cd_scroll_mode">מצב גלילה: קול, מהירות או צליל</string>
+    <string name="common_cancel">ביטול</string>
+    <string name="common_delete">מחיקה</string>
+    <string name="common_untitled">ללא כותרת</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d מילה</item>
+        <item quantity="two">%d מילים</item>
+        <item quantity="many">%d מילים</item>
+        <item quantity="other">%d מילים</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">טקסט</string>
+    <string name="format_sample">מובנה</string>
+
+    <string name="key_action_pause">השהה / המשך</string>
+    <string name="key_action_back">שורה קודמת</string>
+    <string name="key_action_forward">שורה הבאה</string>
+    <string name="key_action_restart">חזור להתחלה</string>
+    <string name="camera_target_camera">מצלמה</string>
+    <string name="camera_target_window_only">חלון בלבד</string>
+
+    <string name="start_problem_no_host">הפעל את שירות הנגישות של Suflyor או אפשר תצוגה מעל אפליקציות אחרות</string>
+    <string name="start_problem_window_failed">לא ניתן להציג את חלון Suflyor. בדוק את שירות הנגישות של Suflyor.</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">אוטומטי</string>
+
+    <!-- Script sections (by headings) and the choice of microphone. -->
+    <string name="sections_title">מקטעים</string>
+    <string name="sections_chip">מקטעים %1$d/%2$d</string>
+    <string name="section_filmed">צולם</string>
+    <string name="sections_clear">נקה סימונים</string>
+    <string name="key_action_next_section">מקטע הבא</string>
+    <string name="key_action_previous_section">התחלת מקטע / מקטע קודם</string>
+    <string name="mic_chip">מיקרופון: %1$s</string>
+    <string name="mic_phone">טלפון</string>
+    <string name="mic_wired">אוזניות חוטיות</string>
+    <string name="mic_usb">מיקרופון USB</string>
+    <string name="mic_bluetooth">אוזניות בלוטות׳</string>
+    <string name="mic_not_connected">%1$s (לא מחובר)</string>
+    <string name="common_undo">בטל</string>
+    <string name="common_copied">הועתק</string>
+    <string name="script_copy_text">העתק טקסט</string>
+    <plurals name="library_deleted">
+        <item quantity="one">תסריט נמחק</item>
+        <item quantity="two">שני תסריטים נמחקו</item>
+        <item quantity="many">%1$d תסריטים נמחקו</item>
+        <item quantity="other">%1$d תסריטים נמחקו</item>
+    </plurals>
+</resources>

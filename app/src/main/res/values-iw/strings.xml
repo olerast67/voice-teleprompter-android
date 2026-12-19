@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: חלון צף וקול</string>
+    <string name="a11y_description">מאפשר ל-Suflyor לשמוע את קולך בזמן שאפליקציה אחרת מקליטה וידאו, ולהציג את הטקסט שלך מעל המצלמה. פועל רק במהלך הפעלת Suflyor: הוא רואה איזו אפליקציה על המסך (ללוג) ומקבל עוצמת קול, שלט רחוק בלוטות׳ וכפתורי מקלדת שהוגדרו בהגדרות. הוא לא קורא תוכן מסך. הוא לא שולח שום דבר לשום מקום: מה שהוא רואה ושומע נשאר בטלפון שלך.</string>
+</resources>

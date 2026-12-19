@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">הקובץ ריק</string>
+    <string name="import_error_file_too_big">הקובץ מעל %1$d מגה. האם זה באמת תסריט?</string>
+    <string name="import_error_text_file_too_big">קובץ הטקסט הזה גדול מדי לתסריט</string>
+    <string name="import_error_legacy_doc">פורמט .doc הישן (Word 97–2003) לא נתמך. שמור את הקובץ כ-.docx או .pdf.</string>
+    <string name="import_error_encrypted">המסמך מוגן בסיסמה. הסר את הסיסמה ופתח שוב.</string>
+    <string name="import_error_unknown_zip">זהו ארכיון, אבל לא קובץ DOCX או ODT</string>
+    <string name="import_error_no_text">לא נמצא טקסט בקובץ</string>
+    <string name="import_error_not_text">זה לא קובץ טקסט</string>
+    <string name="import_error_pasted_too_long">הטקסט ארוך מדי לתסריט</string>
+    <string name="import_error_text_too_long_count">הטקסט ארוך מדי: %1$dK תווים. Suflyor מקבל עד %2$dK.</string>
+    <string name="import_error_text_too_long_max">הטקסט ארוך מדי: Suflyor מקבל עד %1$dK תווים.</string>
+    <string name="import_error_not_rtf">זה לא קובץ RTF</string>
+    <string name="import_error_zip_too_many_files">הארכיון מכיל יותר מדי קבצים</string>
+    <string name="import_error_zip_too_large">הארכיון מתפרק ליותר מדי נתונים</string>
+    <string name="import_error_unsafe">המסמך פגום או לא בטוח</string>
+    <string name="import_error_not_docx">אין word/document.xml בפנים. זה לא מסמך Word</string>
+    <string name="import_error_not_odt">אין content.xml בפנים. זה לא מסמך ODT</string>
+    <string name="import_error_pdf_unsupported">גרסת Android זו עדיין לא יכולה לקרוא טקסט PDF. פתח קובץ DOCX או TXT במקום.</string>
+    <string name="import_error_pdf_password">ה-PDF מוגן בסיסמה</string>
+    <string name="import_error_pdf_scan">ל-PDF הזה אין שכבת טקסט. זה נראה כמו סריקה. תמיכה בסריקה תגיע מאוחר יותר.</string>
+    <string name="import_error_open_failed">לא ניתן לפתוח את הקובץ</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">לא ניתן לקרוא את הקובץ: %1$s</string>
+    <string name="import_error_generic">ייבוא נכשל</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">פסקאות נבנו מחדש משורות ה-PDF. בדוק איך הטקסט חולק.</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">המסמך מכיל טבלה: התאים שלה מוצגים בסדר, כטקסט רגיל.</item>
+        <item quantity="other">המסמך מכיל %1$d טבלאות: התאים שלהן מוצגים בסדר, כטקסט רגיל.</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">טקסט משותף</string>
+    <string name="import_title_clipboard">מהלוח</string>
+
+    <string name="import_opening">פותח…</string>
+    <string name="import_nothing">אין מה לייבא</string>
+    <string name="import_clipboard_empty">אין טקסט בלוח</string>
+
+    <string name="main_mic_blocked">המיקרופון חסום. הפעל אותו בהרשאות האפליקציה</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">לא ניתן לפתוח את %1$s</string>
+    <string name="main_no_words">אין מילים בטקסט</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">ערוך</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
+    <string name="script_setup_mic">אפשר מיקרופון כדי ש-Suflyor ישמע אותך</string>
+    <string name="script_setup_a11y">הפעל את שירות Suflyor בנגישות. אחרת Suflyor לא ישמע אותך בזמן הקלטה</string>
+    <string name="script_action_overlay">Suflyor מעל אפליקציה</string>
+    <string name="script_launch_other">אחרת</string>
+    <string name="script_action_rehearse">חזרה</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">דוגמה</string>
+    <string name="sample_script"># תסריט לדוגמה\n\nשלום! היום אראה לך איך הטלפרומפטר הזה עוקב אחרי הקול שלך וגולל את הטקסט אוטומטית, אז אתה אף פעם לא צריך לרדוף אחריו.\n\n**קרא כמה שורות**, הבט למצלמה, ואז הצץ חזרה לטקסט. אם אתה מחליק ומתחיל משפט מחדש, הטקסט קופץ חזרה להתחלה של אותו משפט.\n\n[הפסקה, חיוך] ואם אתה שותק, הטקסט פשוט מחכה לך.\n\nעכשיו נסה לקרוא את הפסקה הזו מעל המצלמה, אינסטגרם או טיקטוק. הטלפרומפטר ממשיך להקשיב לך גם בזמן שאתה מקליט.</string>
+</resources>

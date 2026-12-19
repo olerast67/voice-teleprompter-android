@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">תסריטים מבוט Telegram</string>
+    <string name="telegram_about">תסריטים שנשלחים ל-%1$s מגיעים דרך השרת %2$s. הוא מוחק תסריט ברגע שכל טלפון מחובר לקח אותו, 7 ימים לכל המאוחר.</string>
+    <string name="telegram_connect">התחבר ל-Telegram</string>
+    <string name="telegram_open">פתח Telegram</string>
+    <string name="telegram_code">Telegram במכשיר אחר: שלח לבוט /link %1$s</string>
+    <string name="telegram_working">מתחבר לשרת</string>
+    <string name="telegram_connected">מחובר: %1$s</string>
+    <string name="telegram_disconnect">נתק</string>
+    <string name="telegram_offline">אין חיבור לאינטרנט</string>
+    <string name="telegram_server_down">השרת לא מגיב</string>
+    <string name="telegram_busy">יותר מדי בקשות, מנסה שוב בעוד דקה</string>
+    <string name="telegram_unlinked">התנתק ב-Telegram</string>
+    <string name="telegram_received">מ-Telegram: “%1$s”</string>
+    <string name="telegram_import_failed">“%1$s” מ-Telegram לא נפתח: %2$s</string>
+    <string name="chat_sent">נשלח</string>
+    <string name="send_chat">שלח ל-Telegram</string>
+    <string name="telegram_background">תסריטי Telegram</string>
+    <string name="telegram_background_check">בדוק תסריטים כשהאפליקציה סגורה</string>
+    <string name="telegram_send_rejected">השרת לא קיבל את התסריט</string>
+</resources>
