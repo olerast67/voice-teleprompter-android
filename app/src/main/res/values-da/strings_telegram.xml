@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Manuscripter fra en Telegram-bot</string>
+    <string name="telegram_about">Manuscripter sendt til %1$s kommer gennem serveren %2$s. Den sletter et manuscript, når hver tilsluttet telefon har taget det, senest efter 7 dage.</string>
+    <string name="telegram_connect">Forbind Telegram</string>
+    <string name="telegram_open">Åbn Telegram</string>
+    <string name="telegram_code">Telegram på en anden enhed: send botten /link %1$s</string>
+    <string name="telegram_working">Forbinder til serveren</string>
+    <string name="telegram_connected">Forbundet: %1$s</string>
+    <string name="telegram_disconnect">Frakobl</string>
+    <string name="telegram_offline">Ingen internetforbindelse</string>
+    <string name="telegram_server_down">Serveren svarer ikke</string>
+    <string name="telegram_busy">For mange anmodninger, prøver igen om et minut</string>
+    <string name="telegram_unlinked">Frakoblet i Telegram</string>
+    <string name="telegram_received">Fra Telegram: “%1$s”</string>
+    <string name="telegram_import_failed">“%1$s” fra Telegram åbnede ikke: %2$s</string>
+    <string name="chat_sent">Sendt</string>
+    <string name="send_chat">Send til Telegram</string>
+    <string name="telegram_background">Telegram-manuscripter</string>
+    <string name="telegram_background_check">Tjek efter manuscripter, mens appen er lukket</string>
+    <string name="telegram_send_rejected">Serveren accepterede ikke manuscriptet</string>
+</resources>
