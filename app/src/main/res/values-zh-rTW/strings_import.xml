@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">檔案是空的</string>
+    <string name="import_error_file_too_big">檔案超過 %1$d MB。這真的是劇本嗎？</string>
+    <string name="import_error_text_file_too_big">這個文字檔案對劇本來說太大了</string>
+    <string name="import_error_legacy_doc">舊版 .doc 格式 (Word 97–2003) 不支援。請另存為 .docx 或 .pdf。</string>
+    <string name="import_error_encrypted">文件受密碼保護。請移除密碼後再開啟。</string>
+    <string name="import_error_unknown_zip">這是壓縮檔，但不是 DOCX 或 ODT 檔案</string>
+    <string name="import_error_no_text">檔案中找不到文字</string>
+    <string name="import_error_not_text">這不是文字檔案</string>
+    <string name="import_error_pasted_too_long">文字對劇本來說太長了</string>
+    <string name="import_error_text_too_long_count">文字太長：%1$dK 字元。Suflyor 最多支援 %2$dK。</string>
+    <string name="import_error_text_too_long_max">文字太長：Suflyor 最多支援 %1$dK 字元。</string>
+    <string name="import_error_not_rtf">這不是 RTF 檔案</string>
+    <string name="import_error_zip_too_many_files">壓縮檔包含太多檔案</string>
+    <string name="import_error_zip_too_large">解壓縮後資料量太大</string>
+    <string name="import_error_unsafe">文件已損壞或不安全</string>
+    <string name="import_error_not_docx">裡面沒有 word/document.xml。這不是 Word 文件</string>
+    <string name="import_error_not_odt">裡面沒有 content.xml。這不是 ODT 文件</string>
+    <string name="import_error_pdf_unsupported">此 Android 版本尚無法讀取 PDF 文字。請改開啟 DOCX 或 TXT 檔案。</string>
+    <string name="import_error_pdf_password">PDF 受密碼保護</string>
+    <string name="import_error_pdf_scan">此 PDF 沒有文字圖層。看起來像掃描件。掃描支援稍後推出。</string>
+    <string name="import_error_open_failed">無法開啟檔案</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">無法讀取檔案: %1$s</string>
+    <string name="import_error_generic">匯入失敗</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">段落是從 PDF 的行重建的。請檢查文字是如何分割的。</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">文件包含表格：其儲存格按順序顯示為純文字。</item>
+        <item quantity="other">文件包含 %1$d 個表格：其儲存格按順序顯示為純文字。</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">共享文字</string>
+    <string name="import_title_clipboard">來自剪貼簿</string>
+
+    <string name="import_opening">開啟中…</string>
+    <string name="import_nothing">無可匯入內容</string>
+    <string name="import_clipboard_empty">剪貼簿中沒有文字</string>
+
+    <string name="main_mic_blocked">麥克風被封鎖。請在應用程式權限中開啟</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">無法開啟 %1$s</string>
+    <string name="main_no_words">文字中沒有單字</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">編輯</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
+    <string name="script_setup_mic">允許麥克風讓 Suflyor 能聽到您</string>
+    <string name="script_setup_a11y">在無障礙功能中開啟 Suflyor 服務。否則 Suflyor 錄製時無法聽到您的聲音</string>
+    <string name="script_action_overlay">應用程式上方的 Suflyor</string>
+    <string name="script_launch_other">其他</string>
+    <string name="script_action_rehearse">排練</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">範例</string>
+    <string name="sample_script"># 範例劇本\n\n嗨！今天我將展示這個提詞機如何跟隨您的聲音並自動捲動文字，這樣您就不必再追趕文字了。\n\n**讀幾行**，看著鏡頭，然後瞥回文字。如果您說錯了重頭開始，文字會跳回那句話的開頭。\n\n[暫停、微笑] 如果您安靜下來，文字就只是等著您。\n\n現在試著在相機、Instagram 或 TikTok 上方讀這段文字。提詞機即使在您錄製時也會持續聆聽您。</string>
+</resources>

@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">劇本</string>
+    <string name="library_search_hint">搜尋</string>
+    <string name="library_search_empty">找不到結果</string>
+    <string name="library_empty">尚無劇本。</string>
+    <string name="library_cd_add">新增劇本</string>
+    <string name="library_add_title">新劇本</string>
+    <string name="library_add_file">開啟檔案</string>
+    <string name="library_add_paste">從剪貼簿貼上</string>
+    <string name="library_add_paste_hint">任何應用程式複製的文字</string>
+    <string name="library_add_write">撰寫</string>
+    <string name="library_add_write_hint">自行輸入或貼上文字</string>
+    <string name="library_setup_title">設定在其他應用程式上方錄製</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d / %2$d 完成：需要麥克風和 Suflyor 服務</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">新劇本</string>
+    <string name="editor_title_edit">編輯劇本</string>
+    <string name="editor_action_done">完成</string>
+    <string name="editor_discard_title">捨棄未儲存的變更？</string>
+    <string name="editor_action_discard">捨棄</string>
+    <string name="editor_keep_editing">繼續編輯</string>
+    <string name="editor_hint_title">標題</string>
+    <string name="editor_hint_text">貼上或輸入您的文字。每個段落另起一行。</string>
+    <string name="editor_syntax_help">**粗體**: 強調, # 標題, [備註]：顯示但不朗讀</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">啟動中…</string>
+    <string name="rehearsal_status_idle">未聆聽</string>
+    <string name="rehearsal_status_paused">已暫停</string>
+    <string name="rehearsal_status_auto">速度 %1$d wpm</string>
+    <string name="rehearsal_status_mic_busy">其他應用程式正在使用麥克風</string>
+    <string name="rehearsal_status_fallback">聽不到您，自動捲動</string>
+    <string name="rehearsal_status_listening">聆聽中</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">記錄</string>
+    <string name="journal_clip_label">Suflyor 記錄</string>
+    <string name="journal_toast_copied">記錄已複製</string>
+    <string name="journal_cd_copy">複製</string>
+    <string name="journal_share_title">發送記錄</string>
+    <string name="journal_cd_share">分享</string>
+    <string name="journal_cd_clear">清除</string>
+    <string name="journal_confirm_clear">清除記錄？</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">減少 %1$s</string>
+    <string name="stepper_cd_increase">增加 %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">設定</string>
+    <string name="settings_action_allow">允許</string>
+    <string name="settings_action_open">開啟</string>
+
+    <string name="settings_section_readiness">準備好在其他應用程式上方運作</string>
+    <string name="settings_mic_title">麥克風</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">最佳選擇：「僅在使用應用程式時」</string>
+    <string name="settings_a11y_title">Suflyor 無障礙服務</string>
+    <string name="settings_a11y_not_running">已開啟但未執行。請關閉再開啟一次</string>
+    <string name="settings_a11y_hint">沒有它，其他應用程式錄影時 Android 會將麥克風靜音</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">若開關呈灰色無法操作：設定 → 應用程式 → %1$s → ⋮ → 「允許受限設定」。</string>
+    <string name="settings_app_info">應用程式資訊</string>
+    <string name="settings_notifications_title">通知</string>
+    <string name="settings_notifications_hint">Suflyor 聆聽時通知欄顯示圖示，附有停止按鈕</string>
+
+    <string name="settings_section_voice">語音跟隨</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">從劇本文字自動選擇，目前: %1$s</string>
+    <string name="settings_speech_lang_name_ru">俄語</string>
+    <string name="settings_speech_lang_name_en">英語</string>
+    <string name="settings_speech_lang_name_tr">土耳其語</string>
+    <string name="settings_lead_title">前瞻</string>
+    <plurals name="settings_lead_value">
+        <item quantity="one">%d 字</item>
+        <item quantity="other">%d 字</item>
+    </plurals>
+    <string name="settings_lead_hint">說話時，文字比辨識結果領先多少</string>
+    <string name="settings_highlight_title">高亮顯示下一個字</string>
+    <string name="settings_highlight_hint">關閉時僅標記目前行</string>
+    <string name="settings_hotwords_title">強化劇本字詞</string>
+    <string name="settings_hotwords_hint">對罕見字詞更準確。下次啟動應用程式時生效</string>
+
+    <string name="settings_section_text">文字</string>
+    <string name="settings_phrase_title">每行一語句</string>
+    <string name="settings_phrase_hint">將文字分割成一口氣能唸完的語句</string>
+    <string name="settings_max_words_title">每行字數</string>
+    <string name="settings_max_words_value">最多 %1$d</string>
+    <string name="settings_font_title">文字大小</string>
+    <string name="settings_line_spacing_title">行距</string>
+
+    <string name="settings_section_tile">快速設定磚</string>
+    <string name="settings_tile_hint">下拉通知欄點選「Suflyor」。含目前劇本的視窗會出現在開啟的應用程式上方。再點一次即可停止。</string>
+    <string name="settings_tile_add">新增磚到快速設定</string>
+    <string name="settings_tile_manual">將通知欄完整下拉 → ✎ (編輯) → 將「Suflyor」磚往上拖。</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">已新增磚到快速設定</string>
+    <string name="settings_tile_already_added">磚已在快速設定中</string>
+
+    <string name="settings_section_keys">遙控器與按鈕</string>
+    <string name="settings_keys_title">按鈕控制</string>
+    <string name="settings_keys_hint">音量、Bluetooth 遙控器、戒指遙控器、鍵盤：在懸浮視窗與全螢幕提詞機中使用</string>
+    <string name="settings_volume_keys_title">音量鍵也使用</string>
+    <string name="settings_volume_keys_hint">若遙控器的音量鍵會啟動相機錄影，請關閉此項</string>
+    <string name="settings_key_waiting">請按下遙控器上的按鈕…</string>
+    <string name="settings_key_none">未指派</string>
+    <string name="settings_key_assign">指派</string>
+    <string name="settings_keys_reset">將按鈕重設為預設值</string>
+
+    <string name="settings_section_overlay">懸浮視窗</string>
+    <string name="settings_rotate_title">橫向錄製時旋轉</string>
+    <string name="settings_rotate_hint">手機橫放：文字移到鏡頭旁並旋轉</string>
+    <string name="settings_lines_title">視窗行數</string>
+    <string name="settings_side_width_title">橫向時視窗寬度</string>
+    <string name="settings_margin_start_title">左側文字邊界</string>
+    <string name="settings_margin_end_title">右側文字邊界</string>
+    <string name="settings_opacity_title">背景不透明度</string>
+    <string name="settings_opacity_hint">降低可透過視窗看見自己</string>
+    <string name="settings_diag_title">視窗內診斷資訊</string>
+    <string name="settings_diag_hint">Suflyor 聽到什麼、還有誰在錄音</string>
+
+    <string name="settings_section_autoscroll">無語音時捲動</string>
+    <string name="settings_wpm_title">速度</string>
+    <string name="settings_wpm_hint">每分鐘字數：用於自動捲動與時間估算</string>
+    <string name="settings_countdown_title">開始前倒數</string>
+    <string name="settings_countdown_off">關閉</string>
+    <string name="settings_countdown_value">%1$d 秒</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">自動捲動開始前的 3-2-1</string>
+
+    <string name="settings_section_mic">麥克風</string>
+    <string name="settings_audio_source">音訊來源</string>
+    <string name="settings_source_speech">語音</string>
+    <string name="settings_source_standard">標準</string>
+    <string name="settings_source_raw">未處理</string>
+    <string name="settings_sample_rate">取樣率</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">協助專案</string>
+    <string name="settings_sum_help">手機測試、翻譯、任務</string>
+    <string name="settings_section_about">關於</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">應用程式語言</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">繁體中文</string>
+    <string name="settings_log_hint">麥克風與辨識發生了什麼事</string>
+    <string name="settings_about_version">Suflyor %1$s, 語音辨識: sherpa-onnx</string>
+    <string name="settings_about_models">內建語音模型: alphacep (俄語) 和 icefall LibriSpeech (英語) 採 Apache-2.0, atasoglu 的 seda-v0.2-tiny (土耳其語) 採 CC BY-SA 4.0。</string>
+    <string name="rehearsal_status_error">錯誤，請見下方</string>
+    <string name="rehearsal_status_sound">講話時, %1$d wpm</string>
+    <string name="library_save_failed">無法儲存劇本: %1$s</string>
+    <string name="script_copy_title">%1$s (副本)</string>
+    <string name="script_cd_share">分享文字</string>
+    <string name="script_cd_duplicate">複製</string>
+    <string name="script_share_title">發送劇本</string>
+    <string name="backup_saved">劇本已儲存至封存: %1$d</string>
+    <string name="backup_failed">無法儲存封存: %1$s</string>
+    <string name="backup_restored">已還原劇本: %1$d。</string>
+    <string name="backup_skipped">已略過 (空白或過長): %1$d。</string>
+    <string name="backup_duplicates">已略過重複項目: %1$d。</string>
+    <string name="backup_write_failed">無法儲存: %1$d。</string>
+    <string name="settings_section_fullscreen">全螢幕提詞機</string>
+    <string name="settings_mirror_title">鏡像文字</string>
+    <string name="settings_section_scripts">劇本</string>
+    <string name="settings_backup_title">儲存所有劇本</string>
+    <string name="settings_backup_hint">每個劇本一個 Markdown 檔的 zip：換新手機或重新安裝用</string>
+    <string name="settings_restore_title">從封存還原</string>
+    <string name="settings_restore_hint">新增該 zip 的劇本；您現有的劇本保留不變</string>
+    <string name="settings_link_site">網站</string>
+    <string name="settings_link_code">原始碼</string>
+    <string name="settings_link_licenses">授權條款</string>
+    <string name="settings_link_licenses_hint">語音辨識、模型與程式庫</string>
+    <string name="settings_link_issue">回報問題</string>
+    <string name="settings_link_issue_hint">在 GitHub；從設定、關於、記錄、分享附上記錄</string>
+    <string name="settings_link_phone_report">回報手機運作情況</string>
+    <string name="settings_link_phone_report_hint">GitHub 表單，預填此手機型號與 Android 版本</string>
+    <string name="settings_link_translate">翻譯 Suflyor</string>
+    <string name="settings_link_translate_hint">翻譯成您的語言，在 GitHub；字串可在瀏覽器編輯</string>
+    <string name="settings_link_tasks">協助程式碼</string>
+    <string name="settings_link_tasks_hint">GitHub 上給新貢獻者的任務</string>
+    <string name="settings_link_donate">贊助專案</string>
+    <string name="settings_link_donate_hint">Boosty、加密貨幣：捐款用於新增語言與測試手機</string>
+    <string name="settings_about_license">GPL-3.0 自由軟體，不提供任何保證。</string>
+    <string name="editor_stats">%1$s, ≈%2$s (%3$d wpm)</string>
+    <string name="journal_crash_title">上次執行以當機結束</string>
+    <string name="journal_crash_hint">報告保留在此手機。不包含辨識語音、應用程式名稱與劇本標題。</string>
+    <string name="journal_crash_share">分享報告</string>
+    <string name="settings_section_advanced">進階使用者</string>
+    <string name="settings_sum_ready_all">一切就緒</string>
+    <string name="settings_sum_ready_part">完成 %1$d / %2$d：點選完成</string>
+    <string name="settings_sum_overlay">行數: %1$d, 文字 %2$d, 背景 %3$d%%</string>
+    <string name="settings_sum_fullscreen">文字 %1$d, 鏡像: %2$s</string>
+    <string name="settings_sum_voice">語音語言: %1$s</string>
+    <string name="settings_sum_timed">%1$d wpm, 倒數: %2$s</string>
+    <string name="settings_sum_text_phrases">最多 %1$d 字的語句</string>
+    <string name="settings_sum_text_paragraphs">依文字原有段落</string>
+    <string name="settings_sum_keys_on">開啟</string>
+    <string name="settings_sum_keys_off">關閉</string>
+    <string name="settings_sum_scripts">儲存所有到封存或還原</string>
+    <string name="settings_sum_advanced">麥克風來源與取樣率、診斷行</string>
+    <string name="settings_sum_about">版本 %1$s, 記錄, 連結</string>
+    <string name="settings_overlay_page_hint">同樣可在懸浮視窗的 Aa 鈕直接更改。</string>
+    <string name="settings_fullscreen_page_hint">排練畫面：練習用，或放在提詞機玻璃下的手機。排練畫面的「檢視」也有相同設定。</string>
+    <string name="settings_mirror_pick_hint">選文字在玻璃中能正確閱讀的那一種。</string>
+    <string name="settings_speech_lang_default_title">預設語音語言</string>
+    <string name="settings_speech_lang_default_hint">劇本畫面未選語言的劇本適用。</string>
+    <string name="settings_timed_page_hint">用於速度與聲音模式及長度估算。劇本畫面與視窗也可調整速度。</string>
+    <string name="settings_scripts_page_hint">劇本清單的 ⋮ 選單也有相同功能。</string>
+    <string name="mirror_off">關閉</string>
+    <string name="mirror_horizontal">水平</string>
+    <string name="mirror_vertical">垂直</string>
+    <string name="mirror_both">兩者</string>
+    <string name="speed_value">%1$d wpm</string>
+    <string name="script_lang_chip">語音: %1$s</string>
+    <string name="script_lang_sheet_title">此劇本的語音語言</string>
+    <string name="script_lang_sheet_hint">此語言的語音模型會聆聽，並依其規則比對與計算字詞。</string>
+    <string name="script_lang_follow">同設定 (%1$s 目前)</string>
+    <string name="script_speed_sheet_title">無語音時的速度</string>
+    <string name="script_speed_sheet_hint">用於速度與聲音模式及長度估算。</string>
+    <string name="library_cd_menu">更多</string>
+    <string name="library_add_archive">從備份</string>
+    <string name="library_add_archive_hint">用儲存所有劇本建立的 zip</string>
+    <string name="rehearsal_view">檢視</string>
+    <string name="rehearsal_hide_controls">隱藏控制項</string>
+    <string name="rehearsal_show_controls">顯示控制項</string>
+    <string name="scroll_mode_voice">語音</string>
+    <string name="scroll_mode_auto">速度</string>
+    <string name="scroll_mode_sound">聲音</string>
+    <string name="speed_unit">每分鐘字數</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">語音語言</string>
+    <string name="settings_packs_hint">俄語、英語、土耳其語內建。其他語言一次下載：瀏覽器儲存語音包，再點「安裝已下載語音包」選檔案，或從下載項目用 Suflyor 開啟。Suflyor 本身無網路存取。</string>
+    <string name="settings_pack_installed">已安裝, %1$s</string>
+    <string name="settings_pack_not_installed">未安裝, %1$s 下載</string>
+    <string name="settings_pack_update">新版本, %1$s 下載</string>
+    <string name="settings_pack_download">下載</string>
+    <string name="settings_pack_delete">刪除</string>
+    <string name="settings_pack_confirm_delete">刪除 %1$s 語音包 (%2$s)？</string>
+    <string name="pack_delete_failed">無法刪除 %1$s 語音包。</string>
+    <string name="settings_pack_install_file">安裝已下載語音包</string>
+    <string name="settings_pack_installing">安裝語音包中… %1$s</string>
+    <string name="settings_pack_downloading">下載中… %1$s / %2$s</string>
+    <string name="settings_update_title">檢查更新</string>
+    <string name="settings_update_installed">已安裝: %1$s</string>
+    <string name="settings_update_checking">檢查 GitHub 中…</string>
+    <string name="settings_update_latest">%1$s 為最新版本</string>
+    <string name="settings_update_to">更新至 %1$s</string>
+    <string name="settings_update_size">%1$s, 來自 GitHub</string>
+    <string name="settings_update_installing">安裝中…</string>
+    <string name="settings_update_failed">失敗: %1$s</string>
+    <string name="script_lang_pack_missing">需下載</string>
+    <string name="pack_installed">%1$s 已安裝</string>
+    <string name="pack_unknown_file">此檔案非 Suflyor 語音包，或下載不完整。請重新下載。</string>
+    <string name="pack_no_space">空間不足: 語音包需要 %1$s</string>
+    <string name="pack_cannot_open">無法開啟語音包。</string>
+    <string name="pack_bad_contents">語音包內容無效。</string>
+    <string name="pack_read_write_failed">無法讀寫語音包。</string>
+    <string name="pack_move_failed">無法移動語音包到位置。</string>
+    <string name="pack_deleted">%1$s 已移除</string>
+    <string name="settings_packs_hint_online">此版本無內建語音模型。下載您閱讀語言的語音包一次：來自 Suflyor 的 GitHub 版本，僅在符合應用程式內建校驗碼時才安裝。</string>
+    <string name="settings_ready_pack_hint">需要您語言的語音包</string>
+    <string name="settings_ready_state_done">完成</string>
+    <string name="settings_ready_state_todo">需採取行動</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d / %2$d 完成：需要麥克風、Suflyor 服務和語音包</string>
+    <string name="shoot_queue">拍攝佇列</string>
+    <string name="take_repeat">重拍</string>
+    <string name="take_review">片段審閱</string>
+    <string name="take_skip">略過</string>
+</resources>
