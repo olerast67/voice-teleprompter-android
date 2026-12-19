@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Scénáře z Telegram bota</string>
+    <string name="telegram_about">Scénáře odeslané do %1$s přicházejí přes server %2$s. Ten smaže scénář, jakmile ho každé připojené telefon vyvezme, nejpozději po 7 dnech.</string>
+    <string name="telegram_connect">Připojit Telegram</string>
+    <string name="telegram_open">Otevřít Telegram</string>
+    <string name="telegram_code">Telegram na jiném zařízení: pošlete botovi /link %1$s</string>
+    <string name="telegram_working">Připojování k serveru</string>
+    <string name="telegram_connected">Připojeno: %1$s</string>
+    <string name="telegram_disconnect">Odpojit</string>
+    <string name="telegram_offline">Bez internetového připojení</string>
+    <string name="telegram_server_down">Server neodpovídá</string>
+    <string name="telegram_busy">Příliš mnoho požadavků, zkusíme to znovu za minutu</string>
+    <string name="telegram_unlinked">Odpojeno v Telegramu</string>
+    <string name="telegram_received">Z Telegramu: “%1$s”</string>
+    <string name="telegram_import_failed">“%1$s” z Telegramu se nepodařilo otevřít: %2$s</string>
+    <string name="chat_sent">Odesláno</string>
+    <string name="send_chat">Poslat do Telegramu</string>
+    <string name="telegram_background">Telegram scénáře</string>
+    <string name="telegram_background_check">Kontrolovat scénáře, když je aplikace zavřená</string>
+    <string name="telegram_send_rejected">Server nepřijal scénář</string>
+</resources>
