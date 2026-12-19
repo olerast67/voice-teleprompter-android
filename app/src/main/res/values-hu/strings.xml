@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: lebegő ablak és hang</string>
+    <string name="a11y_description">Lehetővé teszi, hogy a Suflyor hallja a hangodat, miközben egy másik alkalmazás videót rögzít, és a kamerán felett megjelenítse a szövegedet. Csak egy Suflyor-munkamenet során működik: látja, melyik alkalmazás van a képernyőn (a naplóhoz), és fogadja a hangerőt, a Bluetooth-távirányítót és a beállításokban konfigurált billentyűzetgombokat. Nem olvassa a képernyőtartalmat. Nem küld semmit sehová: amit lát és hall, az a telefonodon marad.</string>
+</resources>
