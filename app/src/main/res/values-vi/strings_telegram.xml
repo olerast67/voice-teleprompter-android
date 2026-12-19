@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Kịch bản từ bot Telegram</string>
+    <string name="telegram_about">Kịch bản gửi đến %1$s đến qua máy chủ %2$s. Nó xóa kịch bản khi mọi điện thoại kết nối đã lấy, tối đa sau 7 ngày.</string>
+    <string name="telegram_connect">Kết nối Telegram</string>
+    <string name="telegram_open">Mở Telegram</string>
+    <string name="telegram_code">Telegram trên thiết bị khác: gửi cho bot /link %1$s</string>
+    <string name="telegram_working">Đang kết nối máy chủ</string>
+    <string name="telegram_connected">Đã kết nối: %1$s</string>
+    <string name="telegram_disconnect">Ngắt kết nối</string>
+    <string name="telegram_offline">Không có kết nối internet</string>
+    <string name="telegram_server_down">Máy chủ không phản hồi</string>
+    <string name="telegram_busy">Quá nhiều yêu cầu, thử lại sau một phút</string>
+    <string name="telegram_unlinked">Đã ngắt kết nối trên Telegram</string>
+    <string name="telegram_received">Từ Telegram: “%1$s”</string>
+    <string name="telegram_import_failed">“%1$s” từ Telegram không mở được: %2$s</string>
+    <string name="chat_sent">Đã gửi</string>
+    <string name="send_chat">Gửi đến Telegram</string>
+    <string name="telegram_background">Kịch bản Telegram</string>
+    <string name="telegram_background_check">Kiểm tra kịch bản khi ứng dụng đóng</string>
+    <string name="telegram_send_rejected">Máy chủ không chấp nhận kịch bản</string>
+</resources>

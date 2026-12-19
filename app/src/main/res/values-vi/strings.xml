@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: cửa sổ nổi và giọng nói</string>
+    <string name="a11y_description">Cho phép Suflyor nghe giọng nói của bạn khi một ứng dụng khác đang quay video, và hiển thị văn bản của bạn lên trên camera. Chỉ hoạt động trong phiên Suflyor: nó xem ứng dụng nào đang trên màn hình (cho nhật ký) và nhận âm lượng, điều khiển Bluetooth từ xa và các phím bàn phím được thiết lập trong Cài đặt. Nó không đọc nội dung màn hình. Nó không gửi dữ liệu đi đâu cả: những gì nó nhìn thấy và nghe được sẽ ở lại trên điện thoại của bạn.</string>
+</resources>

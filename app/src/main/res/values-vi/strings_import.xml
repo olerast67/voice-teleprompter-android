@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">Tệp trống</string>
+    <string name="import_error_file_too_big">Tệp lớn hơn %1$d MB. Có thực sự là kịch bản không?</string>
+    <string name="import_error_text_file_too_big">Tệp văn bản này quá lớn cho kịch bản</string>
+    <string name="import_error_legacy_doc">Định dạng .doc cũ (Word 97–2003) không được hỗ trợ. Lưu tệp dưới dạng .docx hoặc .pdf.</string>
+    <string name="import_error_encrypted">Tài liệu được bảo vệ bằng mật khẩu. Gỡ mật khẩu và mở lại.</string>
+    <string name="import_error_unknown_zip">Đây là tệp nén, nhưng không phải DOCX hay ODT</string>
+    <string name="import_error_no_text">Không tìm thấy văn bản trong tệp</string>
+    <string name="import_error_not_text">Đây không phải tệp văn bản</string>
+    <string name="import_error_pasted_too_long">Văn bản quá dài cho kịch bản</string>
+    <string name="import_error_text_too_long_count">Văn bản quá dài: %1$dK ký tự. Suflyor nhận tối đa %2$dK.</string>
+    <string name="import_error_text_too_long_max">Văn bản quá dài: Suflyor nhận tối đa %1$dK ký tự.</string>
+    <string name="import_error_not_rtf">Đây không phải tệp RTF</string>
+    <string name="import_error_zip_too_many_files">Tệp nén chứa quá nhiều tệp</string>
+    <string name="import_error_zip_too_large">Tệp nén giải nén ra quá nhiều dữ liệu</string>
+    <string name="import_error_unsafe">Tài liệu bị hỏng hoặc không an toàn</string>
+    <string name="import_error_not_docx">Không có word/document.xml bên trong. Đây không phải tài liệu Word</string>
+    <string name="import_error_not_odt">Không có content.xml bên trong. Đây không phải tài liệu ODT</string>
+    <string name="import_error_pdf_unsupported">Phiên bản Android này chưa đọc được văn bản PDF. Hãy mở tệp DOCX hoặc TXT thay thế.</string>
+    <string name="import_error_pdf_password">PDF được bảo vệ mật khẩu</string>
+    <string name="import_error_pdf_scan">PDF này không có lớp văn bản. Trông như bản scan. Hỗ trợ scan sẽ đến sau.</string>
+    <string name="import_error_open_failed">Không thể mở tệp</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">Không thể đọc tệp: %1$s</string>
+    <string name="import_error_generic">Nhập thất bại</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">Các đoạn văn được tái tạo từ các dòng PDF. Kiểm tra văn bản được chia như thế nào.</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">Tài liệu có một bảng: các ô hiển thị theo thứ tự, dưới dạng văn bản thuần túy.</item>
+        <item quantity="other">Tài liệu có %1$d bảng: các ô của chúng hiển thị theo thứ tự, dưới dạng văn bản thuần túy.</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">Văn bản chia sẻ</string>
+    <string name="import_title_clipboard">Từ khay nhớ tạm</string>
+
+    <string name="import_opening">Đang mở…</string>
+    <string name="import_nothing">Không có gì để nhập</string>
+    <string name="import_clipboard_empty">Khay nhớ tạm không có văn bản</string>
+
+    <string name="main_mic_blocked">Micro bị chặn. Bật nó trong quyền của ứng dụng</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">Không thể mở %1$s</string>
+    <string name="main_no_words">Không có từ nào trong văn bản</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">Chỉnh sửa</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
+    <string name="script_setup_mic">Cho phép micro để Suflyor nghe bạn</string>
+    <string name="script_setup_a11y">Bật dịch vụ Suflyor trong Trợ năng. Nếu không Suflyor không nghe bạn khi quay</string>
+    <string name="script_action_overlay">Suflyor lên ứng dụng</string>
+    <string name="script_launch_other">Khác</string>
+    <string name="script_action_rehearse">Luyện tập</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">Mẫu</string>
+    <string name="sample_script"># Kịch bản mẫu\n\nChào! Hôm nay tôi sẽ chỉ cho bạn cách teleprompter này theo dõi giọng nói của bạn và tự cuộn văn bản, để bạn không bao giờ phải chạy theo nó.\n\n**Đọc vài dòng**, nhìn vào camera, sau đó nhìn lại văn bản. Nếu bạn trượt và bắt đầu câu từ đầu, văn bản sẽ nhảy về chỗ câu đó bắt đầu.\n\n[Tạm dừng, mỉm cười] Và nếu bạn im lặng, văn bản chỉ chờ bạn.\n\nBây giờ hãy thử đọc đoạn này lên camera, Instagram hoặc TikTok. Prompter vẫn nghe bạn ngay cả khi bạn quay.</string>
+</resources>
