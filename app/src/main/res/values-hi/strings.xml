@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: फ्लोटिंग विंडो और आवाज</string>
+    <string name="a11y_description">Suflyor को आपकी आवाज़ सुनने देता है जब कोई दूसरा ऐप वीडियो रिकॉर्ड कर रहा हो, और आपके टेक्स्ट को कैमरे के ऊपर दिखाता है। यह केवल Suflyor सत्र के दौरान काम करता है: यह देखता है कि स्क्रीन पर कौन सा ऐप है (लॉग के लिए) और सेटिंग में सेट किए गए वॉल्यूम, ब्लूटूथ रिमोट और कीबोर्ड बटन प्राप्त करता है। यह स्क्रीन कंटेंट नहीं पढ़ता। यह कहीं भी कुछ नहीं भेजता: यह जो देखता और सुनता है वह आपके फोन पर रहता है।</string>
+</resources>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">फ़ाइल खाली है</string>
+    <string name="import_error_file_too_big">फ़ाइल %1$d MB से बड़ी है। क्या यह वास्तव में एक स्क्रिप्ट है?</string>
+    <string name="import_error_text_file_too_big">यह टेक्स्ट फ़ाइल स्क्रिप्ट के लिए बहुत बड़ी है</string>
+    <string name="import_error_legacy_doc">पुराना .doc फॉर्मेट (Word 97–2003) सपोर्टेड नहीं है। फ़ाइल को .docx या .pdf के रूप में सेव करें।</string>
+    <string name="import_error_encrypted">डॉक्यूमेंट पासवर्ड से प्रोटेक्टेड है। पासवर्ड हटाएं और फिर से खोलें।</string>
+    <string name="import_error_unknown_zip">यह एक आर्काइव है, लेकिन DOCX या ODT फ़ाइल नहीं</string>
+    <string name="import_error_no_text">फ़ाइल में कोई टेक्स्ट नहीं मिला</string>
+    <string name="import_error_not_text">यह टेक्स्ट फ़ाइल नहीं है</string>
+    <string name="import_error_pasted_too_long">टेक्स्ट स्क्रिप्ट के लिए बहुत लंबा है</string>
+    <string name="import_error_text_too_long_count">टेक्स्ट बहुत लंबा है: %1$dK कैरेक्टर। Suflyor %2$dK तक लेता है।</string>
+    <string name="import_error_text_too_long_max">टेक्स्ट बहुत लंबा है: Suflyor %1$dK कैरेक्टर तक लेता है।</string>
+    <string name="import_error_not_rtf">यह RTF फ़ाइल नहीं है</string>
+    <string name="import_error_zip_too_many_files">आर्काइव में बहुत सारी फ़ाइलें हैं</string>
+    <string name="import_error_zip_too_large">आर्काइव अनपैक होने पर बहुत ज़्यादा डेटा बनाता है</string>
+    <string name="import_error_unsafe">डॉक्यूमेंट डैमेज्ड या असुरक्षित है</string>
+    <string name="import_error_not_docx">अंदर word/document.xml नहीं है। यह Word डॉक्यूमेंट नहीं है</string>
+    <string name="import_error_not_odt">अंदर content.xml नहीं है। यह ODT डॉक्यूमेंट नहीं है</string>
+    <string name="import_error_pdf_unsupported">यह Android वर्जन अभी PDF टेक्स्ट नहीं पढ़ सकता। इसके बजाय DOCX या TXT फ़ाइल खोलें।</string>
+    <string name="import_error_pdf_password">PDF पासवर्ड से प्रोटेक्टेड है</string>
+    <string name="import_error_pdf_scan">इस PDF में टेक्स्ट लेयर नहीं है। यह स्कैन जैसा दिखता है। स्कैन सपोर्ट बाद में आएगा।</string>
+    <string name="import_error_open_failed">फ़ाइल नहीं खोल सका</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">फ़ाइल नहीं पढ़ सका: %1$s</string>
+    <string name="import_error_generic">इम्पोर्ट फेल</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">पैराग्राफ PDF की लाइनों से रीबिल्ट किए गए थे। जांचें कि टेक्स्ट कैसे विभाजित हुआ।</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">डॉक्यूमेंट में एक टेबल है: इसके सेल क्रम में दिखाए गए हैं, प्लेन टेक्स्ट के रूप में।</item>
+        <item quantity="other">डॉक्यूमेंट में %1$d टेबल हैं: उनके सेल क्रम में दिखाए गए हैं, प्लेन टेक्स्ट के रूप में।</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">शेयर्ड टेक्स्ट</string>
+    <string name="import_title_clipboard">क्लिपबोर्ड से</string>
+
+    <string name="import_opening">खुल रहा है…</string>
+    <string name="import_nothing">इम्पोर्ट करने के लिए कुछ नहीं</string>
+    <string name="import_clipboard_empty">क्लिपबोर्ड में कोई टेक्स्ट नहीं है</string>
+
+    <string name="main_mic_blocked">माइक्रोफोन ब्लॉक है। ऐप की परमिशन में इसे चालू करें</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">%1$s नहीं खोल सका</string>
+    <string name="main_no_words">टेक्स्ट में कोई शब्द नहीं हैं</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">संपादित करें</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
+    <string name="script_setup_mic">माइक्रोफोन की अनुमति दें ताकि Suflyor आपको सुन सके</string>
+    <string name="script_setup_a11y">एक्सेसिबिलिटी में Suflyor सर्विस चालू करें। अन्यथा Suflyor रिकॉर्डिंग के दौरान आपको नहीं सुन सकता</string>
+    <string name="script_action_overlay">ऐप के ऊपर Suflyor</string>
+    <string name="script_launch_other">अन्य</string>
+    <string name="script_action_rehearse">रिहर्सल</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">नमूना</string>
+    <string name="sample_script"># नमूना स्क्रिप्ट\n\nनमस्ते! आज मैं आपको दिखाऊंगा कि यह टेलीप्रॉम्प्टर आपकी आवाज़ को कैसे फॉलो करता है और टेक्स्ट को अपने आप स्क्रॉल करता है, ताकि आपको कभी इसका पीछा न करना पड़े।\n\n**कुछ लाइनें पढ़ें**, कैमरे में देखें, फिर टेक्स्ट पर नज़र डालें। अगर आप फिसल जाते हैं और वाक्य को फिर से शुरू करते हैं, तो टेक्स्ट वापस वहीं चला जाता है जहां वह वाक्य शुरू हुआ था।\n\n[रुकें, मुस्कुराएं] और अगर आप चुप हो जाते हैं, तो टेक्स्ट बस आपका इंतजार करता है।\n\nअब इस पैराग्राफ को कैमरे, इंस्टाग्राम या टिकटॉक के ऊपर पढ़ने की कोशिश करें। प्रॉम्प्टर रिकॉर्डिंग के दौरान भी आपकी सुनता रहता है।</string>
+</resources>

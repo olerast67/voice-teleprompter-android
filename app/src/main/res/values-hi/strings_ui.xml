@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">स्क्रिप्ट</string>
+    <string name="library_search_hint">खोजें</string>
+    <string name="library_search_empty">कुछ नहीं मिला</string>
+    <string name="library_empty">अभी तक कोई स्क्रिप्ट नहीं।</string>
+    <string name="library_cd_add">स्क्रिप्ट जोड़ें</string>
+    <string name="library_add_title">नई स्क्रिप्ट</string>
+    <string name="library_add_file">फ़ाइल खोलें</string>
+    <string name="library_add_paste">क्लिपबोर्ड से पेस्ट करें</string>
+    <string name="library_add_paste_hint">किसी भी ऐप में कॉपी किया गया टेक्स्ट</string>
+    <string name="library_add_write">लिखें</string>
+    <string name="library_add_write_hint">खुद टाइप करें या टेक्स्ट पेस्ट करें</string>
+    <string name="library_setup_title">अन्य ऐप्स पर रिकॉर्डिंग सेट करें</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d / %2$d पूरा: माइक्रोफोन और Suflyor सर्विस चाहिए</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">नई स्क्रिप्ट</string>
+    <string name="editor_title_edit">स्क्रिप्ट संपादित करें</string>
+    <string name="editor_action_done">हो गया</string>
+    <string name="editor_discard_title">सेव न किए गए बदलाव छोड़ दें?</string>
+    <string name="editor_action_discard">छोड़ दें</string>
+    <string name="editor_keep_editing">संपादन जारी रखें</string>
+    <string name="editor_hint_title">शीर्षक</string>
+    <string name="editor_hint_text">अपना टेक्स्ट पेस्ट करें या टाइप करें। हर पैराग्राफ नई लाइन से शुरू करें।</string>
+    <string name="editor_syntax_help">**बोल्ड**: जोर, # हेडिंग, [नोट]: दिखाया जाता है, पढ़ा नहीं जाता</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">शुरू हो रहा है…</string>
+    <string name="rehearsal_status_idle">नहीं सुन रहा</string>
+    <string name="rehearsal_status_paused">रोका गया</string>
+    <string name="rehearsal_status_auto">गति %1$d wpm</string>
+    <string name="rehearsal_status_mic_busy">दूसरा ऐप माइक्रोफोन इस्तेमाल कर रहा है</string>
+    <string name="rehearsal_status_fallback">नहीं सुन सकता, खुद स्क्रॉल कर रहा हूँ</string>
+    <string name="rehearsal_status_listening">सुन रहा है</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">लॉग</string>
+    <string name="journal_clip_label">Suflyor लॉग</string>
+    <string name="journal_toast_copied">लॉग कॉपी हुआ</string>
+    <string name="journal_cd_copy">कॉपी करें</string>
+    <string name="journal_share_title">लॉग भेजें</string>
+    <string name="journal_cd_share">शेयर करें</string>
+    <string name="journal_cd_clear">साफ़ करें</string>
+    <string name="journal_confirm_clear">लॉग साफ़ करें?</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">घटाएं %1$s</string>
+    <string name="stepper_cd_increase">बढ़ाएं %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_action_allow">अनुमति दें</string>
+    <string name="settings_action_open">खोलें</string>
+
+    <string name="settings_section_readiness">अन्य ऐप्स पर काम करने के लिए तैयार</string>
+    <string name="settings_mic_title">माइक्रोफोन</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">सबसे अच्छा विकल्प: "ऐप इस्तेमाल करते समय"</string>
+    <string name="settings_a11y_title">Suflyor एक्सेसिबिलिटी सर्विस</string>
+    <string name="settings_a11y_not_running">चालू है लेकिन चल नहीं रहा। बंद करके फिर चालू करें</string>
+    <string name="settings_a11y_hint">इसके बिना, Android माइक्रोफोन म्यूट कर देता है जब दूसरा ऐप वीडियो रिकॉर्ड करता है</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">अगर स्विच ग्रे है: सेटिंग्स → ऐप्स → %1$s → ⋮ → "प्रतिबंधित सेटिंग्स की अनुमति दें"।</string>
+    <string name="settings_app_info">ऐप जानकारी</string>
+    <string name="settings_notifications_title">नोटिफिकेशन</string>
+    <string name="settings_notifications_hint">Suflyor सुनते समय नोटिफिकेशन शेड में आइकन, स्टॉप बटन के साथ</string>
+
+    <string name="settings_section_voice">वॉयस फॉलोइंग</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">स्क्रिप्ट के टेक्स्ट से ऑटो चुनता है, अभी: %1$s</string>
+    <string name="settings_speech_lang_name_ru">रूसी</string>
+    <string name="settings_speech_lang_name_en">अंग्रेजी</string>
+    <string name="settings_speech_lang_name_tr">तुर्की</string>
+    <string name="settings_lead_title">लीड</string>
+    <plurals name="settings_lead_value">
+        <item quantity="one">%d शब्द</item>
+        <item quantity="other">%d शब्द</item>
+    </plurals>
+    <string name="settings_lead_hint">बोलते समय टेक्स्ट पहचाने गए से कितना आगे चलता है</string>
+    <string name="settings_highlight_title">अगला शब्द हाइलाइट करें</string>
+    <string name="settings_highlight_hint">अन्यथा केवल वर्तमान लाइन मार्क होती है</string>
+    <string name="settings_hotwords_title">स्क्रिप्ट शब्दों को बूस्ट करें</string>
+    <string name="settings_hotwords_hint">दुर्लभ शब्दों में बेहतर। अगली बार ऐप शुरू होने पर प्रभावी</string>
+
+    <string name="settings_section_text">टेक्स्ट</string>
+    <string name="settings_phrase_title">एक लाइन में एक फ्रेज</string>
+    <string name="settings_phrase_hint">टेक्स्ट को उन फ्रेज में बांटें जिन्हें आप एक सांस में कह सकें</string>
+    <string name="settings_max_words_title">प्रति लाइन शब्द</string>
+    <string name="settings_max_words_value">अधिकतम %1$d</string>
+    <string name="settings_font_title">टेक्स्ट साइज़</string>
+    <string name="settings_line_spacing_title">लाइन स्पेसिंग</string>
+
+    <string name="settings_section_tile">क्विक सेटिंग्स टाइल</string>
+    <string name="settings_tile_hint">शेड नीचे खींचें और "Suflyor" टैप करें। वर्तमान स्क्रिप्ट वाली विंडो खुले ऐप के ऊपर दिखाई देगी। फिर से टैप करके रोकें।</string>
+    <string name="settings_tile_add">क्विक सेटिंग्स में टाइल जोड़ें</string>
+    <string name="settings_tile_manual">शेड पूरी तरह नीचे खींचें → ✎ (संपादित करें) → "Suflyor" टाइल को ऊपर खींचें।</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">क्विक सेटिंग्स में टाइल जुड़ गई</string>
+    <string name="settings_tile_already_added">टाइल पहले से क्विक सेटिंग्स में है</string>
+
+    <string name="settings_section_keys">रिमोट और बटन</string>
+    <string name="settings_keys_title">बटन से कंट्रोल करें</string>
+    <string name="settings_keys_hint">वॉल्यूम, ब्लूटूथ रिमोट, रिंग, कीबोर्ड: फ्लोटिंग विंडो और फुल-स्क्रीन प्रॉम्प्टर में</string>
+    <string name="settings_volume_keys_title">वॉल्यूम बटन भी</string>
+    <string name="settings_volume_keys_hint">बंद करें अगर आपका रिमोट वॉल्यूम बटन से कैमरा रिकॉर्डिंग शुरू करता है</string>
+    <string name="settings_key_waiting">रिमोट पर बटन दबाएं…</string>
+    <string name="settings_key_none">असाइन नहीं</string>
+    <string name="settings_key_assign">असाइन करें</string>
+    <string name="settings_keys_reset">बटन डिफॉल्ट पर रीसेट करें</string>
+
+    <string name="settings_section_overlay">फ्लोटिंग विंडो</string>
+    <string name="settings_rotate_title">लैंडस्केप रिकॉर्डिंग के लिए घुमाएं</string>
+    <string name="settings_rotate_hint">फोन साइड में: टेक्स्ट लेंस के बगल में जाता है और घूमता है</string>
+    <string name="settings_lines_title">विंडो में लाइनें</string>
+    <string name="settings_side_width_title">साइडवेज विंडो चौड़ाई</string>
+    <string name="settings_margin_start_title">बायां टेक्स्ट मार्जिन</string>
+    <string name="settings_margin_end_title">दायां टेक्स्ट मार्जिन</string>
+    <string name="settings_opacity_title">बैकग्राउंड ओपेसिटी</string>
+    <string name="settings_opacity_hint">कम होने पर विंडो के जरिए खुद को देख सकते हैं</string>
+    <string name="settings_diag_title">विंडो में डायग्नोस्टिक्स</string>
+    <string name="settings_diag_hint">Suflyor क्या सुनता है और कौन और ऑडियो रिकॉर्ड कर रहा है</string>
+
+    <string name="settings_section_autoscroll">आवाज़ के बिना स्क्रॉलिंग</string>
+    <string name="settings_wpm_title">गति</string>
+    <string name="settings_wpm_hint">शब्द प्रति मिनट: ऑटो-स्क्रॉल और समय अनुमान के लिए</string>
+    <string name="settings_countdown_title">शुरू होने से पहले काउंटडाउन</string>
+    <string name="settings_countdown_off">बंद</string>
+    <string name="settings_countdown_value">%1$d सेक</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">ऑटो-स्क्रॉल शुरू होने से पहले 3-2-1</string>
+
+    <string name="settings_section_mic">माइक्रोफोन</string>
+    <string name="settings_audio_source">ऑडियो सोर्स</string>
+    <string name="settings_source_speech">स्पीच</string>
+    <string name="settings_source_standard">स्टैंडर्ड</string>
+    <string name="settings_source_raw">कच्चा</string>
+    <string name="settings_sample_rate">सैंपल रेट</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">प्रोजेक्ट में मदद करें</string>
+    <string name="settings_sum_help">फोन टेस्ट, अनुवाद, टास्क</string>
+    <string name="settings_section_about">के बारे में</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">ऐप भाषा</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">हिंदी</string>
+    <string name="settings_log_hint">माइक्रोफोन और रिकग्निशन के साथ क्या हुआ</string>
+    <string name="settings_about_version">Suflyor %1$s, स्पीच रिकग्निशन: sherpa-onnx</string>
+    <string name="settings_about_models">बिल्ट-इन स्पीच मॉडल: alphacep (रूसी) और icefall LibriSpeech (अंग्रेजी) Apache-2.0 के तहत, atasoglu द्वारा seda-v0.2-tiny (तुर्की) CC BY-SA 4.0 के तहत।</string>
+    <string name="rehearsal_status_error">एरर, नीचे देखें</string>
+    <string name="rehearsal_status_sound">बोलते समय, %1$d wpm</string>
+    <string name="library_save_failed">स्क्रिप्ट सेव नहीं कर सका: %1$s</string>
+    <string name="script_copy_title">%1$s (कॉपी)</string>
+    <string name="script_cd_share">टेक्स्ट शेयर करें</string>
+    <string name="script_cd_duplicate">डुप्लीकेट करें</string>
+    <string name="script_share_title">स्क्रिप्ट भेजें</string>
+    <string name="backup_saved">स्क्रिप्ट आर्काइव में सेव: %1$d</string>
+    <string name="backup_failed">आर्काइव सेव नहीं कर सका: %1$s</string>
+    <string name="backup_restored">स्क्रिप्ट रिस्टोर: %1$d।</string>
+    <string name="backup_skipped">छोड़ा गया (खाली या बहुत लंबा): %1$d।</string>
+    <string name="backup_duplicates">डुप्लीकेट छोड़े गए: %1$d।</string>
+    <string name="backup_write_failed">सेव नहीं कर सका: %1$d।</string>
+    <string name="settings_section_fullscreen">फुल-स्क्रीन प्रॉम्प्टर</string>
+    <string name="settings_mirror_title">मिरर टेक्स्ट</string>
+    <string name="settings_section_scripts">स्क्रिप्ट</string>
+    <string name="settings_backup_title">सभी स्क्रिप्ट सेव करें</string>
+    <string name="settings_backup_hint">हर स्क्रिप्ट के लिए एक मार्कडाउन फ़ाइल वाला ज़िप: नए फोन या रीइंस्टॉल के लिए</string>
+    <string name="settings_restore_title">आर्काइव से रिस्टोर करें</string>
+    <string name="settings_restore_hint">ऐसे ज़िप से स्क्रिप्ट जोड़ता है; आपके पास मौजूद स्क्रिप्ट बनी रहती हैं</string>
+    <string name="settings_link_site">वेबसाइट</string>
+    <string name="settings_link_code">सोर्स कोड</string>
+    <string name="settings_link_licenses">लाइसेंस</string>
+    <string name="settings_link_licenses_hint">स्पीच रिकग्निशन, मॉडल और लाइब्रेरी</string>
+    <string name="settings_link_issue">समस्या रिपोर्ट करें</string>
+    <string name="settings_link_issue_hint">GitHub पर; सेटिंग्स, के बारे में, लॉग, शेयर से लॉग अटैच करें</string>
+    <string name="settings_link_phone_report">अपने फोन पर कैसे काम करता है रिपोर्ट करें</string>
+    <string name="settings_link_phone_report_hint">GitHub फॉर्म इस फोन के मॉडल और Android वर्जन के साथ भरा हुआ</string>
+    <string name="settings_link_translate">Suflyor का अनुवाद करें</string>
+    <string name="settings_link_translate_hint">अपनी भाषा में, GitHub पर; स्ट्रिंग्स ब्राउज़र में एडिट की जा सकती हैं</string>
+    <string name="settings_link_tasks">कोड में मदद करें</string>
+    <string name="settings_link_tasks_hint">GitHub पर नए कंट्रीब्यूटर्स के लिए टास्क</string>
+    <string name="settings_link_donate">प्रोजेक्ट सपोर्ट करें</string>
+    <string name="settings_link_donate_hint">Boosty, क्रिप्टो: दान नई भाषाओं और टेस्ट फोन के लिए</string>
+    <string name="settings_about_license">GPL-3.0 के तहत फ्री सॉफ्टवेयर, बिना वारंटी के।</string>
+    <string name="editor_stats">%1$s, ≈%2$s (%3$d wpm)</string>
+    <string name="journal_crash_title">आखिरी रन क्रैश के साथ खत्म हुआ</string>
+    <string name="journal_crash_hint">रिपोर्ट इस फोन पर रहती है। पहचानी गई स्पीच, ऐप नाम और स्क्रिप्ट टाइटल इसमें नहीं हैं।</string>
+    <string name="journal_crash_share">रिपोर्ट शेयर करें</string>
+    <string name="settings_section_advanced">एडवांस्ड यूजर्स के लिए</string>
+    <string name="settings_sum_ready_all">सब सेट है</string>
+    <string name="settings_sum_ready_part">%1$d / %2$d पूरा: खत्म करने के लिए टैप करें</string>
+    <string name="settings_sum_overlay">लाइनें: %1$d, टेक्स्ट %2$d, बैकग्राउंड %3$d%%</string>
+    <string name="settings_sum_fullscreen">टेक्स्ट %1$d, मिरर: %2$s</string>
+    <string name="settings_sum_voice">स्पीच भाषा: %1$s</string>
+    <string name="settings_sum_timed">%1$d wpm, काउंटडाउन: %2$s</string>
+    <string name="settings_sum_text_phrases">%1$d शब्दों तक की फ्रेज</string>
+    <string name="settings_sum_text_paragraphs">टेक्स्ट जैसे पैराग्राफ</string>
+    <string name="settings_sum_keys_on">चालू</string>
+    <string name="settings_sum_keys_off">बंद</string>
+    <string name="settings_sum_scripts">सभी को आर्काइव में सेव करें या रिस्टोर करें</string>
+    <string name="settings_sum_advanced">माइक्रोफोन सोर्स और रेट, डायग्नोस्टिक लाइन</string>
+    <string name="settings_sum_about">वर्जन %1$s, लॉग, लिंक</string>
+    <string name="settings_overlay_page_hint">वही फ्लोटिंग विंडो में Aa बटन से बदला जा सकता है।</string>
+    <string name="settings_fullscreen_page_hint">रिहर्सल स्क्रीन: प्रैक्टिस के लिए, या टेलीप्रॉम्प्टर ग्लास के नीचे फोन के लिए। वही रिहर्सल स्क्रीन पर View में भी है।</string>
+    <string name="settings_mirror_pick_hint">वह चुनें जिसमें टेक्स्ट ग्लास में सही तरह से पढ़ा जाए।</string>
+    <string name="settings_speech_lang_default_title">डिफॉल्ट स्पीच भाषा</string>
+    <string name="settings_speech_lang_default_hint">उन स्क्रिप्ट के लिए जिनमें स्क्रिप्ट स्क्रीन पर कोई भाषा नहीं चुनी गई।</string>
+    <string name="settings_timed_page_hint">स्पीड और साउंड मोड और लंबाई अनुमान के लिए। स्पीड स्क्रिप्ट स्क्रीन और विंडो में भी बदलती है।</string>
+    <string name="settings_scripts_page_hint">वही स्क्रिप्ट लिस्ट के ⋮ मेनू में भी है।</string>
+    <string name="mirror_off">बंद</string>
+    <string name="mirror_horizontal">हॉरिजॉन्टल</string>
+    <string name="mirror_vertical">वर्टिकल</string>
+    <string name="mirror_both">दोनों</string>
+    <string name="speed_value">%1$d wpm</string>
+    <string name="script_lang_chip">स्पीच: %1$s</string>
+    <string name="script_lang_sheet_title">इस स्क्रिप्ट की स्पीच भाषा</string>
+    <string name="script_lang_sheet_hint">इस भाषा का स्पीच मॉडल सुनता है, और शब्द इसके नियमों से मैच और काउंट होते हैं।</string>
+    <string name="script_lang_follow">सेटिंग्स जैसा (%1$s अभी)</string>
+    <string name="script_speed_sheet_title">आवाज़ के बिना गति</string>
+    <string name="script_speed_sheet_hint">स्पीड और साउंड मोड और लंबाई अनुमान के लिए।</string>
+    <string name="library_cd_menu">अधिक</string>
+    <string name="library_add_archive">बैकअप से</string>
+    <string name="library_add_archive_hint">सभी स्क्रिप्ट सेव करके बनाया गया ज़िप</string>
+    <string name="rehearsal_view">व्यू</string>
+    <string name="rehearsal_hide_controls">कंट्रोल छिपाएं</string>
+    <string name="rehearsal_show_controls">कंट्रोल दिखाएं</string>
+    <string name="scroll_mode_voice">आवाज़</string>
+    <string name="scroll_mode_auto">गति</string>
+    <string name="scroll_mode_sound">ध्वनि</string>
+    <string name="speed_unit">words per minute</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">स्पीच भाषाएं</string>
+    <string name="settings_packs_hint">रूसी, अंग्रेजी और तुर्की बिल्ट-इन हैं। अन्य भाषाएं एक बार का डाउनलोड: ब्राउज़र पैक सेव करता है, फिर "डाउनलोडेड पैक इंस्टॉल करें" टैप करें और फ़ाइल चुनें, या डाउनलोड से Suflyor से खोलें। Suflyor का अपना इंटरनेट एक्सेस नहीं है।</string>
+    <string name="settings_pack_installed">इंस्टॉल्ड, %1$s</string>
+    <string name="settings_pack_not_installed">नॉट इंस्टॉल्ड, %1$s डाउनलोड</string>
+    <string name="settings_pack_update">नया वर्जन, %1$s डाउनलोड</string>
+    <string name="settings_pack_download">डाउनलोड</string>
+    <string name="settings_pack_delete">डिलीट</string>
+    <string name="settings_pack_confirm_delete">%1$s स्पीच पैक (%2$s) डिलीट करें?</string>
+    <string name="pack_delete_failed">%1$s स्पीच पैक डिलीट नहीं कर सका।</string>
+    <string name="settings_pack_install_file">डाउनलोडेड पैक इंस्टॉल करें</string>
+    <string name="settings_pack_installing">पैक इंस्टॉल हो रहा है… %1$s</string>
+    <string name="settings_pack_downloading">डाउनलोड हो रहा है… %1$s / %2$s</string>
+    <string name="settings_update_title">अपडेट चेक करें</string>
+    <string name="settings_update_installed">इंस्टॉल्ड: %1$s</string>
+    <string name="settings_update_checking">GitHub चेक कर रहा है…</string>
+    <string name="settings_update_latest">%1$s लेटेस्ट वर्जन है</string>
+    <string name="settings_update_to">%1$s पर अपडेट करें</string>
+    <string name="settings_update_size">%1$s, GitHub से</string>
+    <string name="settings_update_installing">इंस्टॉल हो रहा है…</string>
+    <string name="settings_update_failed">काम नहीं किया: %1$s</string>
+    <string name="script_lang_pack_missing">डाउनलोड चाहिए</string>
+    <string name="pack_installed">%1$s इंस्टॉल्ड</string>
+    <string name="pack_unknown_file">यह फ़ाइल Suflyor स्पीच पैक नहीं है, या डाउनलोड अधूरा है। फिर से डाउनलोड करें।</string>
+    <string name="pack_no_space">पर्याप्त जगह नहीं: पैक को %1$s चाहिए</string>
+    <string name="pack_cannot_open">स्पीच पैक नहीं खोल सका।</string>
+    <string name="pack_bad_contents">स्पीच पैक में अमान्य कंटेंट है।</string>
+    <string name="pack_read_write_failed">स्पीच पैक पढ़ या लिख नहीं सका।</string>
+    <string name="pack_move_failed">स्पीच पैक को जगह पर नहीं ले जा सका।</string>
+    <string name="pack_deleted">%1$s हटाया गया</string>
+    <string name="settings_packs_hint_online">इस वर्जन में कोई स्पीच मॉडल बिल्ट-इन नहीं हैं। जिस भाषा में आप पढ़ते हैं उसका पैक एक बार डाउनलोड करें: यह Suflyor के GitHub रिलीज़ से आता है और केवल तभी इंस्टॉल होता है जब यह ऐप में बने चेकसम से मेल खाता है।</string>
+    <string name="settings_ready_pack_hint">आपकी भाषा का स्पीच पैक चाहिए</string>
+    <string name="settings_ready_state_done">हो गया</string>
+    <string name="settings_ready_state_todo">एक्शन चाहिए</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d / %2$d पूरा: माइक्रोफोन, Suflyor सर्विस और स्पीच पैक चाहिए</string>
+    <string name="shoot_queue">शूटिंग कतार</string>
+    <string name="take_repeat">दोहराया गया</string>
+    <string name="take_review">टेक रिव्यू</string>
+    <string name="take_skip">छोड़ा गया</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Telegram बॉट से स्क्रिप्ट</string>
+    <string name="telegram_about">%1$s को भेजी गई स्क्रिप्ट सर्वर %2$s के माध्यम से आती हैं। यह स्क्रिप्ट को डिलीट कर देता है जब हर कनेक्टेड फोन ने इसे ले लिया हो, अधिकतम 7 दिनों के बाद।</string>
+    <string name="telegram_connect">Telegram कनेक्ट करें</string>
+    <string name="telegram_open">Telegram खोलें</string>
+    <string name="telegram_code">दूसरे डिवाइस पर Telegram: बॉट को /link %1$s भेजें</string>
+    <string name="telegram_working">सर्वर से कनेक्ट हो रहा है</string>
+    <string name="telegram_connected">कनेक्टेड: %1$s</string>
+    <string name="telegram_disconnect">डिस्कनेक्ट</string>
+    <string name="telegram_offline">कोई इंटरनेट कनेक्शन नहीं</string>
+    <string name="telegram_server_down">सर्वर जवाब नहीं दे रहा</string>
+    <string name="telegram_busy">बहुत सारे रिक्वेस्ट, एक मिनट में फिर कोशिश कर रहा है</string>
+    <string name="telegram_unlinked">Telegram में डिस्कनेक्टेड</string>
+    <string name="telegram_received">Telegram से: “%1$s”</string>
+    <string name="telegram_import_failed">Telegram से “%1$s” नहीं खुला: %2$s</string>
+    <string name="chat_sent">भेजा गया</string>
+    <string name="send_chat">Telegram पर भेजें</string>
+    <string name="telegram_background">Telegram स्क्रिप्ट</string>
+    <string name="telegram_background_check">ऐप बंद होने पर स्क्रिप्ट चेक करें</string>
+    <string name="telegram_send_rejected">सर्वर ने स्क्रिप्ट स्वीकार नहीं की</string>
+</resources>
