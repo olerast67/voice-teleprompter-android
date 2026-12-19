@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">Manuscriptit</string>
+    <string name="library_search_hint">Haku</string>
+    <string name="library_search_empty">Ei tuloksia</string>
+    <string name="library_empty">Ei manuscriptteja vielä.</string>
+    <string name="library_cd_add">Lisää manuscriptti</string>
+    <string name="library_add_title">Uusi manuscriptti</string>
+    <string name="library_add_file">Avaa tiedosto</string>
+    <string name="library_add_paste">Liitä leikepöydältä</string>
+    <string name="library_add_paste_hint">Mikä tahansa sovelluksessa kopioitu teksti</string>
+    <string name="library_add_write">Kirjoita</string>
+    <string name="library_add_write_hint">Kirjoita tai liitä teksti itse</string>
+    <string name="library_setup_title">Määritä tallennus muiden sovellusten päälle</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d / %2$d valmis: tarvitaan mikrofonin ja Suflyor-palvelun</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">Uusi manuscriptti</string>
+    <string name="editor_title_edit">Muokkaa manuscripttia</string>
+    <string name="editor_action_done">Valmis</string>
+    <string name="editor_discard_title">Hylkää tallentamattomat muutokset?</string>
+    <string name="editor_action_discard">Hylkää</string>
+    <string name="editor_keep_editing">Jatka muokkausta</string>
+    <string name="editor_hint_title">Otsikko</string>
+    <string name="editor_hint_text">Liitä tai kirjoita tekstiäsi. Aloita kunkin kappale uudelta riviltä.</string>
+    <string name="editor_syntax_help">**lihavointi**: korostus, # otsikko, [huomio]: näytetään, ei lueta ääneen</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">käynnistyy…</string>
+    <string name="rehearsal_status_idle">ei kuuntele</string>
+    <string name="rehearsal_status_paused">keskeytetty</string>
+    <string name="rehearsal_status_auto">nopeus %1$d wpm</string>
+    <string name="rehearsal_status_mic_busy">toinen sovellus käyttää mikrofonin</string>
+    <string name="rehearsal_status_fallback">en kuule sinua, vierität itse</string>
+    <string name="rehearsal_status_listening">kuuntelee</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">Loki</string>
+    <string name="journal_clip_label">Suflyor-loki</string>
+    <string name="journal_toast_copied">Loki kopioitu</string>
+    <string name="journal_cd_copy">Kopioi</string>
+    <string name="journal_share_title">Lähetä loki</string>
+    <string name="journal_cd_share">Jaa</string>
+    <string name="journal_cd_clear">Tyhjennä</string>
+    <string name="journal_confirm_clear">Tyhjennä loki?</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">Vähennä %1$s</string>
+    <string name="stepper_cd_increase">Lisää %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Asetukset</string>
+    <string name="settings_action_allow">Salli</string>
+    <string name="settings_action_open">Avaa</string>
+
+    <string name="settings_section_readiness">Valmis toimimaan muiden sovellusten päälle</string>
+    <string name="settings_mic_title">Mikrofoni</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">Paras valinta: "Kun sovellusta käytetään"</string>
+    <string name="settings_a11y_title">Suflyor-esteettömyyspalvelu</string>
+    <string name="settings_a11y_not_running">Päällä mutta ei käynnissä. Kytke pois ja uudelleen päälle</string>
+    <string name="settings_a11y_hint">Ilman sitä Android mykistää mikrofonin, kun toinen sovellus tallentaa videoita</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">Jos kytkin on harmaana: Asetukset → Sovellukset → %1$s → ⋮ → "Salli rajoitetut asetukset".</string>
+    <string name="settings_app_info">Sovellustiedot</string>
+    <string name="settings_notifications_title">Ilmoitukset</string>
+    <string name="settings_notifications_hint">Kuvake ilmoitusviipaleessa, kun Suflyor kuuntelee, pysäytyspainikkeella</string>
+
+    <string name="settings_section_voice">Äänen seuraaminen</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">Valitsee automaattisesti manuscriptin tekstistä, nyt: %1$s</string>
+    <string name="settings_speech_lang_name_ru">Venäjä</string>
+    <string name="settings_speech_lang_name_en">Englanti</string>
+    <string name="settings_speech_lang_name_tr">Turkki</string>
+    <string name="settings_lead_title">Etuluku</string>
+    <plurals name="settings_lead_value">
+        <item quantity="one">%d sana</item>
+        <item quantity="other">%d sanaa</item>
+    </plurals>
+    <string name="settings_lead_hint">Kuinka paljon teksti etenee tunnistuksen edessä, kun puhut</string>
+    <string name="settings_highlight_title">Korosta seuraava sana</string>
+    <string name="settings_highlight_hint">Muuten vain nykyinen rivi merkitään</string>
+    <string name="settings_hotwords_title">Vahvista manuscriptin sanat</string>
+    <string name="settings_hotwords_hint">Parempi harvinaisissa sanoissa. Otetaan käyttöön seuraavalla käynnistyksellä</string>
+
+    <string name="settings_section_text">Teksti</string>
+    <string name="settings_phrase_title">Yksi fraasi per rivi</string>
+    <string name="settings_phrase_hint">Jaa teksti fraaseiksi, joita pystyt sanomaan yhdellä hengityksellä</string>
+    <string name="settings_max_words_title">Sanoja per rivi</string>
+    <string name="settings_max_words_value">enintään %1$d</string>
+    <string name="settings_font_title">Tekstin koko</string>
+    <string name="settings_line_spacing_title">Rivivälitys</string>
+
+    <string name="settings_section_tile">Pikalasetusten ruutu</string>
+    <string name="settings_tile_hint">Vedä ilmoitusviipale alas ja napauta "Suflyor". Nykyninen manuscriptin ikkuna ilmestyy avoimen sovelluksen päälle. Napauta uudelleen pysäyttääksesi.</string>
+    <string name="settings_tile_add">Lisää ruutu pikalasetuksiin</string>
+    <string name="settings_tile_manual">Vedä ilmoitusviipale kokonaan alas → ✎ (muokkaa) → vedä "Suflyor"-ruutu ylös.</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">Ruutu lisätty pikalasetuksiin</string>
+    <string name="settings_tile_already_added">Ruutu on jo pikalasetuksissa</string>
+
+    <string name="settings_section_keys">Etäohjain ja painikkeet</string>
+    <string name="settings_keys_title">Ohjaa painikkeilla</string>
+    <string name="settings_keys_hint">Äänenvoimakkuus, Bluetooth-etäohjain, soitto, näppäimistö: liukuvassa ikkunassa ja koko näytön teleprompterissa</string>
+    <string name="settings_volume_keys_title">Äänenvoimakkuuspainikkeetkin</string>
+    <string name="settings_volume_keys_hint">Poista käytöstä, jos etäohjaimesi aloittaa kamera-tallenteen äänenvoimakkuuspainikkeella</string>
+    <string name="settings_key_waiting">Paina etäohjaimen painiketta…</string>
+    <string name="settings_key_none">ei määritetty</string>
+    <string name="settings_key_assign">Määritä</string>
+    <string name="settings_keys_reset">Palauta painikkeet oletuksiksi</string>
+
+    <string name="settings_section_overlay">Liukuva ikkuna</string>
+    <string name="settings_rotate_title">Käännä maasmalleen tallennuksessa</string>
+    <string name="settings_rotate_hint">Puhelin sivulle: teksti siirtyy objektiivin viereen ja kääntyy</string>
+    <string name="settings_lines_title">Rivejä ikkunassa</string>
+    <string name="settings_side_width_title">Ikkunan leveys maasmalleen</string>
+    <string name="settings_margin_start_title">Vasen tekstimarginaali</string>
+    <string name="settings_margin_end_title">Oikea tekstimarginaali</string>
+    <string name="settings_opacity_title">Taustan läpinäkyvyys</string>
+    <string name="settings_opacity_hint">Alempi antaa nähdä itsesi ikkunan kautta</string>
+    <string name="settings_diag_title">Diagnostiikka ikkunassa</string>
+    <string name="settings_diag_hint">Mitä Suflyor kuulee ja kuka muu tallentaa ääntä</string>
+
+    <string name="settings_section_autoscroll">Vieritys ilman ääntä</string>
+    <string name="settings_wpm_title">Nopeus</string>
+    <string name="settings_wpm_hint">Sanoja minuutissa: automaattiseen vieritykseen ja aikojen arviointiin</string>
+    <string name="settings_countdown_title">Alkuun laskeminen</string>
+    <string name="settings_countdown_off">pois</string>
+    <string name="settings_countdown_value">%1$d s</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">3-2-1 ennen automaattista vierityksen alkua</string>
+
+    <string name="settings_section_mic">Mikrofoni</string>
+    <string name="settings_audio_source">Äänilähde</string>
+    <string name="settings_source_speech">Puhe</string>
+    <string name="settings_source_standard">Standardi</string>
+    <string name="settings_source_raw">Käsittelemätön</string>
+    <string name="settings_sample_rate">Näytteenottotaajuus</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">Auttaa projektia</string>
+    <string name="settings_sum_help">Puhelin testaus, käännös, tehtävät</string>
+    <string name="settings_section_about">Tietoja</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">Sovelluksen kieli</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">Suomi</string>
+    <string name="settings_log_hint">Mitä mikrofonilla ja tunnistuksella tapahtui</string>
+    <string name="settings_about_version">Suflyor %1$s, puhetunnistus: sherpa-onnx</string>
+    <string name="settings_about_models">Sisäänrakennetut puhemallit: alphacep (venäjä) ja icefall LibriSpeech (englanti) Apache-2.0:lla, atasoglun seda-v0.2-tiny (turkki) CC BY-SA 4.0:lla.</string>
+    <string name="rehearsal_status_error">virhe, katso alla</string>
+    <string name="rehearsal_status_sound">puhuessasi, %1$d wpm</string>
+    <string name="library_save_failed">Manuscripttia ei voitu tallentaa: %1$s</string>
+    <string name="script_copy_title">%1$s (kopio)</string>
+    <string name="script_cd_share">Jaa teksti</string>
+    <string name="script_cd_duplicate">Monista</string>
+    <string name="script_share_title">Lähetä manuscriptti</string>
+    <string name="backup_saved">Manuscriptit tallennettu arkistoon: %1$d</string>
+    <string name="backup_failed">Arkistoa ei voitu tallentaa: %1$s</string>
+    <string name="backup_restored">Manuscriptit palautettu: %1$d.</string>
+    <string name="backup_skipped">Ohitettu (tyhjä tai liian pitkä): %1$d.</string>
+    <string name="backup_duplicates">Kaksoiskappaleet ohitettu: %1$d.</string>
+    <string name="backup_write_failed">Ei voitu tallentaa: %1$d.</string>
+    <string name="settings_section_fullscreen">Koko näytön teleprompter</string>
+    <string name="settings_mirror_title">Peilitetty teksti</string>
+    <string name="settings_section_scripts">Manuscriptit</string>
+    <string name="settings_backup_title">Tallenna kaikki manuscriptit</string>
+    <string name="settings_backup_hint">Zip, jossa kukin manuscriptti on Markdown-tiedostona: uusi puhelin tai uudelleenasennus varten</string>
+    <string name="settings_restore_title">Palauta arkistosta</string>
+    <string name="settings_restore_hint">Lisää sellaisen zipin manuscriptit; omasi jäävät paikoilleen</string>
+    <string name="settings_link_site">Verkkosivu</string>
+    <string name="settings_link_code">Lähdekoodi</string>
+    <string name="settings_link_licenses">Lisenssit</string>
+    <string name="settings_link_licenses_hint">Puhetunnistus, mallit ja kirjastot</string>
+    <string name="settings_link_issue">Raportoi ongelma</string>
+    <string name="settings_link_issue_hint">GitHubissa; liitä loki Asetuksista, Tietoja, Loki, Jaa</string>
+    <string name="settings_link_phone_report">Raportoi toimivuus puhelimellasi</string>
+    <string name="settings_link_phone_report_hint">GitHub-lomake, jossa tämän puhelimen malli ja Android-versio on täytetty</string>
+    <string name="settings_link_translate">Käännä Suflyor</string>
+    <string name="settings_link_translate_hint">Omaan kieleesi, GitHubissa; merkkijonot voi muokata selaimessa</string>
+    <string name="settings_link_tasks">Auta koodilla</string>
+    <string name="settings_link_tasks_hint">Uusille tekijöille GitHubissa</string>
+    <string name="settings_link_donate">Tukea projektille</string>
+    <string name="settings_link_donate_hint">Boosty, krypto: lahjoitukset maksaa uudet kielet ja testipuhelimet</string>
+    <string name="settings_about_license">GPL-3.0 vapaa ohjelmisto, ilman takuita.</string>
+    <string name="editor_stats">%1$s, ≈%2$s (%3$d wpm)</string>
+    <string name="journal_crash_title">Viimeisin suoritus päättyi kaatumiseen</string>
+    <string name="journal_crash_hint">Raportti säilytetään tällä puhelimella. Tunnistettua puhetta, sovelluksen nimiä ja manuscriptin otsikkoja siinä ei ole.</string>
+    <string name="journal_crash_share">Jaa raportti</string>
+    <string name="settings_section_advanced">Edistyneille käyttäjille</string>
+    <string name="settings_sum_ready_all">Kaikki valmis</string>
+    <string name="settings_sum_ready_part">Valmis %1$d / %2$d: napauta valmiiksi</string>
+    <string name="settings_sum_overlay">Rivit: %1$d, teksti %2$d, tausta %3$d%%</string>
+    <string name="settings_sum_fullscreen">Teksti %1$d, peili: %2$s</string>
+    <string name="settings_sum_voice">Puhekieli: %1$s</string>
+    <string name="settings_sum_timed">%1$d wpm, laskeminen: %2$s</string>
+    <string name="settings_sum_text_phrases">Fraset enintään %1$d sanalla</string>
+    <string name="settings_sum_text_paragraphs">Kappaleet tekstin mukaisesti</string>
+    <string name="settings_sum_keys_on">Päällä</string>
+    <string name="settings_sum_keys_off">Pois</string>
+    <string name="settings_sum_scripts">Tallenna kaikki arkistoon tai palauta</string>
+    <string name="settings_sum_advanced">Mikrofonin lähde ja ráta, diagnostiikkarivi</string>
+    <string name="settings_sum_about">Versio %1$s, loki, linkit</string>
+    <string name="settings_overlay_page_hint">Sama voi muuttaa suoraan liukuvassa ikkunassa Aa-painikkeella.</string>
+    <string name="settings_fullscreen_page_hint">Harjoittelunäyttö: harjoitteluun, tai teleprompterilassin alle laitetun puhelimen. Sama on Harjoittelu-näytön Näkymässä.</string>
+    <string name="settings_mirror_pick_hint">Valitse se, jossa teksti lukee oikein lasissa.</string>
+    <string name="settings_speech_lang_default_title">Oletuspuhekieli</string>
+    <string name="settings_speech_lang_default_hint">Manuskripteille, joissa manuscriptin näytöllä ei ole valittu kieltä.</string>
+    <string name="settings_timed_page_hint">Nopeuden ja äänen tiloille ja pituuden arviointiin. Nopeutta voi muuttaa myös manuscriptin näytöllä ja ikkunassa.</string>
+    <string name="settings_scripts_page_hint">Sama on manuscripttilistan ⋮-valikossa.</string>
+    <string name="mirror_off">Pois</string>
+    <string name="mirror_horizontal">Vaakasuunntaisesti</string>
+    <string name="mirror_vertical">Pystysuunntaisesti</string>
+    <string name="mirror_both">Molemmat</string>
+    <string name="speed_value">%1$d wpm</string>
+    <string name="script_lang_chip">Puhe: %1$s</string>
+    <string name="script_lang_sheet_title">Tämän manuscriptin puhekieli</string>
+    <string name="script_lang_sheet_hint">Tämän kielen puhemalli kuuntelee, ja sanat verrataan ja lasketaan sen sääntöjen mukaan.</string>
+    <string name="script_lang_follow">Kuten asetuksissa (%1$s nyt)</string>
+    <string name="script_speed_sheet_title">Ilman ääntä nopeus</string>
+    <string name="script_speed_sheet_hint">Nopeuden ja äänen tiloille ja pituuden arviointiin.</string>
+    <string name="library_cd_menu">Lisää</string>
+    <string name="library_add_archive">Varmuuskopiosta</string>
+    <string name="library_add_archive_hint">Zip, joka tallennettiin kaikkien manuscripttien tallentamisella</string>
+    <string name="rehearsal_view">Näkymä</string>
+    <string name="rehearsal_hide_controls">Piilota ohjaimet</string>
+    <string name="rehearsal_show_controls">Näytä ohjaimet</string>
+    <string name="scroll_mode_voice">Ääni</string>
+    <string name="scroll_mode_auto">Nopeus</string>
+    <string name="scroll_mode_sound">Ääni</string>
+    <string name="speed_unit">words per minute</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">Puhekielet</string>
+    <string name="settings_packs_hint">Venäjä, englanti ja turkki on sisäänrakennettu. Muut kielet ovat kertaluontoinen lataus: selain tallentaa paketin, sitten paina "Asenna ladattu paketti" ja valitse tiedosto, tai avaa se Suflyorilla latauksista. Suflyorilla ei ole internet-yhteyttä.</string>
+    <string name="settings_pack_installed">Asennettu, %1$s</string>
+    <string name="settings_pack_not_installed">Ei asennettu, %1$s lataus</string>
+    <string name="settings_pack_update">Uusi versio, %1$s lataus</string>
+    <string name="settings_pack_download">Lataa</string>
+    <string name="settings_pack_delete">Poista</string>
+    <string name="settings_pack_confirm_delete">Poista %1$s puhepaketti (%2$s)?</string>
+    <string name="pack_delete_failed">%1$s puhepakettia ei voitu poistaa.</string>
+    <string name="settings_pack_install_file">Asenna ladattu paketti</string>
+    <string name="settings_pack_installing">Asennetaan pakettia… %1$s</string>
+    <string name="settings_pack_downloading">Ladataan… %1$s / %2$s</string>
+    <string name="settings_update_title">Tarkista päivitykset</string>
+    <string name="settings_update_installed">Asennettu: %1$s</string>
+    <string name="settings_update_checking">Tarkistetaan GitHub…</string>
+    <string name="settings_update_latest">%1$s on uusin versio</string>
+    <string name="settings_update_to">Päivitä versioon %1$s</string>
+    <string name="settings_update_size">%1$s, GitHubista</string>
+    <string name="settings_update_installing">Asennetaan…</string>
+    <string name="settings_update_failed">Ei onnistunut: %1$s</string>
+    <string name="script_lang_pack_missing">tarvitsee latauksen</string>
+    <string name="pack_installed">%1$s asennettu</string>
+    <string name="pack_unknown_file">Tämä tiedosto ei ole Suflyor-puhepaketti, tai lataus on epäkammallinen. Lataa uudelleen.</string>
+    <string name="pack_no_space">Tilaa ei riitä: paketti tarvitsee %1$s</string>
+    <string name="pack_cannot_open">Puhepakettia ei voitu avata.</string>
+    <string name="pack_bad_contents">Puhepaketin sisältö on virheellinen.</string>
+    <string name="pack_read_write_failed">Puhepakettia ei voitu lukea tai kirjoittaa.</string>
+    <string name="pack_move_failed">Puhepakettia ei voitu siirtää paikoilleen.</string>
+    <string name="pack_deleted">%1$s poistettu</string>
+    <string name="settings_packs_hint_online">Tällä versiolla ei ole sisäänrakennettuja puhemalleja. Lataa lukemasi kielen paketti kerran: se tulee Suflyorin GitHub-julkaisuista ja installetaan vain, jos se vastaa sovellukseen upotettua tarkistussummaa.</string>
+    <string name="settings_ready_pack_hint">Tarvitaan kielen puhepaketti</string>
+    <string name="settings_ready_state_done">Valmis</string>
+    <string name="settings_ready_state_todo">Tarvitsee toimintaa</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d / %2$d valmis: tarvitaan mikrofonin, Suflyor-palvelun ja puhepaketti</string>
+    <string name="shoot_queue">Tallennusjono</string>
+    <string name="take_repeat">Uudelleen</string>
+    <string name="take_review">Ottelun tarkastelu</string>
+    <string name="take_skip">Ohita</string>
+</resources>

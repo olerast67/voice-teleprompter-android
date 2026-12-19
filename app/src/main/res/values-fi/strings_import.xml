@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">Tiedosto on tyhjä</string>
+    <string name="import_error_file_too_big">Tiedosto on yli %1$d Mt. Onko tämä varmasti manuscriptti?</string>
+    <string name="import_error_text_file_too_big">Tämä tekstitiedosto on liian suuri manuscriptille</string>
+    <string name="import_error_legacy_doc">Vanha .doc-muoto (Word 97–2003) ei tukeutu. Tallenna tiedosto .docx- tai .pdf-muodossa.</string>
+    <string name="import_error_encrypted">Asiakirja on salasanalla suojattu. Poista salasana ja avaa se uudelleen.</string>
+    <string name="import_error_unknown_zip">Tämä on arkisto, mutta ei DOCX- tai ODT-tiedosto</string>
+    <string name="import_error_no_text">Tiedostosta ei löytynyt tekstiä</string>
+    <string name="import_error_not_text">Tämä ei ole tekstitiedosto</string>
+    <string name="import_error_pasted_too_long">Teksti on liian pitkä manuscriptille</string>
+    <string name="import_error_text_too_long_count">Teksti on liian pitkä: %1$dK merkkiä. Suflyor hyväksyy enintään %2$dK.</string>
+    <string name="import_error_text_too_long_max">Teksti on liian pitkä: Suflyor hyväksyy enintään %1$dK merkkiä.</string>
+    <string name="import_error_not_rtf">Tämä ei ole RTF-tiedosto</string>
+    <string name="import_error_zip_too_many_files">Arkistossa on liian monta tiedostoa</string>
+    <string name="import_error_zip_too_large">Purettu arkisto on liian suuri</string>
+    <string name="import_error_unsafe">Asiakirja on vahingoittunut tai epäsuojattu</string>
+    <string name="import_error_not_docx">Ei word/document.xml-tiedostoa. Tämä ei ole Word-asiakirja</string>
+    <string name="import_error_not_odt">Ei content.xml-tiedostoa. Tämä ei ole ODT-asiakirja</string>
+    <string name="import_error_pdf_unsupported">Tämä Android-versio ei vielä osaa lukea PDF-tekstiä. Avaa DOCX- tai TXT-tiedosto sijaan.</string>
+    <string name="import_error_pdf_password">PDF on salasanalla suojattu</string>
+    <string name="import_error_pdf_scan">Tällä PDF:llä ei ole tekstikerrosta. Se näyttää skennatulta. Skennauksen tuki tulee myöhemmin.</string>
+    <string name="import_error_open_failed">Tiedostoa ei voitu avata</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">Tiedostoa ei voitu lukea: %1$s</string>
+    <string name="import_error_generic">Tuonti epäonnistui</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">Kappaleet on rakennettu uudelleen PDF:n riveistä. Tarkista, miten teksti on jaettu.</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">Asiakirjassa on taulukko: sen solut näytetään järjestyksessä, pelkkänä tekstinä.</item>
+        <item quantity="other">Asiakirjassa on %1$d taulukkoa: niiden solut näytetään järjestyksessä, pelkkänä tekstinä.</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">Jaettu teksti</string>
+    <string name="import_title_clipboard">Leikepöydältä</string>
+
+    <string name="import_opening">Avataan…</string>
+    <string name="import_nothing">Ei tuottavaa</string>
+    <string name="import_clipboard_empty">Leikepöydällä ei ole tekstiä</string>
+
+    <string name="main_mic_blocked">Mikrofoni on estetty. Ota se käyttöön sovelluksen oikeuksissa</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">%1$s:ä ei voitu avata</string>
+    <string name="main_no_words">Tekstissä ei ole sanoja</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">Muokkaa</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
+    <string name="script_setup_mic">Salli mikrofonin käyttö, jotta Suflyor kuulee sinut</string>
+    <string name="script_setup_a11y">Käynnistä Suflyor-palvelu esteettömyydessä. Muuten Suflyor ei kuule sinua tallennuksen aikana</string>
+    <string name="script_action_overlay">Suflyor sovelluksen päällä</string>
+    <string name="script_launch_other">Muut</string>
+    <string name="script_action_rehearse">Harjoittelu</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">Esimerkki</string>
+    <string name="sample_script"># Esimerkkimanuscriptti\n\nHei! Tänään näytän, miten tämä teleprompter seuraa ääntäsi ja vierittää tekstiä automaattisesti, joten sinun ei tarvitse enää jahtaa sitä.\n\n**Lue muutama rivi**, katso kameraan, käännä sitten katse tekstiin. Jos eksyt ja aloitat lauseen alusta, teksti hyppää takaisin siihen kohtaan, missä lause alkaa.\n\n[Keskeytys, hymy] Ja jos vaikenet, teksti vain odottaa sinua.\n\nKokeile nyt lukea tätä kappaletta kameran, Instagramin tai TikTokin päällä. Prompter kuuntelee sinua edelleen, kun tallennat.</string>
+</resources>

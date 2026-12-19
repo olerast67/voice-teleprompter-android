@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Manuscriptteja Telegram-botilta</string>
+    <string name="telegram_about">%1$s:ään lähetetyt manuscriptit tulevat palvelimen %2$s kautta. Se poistaa manuscriptin, kun kaikki yhdistetyt puhelimet ovat ottaneet sen, enintään 7 päivän kuluttua.</string>
+    <string name="telegram_connect">Yhdistä Telegram</string>
+    <string name="telegram_open">Avaa Telegram</string>
+    <string name="telegram_code">Telegram toisella laitteella: lähetä bottille /link %1$s</string>
+    <string name="telegram_working">Yhdistetään palvelimeen</string>
+    <string name="telegram_connected">Yhdistetty: %1$s</string>
+    <string name="telegram_disconnect">Irrota yhteys</string>
+    <string name="telegram_offline">Ei internet-yhteyttä</string>
+    <string name="telegram_server_down">Palvelin ei vastaa</string>
+    <string name="telegram_busy">Liian monta pyyntöä, yritetään uudelleen minuutin kuluttua</string>
+    <string name="telegram_unlinked">Yhteys irrotettu Telegramissa</string>
+    <string name="telegram_received">Telegramista: “%1$s”</string>
+    <string name="telegram_import_failed">Telegramin “%1$s” ei avautunut: %2$s</string>
+    <string name="chat_sent">Lähetetty</string>
+    <string name="send_chat">Lähetä Telegramiin</string>
+    <string name="telegram_background">Telegram-manuscriptit</string>
+    <string name="telegram_background_check">Tarkista manuscriptteja sovellus suljetussa</string>
+    <string name="telegram_send_rejected">Palvelin ei hyväksynyt manuscripttia</string>
+</resources>
