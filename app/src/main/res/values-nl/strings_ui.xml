@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">Scripts</string>
+    <string name="library_search_hint">Zoeken</string>
+    <string name="library_search_empty">Niets gevonden</string>
+    <string name="library_empty">Nog geen scripts.</string>
+    <string name="library_cd_add">Script toevoegen</string>
+    <string name="library_add_title">Nieuw script</string>
+    <string name="library_add_file">Bestand openen</string>
+    <string name="library_add_paste">Plakken uit klembord</string>
+    <string name="library_add_paste_hint">Tekst gekopieerd in een willekeurige app</string>
+    <string name="library_add_write">Schrijven</string>
+    <string name="library_add_write_hint">Typ of plak de tekst zelf</string>
+    <string name="library_setup_title">Instellen voor opname boven andere apps</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d van %2$d gedaan: heeft microfoon en de Suflyor-service nodig</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">Nieuw script</string>
+    <string name="editor_title_edit">Script bewerken</string>
+    <string name="editor_action_done">Gereed</string>
+    <string name="editor_discard_title">Niet-opgeslagen wijzigingen verwijderen?</string>
+    <string name="editor_action_discard">Verwijderen</string>
+    <string name="editor_keep_editing">Doorgaan met bewerken</string>
+    <string name="editor_hint_title">Titel</string>
+    <string name="editor_hint_text">Plak of typ je tekst. Start elk alinea op een nieuwe regel.</string>
+    <string name="editor_syntax_help">**vet**: nadruk, # kop, [noot]: getoond, niet hardop gelezen</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">aan het starten…</string>
+    <string name="rehearsal_status_idle">niet aan het luisteren</string>
+    <string name="rehearsal_status_paused">gepauzeerd</string>
+    <string name="rehearsal_status_auto">snelheid %1$d wpm</string>
+    <string name="rehearsal_status_mic_busy">een andere app gebruikt de microfoon</string>
+    <string name="rehearsal_status_fallback">kan je niet horen, scrollt zelf</string>
+    <string name="rehearsal_status_listening">aan het luisteren</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">Log</string>
+    <string name="journal_clip_label">Suflyor-log</string>
+    <string name="journal_toast_copied">Log gekopieerd</string>
+    <string name="journal_cd_copy">Kopiëren</string>
+    <string name="journal_share_title">Log verzenden</string>
+    <string name="journal_cd_share">Delen</string>
+    <string name="journal_cd_clear">Wissen</string>
+    <string name="journal_confirm_clear">Log wissen?</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">%1$s verlagen</string>
+    <string name="stepper_cd_increase">%1$s verhogen</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Instellingen</string>
+    <string name="settings_action_allow">Toestaan</string>
+    <string name="settings_action_open">Openen</string>
+
+    <string name="settings_section_readiness">Klaar om boven andere apps te werken</string>
+    <string name="settings_mic_title">Microfoon</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">Beste keuze: “Alleen tijdens het gebruik van de app”</string>
+    <string name="settings_a11y_title">Suflyor-toegankelijkheidsdienst</string>
+    <string name="settings_a11y_not_running">Aan maar niet actief. Schakel uit en weer aan</string>
+    <string name="settings_a11y_hint">Zonder het dempt Android de microfoon terwijl een andere app video opneemt</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">Als de schakelaar grijs is: Instellingen → Apps → %1$s → ⋮ → “Beperkte instellingen toestaan”.</string>
+    <string name="settings_app_info">App-informatie</string>
+    <string name="settings_notifications_title">Meldingen</string>
+    <string name="settings_notifications_hint">Een pictogram in de meldingenschaduw terwijl Suflyor luistert, met een Stop-knop</string>
+
+    <string name="settings_section_voice">Stemvolgorde</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">Auto pikt het uit de tekst van het script, nu: %1$s</string>
+    <string name="settings_speech_lang_name_ru">Russisch</string>
+    <string name="settings_speech_lang_name_en">Engels</string>
+    <string name="settings_speech_lang_name_tr">Turks</string>
+    <string name="settings_lead_title">Vooruitblik</string>
+    <plurals name="settings_lead_value">
+        <item quantity="one">%d woord</item>
+        <item quantity="other">%d woorden</item>
+    </plurals>
+    <string name="settings_lead_hint">Hoe ver de tekst voorloopt op wat wordt herkend terwijl je spreekt</string>
+    <string name="settings_highlight_title">Volgend woord markeren</string>
+    <string name="settings_highlight_hint">Anders alleen de huidige regel gemarkeerd</string>
+    <string name="settings_hotwords_title">Scriptwoorden versterken</string>
+    <string name="settings_hotwords_hint">Beter op zeldzame woorden. Treedt in werking bij de volgende start van de app</string>
+
+    <string name="settings_section_text">Tekst</string>
+    <string name="settings_phrase_title">Eén zin per regel</string>
+    <string name="settings_phrase_hint">Splits de tekst in zinnen die je in één adem kunt zeggen</string>
+    <string name="settings_max_words_title">Woorden per regel</string>
+    <string name="settings_max_words_value">maximaal %1$d</string>
+    <string name="settings_font_title">Tekstgrootte</string>
+    <string name="settings_line_spacing_title">Regelafstand</string>
+
+    <string name="settings_section_tile">Snelle instellingen-tegel</string>
+    <string name="settings_tile_hint">Trek de schaduw omlaag en tik op “Suflyor”. Een venster met het huidige script verschijnt boven de open app. Tik nogmaals om te stoppen.</string>
+    <string name="settings_tile_add">Tegel toevoegen aan Snelle instellingen</string>
+    <string name="settings_tile_manual">Trek de schaduw helemaal omlaag → ✎ (bewerken) → sleep de “Suflyor”-tegel omhoog.</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">Tegel toegevoegd aan Snelle instellingen</string>
+    <string name="settings_tile_already_added">De tegel zit al in Snelle instellingen</string>
+
+    <string name="settings_section_keys">Afstandsbediening en knoppen</string>
+    <string name="settings_keys_title">Besturen met knoppen</string>
+    <string name="settings_keys_hint">Volume, Bluetooth-afstandsbediening, ring, toetsenbord: in het zwevende venster en op het fullscreen-prompter</string>
+    <string name="settings_volume_keys_title">Volumeknoppen ook</string>
+    <string name="settings_volume_keys_hint">Schakel uit als je afstandsbediening met een volumeknop cameraopname start</string>
+    <string name="settings_key_waiting">Druk een knop op de afstandsbediening…</string>
+    <string name="settings_key_none">niet toegewezen</string>
+    <string name="settings_key_assign">Toewijzen</string>
+    <string name="settings_keys_reset">Knoppen resetten naar standaard</string>
+
+    <string name="settings_section_overlay">Zwevend venster</string>
+    <string name="settings_rotate_title">Draaien voor landschapsopname</string>
+    <string name="settings_rotate_hint">Telefoon op zijn kant: de tekst beweegt naast het objektief en draait</string>
+    <string name="settings_lines_title">Regels in het venster</string>
+    <string name="settings_side_width_title">Vensterbreedte zijwaarts</string>
+    <string name="settings_margin_start_title">Linker tekstmarge</string>
+    <string name="settings_margin_end_title">Rechter tekstmarge</string>
+    <string name="settings_opacity_title">Achtergronddekking</string>
+    <string name="settings_opacity_hint">Lager om jezelf door het venster heen te laten zien</string>
+    <string name="settings_diag_title">Diagnostiek in het venster</string>
+    <string name="settings_diag_hint">Wat Suflyor hoort en wie nog meer audio opneemt</string>
+
+    <string name="settings_section_autoscroll">Scrollen zonder stem</string>
+    <string name="settings_wpm_title">Snelheid</string>
+    <string name="settings_wpm_hint">Woorden per minuut: voor auto-scroll en timing-schattingen</string>
+    <string name="settings_countdown_title">Aftellen vóór start</string>
+    <string name="settings_countdown_off">uit</string>
+    <string name="settings_countdown_value">%1$d s</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">3-2-1 voordat auto-scroll start</string>
+
+    <string name="settings_section_mic">Microfoon</string>
+    <string name="settings_audio_source">Audiobron</string>
+    <string name="settings_source_speech">Spraak</string>
+    <string name="settings_source_standard">Standaard</string>
+    <string name="settings_source_raw">Onbewerkt</string>
+    <string name="settings_sample_rate">Samplesnelheid</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">Het project helpen</string>
+    <string name="settings_sum_help">Telefoontest, vertaling, taken</string>
+    <string name="settings_section_about">Over</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">App-taal</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">Nederlands</string>
+    <string name="settings_log_hint">Wat er met de microfoon en herkenning is gebeurd</string>
+    <string name="settings_about_version">Suflyor %1$s, spraakherkenning: sherpa-onnx</string>
+    <string name="settings_about_models">Ingebouwde spraakmodellen: alphacep (Russisch) en icefall LibriSpeech (Engels) onder Apache-2.0, seda-v0.2-tiny van atasoglu (Turks) onder CC BY-SA 4.0.</string>
+    <string name="rehearsal_status_error">fout, zie hieronder</string>
+    <string name="rehearsal_status_sound">terwijl je praat, %1$d wpm</string>
+    <string name="library_save_failed">Kon het script niet opslaan: %1$s</string>
+    <string name="script_copy_title">%1$s (kopie)</string>
+    <string name="script_cd_share">Tekst delen</string>
+    <string name="script_cd_duplicate">Dupliceren</string>
+    <string name="script_share_title">Script verzenden</string>
+    <string name="backup_saved">Scripts opgeslagen in archief: %1$d</string>
+    <string name="backup_failed">Kon het archief niet opslaan: %1$s</string>
+    <string name="backup_restored">Scripts hersteld: %1$d.</string>
+    <string name="backup_skipped">Overgeslagen (leeg of te lang): %1$d.</string>
+    <string name="backup_duplicates">Duplicaten overgeslagen: %1$d.</string>
+    <string name="backup_write_failed">Kon niet opslaan: %1$d.</string>
+    <string name="settings_section_fullscreen">Fullscreen-prompter</string>
+    <string name="settings_mirror_title">Gespiegelde tekst</string>
+    <string name="settings_section_scripts">Scripts</string>
+    <string name="settings_backup_title">Alle scripts opslaan</string>
+    <string name="settings_backup_hint">Een zip met een Markdown-bestand per script: voor een nieuwe telefoon of herinstallatie</string>
+    <string name="settings_restore_title">Herstellen vanuit archief</string>
+    <string name="settings_restore_hint">Voegt de scripts van zo'n zip toe; de scripts die je hebt blijven</string>
+    <string name="settings_link_site">Website</string>
+    <string name="settings_link_code">Broncode</string>
+    <string name="settings_link_licenses">Licenties</string>
+    <string name="settings_link_licenses_hint">Spraakherkenning, modellen en bibliotheken</string>
+    <string name="settings_link_issue">Een probleem melden</string>
+    <string name="settings_link_issue_hint">Op GitHub; voeg de log toe van Instellingen, Over, Log, Delen</string>
+    <string name="settings_link_phone_report">Meld hoe het op je telefoon werkt</string>
+    <string name="settings_link_phone_report_hint">Een GitHub-formulier met dit telefoonmodel en Android-versie ingevuld</string>
+    <string name="settings_link_translate">Suflyor vertalen</string>
+    <string name="settings_link_translate_hint">Naar jouw taal, op GitHub; de strings kunnen in de browser worden bewerkt</string>
+    <string name="settings_link_tasks">Het project helpen</string>
+    <string name="settings_link_tasks_hint">Taken voor nieuwe medewerkers op GitHub</string>
+    <string name="settings_link_donate">Het project steunen</string>
+    <string name="settings_link_donate_hint">Boosty, crypto: donaties betalen voor nieuwe talen en testtelefoons</string>
+    <string name="settings_about_license">Gratis software onder GPL-3.0, geleverd zonder garantie.</string>
+    <string name="editor_stats">%1$s, ≈%2$s bij %3$d wpm</string>
+    <string name="journal_crash_title">De laatste run eindigde in een crash</string>
+    <string name="journal_crash_hint">Het rapport wordt op deze telefoon bewaard. Herkende spraak, app-namen en scripttitels staan er niet in.</string>
+    <string name="journal_crash_share">Rapport delen</string>
+    <string name="settings_section_advanced">Voor gevorderde gebruikers</string>
+    <string name="settings_sum_ready_all">Alles is ingesteld</string>
+    <string name="settings_sum_ready_part">Gedaan %1$d van %2$d: tik om te voltooien</string>
+    <string name="settings_sum_overlay">Regels: %1$d, tekst %2$d, achtergrond %3$d%%</string>
+    <string name="settings_sum_fullscreen">Tekst %1$d, spiegel: %2$s</string>
+    <string name="settings_sum_voice">Spraaktaal: %1$s</string>
+    <string name="settings_sum_timed">%1$d wpm, aftellen: %2$s</string>
+    <string name="settings_sum_text_phrases">Zinnen met maximaal %1$d woorden</string>
+    <string name="settings_sum_text_paragraphs">Paragrafen als in de tekst</string>
+    <string name="settings_sum_keys_on">Aan</string>
+    <string name="settings_sum_keys_off">Uit</string>
+    <string name="settings_sum_scripts">Alles opslaan in een archief of herstellen</string>
+    <string name="settings_sum_advanced">Microfoonbron en -snelheid, diagnostiekregel</string>
+    <string name="settings_sum_about">Versie %1$s, log, links</string>
+    <string name="settings_overlay_page_hint">Hetzelfde kan worden gewijzigd direct in het zwevende venster met de Aa-knop.</string>
+    <string name="settings_fullscreen_page_hint">Het oefenscherm: voor oefening, of voor de telefoon onder teleprompterglas. Hetzelfde staat onder Weergave op het oefenscherm.</string>
+    <string name="settings_mirror_pick_hint">Kies de optie waarin de tekst de juiste kant op in het glas leest.</string>
+    <string name="settings_speech_lang_default_title">Standaard spraaktaal</string>
+    <string name="settings_speech_lang_default_hint">Voor scripts waar geen taal is gekozen op het scherm van het script.</string>
+    <string name="settings_timed_page_hint">Voor de snelheids- en geluidsmodi en de lengteschatting. Snelheid verandert ook op het scherm van het script en in het venster.</string>
+    <string name="settings_scripts_page_hint">Hetzelfde staat in het ⋮-menu van de scriptlijst.</string>
+    <string name="mirror_off">Uit</string>
+    <string name="mirror_horizontal">Horizontaal</string>
+    <string name="mirror_vertical">Verticaal</string>
+    <string name="mirror_both">Beide</string>
+    <string name="speed_value">%1$d wpm</string>
+    <string name="script_lang_chip">Stem: %1$s</string>
+    <string name="script_lang_sheet_title">Spraaktaal van dit script</string>
+    <string name="script_lang_sheet_hint">Het spraakmodel van deze taal luistert, en de woorden worden overeenkomstig en geteld volgens de regels ervan.</string>
+    <string name="script_lang_follow">Zoals in Instellingen (%1$s nu)</string>
+    <string name="script_speed_sheet_title">Snelheid zonder stem</string>
+    <string name="script_speed_sheet_hint">Voor de snelheids- en geluidsmodi en de lengteschatting.</string>
+    <string name="library_cd_menu">Meer</string>
+    <string name="library_add_archive">Van een backup</string>
+    <string name="library_add_archive_hint">Een zip opgeslagen met Alle scripts opslaan</string>
+    <string name="rehearsal_view">Weergave</string>
+    <string name="rehearsal_hide_controls">Besturing verbergen</string>
+    <string name="rehearsal_show_controls">Besturing tonen</string>
+    <string name="scroll_mode_voice">Stem</string>
+    <string name="scroll_mode_auto">Snelheid</string>
+    <string name="scroll_mode_sound">Geluid</string>
+    <string name="speed_unit">words per minute</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">Spraaktalen</string>
+    <string name="settings_packs_hint">Russisch, Engels en Turks zijn ingebouwd. Andere talen zijn een eenmalige download: de browser slaat het pakket op, druk dan op “Installer gedownloade pakket” en kies het bestand, of open het met Suflyor vanaf de downloads. Suflyor zelf heeft geen internettoegang.</string>
+    <string name="settings_pack_installed">Geïnstalleerd, %1$s</string>
+    <string name="settings_pack_not_installed">Niet geïnstalleerd, %1$s download</string>
+    <string name="settings_pack_update">Nieuwe versie, %1$s download</string>
+    <string name="settings_pack_download">Downloaden</string>
+    <string name="settings_pack_delete">Verwijderen</string>
+    <string name="settings_pack_confirm_delete">Het %1$s spraakpakket (%2$s) verwijderen?</string>
+    <string name="pack_delete_failed">Kon het %1$s spraakpakket niet verwijderen.</string>
+    <string name="settings_pack_install_file">Downloaded pakket installeren</string>
+    <string name="settings_pack_installing">Het pakket installeren… %1$s</string>
+    <string name="settings_pack_downloading">Aan het downloaden… %1$d van %2$d</string>
+    <string name="settings_update_title">Controleren op updates</string>
+    <string name="settings_update_installed">Geïnstalleerd: %1$s</string>
+    <string name="settings_update_checking">GitHub controleren…</string>
+    <string name="settings_update_latest">%1$s is de nieuwste versie</string>
+    <string name="settings_update_to">Bijwerken naar %1$s</string>
+    <string name="settings_update_size">%1$s, vanuit GitHub</string>
+    <string name="settings_update_installing">Aan het installeren…</string>
+    <string name="settings_update_failed">Werkt niet: %1$s</string>
+    <string name="script_lang_pack_missing">moet worden gedownload</string>
+    <string name="pack_installed">%1$s geïnstalleerd</string>
+    <string name="pack_unknown_file">Dit bestand is geen Suflyor-spraakpakket, of de download is onvolledig. Download het opnieuw.</string>
+    <string name="pack_no_space">Niet genoeg ruimte: het pakket heeft %1$s nodig</string>
+    <string name="pack_cannot_open">Kon het spraakpakket niet openen.</string>
+    <string name="pack_bad_contents">Het spraakpakket heeft ongeldige inhoud.</string>
+    <string name="pack_read_write_failed">Kon het spraakpakket niet lezen of schrijven.</string>
+    <string name="pack_move_failed">Kon het spraakpakket niet verplaatsen naar zijn plaats.</string>
+    <string name="pack_deleted">%1$s verwijderd</string>
+    <string name="settings_packs_hint_online">Deze versie heeft geen spraakmodellen ingebouwd. Download het pakket van de taal die je leest, één keer: het komt van Suflyor's releases op GitHub en wordt alleen geïnstalleerd als het overeenkomt met de in de app ingebouwde checksum.</string>
+    <string name="settings_ready_pack_hint">Heeft het spraakpakket van jouw taal nodig</string>
+    <string name="settings_ready_state_done">Gereed</string>
+    <string name="settings_ready_state_todo">Heeft actie nodig</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d van %2$d gedaan: heeft de microfoon, de Suflyor-service en een spraakpakket nodig</string>
+    <string name="shoot_queue">Opnamewachtrij</string>
+    <string name="take_repeat">Herhaald</string>
+    <string name="take_review">Opnamereview</string>
+    <string name="take_skip">Overgeslagen</string>
+</resources>

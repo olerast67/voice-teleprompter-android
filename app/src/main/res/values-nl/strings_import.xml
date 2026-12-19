@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">Het bestand is leeg</string>
+    <string name="import_error_file_too_big">Het bestand is groter dan %1$d MB. Is het echt een script?</string>
+    <string name="import_error_text_file_too_big">Dit tekstbestand is te groot voor een script</string>
+    <string name="import_error_legacy_doc">Het oude .doc-formaat (Word 97–2003) wordt niet ondersteund. Sla het bestand op als .docx of .pdf.</string>
+    <string name="import_error_encrypted">Het document is wachtwoordbeveiligd. Verwijder het wachtwoord en open het opnieuw.</string>
+    <string name="import_error_unknown_zip">Dit is een archief, maar geen DOCX- of ODT-bestand</string>
+    <string name="import_error_no_text">Geen tekst gevonden in het bestand</string>
+    <string name="import_error_not_text">Dit is geen tekstbestand</string>
+    <string name="import_error_pasted_too_long">De tekst is te lang voor een script</string>
+    <string name="import_error_text_too_long_count">De tekst is te lang: %1$dK karakters. Suflyor neemt maximaal %2$dK.</string>
+    <string name="import_error_text_too_long_max">De tekst is te lang: Suflyor neemt maximaal %1$dK karakters.</string>
+    <string name="import_error_not_rtf">Dit is geen RTF-bestand</string>
+    <string name="import_error_zip_too_many_files">Het archief bevat te veel bestanden</string>
+    <string name="import_error_zip_too_large">Het archief pakt uit tot te veel gegevens</string>
+    <string name="import_error_unsafe">Het document is beschadigd of onveilig</string>
+    <string name="import_error_not_docx">Er zit geen word/document.xml in. Dit is geen Word-document</string>
+    <string name="import_error_not_odt">Er zit geen content.xml in. Dit is geen ODT-document</string>
+    <string name="import_error_pdf_unsupported">Deze Android-versie kan PDF-tekst nog niet lezen. Open een DOCX- of TXT-bestand in plaats daarvan.</string>
+    <string name="import_error_pdf_password">De PDF is wachtwoordbeveiligd</string>
+    <string name="import_error_pdf_scan">Deze PDF heeft geen tekstlaag. Het lijkt op een scan. Scan-ondersteuning komt later.</string>
+    <string name="import_error_open_failed">Kon het bestand niet openen</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">Kon het bestand niet lezen: %1$s</string>
+    <string name="import_error_generic">Importeren mislukt</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">Paragrafen werden herbouwd vanuit de PDF-regels. Controleer hoe de tekst werd opgedeeld.</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">Het document heeft een tabel: de cellen worden in volgorde getoond, als platte tekst.</item>
+        <item quantity="other">Het document heeft %1$d tabellen: de cellen worden in volgorde getoond, als platte tekst.</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">Gedeelde tekst</string>
+    <string name="import_title_clipboard">Uit klembord</string>
+
+    <string name="import_opening">Opening…</string>
+    <string name="import_nothing">Niets om te importeren</string>
+    <string name="import_clipboard_empty">Er staat geen tekst in het klembord</string>
+
+    <string name="main_mic_blocked">De microfoon is geblokkeerd. Schakel hem in in de app-permissies</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">Kon %1$s niet openen</string>
+    <string name="main_no_words">Er zijn geen woorden in de tekst</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">Bewerken</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
+    <string name="script_setup_mic">Sta de microfoon toe zodat Suflyor je kan horen</string>
+    <string name="script_setup_a11y">Schakel de Suflyor-service in in Toegankelijkheid. Anders kan Suflyor je niet horen tijdens het opnemen</string>
+    <string name="script_action_overlay">Suflyor over een app</string>
+    <string name="script_launch_other">Anders</string>
+    <string name="script_action_rehearse">Oefenen</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">Voorbeeld</string>
+    <string name="sample_script"># Voorbeeldscript\n\nHallo! Vandaag laat ik zien hoe deze teleprompter jouw stem volgt en de tekst vanzelf scrolt, zodat je hem nooit hoeft te achtervolgen.\n\n**Lees een paar regels**, kijk in de camera, en kijk dan terug naar de tekst. Als je uitglijdt en een zin opnieuw begint, springt de tekst terug naar waar die zin begint.\n\n[Pauze, glimlach] En als je stil wordt, wacht de tekst gewoon op je.\n\nProbeer nu om deze alinea over de camera, Instagram of TikTok te lezen. De prompter blijft naar je luisteren, zelfs terwijl je opneemt.</string>
+</resources>
