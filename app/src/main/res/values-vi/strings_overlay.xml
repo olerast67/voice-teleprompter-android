@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Floating window, Quick Settings tile, session notification, microphone errors, key names. -->
+<resources>
+    <!-- Floating window buttons (read by TalkBack). The A−/A+ buttons show their label as text. -->
+    <string name="overlay_cd_lock">Khóa: chạm đi qua ứng dụng dưới</string>
+    <string name="overlay_cd_close">Đóng</string>
+    <string name="overlay_cd_unlock">Mở khóa cửa sổ</string>
+
+    <!-- Status next to the level meter. It shares a row with eight buttons: keep it to about 10 characters. -->
+    <string name="overlay_status_starting">đang khởi động…</string>
+    <string name="overlay_status_stopped">đã dừng</string>
+    <string name="overlay_status_paused">tạm dừng</string>
+    <string name="overlay_status_auto">tốc độ</string>
+    <string name="overlay_status_mic_busy">micro bận</string>
+    <string name="overlay_status_cant_hear">không nghe được</string>
+    <string name="overlay_status_listening">đang nghe</string>
+
+    <string name="overlay_toast_closed_a11y_off">Cửa sổ Suflyor đóng: dịch vụ trợ năng đã tắt</string>
+
+    <!-- Quick Settings tile. The subtitle shows the script title when not running. -->
+    <string name="tile_label">Suflyor</string>
+    <string name="tile_subtitle_listening">Đang nghe</string>
+
+    <!-- Notification while the window is over other apps -->
+    <string name="notification_channel_session">Suflyor đang chạy</string>
+    <string name="notification_session_title">Suflyor đang nghe</string>
+    <string name="notification_session_text">Cửa sổ nổi đang bật</string>
+    <string name="notification_action_stop">Dừng</string>
+
+    <!-- Why listening failed; shown in the window's diagnostics line -->
+    <string name="session_error_asr_failed">Nhận diện giọng nói không tải được: %1$s</string>
+    <string name="session_error_rate_unsupported">Micro không hỗ trợ %1$d Hz</string>
+    <string name="session_error_recorder_create">Không tạo được AudioRecord: %1$s</string>
+    <string name="session_error_recorder_init">AudioRecord không khởi tạo (không có quyền micro?)</string>
+    <string name="session_error_record_start">Không bắt đầu ghi âm được: %1$s</string>
+    <string name="session_error_mic_busy">Android không bắt đầu ghi âm: ứng dụng khác đang dùng micro</string>
+    <string name="session_error_mic_read">Lỗi đọc micro: %1$d</string>
+    <string name="session_error_audio_failed">Xử lý âm thanh dừng: %1$s</string>
+
+    <!-- Hardware keys in Settings → Remote and buttons. Enter, Page Up/Down, arrows and Play/Pause are not translated. -->
+    <string name="key_name_volume_up">Âm lượng +</string>
+    <string name="key_name_volume_down">Âm lượng −</string>
+    <string name="key_name_space">Space</string>
+    <string name="key_name_dpad_center">D-pad giữa</string>
+    <string name="key_name_next_track">Bài tiếp</string>
+    <string name="key_name_previous_track">Bài trước</string>
+    <string name="key_name_headset">Nút tai nghe</string>
+    <string name="key_name_fast_forward">Tua nhanh</string>
+    <string name="key_name_rewind">Quay lại</string>
+    <string name="key_name_gamepad_a">Gamepad A</string>
+    <string name="overlay_status_error">lỗi</string>
+    <string name="overlay_status_sound">bằng âm thanh</string>
+    <string name="overlay_cd_tune">Cỡ chữ, số dòng, nền, tốc độ</string>
+    <string name="overlay_tune_font">Văn bản</string>
+    <string name="overlay_tune_lines">Số dòng</string>
+    <string name="overlay_tune_width">Độ rộng</string>
+    <string name="overlay_tune_background">Nền</string>
+    <string name="overlay_tune_speed">Tốc độ</string>
+    <string name="overlay_tune_margin_start">Trái</string>
+    <string name="overlay_tune_margin_end">Phải</string>
+
+    <!-- Speech packs -->
+    <string name="session_error_pack_missing">Cần gói giọng nói cho %1$s: Cài đặt → Theo dõi giọng nói → Ngôn ngữ giọng nói</string>
+    <string name="section_eta">Thời gian còn lại của phần</string>
+</resources>

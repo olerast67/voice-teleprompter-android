@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">Kịch bản</string>
+    <string name="library_search_hint">Tìm kiếm</string>
+    <string name="library_search_empty">Không tìm thấy</string>
+    <string name="library_empty">Chưa có kịch bản nào.</string>
+    <string name="library_cd_add">Thêm kịch bản</string>
+    <string name="library_add_title">Kịch bản mới</string>
+    <string name="library_add_file">Mở tệp</string>
+    <string name="library_add_paste">Dán từ khay nhớ tạm</string>
+    <string name="library_add_paste_hint">Văn bản sao chép từ ứng dụng bất kỳ</string>
+    <string name="library_add_write">Viết</string>
+    <string name="library_add_write_hint">Tự gõ hoặc dán văn bản</string>
+    <string name="library_setup_title">Thiết lập ghi âm lên ứng dụng khác</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d/%2$d xong: cần micro và dịch vụ Suflyor</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">Kịch bản mới</string>
+    <string name="editor_title_edit">Sửa kịch bản</string>
+    <string name="editor_action_done">Xong</string>
+    <string name="editor_discard_title">Bỏ thay đổi chưa lưu?</string>
+    <string name="editor_action_discard">Bỏ</string>
+    <string name="editor_keep_editing">Tiếp tục sửa</string>
+    <string name="editor_hint_title">Tiêu đề</string>
+    <string name="editor_hint_text">Dán hoặc gõ văn bản. Mỗi đoạn mới một dòng.</string>
+    <string name="editor_syntax_help">**đậm**: nhấn mạnh, # tiêu đề, [ghi chú]: hiện, không đọc</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">khởi động…</string>
+    <string name="rehearsal_status_idle">không nghe</string>
+    <string name="rehearsal_status_paused">tạm dừng</string>
+    <string name="rehearsal_status_auto">tốc độ %1$d wpm</string>
+    <string name="rehearsal_status_mic_busy">ứng dụng khác đang dùng micro</string>
+    <string name="rehearsal_status_fallback">không nghe được, tự cuộn</string>
+    <string name="rehearsal_status_listening">đang nghe</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">Nhật ký</string>
+    <string name="journal_clip_label">Nhật ký Suflyor</string>
+    <string name="journal_toast_copied">Đã sao chép nhật ký</string>
+    <string name="journal_cd_copy">Sao chép</string>
+    <string name="journal_share_title">Gửi nhật ký</string>
+    <string name="journal_cd_share">Chia sẻ</string>
+    <string name="journal_cd_clear">Xóa</string>
+    <string name="journal_confirm_clear">Xóa nhật ký?</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">Giảm %1$s</string>
+    <string name="stepper_cd_increase">Tăng %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_action_allow">Cho phép</string>
+    <string name="settings_action_open">Mở</string>
+
+    <string name="settings_section_readiness">Sẵn sàng làm việc lên ứng dụng khác</string>
+    <string name="settings_mic_title">Micro</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">Lựa chọn tốt: "Khi dùng ứng dụng"</string>
+    <string name="settings_a11y_title">Dịch vụ trợ năng Suflyor</string>
+    <string name="settings_a11y_not_running">Bật nhưng không chạy. Tắt và bật lại</string>
+    <string name="settings_a11y_hint">Nếu không, Android tắt micro khi ứng dụng khác quay video</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">Nếu công tắc xám: Cài đặt → Ứng dụng → %1$s → ⋮ → "Cho phép cài đặt hạn chế".</string>
+    <string name="settings_app_info">Thông tin ứng dụng</string>
+    <string name="settings_notifications_title">Thông báo</string>
+    <string name="settings_notifications_hint">Biểu tượng trong khu vực thông báo khi Suflyor nghe, có nút Dừng</string>
+
+    <string name="settings_section_voice">Theo dõi giọng nói</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">Tự chọn từ văn bản kịch bản, hiện tại: %1$s</string>
+    <string name="settings_speech_lang_name_ru">Nga</string>
+    <string name="settings_speech_lang_name_en">Anh</string>
+    <string name="settings_speech_lang_name_tr">Thổ Nhĩ Kỳ</string>
+    <string name="settings_lead_title">Độ trước</string>
+    <plurals name="settings_lead_value">
+        <item quantity="one">%d từ</item>
+        <item quantity="other">%d từ</item>
+    </plurals>
+    <string name="settings_lead_hint">Văn bản chạy trước phần nhận diện bao nhiêu khi bạn nói</string>
+    <string name="settings_highlight_title">Highlight từ tiếp theo</string>
+    <string name="settings_highlight_hint">Nếu không chỉ dòng hiện tại được đánh dấu</string>
+    <string name="settings_hotwords_title">Tăng cường từ kịch bản</string>
+    <string name="settings_hotwords_hint">Tốt hơn cho từ hiếm. Hiệu lực lần khởi động sau</string>
+
+    <string name="settings_section_text">Văn bản</string>
+    <string name="settings_phrase_title">Một cụm từ mỗi dòng</string>
+    <string name="settings_phrase_hint">Chia văn bản thành cụm từ nói được trong một hơi</string>
+    <string name="settings_max_words_title">Từ mỗi dòng</string>
+    <string name="settings_max_words_value">tối đa %1$d</string>
+    <string name="settings_font_title">Cỡ chữ</string>
+    <string name="settings_line_spacing_title">Khoảng cách dòng</string>
+
+    <string name="settings_section_tile">Ô cài đặt nhanh</string>
+    <string name="settings_tile_hint">Kéo màn hình thông báo xuống và bấm "Suflyor". Cửa sổ với kịch bản hiện tại hiện lên trên ứng dụng mở. Bấm lại để dừng.</string>
+    <string name="settings_tile_add">Thêm ô vào cài đặt nhanh</string>
+    <string name="settings_tile_manual">Kéo thông báo hoàn toàn xuống → ✎ (sửa) → kéo ô "Suflyor" lên.</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">Đã thêm ô vào cài đặt nhanh</string>
+    <string name="settings_tile_already_added">Ô đã có trong cài đặt nhanh</string>
+
+    <string name="settings_section_keys">Điều khiển từ xa và nút</string>
+    <string name="settings_keys_title">Điều khiển bằng nút</string>
+    <string name="settings_keys_hint">Âm lượng, điều khiển Bluetooth, gọi, bàn phím: trong cửa sổ nổi và prompter toàn màn hình</string>
+    <string name="settings_volume_keys_title">Nút âm lượng cũng dùng</string>
+    <string name="settings_volume_keys_hint">Tắt nếu điều khiển từ xa bấm nút âm lượng để quay camera</string>
+    <string name="settings_key_waiting">Bấm nút trên điều khiển từ xa…</string>
+    <string name="settings_key_none">chưa gán</string>
+    <string name="settings_key_assign">Gán</string>
+    <string name="settings_keys_reset">Đặt lại nút về mặc định</string>
+
+    <string name="settings_section_overlay">Cửa sổ nổi</string>
+    <string name="settings_rotate_title">Xoay cho quay ngang</string>
+    <string name="settings_rotate_hint">Điện thoại ngang: văn bản chuyển bên ống kính và xoay</string>
+    <string name="settings_lines_title">Số dòng trong cửa sổ</string>
+    <string name="settings_side_width_title">Độ rộng cửa sổ ngang</string>
+    <string name="settings_margin_start_title">Lề trái văn bản</string>
+    <string name="settings_margin_end_title">Lề phải văn bản</string>
+    <string name="settings_opacity_title">Độ mờ nền</string>
+    <string name="settings_opacity_hint">Thấp hơn để thấy mình qua cửa sổ</string>
+    <string name="settings_diag_title">Chẩn đoán trong cửa sổ</string>
+    <string name="settings_diag_hint">Suflyor nghe gì và ai đang ghi âm</string>
+
+    <string name="settings_section_autoscroll">Cuộn không giọng nói</string>
+    <string name="settings_wpm_title">Tốc độ</string>
+    <string name="settings_wpm_hint">Từ/phút: cho tự cuộn và ước lượng thời gian</string>
+    <string name="settings_countdown_title">Đếm ngược trước bắt đầu</string>
+    <string name="settings_countdown_off">tắt</string>
+    <string name="settings_countdown_value">%1$d giây</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">3-2-1 trước khi tự cuộn bắt đầu</string>
+
+    <string name="settings_section_mic">Micro</string>
+    <string name="settings_audio_source">Nguồn âm thanh</string>
+    <string name="settings_source_speech">Giọng nói</string>
+    <string name="settings_source_standard">Tiêu chuẩn</string>
+    <string name="settings_source_raw">Thô</string>
+    <string name="settings_sample_rate">Tần số lấy mẫu</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">Giúp dự án</string>
+    <string name="settings_sum_help">Test điện thoại, dịch, việc</string>
+    <string name="settings_section_about">Giới thiệu</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">Ngôn ngữ ứng dụng</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">Tiếng Việt</string>
+    <string name="settings_log_hint">Điều gì xảy ra với micro và nhận diện</string>
+    <string name="settings_about_version">Suflyor %1$s, nhận diện giọng nói: sherpa-onnx</string>
+    <string name="settings_about_models">Mô hình giọng nói tích hợp: alphacep (Nga) và icefall LibriSpeech (Anh) Apache-2.0, seda-v0.2-tiny của atasoglu (Thổ Nhĩ Kỳ) CC BY-SA 4.0.</string>
+    <string name="rehearsal_status_error">lỗi, xem dưới</string>
+    <string name="rehearsal_status_sound">khi nói, %1$d wpm</string>
+    <string name="library_save_failed">Không lưu được kịch bản: %1$s</string>
+    <string name="script_copy_title">%1$s (bản sao)</string>
+    <string name="script_cd_share">Chia sẻ văn bản</string>
+    <string name="script_cd_duplicate">Nhân bản</string>
+    <string name="script_share_title">Gửi kịch bản</string>
+    <string name="backup_saved">Kịch bản lưu vào kho: %1$d</string>
+    <string name="backup_failed">Không lưu được kho: %1$s</string>
+    <string name="backup_restored">Khôi phục kịch bản: %1$d.</string>
+    <string name="backup_skipped">Bỏ qua (rỗng hoặc quá dài): %1$d.</string>
+    <string name="backup_duplicates">Trùng lặp bỏ qua: %1$d.</string>
+    <string name="backup_write_failed">Không lưu được: %1$d.</string>
+    <string name="settings_section_fullscreen">Prompter toàn màn hình</string>
+    <string name="settings_mirror_title">Văn bản gương</string>
+    <string name="settings_section_scripts">Kịch bản</string>
+    <string name="settings_backup_title">Lưu tất cả kịch bản</string>
+    <string name="settings_backup_hint">Zip với file Markdown mỗi kịch bản: cho điện thoại mới hoặc cài lại</string>
+    <string name="settings_restore_title">Khôi phục từ kho</string>
+    <string name="settings_restore_hint">Thêm kịch bản từ zip đó; của bạn giữ nguyên</string>
+    <string name="settings_link_site">Trang web</string>
+    <string name="settings_link_code">Mã nguồn</string>
+    <string name="settings_link_licenses">Giấy phép</string>
+    <string name="settings_link_licenses_hint">Nhận diện giọng, mô hình, thư viện</string>
+    <string name="settings_link_issue">Báo sự cố</string>
+    <string name="settings_link_issue_hint">Trên GitHub; đính kèm log từ Cài đặt, Giới thiệu, Nhật ký, Chia sẻ</string>
+    <string name="settings_link_phone_report">Báo cách hoạt động trên điện thoại</string>
+    <string name="settings_link_phone_report_hint">Form GitHub với mẫu điện thoại và Android này đã điền</string>
+    <string name="settings_link_translate">Dịch Suflyor</string>
+    <string name="settings_link_translate_hint">Ngôn ngữ của bạn, trên GitHub; chuỗi có thể sửa trên trình duyệt</string>
+    <string name="settings_link_tasks">Giúp code</string>
+    <string name="settings_link_tasks_hint">Nhiệm vụ cho người đóng góp mới trên GitHub</string>
+    <string name="settings_link_donate">Ủng hộ dự án</string>
+    <string name="settings_link_donate_hint">Boosty, crypto: quyên góp trả cho ngôn ngữ mới và điện thoại test</string>
+    <string name="settings_about_license">Phần mềm tự do GPL-3.0, không bảo hành.</string>
+    <string name="editor_stats">%1$s, ≈%2$s (%3$d wpm)</string>
+    <string name="journal_crash_title">Lần chạy cuối bị crash</string>
+    <string name="journal_crash_hint">Báo cáo ở điện thoại này. Giọng nói nhận diện, tên app, tiêu đề kịch bản không có.</string>
+    <string name="journal_crash_share">Chia sẻ báo cáo</string>
+    <string name="settings_section_advanced">Dành cho người dùng nâng cao</string>
+    <string name="settings_sum_ready_all">Mọi thứ đã sẵn sàng</string>
+    <string name="settings_sum_ready_part">Xong %1$d/%2$d: bấm để hoàn tất</string>
+    <string name="settings_sum_overlay">Dòng: %1$d, văn bản %2$d, nền %3$d%%</string>
+    <string name="settings_sum_fullscreen">Văn bản %1$d, gương: %2$s</string>
+    <string name="settings_sum_voice">Ngôn ngữ giọng nói: %1$s</string>
+    <string name="settings_sum_timed">%1$d wpm, đếm ngược: %2$s</string>
+    <string name="settings_sum_text_phrases">Cụm từ tới %1$d từ</string>
+    <string name="settings_sum_text_paragraphs">Đoạn như văn bản</string>
+    <string name="settings_sum_keys_on">Bật</string>
+    <string name="settings_sum_keys_off">Tắt</string>
+    <string name="settings_sum_scripts">Lưu tất vào kho hoặc khôi phục</string>
+    <string name="settings_sum_advanced">Nguồn micro và rate, dòng chẩn đoán</string>
+    <string name="settings_sum_about">Phiên bản %1$s, log, link</string>
+    <string name="settings_overlay_page_hint">Cùng thay đổi ngay cửa sổ nổi bằng nút Aa.</string>
+    <string name="settings_fullscreen_page_hint">Màn hình luyện: cho tập, hoặc điện thoại dưới kính prompter. Cùng ở View trên màn hình luyện.</string>
+    <string name="settings_mirror_pick_hint">Chọn cái mà văn bản đọc đúng trong kính.</string>
+    <string name="settings_speech_lang_default_title">Ngôn ngữ giọng nói mặc định</string>
+    <string name="settings_speech_lang_default_hint">Cho kịch bản không chọn ngôn ngữ trên màn hình kịch bản.</string>
+    <string name="settings_timed_page_hint">Cho chế độ Tốc độ và Âm thanh và ước lượng độ dài. Tốc độ cũng đổi trên màn hình kịch bản và cửa sổ.</string>
+    <string name="settings_scripts_page_hint">Cùng ở menu ⋮ danh sách kịch bản.</string>
+    <string name="mirror_off">Tắt</string>
+    <string name="mirror_horizontal">Ngang</string>
+    <string name="mirror_vertical">Dọc</string>
+    <string name="mirror_both">Cả hai</string>
+    <string name="speed_value">%1$d wpm</string>
+    <string name="script_lang_chip">Giọng nói: %1$s</string>
+    <string name="script_lang_sheet_title">Ngôn ngữ giọng nói kịch bản này</string>
+    <string name="script_lang_sheet_hint">Mô hình giọng nói ngôn ngữ này nghe, và từ khớp và đếm theo quy tắc của nó.</string>
+    <string name="script_lang_follow">Như Cài đặt (%1$s hiện tại)</string>
+    <string name="script_speed_sheet_title">Tốc độ không giọng nói</string>
+    <string name="script_speed_sheet_hint">Cho chế độ Tốc độ và Âm thanh và ước lượng độ dài.</string>
+    <string name="library_cd_menu">Thêm</string>
+    <string name="library_add_archive">Từ bản sao lưu</string>
+    <string name="library_add_archive_hint">Zip lưu bằng Lưu tất cả kịch bản</string>
+    <string name="rehearsal_view">Xem</string>
+    <string name="rehearsal_hide_controls">Ẩn điều khiển</string>
+    <string name="rehearsal_show_controls">Hiện điều khiển</string>
+    <string name="scroll_mode_voice">Giọng nói</string>
+    <string name="scroll_mode_auto">Tốc độ</string>
+    <string name="scroll_mode_sound">Âm thanh</string>
+    <string name="speed_unit">words per minute</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">Ngôn ngữ giọng nói</string>
+    <string name="settings_packs_hint">Nga, Anh, Thổ Nhĩ Kỳ tích hợp sẵn. Ngôn ngữ khác tải một lần: trình duyệt lưu gói, bấm "Cài gói đã tải" chọn tệp, hoặc mở bằng Suflyor từ tải về. Suflyor không có internet.</string>
+    <string name="settings_pack_installed">Đã cài, %1$s</string>
+    <string name="settings_pack_not_installed">Chưa cài, %1$s tải</string>
+    <string name="settings_pack_update">Phiên bản mới, %1$s tải</string>
+    <string name="settings_pack_download">Tải</string>
+    <string name="settings_pack_delete">Xóa</string>
+    <string name="settings_pack_confirm_delete">Xóa gói %1$s (%2$s)?</string>
+    <string name="pack_delete_failed">Không xóa được gói %1$s.</string>
+    <string name="settings_pack_install_file">Cài gói đã tải</string>
+    <string name="settings_pack_installing">Đang cài gói… %1$s</string>
+    <string name="settings_pack_downloading">Đang tải… %1$s/%2$s</string>
+    <string name="settings_update_title">Kiểm tra cập nhật</string>
+    <string name="settings_update_installed">Đã cài: %1$s</string>
+    <string name="settings_update_checking">Kiểm tra GitHub…</string>
+    <string name="settings_update_latest">%1$s là mới nhất</string>
+    <string name="settings_update_to">Cập nhật lên %1$s</string>
+    <string name="settings_update_size">%1$s, từ GitHub</string>
+    <string name="settings_update_installing">Đang cài…</string>
+    <string name="settings_update_failed">Không được: %1$s</string>
+    <string name="script_lang_pack_missing">cần tải</string>
+    <string name="pack_installed">%1$s đã cài</string>
+    <string name="pack_unknown_file">Tệp này không phải gói Suflyor, hoặc tải chưa xong. Tải lại.</string>
+    <string name="pack_no_space">Không đủ chỗ: gói cần %1$s</string>
+    <string name="pack_cannot_open">Không mở được gói.</string>
+    <string name="pack_bad_contents">Gói có nội dung không hợp lệ.</string>
+    <string name="pack_read_write_failed">Không đọc/ghi được gói.</string>
+    <string name="pack_move_failed">Không di chuyển được gói.</string>
+    <string name="pack_deleted">%1$s đã xóa</string>
+    <string name="settings_packs_hint_online">Phiên bản này không có mô hình giọng tích hợp. Tải gói ngôn ngữ bạn đọc một lần: từ bản phát hành Suflyor trên GitHub, chỉ cài nếu khớp checksum trong app.</string>
+    <string name="settings_ready_pack_hint">Cần gói giọng ngôn ngữ bạn</string>
+    <string name="settings_ready_state_done">Xong</string>
+    <string name="settings_ready_state_todo">Cần hành động</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d/%2$d xong: cần micro, dịch vụ Suflyor và gói giọng</string>
+    <string name="shoot_queue">Hàng đợi quay</string>
+    <string name="take_repeat">Lặp lại</string>
+    <string name="take_review">Xem lại take</string>
+    <string name="take_skip">Bỏ qua</string>
+</resources>
