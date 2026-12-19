@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Σενάρια από ένα Telegram bot</string>
+    <string name="telegram_about">Τα σενάρια που στέλνονται στο %1$s έρχονται μέσω του διακομιστή %2$s. Διαγράφει ένα σενάριο όταν κάθε συνδεδεμένο τηλέφωνο το έχει πάρει, μετά από 7 μέρες το πολύ.</string>
+    <string name="telegram_connect">Σύνδεση Telegram</string>
+    <string name="telegram_open">Άνοιγμα Telegram</string>
+    <string name="telegram_code">Telegram σε άλλη συσκευή: στείλτε στο bot /link %1$s</string>
+    <string name="telegram_working">Σύνδεση στον διακομιστή</string>
+    <string name="telegram_connected">Συνδεδεμένο: %1$s</string>
+    <string name="telegram_disconnect">Αποσύνδεση</string>
+    <string name="telegram_offline">Χωρίς σύνδεση στο διαδίκτυο</string>
+    <string name="telegram_server_down">Ο διακομιστής δεν απαντά</string>
+    <string name="telegram_busy">Πάρα πολλά αιτήματα, δοκιμή ξανά σε ένα λεπτό</string>
+    <string name="telegram_unlinked">Αποσυνδεδεμένο στο Telegram</string>
+    <string name="telegram_received">Από το Telegram: “%1$s”</string>
+    <string name="telegram_import_failed">Το “%1$s” από το Telegram δεν άνοιξε: %2$s</string>
+    <string name="chat_sent">Απεσταλμένο</string>
+    <string name="send_chat">Αποστολή στο Telegram</string>
+    <string name="telegram_background">Σενάρια Telegram</string>
+    <string name="telegram_background_check">Έλεγχος για σενάρια ενώ η εφαρμογή είναι κλειστή</string>
+    <string name="telegram_send_rejected">Ο διακομιστής δεν αποδέχθηκε το σενάριο</string>
+</resources>

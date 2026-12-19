@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: αναδυόμενο παράθυρο και φωνή</string>
+    <string name="a11y_description">Επιτρέπει στο Suflyor να ακούει την φωνή σας ενώ μια άλλη εφαρμογή καταγράφει βίντεο, και να εμφανίζει το κείμενό σας πάνω στην κάμερα. Λειτουργεί μόνο κατά τη διάρκεια μιας συνεδρίας του Suflyor: βλέπει ποια εφαρμογή είναι στην οθόνη (για το log) και λαμβάνει την ένταση ήχου, το Bluetooth τηλεχειριστήριο και τα πλήκτρα πληκτρολογίου που έχουν ρυθμιστεί στις Ρυθμίσεις. Δεν διαβάζει το περιεχόμενο της οθόνης. Δεν στέλνει τίποτε πουθενά: ό,τι βλέπει και ακούει μένει στο τηλέφωνό σας.</string>
+</resources>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">Το αρχείο είναι κενό</string>
+    <string name="import_error_file_too_big">Το αρχείο είναι πάνω από %1$d MB. Είναι πράγματι σενάριο;</string>
+    <string name="import_error_text_file_too_big">Αυτό το αρχείο κειμένου είναι πολύ μεγάλο για ένα σενάριο</string>
+    <string name="import_error_legacy_doc">Η παλιά μορφή .doc (Word 97–2003) δεν υποστηρίζεται. Αποθηκεύστε το αρχείο ως .docx ή .pdf.</string>
+    <string name="import_error_encrypted">Το έγγραφο προστατεύεται με κωδικό πρόσβασης. Αφαιρέστε τον κωδικό και ανοίξτε το ξανά.</string>
+    <string name="import_error_unknown_zip">Αυτό είναι ένα αρχείο συμπίεσης, αλλά όχι DOCX ή ODT αρχείο</string>
+    <string name="import_error_no_text">Δεν βρέθηκε κείμενο στο αρχείο</string>
+    <string name="import_error_not_text">Αυτό δεν είναι αρχείο κειμένου</string>
+    <string name="import_error_pasted_too_long">Το κείμενο είναι πολύ μεγάλο για ένα σενάριο</string>
+    <string name="import_error_text_too_long_count">Το κείμενο είναι πολύ μεγάλο: %1$dK χαρακτήρες. Το Suflyor δέχεται μέχρι %2$dK.</string>
+    <string name="import_error_text_too_long_max">Το κείμενο είναι πολύ μεγάλο: το Suflyor δέχεται μέχρι %1$dK χαρακτήρες.</string>
+    <string name="import_error_not_rtf">Αυτό δεν είναι ένα RTF αρχείο</string>
+    <string name="import_error_zip_too_many_files">Το αρχείο συμπίεσης περιέχει πάρα πολλά αρχεία</string>
+    <string name="import_error_zip_too_large">Το αρχείο αποσυμπιέζεται σε πάρα πολλά δεδομένα</string>
+    <string name="import_error_unsafe">Το έγγραφο είναι κατεστραμμένο ή μη ασφαλές</string>
+    <string name="import_error_not_docx">Δεν υπάρχει word/document.xml μέσα. Δεν είναι έγγραφο Word</string>
+    <string name="import_error_not_odt">Δεν υπάρχει content.xml μέσα. Δεν είναι έγγραφο ODT</string>
+    <string name="import_error_pdf_unsupported">Αυτή η έκδοση Android δεν μπορεί ακόμα να διαβάσει κείμενο PDF. Ανοίξτε ένα αρχείο DOCX ή TXT αντί για αυτό.</string>
+    <string name="import_error_pdf_password">Το PDF προστατεύεται με κωδικό πρόσβασης</string>
+    <string name="import_error_pdf_scan">Αυτό το PDF δεν έχει στρώμα κειμένου. Φαίνεται σαν σάρωμα. Η υποστήριξη σάρωσης έρχεται αργότερα.</string>
+    <string name="import_error_open_failed">Δεν ήταν δυνατό να ανοίξει το αρχείο</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">Δεν ήταν δυνατό να διαβαστεί το αρχείο: %1$s</string>
+    <string name="import_error_generic">Η εισαγωγή απέτυχε</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">Οι παράγραφοι ανακατασκευάστηκαν από τις γραμμές του PDF. Ελέγξτε πώς χωρίστηκε το κείμενο.</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">Το έγγραφο έχει έναν πίνακα: τα κελιά του εμφανίζονται με σειρά, ως απλό κείμενο.</item>
+        <item quantity="other">Το έγγραφο έχει %1$d πίνακες: τα κελιά τους εμφανίζονται με σειρά, ως απλό κείμενο.</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">Κοινόχρηστο κείμενο</string>
+    <string name="import_title_clipboard">Από το πρόχειρο</string>
+
+    <string name="import_opening">Άνοιγμα…</string>
+    <string name="import_nothing">Δεν υπάρχει τίποτε για εισαγωγή</string>
+    <string name="import_clipboard_empty">Δεν υπάρχει κείμενο στο πρόχειρο</string>
+
+    <string name="main_mic_blocked">Το μικρόφωνο είναι μπλοκαρισμένο. Ενεργοποιήστε το στα δικαιώματα της εφαρμογής</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">Δεν ήταν δυνατό να ανοίξει το %1$s</string>
+    <string name="main_no_words">Δεν υπάρχουν λέξεις στο κείμενο</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">Επεξεργασία</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
+    <string name="script_setup_mic">Επιτρέψτε το μικρόφωνο ώστε το Suflyor να μπορεί να σας ακούσει</string>
+    <string name="script_setup_a11y">Ενεργοποιήστε την υπηρεσία Suflyor στην Προσβασιμότητα. Αλλιώς το Suflyor δεν μπορεί να σας ακούσει κατά την εγγραφή</string>
+    <string name="script_action_overlay">Suflyor πάνω σε μια εφαρμογή</string>
+    <string name="script_launch_other">Άλλη</string>
+    <string name="script_action_rehearse">Εξάσκηση</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">Δείγμα</string>
+    <string name="sample_script"># Δείγμα σεναρίου\n\nΓεια! Σήμερα θα σας δείξω πώς αυτό το τηλεπρόντοπο ακολουθεί την φωνή σας και κυλιέται το κείμενο από μόνο του, ούτε καμία φορά πλέον να τρέχετε πίσω του.\n\n**Διαβάστε μερικές γραμμές**, κοιτάξτε στην κάμερα, μετά ρίξτε μια ματιά πίσω στο κείμενο. Αν ξεφύγετε και ξαναρχίσετε μια πρόταση, το κείμενο πηδάει πίσω εκεί που αρχίζει η πρόταση.\n\n[Διακοπή, χαμογέλα] Και αν ησυχάσετε, το κείμενο απλά σας περιμένει.\n\nΔοκιμάστε τώρα να διαβάσετε αυτή την παράγραφο πάνω στην κάμερα, το Instagram ή το TikTok. Το prompter συνεχίζει να σας ακούει ακόμα και όταν καταγράφετε.</string>
+</resources>
