@@ -68,6 +68,22 @@ class ImportersTest {
     }
 
     @Test
+    fun srtDropsPositionAndStyleCodesButKeepsOrdinaryBraces() {
+        val srt = """
+            1
+            00:00:01,000 --> 00:00:04,000
+            {\an8}Hello {\i1}there{\i0}!
+            {\pos(192,20)}{laughs}
+
+            2
+            00:00:05,000 --> 00:00:06,000
+            {\an8}{\i0}
+        """.trimIndent()
+        val doc = DocumentImporter.import(srt.toByteArray(), "hello.srt", null, "Untitled") { _, _ -> error("no PDF here") }
+        assertEquals(listOf("Hello there! {laughs}"), doc.paragraphs.map { it.text })
+    }
+
+    @Test
     fun webVttSkipsMetadataAndCueSettings() {
         val vtt = """
             WEBVTT - Captions
@@ -84,11 +100,11 @@ class ImportersTest {
             <v Sam>Welcome <00:02.000>back!</v>
 
             00:00:05.000 --> 00:00:06.000
-            <c.green>Tea &amp; coffee</c>
+            <c.green>Tea &amp; coffee</c> {\an8}
         """.trimIndent()
         val bytes = ("\uFEFF" + vtt).toByteArray()
         val doc = DocumentImporter.import(bytes, "notes.txt", null, "Untitled") { _, _ -> error("no PDF here") }
-        assertEquals(listOf("Welcome back!", "Tea & coffee"), doc.paragraphs.map { it.text })
+        assertEquals(listOf("Welcome back!", "Tea & coffee {\\an8}"), doc.paragraphs.map { it.text })
         assertEquals("VTT", doc.format)
     }
 
