@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">Σενάρια</string>
+    <string name="library_search_hint">Αναζήτηση</string>
+    <string name="library_search_empty">Δεν βρέθηκε τίποτε</string>
+    <string name="library_empty">Δεν υπάρχουν σενάρια ακόμα.</string>
+    <string name="library_cd_add">Προσθήκη σεναρίου</string>
+    <string name="library_add_title">Νέο σενάριο</string>
+    <string name="library_add_file">Άνοιγμα αρχείου</string>
+    <string name="library_add_paste">Επικόλληση από το πρόχειρο</string>
+    <string name="library_add_paste_hint">Κείμενο που αντιγράφηκε σε οποιαδήποτε εφαρμογή</string>
+    <string name="library_add_write">Γράψιμο</string>
+    <string name="library_add_write_hint">Γράψτε ή επικολλήστε το κείμενο sami</string>
+    <string name="library_setup_title">Ρύθμιση εγγραφής πάνω σε άλλες εφαρμογές</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d από %2$d ολοκληρώθηκαν: χρειάζεται μικρόφωνο και υπηρεσία Suflyor</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">Νέο σενάριο</string>
+    <string name="editor_title_edit">Επεξεργασία σεναρίου</string>
+    <string name="editor_action_done">Ολοκληρώθηκε</string>
+    <string name="editor_discard_title">Απόρριψη μη αποθηκευμένων αλλαγών;</string>
+    <string name="editor_action_discard">Απόρριψη</string>
+    <string name="editor_keep_editing">Συνέχεια επεξεργασίας</string>
+    <string name="editor_hint_title">Τίτλος</string>
+    <string name="editor_hint_text">Επικολλήστε ή γράψτε το κείμενό σας. Ξεκινήστε κάθε παράγραφο σε νέα γραμμή.</string>
+    <string name="editor_syntax_help">**bold**: έμφαση, # heading, [note]: εμφανίζεται, δεν διαβάζεται φωνητά</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">εκκίνηση…</string>
+    <string name="rehearsal_status_idle">δεν ακούει</string>
+    <string name="rehearsal_status_paused">παύση</string>
+    <string name="rehearsal_status_auto">ταχύτητα %1$d wpm</string>
+    <string name="rehearsal_status_mic_busy">μια άλλη εφαρμογή χρησιμοποιεί το μικρόφωνο</string>
+    <string name="rehearsal_status_fallback">δεν σας ακούω, κυλίω μόνος μου</string>
+    <string name="rehearsal_status_listening">ακρόαση</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">Καταγραφή</string>
+    <string name="journal_clip_label">Suflyor καταγραφή</string>
+    <string name="journal_toast_copied">Καταγραφή αντιγράφηκε</string>
+    <string name="journal_cd_copy">Αντιγραφή</string>
+    <string name="journal_share_title">Αποστολή καταγραφής</string>
+    <string name="journal_cd_share">Μοιρασμός</string>
+    <string name="journal_cd_clear">Εκκαθάριση</string>
+    <string name="journal_confirm_clear">Εκκαθάριση της καταγραφής;</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">Μείωση %1$s</string>
+    <string name="stepper_cd_increase">Αύξηση %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ρυθμίσεις</string>
+    <string name="settings_action_allow">Επιτρέπω</string>
+    <string name="settings_action_open">Άνοιγμα</string>
+
+    <string name="settings_section_readiness">Έτοιμο να λειτουργήσει πάνω σε άλλες εφαρμογές</string>
+    <string name="settings_mic_title">Μικρόφωνο</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">Καλύτερη επιλογή: «Όταν χρησιμοποιείται η εφαρμογή»</string>
+    <string name="settings_a11y_title">Υπηρεσία προσβασιμότητας Suflyor</string>
+    <string name="settings_a11y_not_running">Ενεργοποιημένο αλλά δεν τρέχει. Απενεργοποιήστε και ενεργοποιήστε ξανά</string>
+    <string name="settings_a11y_hint">Χωρίς αυτό, το Android σβήνει το μικρόφωνο ενώ μια άλλη εφαρμογή εγγράφει βίντεο</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">Αν ο διακόπτης είναι γκρι: Ρυθμίσεις → Εφαρμογές → %1$s → ⋮ → «Επιτρέψτε περιορισμένες ρυθμίσεις».</string>
+    <string name="settings_app_info">Πληροφορίες εφαρμογής</string>
+    <string name="settings_notifications_title">Ειδοποιήσεις</string>
+    <string name="settings_notifications_hint">Ένα εικονίδιο στην περιοχή ειδοποιήσεων ενώ το Suflyor ακούει, με κουμπί Διακοπή</string>
+
+    <string name="settings_section_voice">Ακολουθία φωνής</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">Επιλέγει αυτόματα από το κείμενο του σεναρίου, τώρα: %1$s</string>
+    <string name="settings_speech_lang_name_ru">Ρωσικά</string>
+    <string name="settings_speech_lang_name_en">Αγγλικά</string>
+    <string name="settings_speech_lang_name_tr">Τουρκικά</string>
+    <string name="settings_lead_title">Πρόοδος</string>
+    <plurals name="settings_lead_value">
+        <item quantity="one">%d λέξη</item>
+        <item quantity="other">%d λέξεις</item>
+    </plurals>
+    <string name="settings_lead_hint">Πόσο μακριά τρέχει το κείμενο μπροστά από αυτό που αναγνωρίζεται mentre μιλάτε</string>
+    <string name="settings_highlight_title">Επισήμανση επόμενης λέξης</string>
+    <string name="settings_highlight_hint">Αλλιώς επισημαίνεται μόνο η τρέχουσα γραμμή</string>
+    <string name="settings_hotwords_title">Ενίσχυση λέξεων σεναρίου</string>
+    <string name="settings_hotwords_hint">Καλύτερο σε σπάνιες λέξεις. Εφαρμόζεται την επόμενη φορά που ξεκινάει η εφαρμογή</string>
+
+    <string name="settings_section_text">Κείμενο</string>
+    <string name="settings_phrase_title">Μια φράση ανά γραμμή</string>
+    <string name="settings_phrase_hint">Διασπάστε το κείμενο σε φράσεις που μπορείτε να πείτε σε μια αναπνοή</string>
+    <string name="settings_max_words_title">Λέξεις ανά γραμμή</string>
+    <string name="settings_max_words_value">έως %1$d</string>
+    <string name="settings_font_title">Μέγεθος κειμένου</string>
+    <string name="settings_line_spacing_title">Διάσταση γραμμής</string>
+
+    <string name="settings_section_tile">Πλακίδιο γρήγορων ρυθμίσεων</string>
+    <string name="settings_tile_hint">Τράβξτε την μπράτσα κάτω και πατήστε «Suflyor». Ένα παράθυρο με το τρέχον σενάριο εμφανίζεται πάνω στην ανοιχτή εφαρμογή. Πατήστε ξανά για να σταματήσετε.</string>
+    <string name="settings_tile_add">Προσθήκη πλακιδίου στις γρήγορες ρυθμίσεις</string>
+    <string name="settings_tile_manual">Τράβξτε την μπράτσα ολοκληρωτικά κάτω → ✎ (επεξεργασία) → σύρτε το «Suflyor» πλακίδιο προς τα πάνω.</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">Πλακίδιο προστέθηκε στις γρήγορες ρυθμίσεις</string>
+    <string name="settings_tile_already_added">Το πλακίδιο είναι ήδη στις γρήγορες ρυθμίσεις</string>
+
+    <string name="settings_section_keys">Τηλεχειριστήριο και κουμπιά</string>
+    <string name="settings_keys_title">Έλεγχος με κουμπιά</string>
+    <string name="settings_keys_hint">Ένταση, Bluetooth τηλεχειριστήριο, κλήση, πληκτρολόγιο: στο αναδυόμενο παράθυρο και στην ολόκληρη οθόνη prompter</string>
+    <string name="settings_volume_keys_title">Κουμπιά έντασης επίσης</string>
+    <string name="settings_volume_keys_hint">Απενεργοποιήστε αν το τηλεχειριστήριό σας ξεκινά καταγραφή κάμερας με κουμπί έντασης</string>
+    <string name="settings_key_waiting">Πατήστε ένα κουμπί στο τηλεχειριστήριο…</string>
+    <string name="settings_key_none">μη ανατεθειμένο</string>
+    <string name="settings_key_assign">Ανάθεση</string>
+    <string name="settings_keys_reset">Επαναφορά κουμπιών στις προεπιλεγμένες</string>
+
+    <string name="settings_section_overlay">Αναδυόμενο παράθυρο</string>
+    <string name="settings_rotate_title">Περιστροφή για εγγραφή landscape</string>
+    <string name="settings_rotate_hint">Τηλέφωνο στην πλευρά: το κείμενο μετακινείται δίπλα στο φακό και περιστρέφεται</string>
+    <string name="settings_lines_title">Γραμμές στο παράθυρο</string>
+    <string name="settings_side_width_title">Πλάτος παραθύρου στην πλευρά</string>
+    <string name="settings_margin_start_title">Αριστερό περιθώριο κειμένου</string>
+    <string name="settings_margin_end_title">Δεξί περιθώριο κειμένου</string>
+    <string name="settings_opacity_title">Διαφάνεια φόντου</string>
+    <string name="settings_opacity_hint">Χαμηλότερο αφήνει να βλέπετε τον εαυτό σας μέσω του παραθύρου</string>
+    <string name="settings_diag_title">Διαγνωστικά στο παράθυρο</string>
+    <string name="settings_diag_hint">Τι ακούει το Suflyor και ποιος άλλος εγγράφει ήχο</string>
+
+    <string name="settings_section_autoscroll">Κύλιση χωρίς φωνή</string>
+    <string name="settings_wpm_title">Ταχύτητα</string>
+    <string name="settings_wpm_hint">Λέξεις ανά λεπτό: για αυτόματη κύλιση και εκτιμήσεις χρόνου</string>
+    <string name="settings_countdown_title">Αντίστροφη μέτρηση πριν την έναρξη</string>
+    <string name="settings_countdown_off">κλειστό</string>
+    <string name="settings_countdown_value">%1$d δευτερόλεπτα</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">3-2-1 πριν ξεκινήσει η αυτόματη κύλιση</string>
+
+    <string name="settings_section_mic">Μικρόφωνο</string>
+    <string name="settings_audio_source">Πηγή ήχου</string>
+    <string name="settings_source_speech">Ομιλία</string>
+    <string name="settings_source_standard">Στανδάρ</string>
+    <string name="settings_source_raw">Μη επεξεργασμένο</string>
+    <string name="settings_sample_rate">Ρυθμός δειγματοληψίας</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">Βοηθήστε το έργο</string>
+    <string name="settings_sum_help">Δοκιμή τηλεφώνου, μετάφραση, εργασίες</string>
+    <string name="settings_section_about">Σχετικά</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">Γλώσσα εφαρμογής</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">Ελληνικά</string>
+    <string name="settings_log_hint">Τι συνέβη με το μικρόφωνο και την αναγνώριση</string>
+    <string name="settings_about_version">Suflyor %1$s, αναγνώριση ομιλίας: sherpa-onnx</string>
+    <string name="settings_about_models">Εμφωλευμένα μοντέλα ομιλίας: alphacep (Ρωσικά) και icefall LibriSpeech (Αγγλικά) υπό Apache-2.0, seda-v0.2-tiny από atasoglu (Τουρκικά) υπό CC BY-SA 4.0.</string>
+    <string name="rehearsal_status_error">σφάλμα, δείτε παρακάτω</string>
+    <string name="rehearsal_status_sound">ενώ μιλάτε, %1$d wpm</string>
+    <string name="library_save_failed">Δεν ήταν δυνατή η αποθήκευση του σεναρίου: %1$s</string>
+    <string name="script_copy_title">%1$s (αντιγραφή)</string>
+    <string name="script_cd_share">Μοιρασμός κειμένου</string>
+    <string name="script_cd_duplicate">Διπλασιασμός</string>
+    <string name="script_share_title">Αποστολή σεναρίου</string>
+    <string name="backup_saved">Σενάρια αποθηκεύθηκαν στο αρχείο: %1$d</string>
+    <string name="backup_failed">Δεν ήταν δυνατή η αποθήκευση του αρχείου: %1$s</string>
+    <string name="backup_restored">Σενάρια επαναφέρονται: %1$d.</string>
+    <string name="backup_skipped">Παράλειψη (κενό ή πολύ μεγάλο): %1$d.</string>
+    <string name="backup_duplicates">Διπλοτυπίες παράλειφθηκαν: %1$d.</string>
+    <string name="backup_write_failed">Δεν ήταν δυνατή η αποθήκευση: %1$d.</string>
+    <string name="settings_section_fullscreen">Πλήρης οθόνη prompter</string>
+    <string name="settings_mirror_title">Αντικαταστρεφόμενο κείμενο</string>
+    <string name="settings_section_scripts">Σενάρια</string>
+    <string name="settings_backup_title">Αποθήκευση όλων των σεναρίων</string>
+    <string name="settings_backup_hint">Ένα zip με ένα Markdown αρχείο ανά σενάριο: για νέο τηλέφωνο ή επανεγκατάσταση</string>
+    <string name="settings_restore_title">Επαναφορά από αρχείο</string>
+    <string name="settings_restore_hint">Προσθέτει τα σενάρια από τέτοιο zip· αυτά που έχετε μένουν</string>
+    <string name="settings_link_site">Ιστότοπος</string>
+    <string name="settings_link_code">Πηγαίος κώδικας</string>
+    <string name="settings_link_licenses">Άδειες</string>
+    <string name="settings_link_licenses_hint">Αναγνώριση ομιλίας, μοντέλα και βιβλιοθήκες</string>
+    <string name="settings_link_issue">Αναφορά προβλήματος</string>
+    <string name="settings_link_issue_hint">Στο GitHub· προσαρτήστε την καταγραφή από Ρυθμίσεις, Σχετικά, Καταγραφή, Μοιρασμός</string>
+    <string name="settings_link_phone_report">Αναφορά πώς λειτουργεί στο τηλέφωνό σας</string>
+    <string name="settings_link_phone_report_hint">Μορφή GitHub με το μοντέλο και την έκδοση Android αυτού του τηλεφώνου συμπληρωμένη</string>
+    <string name="settings_link_translate">Μετάφραση του Suflyor</string>
+    <string name="settings_link_translate_hint">Στη γλώσσα σας, στο GitHub· τα strings μπορούν να επεξεργαστούν στον browser</string>
+    <string name="settings_link_tasks">Βοήθεια με τον κώδικα</string>
+    <string name="settings_link_tasks_hint">Εργασίες για νέους συνεισφέροντες στο GitHub</string>
+    <string name="settings_link_donate">Υποστήριξη του έργου</string>
+    <string name="settings_link_donate_hint">Boosty, κρυπτο: οι δωρεές πληρώνουν για νέες γλώσσες και τηλέφωνα δοκιμής</string>
+    <string name="settings_about_license">Ελεύθερο λογισμικό υπό GPL-3.0, παρεχόμενο χωρίς εγγύηση.</string>
+    <string name="editor_stats">%1$s, ≈%2$s (%3$d wpm)</string>
+    <string name="journal_crash_title">Η τελευταία εκτέλεση הסתיימה με ένα crash</string>
+    <string name="journal_crash_hint">Η αναφορά μένει σε αυτό το τηλέφωνο. Αναγνωρισμένη ομιλία, ονόματα εφαρμογών και τίτλοι σεναρίων δεν είναι μέσα.</string>
+    <string name="journal_crash_share">Μοιρασμός αναφοράς</string>
+    <string name="settings_section_advanced">Για προχωρημένους χρήστες</string>
+    <string name="settings_sum_ready_all">Όλα έχουν ρυθμιστεί</string>
+    <string name="settings_sum_ready_part">Ολοκληρώθηκε %1$d από %2$d: πατήστε για να ολοκληρώσετε</string>
+    <string name="settings_sum_overlay">Γραμμές: %1$d, κείμενο %2$d, φόντο %3$d%%</string>
+    <string name="settings_sum_fullscreen">Κείμενο %1$d, καθρέφτης: %2$s</string>
+    <string name="settings_sum_voice">Γλώσσα ομιλίας: %1$s</string>
+    <string name="settings_sum_timed">%1$d wpm, αντίστροφη μέτρηση: %2$s</string>
+    <string name="settings_sum_text_phrases">Φράσεις έως %1$d λέξεις</string>
+    <string name="settings_sum_text_paragraphs">Παράγραφοι όπως στο κείμενο</string>
+    <string name="settings_sum_keys_on">Ανοιχτό</string>
+    <string name="settings_sum_keys_off">Κλειστό</string>
+    <string name="settings_sum_scripts">Αποθήκευση όλων στο αρχείο ή επαναφορά</string>
+    <string name="settings_sum_advanced">Πηγή μικροφώνου και ρυθμός, διαγνωστική γραμμή</string>
+    <string name="settings_sum_about">Έκδοση %1$s, καταγραφή, συνδέσεις</string>
+    <string name="settings_overlay_page_hint">Το ίδιο μπορεί να αλλάξει απευθείας στο αναδυόμενο παράθυρο με το κουμπί Aa.</string>
+    <string name="settings_fullscreen_page_hint">Η οθόνη εξάσκησης: για άσκηση, ή για το τηλέφωνο κάτω από το γυαλί του teleprompter. Το ίδιο υπάρχει κάτω από την Προβολή στην οθόνη εξάσκησης.</string>
+    <string name="settings_mirror_pick_hint">Επιλέξτε αυτό στο οποίο το κείμενο διαβάζεται σωστά στο γυαλί.</string>
+    <string name="settings_speech_lang_default_title">Προεπιλεγμένη γλώσσα ομιλίας</string>
+    <string name="settings_speech_lang_default_hint">Για σενάρια όπου δεν έχει επιλεγεί γλώσσα στην οθόνη του σεναρίου.</string>
+    <string name="settings_timed_page_hint">Για τις καταστάσεις Ταχύτητα και Ήχος και την εκτίμηση μήκους. Η ταχύτητα αλλάζει επίσης στην οθόνη του σεναρίου και στο παράθυρο.</string>
+    <string name="settings_scripts_page_hint">Το ίδιο υπάρχει στο μενού ⋮ της λίστας σεναρίων.</string>
+    <string name="mirror_off">Κλειστό</string>
+    <string name="mirror_horizontal">Οριζόντιο</string>
+    <string name="mirror_vertical">Κάθετο</string>
+    <string name="mirror_both">Αμφότερα</string>
+    <string name="speed_value">%1$d wpm</string>
+    <string name="script_lang_chip">Ομιλία: %1$s</string>
+    <string name="script_lang_sheet_title">Γλώσσα ομιλίας αυτού του σεναρίου</string>
+    <string name="script_lang_sheet_hint">Το μοντέλο ομιλίας αυτής της γλώσσας ακούει, και οι λέξεις ταιριάζουν και μετρώνται με τους κανόνες της.</string>
+    <string name="script_lang_follow">Ως στις Ρυθμίσεις (%1$s τώρα)</string>
+    <string name="script_speed_sheet_title">Ταχύτητα χωρίς φωνή</string>
+    <string name="script_speed_sheet_hint">Για τις καταστάσεις Ταχύτητα και Ήχος και την εκτίμηση μήκους.</string>
+    <string name="library_cd_menu">Περισσότερα</string>
+    <string name="library_add_archive">Από αντίγραφο ασφαλείας</string>
+    <string name="library_add_archive_hint">Ένα zip που αποθηκεύτηκε με την Αποθήκευση όλων των σεναρίων</string>
+    <string name="rehearsal_view">Προβολή</string>
+    <string name="rehearsal_hide_controls">Απόκρυψη ελεγκτών</string>
+    <string name="rehearsal_show_controls">Εμφάνιση ελεγκτών</string>
+    <string name="scroll_mode_voice">Φωνή</string>
+    <string name="scroll_mode_auto">Ταχύτητα</string>
+    <string name="scroll_mode_sound">Ήχος</string>
+    <string name="speed_unit">words per minute</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">Γλώσσες ομιλίας</string>
+    <string name="settings_packs_hint">Ρωσικά, Αγγλικά και Τουρκικά είναι ενσωματωμένα. Οι υπόλοιπες γλώσσες είναι λήψη μίας φοράς: ο browser αποθηκεύει το πακέτο, μετά πατήστε «Εγκατάσταση κατεβασμένου πακέτου» και επιλέξτε το αρχείο, ή ανοίξτε το με το Suflyor από τις λήψεις. Το ίδιο το Suflyor δεν έχει πρόσβαση στο διαδίκτυο.</string>
+    <string name="settings_pack_installed">Εγκαταστημένο, %1$s</string>
+    <string name="settings_pack_not_installed">Μη εγκαταστημένο, %1$s λήψη</string>
+    <string name="settings_pack_update">Νέα έκδοση, %1$s λήψη</string>
+    <string name="settings_pack_download">Λήψη</string>
+    <string name="settings_pack_delete">Διαγραφή</string>
+    <string name="settings_pack_confirm_delete">Διαγραφή πακέτου ομιλίας %1$s (%2$s)?</string>
+    <string name="pack_delete_failed">Δεν ήταν δυνατή η διαγραφή του πακέτου ομιλίας %1$s.</string>
+    <string name="settings_pack_install_file">Εγκατάσταση κατεβασμένου πακέτου</string>
+    <string name="settings_pack_installing">Εγκατάσταση πακέτου… %1$s</string>
+    <string name="settings_pack_downloading">Λήψη… %1$s από %2$s</string>
+    <string name="settings_update_title">Έλεγχος ενημερώσεων</string>
+    <string name="settings_update_installed">Εγκαταστημένο: %1$s</string>
+    <string name="settings_update_checking">Έλεγχος GitHub…</string>
+    <string name="settings_update_latest">%1$s είναι η πιο πρόσφατη έκδοση</string>
+    <string name="settings_update_to">Ενημέρωση σε %1$s</string>
+    <string name="settings_update_size">%1$s, από το GitHub</string>
+    <string name="settings_update_installing">Εγκατάσταση…</string>
+    <string name="settings_update_failed">Δεν δούλεψε: %1$s</string>
+    <string name="script_lang_pack_missing">απαιτείται λήψη</string>
+    <string name="pack_installed">%1$s εγκαταστάθηκε</string>
+    <string name="pack_unknown_file">Αυτό το αρχείο δεν είναι πακέτο ομιλίας Suflyor, ή η λήψη είναι ελλιπής. Κατεβάστε το ξανά.</string>
+    <string name="pack_no_space">Δεν υπάρχει αρκετός χώρος: το πακέτο χρειάζεται %1$s</string>
+    <string name="pack_cannot_open">Δεν ήταν δυνατό να ανοίξει το πακέτο ομιλίας.</string>
+    <string name="pack_bad_contents">Το πακέτο ομιλίας έχει μη έγκυρο περιεχόμενο.</string>
+    <string name="pack_read_write_failed">Δεν ήταν δυνατό να διαβαστεί ή να γραφτεί το πακέτο ομιλίας.</string>
+    <string name="pack_move_failed">Δεν ήταν δυνατό να μετακινηθεί το πακέτο ομιλίας στη θέση του.</string>
+    <string name="pack_deleted">%1$s αφαιρέθηκε</string>
+    <string name="settings_packs_hint_online">Αυτή η έκδοση δεν έχει ενσωματωμένα μοντέλα ομιλίας. Κατεβάστε το πακέτο της γλώσσας που διαβάζετε, μια φορά: προέρχεται από τις εκδόσεις του Suflyor στο GitHub και εγκαθίσταται μόνο αν ταιριάζει με το checksum που είναι χτισμένο μέσα στην εφαρμογή.</string>
+    <string name="settings_ready_pack_hint">Χρειάζεται το πακέτο ομιλίας της γλώσσας σας</string>
+    <string name="settings_ready_state_done">Ολοκληρώθηκε</string>
+    <string name="settings_ready_state_todo">Απαιτείται ενέργεια</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d από %2$d ολοκληρώθηκαν: χρειάζεται μικρόφωνο, υπηρεσία Suflyor και πακέτο ομιλίας</string>
+    <string name="shoot_queue">Ουρά γυρίσματος</string>
+    <string name="take_repeat">Επανάληψη</string>
+    <string name="take_review">Επισκόπηση λήψης</string>
+    <string name="take_skip">Παράλειψη</string>
+</resources>

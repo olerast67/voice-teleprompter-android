@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">Πίσω</string>
+    <string name="common_cd_restart">Πίσω στην αρχή</string>
+    <string name="common_cd_line_back">Προηγούμενη γραμμή</string>
+    <string name="common_cd_line_forward">Επόμενη γραμμή</string>
+    <string name="common_cd_pause">Παύση</string>
+    <string name="common_cd_resume">Συνέχεια</string>
+    <string name="common_cd_scroll_mode">Κατάσταση κύλισης: φωνή, ταχύτητα ή ήχος</string>
+    <string name="common_cancel">Ακύρωση</string>
+    <string name="common_delete">Διαγραφή</string>
+    <string name="common_untitled">Χωρίς τίτλο</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d λέξη</item>
+        <item quantity="other">%d λέξεις</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">κείμενο</string>
+    <string name="format_sample">εμφωλευμένο</string>
+
+    <string name="key_action_pause">Παύση / συνέχεια</string>
+    <string name="key_action_back">Προηγούμενη γραμμή</string>
+    <string name="key_action_forward">Επόμενη γραμμή</string>
+    <string name="key_action_restart">Πίσω στην αρχή</string>
+    <string name="camera_target_camera">Κάμερα</string>
+    <string name="camera_target_window_only">Μόνο παράθυρο</string>
+
+    <string name="start_problem_no_host">Ενεργοποιήστε την υπηρεσία προσβασιμότητας του Suflyor ή επιτρέψτε την εμφάνιση επάνω σε άλλες εφαρμογές</string>
+    <string name="start_problem_window_failed">Δεν ήταν δυνατή η εμφάνιση του παραθύρου του Suflyor. Ελέγξτε την υπηρεσία προσβασιμότητας του Suflyor.</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">Αυτόματο</string>
+
+    <!-- Script sections (by headings) and the choice of microphone. -->
+    <string name="sections_title">Ενότητες</string>
+    <string name="sections_chip">Ενότητες %1$d/%2$d</string>
+    <string name="section_filmed">Συνοψισμένο</string>
+    <string name="sections_clear">Καθαρισμός σημειώσεων</string>
+    <string name="key_action_next_section">Επόμενη ενότητα</string>
+    <string name="key_action_previous_section">Αρχή ενότητας / προηγούμενη ενότητα</string>
+    <string name="mic_chip">Μικρόφωνο: %1$s</string>
+    <string name="mic_phone">Τηλέφωνο</string>
+    <string name="mic_wired">Συρμάτινα ακουστικά</string>
+    <string name="mic_usb">USB μικρόφωνο</string>
+    <string name="mic_bluetooth">Bluetooth ακουστικά</string>
+    <string name="mic_not_connected">%1$s (μη συνδεδεμένο)</string>
+    <string name="common_undo">Αναιρέστε</string>
+    <string name="common_copied">Αντιγράφηκε</string>
+    <string name="script_copy_text">Αντιγραφή κειμένου</string>
+    <plurals name="library_deleted">
+        <item quantity="one">Σενάριο διαγράφηκε</item>
+        <item quantity="other">%1$d σενάρια διαγράφηκαν</item>
+    </plurals>
+</resources>
