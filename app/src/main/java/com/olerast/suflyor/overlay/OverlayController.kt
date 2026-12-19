@@ -148,6 +148,8 @@ class OverlayController(private val context: Context, private val windowType: In
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
             visibility = View.GONE
+            // The window takes no focus over the camera app: without this TalkBack never says the numbers.
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
         val textBox = FrameLayout(context).apply {
             addView(prompter, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
@@ -162,6 +164,8 @@ class OverlayController(private val context: Context, private val windowType: In
             // Shares the row with eight buttons: on narrow phones only ~40dp are left for it.
             ellipsize = TextUtils.TruncateAt.END
             setPadding(dp(6), 0, dp(4), 0)
+            // A change such as "mic busy" must reach TalkBack users while focus stays in the camera app.
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
         level = LevelBar(context)
         pauseBtn = icon(R.drawable.ic_pause, R.string.common_cd_pause) { app.engine.togglePause() }

@@ -31,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,8 +44,10 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -105,7 +108,8 @@ fun RehearsalScreen(onBack: () -> Unit) {
                 error.message(LocalContext.current),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Palette.Danger,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+                // TalkBack users would not notice it otherwise: focus stays where it was.
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -122,12 +126,16 @@ fun RehearsalScreen(onBack: () -> Unit) {
                 onWordTap = { app.engine.jumpToToken(it) },
             )
             if (state.countdown > 0) {
-                Text(
-                    state.countdown.toString(),
-                    color = Palette.Accent,
-                    fontSize = 96.sp,
-                    fontWeight = FontWeight.Bold,
-                )
+                // A new node for each number: Compose sent no event when only the text changed, so TalkBack said just the "3".
+                key(state.countdown) {
+                    Text(
+                        state.countdown.toString(),
+                        color = Palette.Accent,
+                        fontSize = 96.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                }
             }
             if (hidden) {
                 RoundIcon(
