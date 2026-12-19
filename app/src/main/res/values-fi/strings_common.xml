@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">Takaisin</string>
+    <string name="common_cd_restart">Alkuun</string>
+    <string name="common_cd_line_back">Edellinen rivi</string>
+    <string name="common_cd_line_forward">Seuraava rivi</string>
+    <string name="common_cd_pause">Keskeytä</string>
+    <string name="common_cd_resume">Jatka</string>
+    <string name="common_cd_scroll_mode">Vieritystila: ääni, nopeus tai ääni</string>
+    <string name="common_cancel">Peruuta</string>
+    <string name="common_delete">Poista</string>
+    <string name="common_untitled">Nimetön</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d sana</item>
+        <item quantity="other">%d sanaa</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">teksti</string>
+    <string name="format_sample">sisäänrakennettu</string>
+
+    <string name="key_action_pause">Keskeytä / jatka</string>
+    <string name="key_action_back">Edellinen rivi</string>
+    <string name="key_action_forward">Seuraava rivi</string>
+    <string name="key_action_restart">Alkuun</string>
+    <string name="camera_target_camera">Kamera</string>
+    <string name="camera_target_window_only">Vain ikkuna</string>
+
+    <string name="start_problem_no_host">Käynnistä Suflyor-esteettömyyspalvelu tai salli näytto muiden sovellusten päällä</string>
+    <string name="start_problem_window_failed">Suflyor-ikkunaa ei voitu näyttää. Tarkista Suflyor-esteettömyyspalvelu.</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">Auto</string>
+
+    <!-- Script sections (by headings) and the choice of microphone. -->
+    <string name="sections_title">Osiot</string>
+    <string name="sections_chip">Osiot %1$d/%2$d</string>
+    <string name="section_filmed">Kuulokset</string>
+    <string name="sections_clear">Tyhjennä merkit</string>
+    <string name="key_action_next_section">Seuraava osio</string>
+    <string name="key_action_previous_section">Osion alku / edellinen osio</string>
+    <string name="mic_chip">Mikrofon: %1$s</string>
+    <string name="mic_phone">Puhelin</string>
+    <string name="mic_wired">Johtokuulokkeet</string>
+    <string name="mic_usb">USB-mikrofoni</string>
+    <string name="mic_bluetooth">Bluetooth-kuulokkeet</string>
+    <string name="mic_not_connected">%1$s (ei yhteydessä)</string>
+    <string name="common_undo">Kumoa</string>
+    <string name="common_copied">Kopioitu</string>
+    <string name="script_copy_text">Kopioi teksti</string>
+    <plurals name="library_deleted">
+        <item quantity="one">Manuscriptti poistettu</item>
+        <item quantity="other">%1$d manuscripttia poistettu</item>
+    </plurals>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: liukkuva ikkuna ja ääni</string>
+    <string name="a11y_description">Antaa Suflyorin kuulla äänesi kun toinen sovellus tallentaa videoita, ja näyttää tekstisi kameran päällä. Toimii vain Suflyor-istunnon aikana: se näkee mitä sovellus on näytöllä (lokiin varten) ja vastaanottaa asetuksissa määritetyt äänenvoimakkuus-, Bluetooth-etäohjain- ja näppäimistönapit. Se ei lue näytön sisältöä. Se ei lähetä mitään mihinkään: mitä se näkee ja kuulee, jää puhelimeesi.</string>
+</resources>
