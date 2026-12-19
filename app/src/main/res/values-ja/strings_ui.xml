@@ -103,7 +103,7 @@
 
     <string name="settings_section_keys">リモコンとボタン</string>
     <string name="settings_keys_title">ボタンで操作</string>
-    <string name="settings_keys_hint">音量、Bluetoothリモコン、着信、キーボード: フローティングウィンドウと全画面プロンプターで使用</string>
+    <string name="settings_keys_hint">音量、Bluetoothリモコン、リング型リモコン、キーボード: フローティングウィンドウと全画面プロンプターで使用</string>
     <string name="settings_volume_keys_title">音量ボタンも使用</string>
     <string name="settings_volume_keys_hint">リモコンの音量ボタンでカメラ録画が始まる場合はオフにしてください</string>
     <string name="settings_key_waiting">リモコンのボタンを押してください…</string>
@@ -229,7 +229,7 @@
     <string name="scroll_mode_voice">音声</string>
     <string name="scroll_mode_auto">速度</string>
     <string name="scroll_mode_sound">音</string>
-    <string name="speed_unit">words per minute</string>
+    <string name="speed_unit">1分あたりの単語数</string>
 
     <!-- Speech packs -->
     <string name="settings_packs_title">音声言語</string>

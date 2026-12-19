@@ -42,7 +42,7 @@
     <string name="key_action_next_section">次のセクション</string>
     <string name="key_action_previous_section">セクション開始 / 前のセクション</string>
     <string name="mic_chip">マイクロフォン: %1$s</string>
-    <string name="mic_phone">電話</string>
+    <string name="mic_phone">スマートフォン</string>
     <string name="mic_wired">有線ヘッドセット</string>
     <string name="mic_usb">USBマイクロフォン</string>
     <string name="mic_bluetooth">Bluetoothヘッドセット</string>
