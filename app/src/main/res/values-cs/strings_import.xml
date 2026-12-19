@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">Soubor je prázdný</string>
+    <string name="import_error_file_too_big">Soubor je větší než %1$d MB. Je to opravdu scénář?</string>
+    <string name="import_error_text_file_too_big">Tento textový soubor je příliš velký pro scénář</string>
+    <string name="import_error_legacy_doc">Starý formát .doc (Word 97–2003) není podporován. Uložte soubor jako .docx nebo .pdf.</string>
+    <string name="import_error_encrypted">Dokument je chráněn heslem. Odeberte heslo a otevřete znovu.</string>
+    <string name="import_error_unknown_zip">Toto je archiv, ale ne DOCX ani ODT soubor</string>
+    <string name="import_error_no_text">V souboru nebyl nalezen žádný text</string>
+    <string name="import_error_not_text">Toto není textový soubor</string>
+    <string name="import_error_pasted_too_long">Text je příliš dlouhý pro scénář</string>
+    <string name="import_error_text_too_long_count">Text je příliš dlouhý: %1$dK znaků. Suflyor přijímá až %2$dK.</string>
+    <string name="import_error_text_too_long_max">Text je příliš dlouhý: Suflyor přijímá až %1$dK znaků.</string>
+    <string name="import_error_not_rtf">Toto není RTF soubor</string>
+    <string name="import_error_zip_too_many_files">Archiv obsahuje příliš mnoho souborů</string>
+    <string name="import_error_zip_too_large">Archiv se rozbalí na příliš mnoho dat</string>
+    <string name="import_error_unsafe">Dokument je poškozen nebo nezabezpečený</string>
+    <string name="import_error_not_docx">Uvnitř není word/document.xml. To není Word dokument</string>
+    <string name="import_error_not_odt">Uvnitř není content.xml. To není ODT dokument</string>
+    <string name="import_error_pdf_unsupported">Tato verze Androidu ještě neumí číst text z PDF. Otevřete místo toho DOCX nebo TXT soubor.</string>
+    <string name="import_error_pdf_password">PDF je chráněno heslem</string>
+    <string name="import_error_pdf_scan">Toto PDF nemá textovou vrstvu. Vypadá jako sken. Podpora skenů přijde později.</string>
+    <string name="import_error_open_failed">Nepodařilo se otevřít soubor</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">Nepodařilo se přečíst soubor: %1$s</string>
+    <string name="import_error_generic">Import selhal</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">Odstavce byly znovu postaveny z řádků PDF. Zkontrolujte, jak byl text rozdělen.</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">Dokument má tabulku: její buňky se ukazují v pořadí, jako prostý text.</item>
+        <item quantity="other">Dokument má %1$d tabulek: jejich buňky se ukazují v pořadí, jako prostý text.</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">Sdílený text</string>
+    <string name="import_title_clipboard">Ze schránky</string>
+
+    <string name="import_opening">Otevírání…</string>
+    <string name="import_nothing">Nic k importu</string>
+    <string name="import_clipboard_empty">Ve schránce není žádný text</string>
+
+    <string name="main_mic_blocked">Mikrofon je zablokován. Zapněte ho v oprávněních aplikace</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">Nepodařilo se otevřít %1$s</string>
+    <string name="main_no_words">V textu nejsou žádná slova</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">Upravit</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
+    <string name="script_setup_mic">Povolte mikrofon, aby vás Suflyor mohl slyšet</string>
+    <string name="script_setup_a11y">Zapněte službu Suflyoru v SpecialNeeds. Jinak Suflyor vás nebude slyšet při nahrávání</string>
+    <string name="script_action_overlay">Suflyor nad aplikací</string>
+    <string name="script_launch_other">Jiná</string>
+    <string name="script_action_rehearse">Cvičení</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">Ukázka</string>
+    <string name="sample_script"># Ukázkový scénář\n\nAhoj! Dnes vám ukážu, jak tento teleprompter sleduje váš hlas a sám posouvá text, takže ho už nemusíte honit.\n\n**Přečtěte si pár řádků**, podívejte se do kamery, pak se zase podívejte na text. Pokud se zamlžíte a začnete větu znova, text skočí zpět na začátek té věty.\n\n[Pauza, úsměv] A když zmlčíte, text jen čeká na vás.\n\nZkuste teď přečíst tento odstavec nad kamerou, Instagramem nebo TikTokem. Prompter vás poslouchá i když nahráváte.</string>
+</resources>

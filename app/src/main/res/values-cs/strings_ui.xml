@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">Scénáře</string>
+    <string name="library_search_hint">Hledat</string>
+    <string name="library_search_empty">Nenalezeno nic</string>
+    <string name="library_empty">Zatím žádné scénáře.</string>
+    <string name="library_cd_add">Přidat scénář</string>
+    <string name="library_add_title">Nový scénář</string>
+    <string name="library_add_file">Otevřít soubor</string>
+    <string name="library_add_paste">Vložit ze schránky</string>
+    <string name="library_add_paste_hint">Text zkopírovaný v jakékoli aplikaci</string>
+    <string name="library_add_write">Psát</string>
+    <string name="library_add_write_hint">Napište nebo vložte text sami</string>
+    <string name="library_setup_title">Nastavení nahrávání nad jinými aplikacemi</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d z %2$d hotovo: potřeba mikrofon a služba Suflyoru</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">Nový scénář</string>
+    <string name="editor_title_edit">Upravit scénář</string>
+    <string name="editor_action_done">Hotovo</string>
+    <string name="editor_discard_title">Zrušit neuložené změny?</string>
+    <string name="editor_action_discard">Zrušit</string>
+    <string name="editor_keep_editing">Pokračovat v úpravě</string>
+    <string name="editor_hint_title">Název</string>
+    <string name="editor_hint_text">Vložte nebo napište svůj text. Každý odstavec na novém řádku.</string>
+    <string name="editor_syntax_help">**tučné**: zdůraznění, # nadpis, [poznámka]: zobrazí se, nepřečte se</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">spouštění…</string>
+    <string name="rehearsal_status_idle">neposlouchá</string>
+    <string name="rehearsal_status_paused">pozastaveno</string>
+    <string name="rehearsal_status_auto">rychlost %1$d wpm</string>
+    <string name="rehearsal_status_mic_busy">jiná aplikace používá mikrofon</string>
+    <string name="rehearsal_status_fallback">neslyším vás, posouvám sám</string>
+    <string name="rehearsal_status_listening">poslouchám</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">Protokol</string>
+    <string name="journal_clip_label">Suflyor protokol</string>
+    <string name="journal_toast_copied">Protokol zkopírován</string>
+    <string name="journal_cd_copy">Zkopírovat</string>
+    <string name="journal_share_title">Odeslat protokol</string>
+    <string name="journal_cd_share">Sdílet</string>
+    <string name="journal_cd_clear">Vymazat</string>
+    <string name="journal_confirm_clear">Vymazat protokol?</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">Snížit %1$s</string>
+    <string name="stepper_cd_increase">Zvýšit %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Nastavení</string>
+    <string name="settings_action_allow">Povolit</string>
+    <string name="settings_action_open">Otevřít</string>
+
+    <string name="settings_section_readiness">Připraveno pracovat nad jinými aplikacemi</string>
+    <string name="settings_mic_title">Mikrofon</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">Nejlepší volba: „Při používání aplikace“</string>
+    <string name="settings_a11y_title">Služba SpecialNeeds Suflyoru</string>
+    <string name="settings_a11y_not_running">Zapnuté, ale neběží. Vypněte a zapněte znovu</string>
+    <string name="settings_a11y_hint">Bez toho Android ztlumí mikrofon, když jiná aplikace nahrává video</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">Pokud je přepínač šedý: Nastavení → Aplikace → %1$s → ⋮ → „Povolit omezené nastavení“.</string>
+    <string name="settings_app_info">Info o aplikaci</string>
+    <string name="settings_notifications_title">Upozornění</string>
+    <string name="settings_notifications_hint">Ikona v liště upozornění, když Suflyor poslouchá, s tlačítkem Zastavit</string>
+
+    <string name="settings_section_voice">Sledování hlasu</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">Automaticky vybere z textu scénáře, teď: %1$s</string>
+    <string name="settings_speech_lang_name_ru">Ruština</string>
+    <string name="settings_speech_lang_name_en">Angličtina</string>
+    <string name="settings_speech_lang_name_tr">Turečtina</string>
+    <string name="settings_lead_title">Předběh</string>
+    <plurals name="settings_lead_value">
+        <item quantity="one">%d slovo</item>
+        <item quantity="few">%d slova</item>
+        <item quantity="many">%d slov</item>
+        <item quantity="other">%d slov</item>
+    </plurals>
+    <string name="settings_lead_hint">Jak daleko text běží před tím, co se rozpozná, zatímco mluvíte</string>
+    <string name="settings_highlight_title">Zvýraznit další slovo</string>
+    <string name="settings_highlight_hint">Jinak je označen jen aktuální řádek</string>
+    <string name="settings_hotwords_title">Posílit slova scénáře</string>
+    <string name="settings_hotwords_hint">Lepší u vzácných slov. Projeví se při příštím spuštění aplikace</string>
+
+    <string name="settings_section_text">Text</string>
+    <string name="settings_phrase_title">Jedna fráze na řádek</string>
+    <string name="settings_phrase_hint">Rozdělte text na fráze, které můžete říct v jednom dechu</string>
+    <string name="settings_max_words_title">Slov na řádek</string>
+    <string name="settings_max_words_value">až %1$d</string>
+    <string name="settings_font_title">Velikost textu</string>
+    <string name="settings_line_spacing_title">Meziřádkování</string>
+
+    <string name="settings_section_tile">Dlaždice Rychlého nastavení</string>
+    <string name="settings_tile_hint">Stáhněte lištu a klepněte na „Suflyor”. Okno s aktuálním scénářem se objeví nad otevřenou aplikací. Klepněte znovu pro zastavení.</string>
+    <string name="settings_tile_add">Přidat dlaždici do Rychlého nastavení</string>
+    <string name="settings_tile_manual">Stáhněte lištu úplně dolů → ✎ (upravit) → přetáhněte dlaždici „Suflyor“ nahoru.</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">Dlaždice přidána do Rychlého nastavení</string>
+    <string name="settings_tile_already_added">Dlaždice je už v Rychlém nastavení</string>
+
+    <string name="settings_section_keys">Vzdálený ovladač a tlačítka</string>
+    <string name="settings_keys_title">Ovládání tlačítky</string>
+    <string name="settings_keys_hint">Hlasitost, Bluetooth ovladač, vyzvánění, klávesnice: v plovoucím okně a na fullscreen prompteru</string>
+    <string name="settings_volume_keys_title">Tlačítka hlasitosti také</string>
+    <string name="settings_volume_keys_hint">Vypněte, pokud váš ovladač spouští nahrávání kamery tlačítkem hlasitosti</string>
+    <string name="settings_key_waiting">Stiskněte tlačítko na ovladači…</string>
+    <string name="settings_key_none"> nepřiřazeno</string>
+    <string name="settings_key_assign">Přiřadit</string>
+    <string name="settings_keys_reset">Resetovat tlačítka na výchozí</string>
+
+    <string name="settings_section_overlay">Plovoucí okno</string>
+    <string name="settings_rotate_title">Rotace pro landscape nahrávání</string>
+    <string name="settings_rotate_hint">Telefon na boku: text se posune vedle objektivu a otočí se</string>
+    <string name="settings_lines_title">Řádky v okně</string>
+    <string name="settings_side_width_title">Šířka okna na boku</string>
+    <string name="settings_margin_start_title">Levý okraj textu</string>
+    <string name="settings_margin_end_title">Pravý okraj textu</string>
+    <string name="settings_opacity_title">Neprůhlednost pozadí</string>
+    <string name="settings_opacity_hint">Nižší umožní vidět se skrze okno</string>
+    <string name="settings_diag_title">Diagnostika v okně</string>
+    <string name="settings_diag_hint">Co Suflyor slyší a kdo jiný nahrává zvuk</string>
+
+    <string name="settings_section_autoscroll">Scrollování bez hlasu</string>
+    <string name="settings_wpm_title">Rychlost</string>
+    <string name="settings_wpm_hint">Slov za minutu: pro auto-scroll a odhady času</string>
+    <string name="settings_countdown_title">Odpočet před startem</string>
+    <string name="settings_countdown_off">vypnuto</string>
+    <string name="settings_countdown_value">%1$d s</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">3-2-1 před startem auto-scrollu</string>
+
+    <string name="settings_section_mic">Mikrofon</string>
+    <string name="settings_audio_source">Zdroj zvuku</string>
+    <string name="settings_source_speech">Reč</string>
+    <string name="settings_source_standard">Standardní</string>
+    <string name="settings_source_raw">Nezpracované</string>
+    <string name="settings_sample_rate">Vzorkovací frekvence</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">Pomozte projektu</string>
+    <string name="settings_sum_help">Test telefonu, překlad, úkoly</string>
+    <string name="settings_section_about">O aplikaci</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">Jazyk aplikace</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">Čeština</string>
+    <string name="settings_log_hint">Co se stalo s mikrofonem a rozpoznáváním</string>
+    <string name="settings_about_version">Suflyor %1$s, rozpoznávání řeči: sherpa-onnx</string>
+    <string name="settings_about_models">Vestavěné modely řeči: alphacep (ruština) a icefall LibriSpeech (angličtina) pod Apache-2.0, seda-v0.2-tiny od atasoglu (turečtina) pod CC BY-SA 4.0.</string>
+    <string name="rehearsal_status_error">chyza, viz níže</string>
+    <string name="rehearsal_status_sound">když mluvíte, %1$d wpm</string>
+    <string name="library_save_failed">Nepodařilo se uložit scénář: %1$s</string>
+    <string name="script_copy_title">%1$s (kopie)</string>
+    <string name="script_cd_share">Sdílet text</string>
+    <string name="script_cd_duplicate">Duplikovat</string>
+    <string name="script_share_title">Poslat scénář</string>
+    <string name="backup_saved">Scénáře uloženy do archivu: %1$d</string>
+    <string name="backup_failed">Nepodařilo se uložit archiv: %1$s</string>
+    <string name="backup_restored">Scénáře obnoveny: %1$d.</string>
+    <string name="backup_skipped">Přeskočeno (prázdné nebo příliš dlouhé): %1$d.</string>
+    <string name="backup_duplicates">Duplicity přeskočeny: %1$d.</string>
+    <string name="backup_write_failed">Nepodařilo se uložit: %1$d.</string>
+    <string name="settings_section_fullscreen">Celookenní prompter</string>
+    <string name="settings_mirror_title">Zrcadlený text</string>
+    <string name="settings_section_scripts">Scénáře</string>
+    <string name="settings_backup_title">Uložit všechny scénáře</string>
+    <string name="settings_backup_hint">Zip s Markdown souborem pro každý scénář: pro nový telefon nebo přeinstalaci</string>
+    <string name="settings_restore_title">Obnovit z archivu</string>
+    <string name="settings_restore_hint">Přidá scénáře z takového zip; vaše zůstanou</string>
+    <string name="settings_link_site">Webové stránky</string>
+    <string name="settings_link_code">Zdrojový kód</string>
+    <string name="settings_link_licenses">Licence</string>
+    <string name="settings_link_licenses_hint">Rozpoznávání řeči, modely a knihovny</string>
+    <string name="settings_link_issue">Nahlásit problém</string>
+    <string name="settings_link_issue_hint">Na GitHubu; přiložte log z Nastavení, O aplikaci, Protokol, Sdílet</string>
+    <string name="settings_link_phone_report">Nahlásit, jak to funguje na vašem telefonu</string>
+    <string name="settings_link_phone_report_hint">GitHub formulář s modelem a verzí Androidu tohoto telefonu vyplněným</string>
+    <string name="settings_link_translate">Přeložit Suflyor</string>
+    <string name="settings_link_translate_hint">Do vašeho jazyka, na GitHubu; stringy jdou editovat v prohlížeči</string>
+    <string name="settings_link_tasks">Pomoc s kódem</string>
+    <string name="settings_link_tasks_hint">Úkoly pro nové přispěvatele na GitHubu</string>
+    <string name="settings_link_donate">Podpořit projekt</string>
+    <string name="settings_link_donate_hint">Boosty, krypto: dary platí za nové jazyky a testovací telefony</string>
+    <string name="settings_about_license">Svobodný software pod GPL-3.0, bez záruky.</string>
+    <string name="editor_stats">%1$s, ≈%2$s (%3$d wpm)</string>
+    <string name="journal_crash_title">Poslední běh skončil pádem</string>
+    <string name="journal_crash_hint">Report zůstane na tomto telefonu. Rozpoznaná řeč, názvy aplikací a názvy scénářů v něm nejsou.</string>
+    <string name="journal_crash_share">Sdílet report</string>
+    <string name="settings_section_advanced">Pro pokročilé uživatele</string>
+    <string name="settings_sum_ready_all">Všechno nastaveno</string>
+    <string name="settings_sum_ready_part">Hotovo %1$d z %2$d: klepněte pro dokončení</string>
+    <string name="settings_sum_overlay">Řádky: %1$d, text %2$d, pozadí %3$d%%</string>
+    <string name="settings_sum_fullscreen">Text %1$d, zrcadlo: %2$s</string>
+    <string name="settings_sum_voice">Rečový jazyk: %1$s</string>
+    <string name="settings_sum_timed">%1$d wpm, odpočet: %2$s</string>
+    <string name="settings_sum_text_phrases">Fráze do %1$d slov</string>
+    <string name="settings_sum_text_paragraphs">Odstavce jako v textu</string>
+    <string name="settings_sum_keys_on">Zapnuto</string>
+    <string name="settings_sum_keys_off">Vypnuto</string>
+    <string name="settings_sum_scripts">Uložit vše do archivu nebo obnovit</string>
+    <string name="settings_sum_advanced">Zdroj mikrofonu a rata, diagnostický řádek</string>
+    <string name="settings_sum_about">Verze %1$s, log, odkazy</string>
+    <string name="settings_overlay_page_hint">To samé jde změnit přímo v plovoucím okně tlačítkem Aa.</string>
+    <string name="settings_fullscreen_page_hint">Obrazovka cvičení: pro cvičení, nebo pro telefon pod teleprompter sklem. To samé je pod Zobrazení na obrazovce cvičení.</string>
+    <string name="settings_mirror_pick_hint">Vyberte ten, ve kterém se text čte správně ve skle.</string>
+    <string name="settings_speech_lang_default_title">Výchozí rečový jazyk</string>
+    <string name="settings_speech_lang_default_hint">Pro scénáře, kde není jazyk vybrán na obrazovce scénáře.</string>
+    <string name="settings_timed_page_hint">Pro režimy Rychlost a Zvuk a odhad délky. Rychlost se mění i na obrazovce scénáře a v okně.</string>
+    <string name="settings_scripts_page_hint">To samé je v menu ⋮ seznamu scénářů.</string>
+    <string name="mirror_off">Vypnuto</string>
+    <string name="mirror_horizontal">Horizontální</string>
+    <string name="mirror_vertical">Vertikální</string>
+    <string name="mirror_both">Obě</string>
+    <string name="speed_value">%1$d wpm</string>
+    <string name="script_lang_chip">Reč: %1$s</string>
+    <string name="script_lang_sheet_title">Rečový jazyk tohoto scénáře</string>
+    <string name="script_lang_sheet_hint">Rečový model tohoto jazyka poslouchá a slova se párují a počítají podle jeho pravidel.</string>
+    <string name="script_lang_follow">Jako v Nastavení (%1$s teď)</string>
+    <string name="script_speed_sheet_title">Rychlost bez hlasu</string>
+    <string name="script_speed_sheet_hint">Pro režimy Rychlost a Zvuk a odhad délky.</string>
+    <string name="library_cd_menu">Více</string>
+    <string name="library_add_archive">Ze zálohy</string>
+    <string name="library_add_archive_hint">Zip uložený pomocí Uložit všechny scénáře</string>
+    <string name="rehearsal_view">Zobrazení</string>
+    <string name="rehearsal_hide_controls">Skrýt ovládání</string>
+    <string name="rehearsal_show_controls">Zobrazit ovládání</string>
+    <string name="scroll_mode_voice">Hlas</string>
+    <string name="scroll_mode_auto">Rychlost</string>
+    <string name="scroll_mode_sound">Zvuk</string>
+    <string name="speed_unit">words per minute</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">Rečové jazyky</string>
+    <string name="settings_packs_hint">Ruština, angličtina a turečtina jsou vestavěné. Ostatní jazyky jsou jednorázové stažení: prohlížeč uloží balíček, pak klepněte na „Nainstalovat stažený balíček“ a vyberte soubor, nebo ho otevřete Suflyorem ze stažených. Suflyor sám nemá přístup k internetu.</string>
+    <string name="settings_pack_installed">Nainstalováno, %1$s</string>
+    <string name="settings_pack_not_installed">Není nainstalováno, %1$s stažení</string>
+    <string name="settings_pack_update">Nová verze, %1$s stažení</string>
+    <string name="settings_pack_download">Stáhnout</string>
+    <string name="settings_pack_delete">Smazat</string>
+    <string name="settings_pack_confirm_delete">Smazat %1$s rečový balíček (%2$s)?</string>
+    <string name="pack_delete_failed">Nepodařilo se smazat %1$s rečový balíček.</string>
+    <string name="settings_pack_install_file">Nainstalovat stažený balíček</string>
+    <string name="settings_pack_installing">Instalace balíčku… %1$s</string>
+    <string name="settings_pack_downloading">Stahování… %1$s z %2$s</string>
+    <string name="settings_update_title">Zkontrolovat aktualizace</string>
+    <string name="settings_update_installed">Nainstalováno: %1$s</string>
+    <string name="settings_update_checking">Kontrola GitHubu…</string>
+    <string name="settings_update_latest">%1$s je nejnovější verze</string>
+    <string name="settings_update_to">Aktualizovat na %1$s</string>
+    <string name="settings_update_size">%1$s, z GitHubu</string>
+    <string name="settings_update_installing">Instalace…</string>
+    <string name="settings_update_failed">Nepovedlo se: %1$s</string>
+    <string name="script_lang_pack_missing">potřebuje stažení</string>
+    <string name="pack_installed">%1$s nainstalováno</string>
+    <string name="pack_unknown_file">Tento soubor není Suflyor rečový balíček, nebo stažení je neúplné. Stáhněte znovu.</string>
+    <string name="pack_no_space">Není dost místa: balíček potřebuje %1$s</string>
+    <string name="pack_cannot_open">Nepodařilo se otevřít rečový balíček.</string>
+    <string name="pack_bad_contents">Rečový balíček má neplatné obsahy.</string>
+    <string name="pack_read_write_failed">Nepodařilo se číst nebo psát rečový balíček.</string>
+    <string name="pack_move_failed">Nepodařilo se přesunout rečový balíček na místo.</string>
+    <string name="pack_deleted">%1$s odstraněno</string>
+    <string name="settings_packs_hint_online">Tato verze nemá vestavěné rečové modely. Stáhněte balíček jazyka, kterým čtete, jednou: přichází z vydání Suflyoru na GitHubu a instaluje se jen když odpovídá checksumě zabudované do aplikace.</string>
+    <string name="settings_ready_pack_hint">Potřebuje rečový balíček vašeho jazyka</string>
+    <string name="settings_ready_state_done">Hotovo</string>
+    <string name="settings_ready_state_todo">Potřebuje akci</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d z %2$d hotovo: potřeba mikrofon, služba Suflyoru a rečový balíček</string>
+    <string name="shoot_queue">Fronta natáčení</string>
+    <string name="take_repeat">Opakování</string>
+    <string name="take_review">Přehled natáčení</string>
+    <string name="take_skip">Přeskočit</string>
+</resources>

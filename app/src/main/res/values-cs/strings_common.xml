@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">Zpět</string>
+    <string name="common_cd_restart">Zpět na začátek</string>
+    <string name="common_cd_line_back">Předchozí řádek</string>
+    <string name="common_cd_line_forward">Další řádek</string>
+    <string name="common_cd_pause">Pozastavit</string>
+    <string name="common_cd_resume">Pokračovat</string>
+    <string name="common_cd_scroll_mode">Režim scrollování: hlas, rychlost nebo zvuk</string>
+    <string name="common_cancel">Zrušit</string>
+    <string name="common_delete">Smazat</string>
+    <string name="common_untitled">Bez názvu</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d slovo</item>
+        <item quantity="few">%d slova</item>
+        <item quantity="many">%d slov</item>
+        <item quantity="other">%d slov</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">text</string>
+    <string name="format_sample">vestavěný</string>
+
+    <string name="key_action_pause">Pozastavit / pokračovat</string>
+    <string name="key_action_back">Předchozí řádek</string>
+    <string name="key_action_forward">Další řádek</string>
+    <string name="key_action_restart">Zpět na začátek</string>
+    <string name="camera_target_camera">Kamera</string>
+    <string name="camera_target_window_only">Jen okno</string>
+
+    <string name="start_problem_no_host">Zapněte službu SpecialNeeds Suflyor nebo povolte zobrazení nad ostatními aplikacemi</string>
+    <string name="start_problem_window_failed">Nepodařilo se zobrazit okno Suflyoru. Zkontrolujte službu SpecialNeeds Suflyoru.</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">Auto</string>
+
+    <!-- Script sections (by headings) and the choice of microphone. -->
+    <string name="sections_title">Sekce</string>
+    <string name="sections_chip">Sekce %1$d/%2$d</string>
+    <string name="section_filmed">Natočeno</string>
+    <string name="sections_clear">Vymazat značky</string>
+    <string name="key_action_next_section">Další sekce</string>
+    <string name="key_action_previous_section">Začátek sekce / předchozí sekce</string>
+    <string name="mic_chip">Mikrofon: %1$s</string>
+    <string name="mic_phone">Telefon</string>
+    <string name="mic_wired">Drátová sluchátka</string>
+    <string name="mic_usb">USB mikrofon</string>
+    <string name="mic_bluetooth">Bluetooth sluchátka</string>
+    <string name="mic_not_connected">%1$s (nepřipojeno)</string>
+    <string name="common_undo">Zpět</string>
+    <string name="common_copied">Zkopírováno</string>
+    <string name="script_copy_text">Zkopírovat text</string>
+    <plurals name="library_deleted">
+        <item quantity="one">Scénář smazán</item>
+        <item quantity="few">%1$d scénáře smazány</item>
+        <item quantity="many">%1$d scénářů smazáno</item>
+        <item quantity="other">%1$d scénářů smazáno</item>
+    </plurals>
+</resources>

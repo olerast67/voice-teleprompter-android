@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: plovoucí okno a hlas</string>
+    <string name="a11y_description">Umožňuje Suflyoru slyšet váš hlas, zatímco jiná aplikace nahrává video, a zobrazit váš text nad kamerou. Funguje pouze během relace Suflyoru: vidí, která aplikace je na obrazovce (pro log) a přijímá hlasitost, Bluetooth ovladač a klávesové zkratky nastavené v Nastavení. Nečte obsah obrazovky. Nikam nic neposílá: to, co vidí a slyší, zůstaně ve vašem telefonu.</string>
+</resources>
