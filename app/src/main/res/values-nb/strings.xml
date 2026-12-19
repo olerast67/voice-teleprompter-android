@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: flytende vindu og stemme</string>
+    <string name="a11y_description">Lar Suflyor høre stemmen din mens en annen app tar opp video, og vise teksten din over kameraet. Fungerer bare under en Suflyor-sesjon: den ser hvilken app som er på skjermen (for loggen) og mottar volum, Bluetooth-fjernkontroll og tastaturknapper konfigurert i Innstillinger. Den leser ikke skjerminnhold. Den sender ingenting noe sted: det den ser og hører blir på telefonen din.</string>
+</resources>
