@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Telegramボットからのスクリプト</string>
+    <string name="telegram_about">%1$s に送信されたスクリプトはサーバー %2$s を経由して届きます。接続されているすべてのスマートフォンが受信したら、最大7日で削除されます。</string>
+    <string name="telegram_connect">Telegram に接続</string>
+    <string name="telegram_open">Telegram を開く</string>
+    <string name="telegram_code">別のデバイスの Telegram: ボットに /link %1$s を送信</string>
+    <string name="telegram_working">サーバーに接続中</string>
+    <string name="telegram_connected">接続済み: %1$s</string>
+    <string name="telegram_disconnect">切断</string>
+    <string name="telegram_offline">インターネット接続なし</string>
+    <string name="telegram_server_down">サーバーが応答しません</string>
+    <string name="telegram_busy">リクエストが多すぎます。1分後に再試行します</string>
+    <string name="telegram_unlinked">Telegram で切断されました</string>
+    <string name="telegram_received">Telegram から: “%1$s”</string>
+    <string name="telegram_import_failed">Telegram からの “%1$s” を開けませんでした: %2$s</string>
+    <string name="chat_sent">送信済み</string>
+    <string name="send_chat">Telegram に送信</string>
+    <string name="telegram_background">Telegram スクリプト</string>
+    <string name="telegram_background_check">アプリが閉じている間もスクリプトをチェック</string>
+    <string name="telegram_send_rejected">サーバーがスクリプトを受け入れませんでした</string>
+</resources>

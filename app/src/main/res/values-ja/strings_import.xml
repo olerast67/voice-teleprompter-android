@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">ファイルが空です</string>
+    <string name="import_error_file_too_big">ファイルが %1$d MB を超えています。本当にスクリプトですか？</string>
+    <string name="import_error_text_file_too_big">このテキストファイルはスクリプトには大きすぎます</string>
+    <string name="import_error_legacy_doc">古い .doc 形式 (Word 97–2003) はサポートされていません。ファイルを .docx または .pdf として保存してください。</string>
+    <string name="import_error_encrypted">ドキュメントがパスワードで保護されています。パスワードを削除してもう一度開いてください。</string>
+    <string name="import_error_unknown_zip">これはアーカイブですが、DOCX または ODT ファイルではありません</string>
+    <string name="import_error_no_text">ファイルにテキストが見つかりません</string>
+    <string name="import_error_not_text">これはテキストファイルではありません</string>
+    <string name="import_error_pasted_too_long">テキストがスクリプトには長すぎます</string>
+    <string name="import_error_text_too_long_count">テキストが長すぎます: %1$dK 文字。Suflyor は最大 %2$dK まで対応しています。</string>
+    <string name="import_error_text_too_long_max">テキストが長すぎます: Suflyor は最大 %1$dK 文字まで対応しています。</string>
+    <string name="import_error_not_rtf">これは RTF ファイルではありません</string>
+    <string name="import_error_zip_too_many_files">アーカイブにファイルが多すぎます</string>
+    <string name="import_error_zip_too_large">アーカイブを展開するとデータが大きすぎます</string>
+    <string name="import_error_unsafe">ドキュメントが破損しているか、安全ではありません</string>
+    <string name="import_error_not_docx">word/document.xml がありません。Word ドキュメントではありません</string>
+    <string name="import_error_not_odt">content.xml がありません。ODT ドキュメントではありません</string>
+    <string name="import_error_pdf_unsupported">この Android バージョンではまだ PDF テキストを読み取れません。代わりに DOCX または TXT ファイルを開いてください。</string>
+    <string name="import_error_pdf_password">PDF がパスワードで保護されています</string>
+    <string name="import_error_pdf_scan">この PDF にはテキストレイヤーがありません。スキャンのように見えます。スキャン対応は後日追加予定です。</string>
+    <string name="import_error_open_failed">ファイルを開けませんでした</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">ファイルを読み取れませんでした: %1$s</string>
+    <string name="import_error_generic">インポートに失敗しました</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">PDF の行から段落を再構築しました。テキストの分割を確認してください。</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">ドキュメントに表があります: セルが順番にプレーンテキストとして表示されます。</item>
+        <item quantity="other">ドキュメントに %1$d 個の表があります: セルが順番にプレーンテキストとして表示されます。</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">共有テキスト</string>
+    <string name="import_title_clipboard">クリップボードから</string>
+
+    <string name="import_opening">開いています…</string>
+    <string name="import_nothing">インポートするものがありません</string>
+    <string name="import_clipboard_empty">クリップボードにテキストがありません</string>
+
+    <string name="main_mic_blocked">マイクロフォンがブロックされています。アプリの権限でオンにしてください</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">%1$s を開けませんでした</string>
+    <string name="main_no_words">テキストに単語がありません</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">編集</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
+    <string name="script_setup_mic">マイクロフォンを許可して Suflyor があなたの声を聞けるようにしてください</string>
+    <string name="script_setup_a11y">ユーザー補助で Suflyor サービスをオンにしてください。そうしないと録画中に Suflyor があなたの声を聞けません</string>
+    <string name="script_action_overlay">アプリの上に Suflyor</string>
+    <string name="script_launch_other">その他</string>
+    <string name="script_action_rehearse">リハーサル</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">サンプル</string>
+    <string name="sample_script"># サンプルスクリプト\n\nこんにちは！今日はこのテレプロンプターがあなたの声を追いかけて、テキストを自動的にスクロールする仕組みをお見せします。これでテキストを追いかける必要がなくなります。\n\n**数行読んでみてください**、カメラを見て、それからテキストに目を戻してください。もし言い間違えて文を最初から読み直したら、テキストはその文の冒頭にジャンプバックします。\n\n[一時停止、微笑み] そして黙ったら、テキストはただあなたを待ちます。\n\n今度はこの段落をカメラ、Instagram、TikTok の上で読んでみてください。プロンプターは録画中でもあなたの声を聞き続けます。</string>
+</resources>
