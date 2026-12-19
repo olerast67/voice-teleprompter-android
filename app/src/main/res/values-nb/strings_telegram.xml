@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Manuser fra en Telegram-bot</string>
+    <string name="telegram_about">Manuser sendt til %1$s kommer gjennom serveren %2$s. Den sletter et manus en gang alle tilkoblede telefoner har tatt imot det, senest etter 7 dager.</string>
+    <string name="telegram_connect">Koble til Telegram</string>
+    <string name="telegram_open">Åpne Telegram</string>
+    <string name="telegram_code">Telegram på en annen enhet: send boten /link %1$s</string>
+    <string name="telegram_working">Kobler til serveren</string>
+    <string name="telegram_connected">Tilkoblet: %1$s</string>
+    <string name="telegram_disconnect">Koble fra</string>
+    <string name="telegram_offline">Ingen internettilkobling</string>
+    <string name="telegram_server_down">Serveren svarer ikke</string>
+    <string name="telegram_busy">For mange forespørsler, prøver igjen om et minutt</string>
+    <string name="telegram_unlinked">Koblet fra i Telegram</string>
+    <string name="telegram_received">Fra Telegram: “%1$s”</string>
+    <string name="telegram_import_failed">“%1$s” fra Telegram åpnet ikke: %2$s</string>
+    <string name="chat_sent">Sendt</string>
+    <string name="send_chat">Send til Telegram</string>
+    <string name="telegram_background">Telegram-manuser</string>
+    <string name="telegram_background_check">Sjekk etter manuser mens appen er lukket</string>
+    <string name="telegram_send_rejected">Serveren aksepterte ikke manuset</string>
+</resources>
