@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Romanian translation. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: fereastră plutitoare și voce</string>
+    <string name="a11y_description">Permite aplicației Suflyor să vă audă vocea în timp ce altă aplicație filmează și să afișeze textul peste cameră. Funcționează doar în timpul unei sesiuni Suflyor: vede ce aplicație este pe ecran (pentru jurnal) și primește butoanele de volum, telecomandă Bluetooth și tastatură setate în Setări. Nu citește conținutul ecranului. Nu trimite nimic nicăieri: ce vede și aude rămâne pe telefonul dvs.</string>
+</resources>

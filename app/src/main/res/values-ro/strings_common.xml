@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">Înapoi</string>
+    <string name="common_cd_restart">La început</string>
+    <string name="common_cd_line_back">Rândul anterior</string>
+    <string name="common_cd_line_forward">Rândul următor</string>
+    <string name="common_cd_pause">Pauză</string>
+    <string name="common_cd_resume">Continuă</string>
+    <string name="common_cd_scroll_mode">Mod de derulare: voce, viteză sau sunet</string>
+    <string name="common_cancel">Anulează</string>
+    <string name="common_delete">Șterge</string>
+    <string name="common_untitled">Fără titlu</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d cuvânt</item>
+        <item quantity="few">%d cuvinte</item>
+        <item quantity="other">%d de cuvinte</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">text</string>
+    <string name="format_sample">exemplu</string>
+
+    <string name="key_action_pause">Pauză / continuă</string>
+    <string name="key_action_back">Rândul anterior</string>
+    <string name="key_action_forward">Rândul următor</string>
+    <string name="key_action_restart">La început</string>
+    <string name="camera_target_camera">Camera</string>
+    <string name="camera_target_window_only">Doar fereastra</string>
+
+    <string name="start_problem_no_host">Activați serviciul de accesibilitate Suflyor sau permiteți afișarea peste alte aplicații</string>
+    <string name="start_problem_window_failed">Fereastra Suflyor nu a putut fi afișată. Verificați serviciul de accesibilitate Suflyor.</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">Automat</string>
+
+    <!-- Script sections (by headings) and the choice of microphone. -->
+    <string name="sections_title">Secțiuni</string>
+    <string name="sections_chip">Secțiuni %1$d/%2$d</string>
+    <string name="section_filmed">Filmat</string>
+    <string name="sections_clear">Șterge marcajele</string>
+    <string name="key_action_next_section">Secțiunea următoare</string>
+    <string name="key_action_previous_section">Începutul secțiunii / secțiunea anterioară</string>
+    <string name="mic_chip">Microfon: %1$s</string>
+    <string name="mic_phone">Telefon</string>
+    <string name="mic_wired">Căști cu fir</string>
+    <string name="mic_usb">Microfon USB</string>
+    <string name="mic_bluetooth">Căști Bluetooth</string>
+    <string name="mic_not_connected">%1$s (neconectat)</string>
+    <string name="common_undo">Anulează acțiunea</string>
+    <string name="common_copied">Copiat</string>
+    <string name="script_copy_text">Copiază textul</string>
+    <plurals name="library_deleted">
+        <item quantity="one">Scenariu șters</item>
+        <item quantity="few">%1$d scenarii șterse</item>
+        <item quantity="other">%1$d de scenarii șterse</item>
+    </plurals>
+</resources>

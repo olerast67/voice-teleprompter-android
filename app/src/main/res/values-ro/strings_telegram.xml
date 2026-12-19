@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Scenarii de la un bot Telegram</string>
+    <string name="telegram_about">Scenariile trimise către %1$s trec prin serverul %2$s. Acesta șterge un scenariu după ce l-au preluat toate telefoanele conectate, cel târziu după 7 zile.</string>
+    <string name="telegram_connect">Conectează Telegram</string>
+    <string name="telegram_open">Deschide Telegram</string>
+    <string name="telegram_code">Telegram pe alt dispozitiv: trimiteți botului /link %1$s</string>
+    <string name="telegram_working">Conectare la server</string>
+    <string name="telegram_connected">Conectat: %1$s</string>
+    <string name="telegram_disconnect">Deconectează</string>
+    <string name="telegram_offline">Nu există conexiune la internet</string>
+    <string name="telegram_server_down">Serverul nu răspunde</string>
+    <string name="telegram_busy">Prea multe cereri, se reîncearcă peste un minut</string>
+    <string name="telegram_unlinked">Deconectat în Telegram</string>
+    <string name="telegram_received">Din Telegram: „%1$s”</string>
+    <string name="telegram_import_failed">„%1$s” din Telegram nu s-a deschis: %2$s</string>
+    <string name="chat_sent">Trimis</string>
+    <string name="send_chat">Trimite în Telegram</string>
+    <string name="telegram_background">Scenarii din Telegram</string>
+    <string name="telegram_background_check">Verifică scenariile noi cât timp aplicația este închisă</string>
+    <string name="telegram_send_rejected">Serverul nu a acceptat scenariul</string>
+</resources>
