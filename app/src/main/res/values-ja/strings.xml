@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor：フローティングウィンドウと音声</string>
+    <string name="a11y_description">Suflyorが他のアプリの動画録画中にあなたの声を聞き取り、カメラ上にテキストを表示できるようにします。Suflyorセッション中のみ機能します：画面上のアプリを確認（ログ用）し、設定で設定した音量、Bluetoothリモコン、キーボードボタンを受信します。画面の内容は読み取りません。何もどこにも送信しません：見たり聞いたりしたものはあなたのスマートフォンに残ります。</string>
+</resources>

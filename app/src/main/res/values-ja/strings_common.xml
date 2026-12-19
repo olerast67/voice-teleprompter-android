@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">戻る</string>
+    <string name="common_cd_restart">最初に戻る</string>
+    <string name="common_cd_line_back">前の行</string>
+    <string name="common_cd_line_forward">次の行</string>
+    <string name="common_cd_pause">一時停止</string>
+    <string name="common_cd_resume">再開</string>
+    <string name="common_cd_scroll_mode">スクロールモード：音声、速度、または音</string>
+    <string name="common_cancel">キャンセル</string>
+    <string name="common_delete">削除</string>
+    <string name="common_untitled">無題</string>
+
+    <plurals name="words_count">
+        <item quantity="one">%d 語</item>
+        <item quantity="other">%d 語</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">テキスト</string>
+    <string name="format_sample">内蔵</string>
+
+    <string name="key_action_pause">一時停止 / 再開</string>
+    <string name="key_action_back">前の行</string>
+    <string name="key_action_forward">次の行</string>
+    <string name="key_action_restart">最初に戻る</string>
+    <string name="camera_target_camera">カメラ</string>
+    <string name="camera_target_window_only">ウィンドウのみ</string>
+
+    <string name="start_problem_no_host">Suflyorのユーザー補助サービスをオンにするか、他のアプリの上に表示を許可してください</string>
+    <string name="start_problem_window_failed">Suflyorウィンドウを表示できません。Suflyorのユーザー補助サービスを確認してください。</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">自動</string>
+
+    <!-- Script sections (by headings) and the choice of microphone. -->
+    <string name="sections_title">セクション</string>
+    <string name="sections_chip">セクション %1$d/%2$d</string>
+    <string name="section_filmed">撮影済み</string>
+    <string name="sections_clear">マークをクリア</string>
+    <string name="key_action_next_section">次のセクション</string>
+    <string name="key_action_previous_section">セクション開始 / 前のセクション</string>
+    <string name="mic_chip">マイクロフォン: %1$s</string>
+    <string name="mic_phone">電話</string>
+    <string name="mic_wired">有線ヘッドセット</string>
+    <string name="mic_usb">USBマイクロフォン</string>
+    <string name="mic_bluetooth">Bluetoothヘッドセット</string>
+    <string name="mic_not_connected">%1$s (未接続)</string>
+    <string name="common_undo">元に戻す</string>
+    <string name="common_copied">コピーしました</string>
+    <string name="script_copy_text">テキストをコピー</string>
+    <plurals name="library_deleted">
+        <item quantity="one">スクリプトを削除しました</item>
+        <item quantity="other">%1$d 個のスクリプトを削除しました</item>
+    </plurals>
+</resources>
