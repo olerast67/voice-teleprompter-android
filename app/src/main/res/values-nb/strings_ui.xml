@@ -61,7 +61,7 @@
     <string name="settings_mic_hint">Beste valg: «Mens appen brukes»</string>
     <string name="settings_a11y_title">Tilgjengelighetstjeneste for Suflyor</string>
     <string name="settings_a11y_not_running">På men kjører ikke. Slå av og på igjen</string>
-    <string name="settings_a11y_hint">Uten den demper Android mikrofonen mens en annen app opptar video</string>
+    <string name="settings_a11y_hint">Uten den demper Android mikrofonen mens en annen app tar opp video</string>
     <!-- %1$s is the app name as Android lists it. -->
     <string name="settings_a11y_restricted">Hvis bryteren er gråtonet: Innstillinger → Apper → %1$s → ⋮ → «Tillat begrensede innstillinger».</string>
     <string name="settings_app_info">App-informasjon</string>
@@ -119,9 +119,9 @@
     <string name="settings_margin_start_title">Venstre tekstmargin</string>
     <string name="settings_margin_end_title">Høyre tekstmargin</string>
     <string name="settings_opacity_title">Bakgrunnsopasitet</string>
-    <string name="settings_opacity_hint">La lavere se deg selv gjennom vinduet</string>
+    <string name="settings_opacity_hint">Lavere verdi lar deg se deg selv gjennom vinduet</string>
     <string name="settings_diag_title">Diagnostikk i vinduet</string>
-    <string name="settings_diag_hint">Hva Suflyor hører og hvem som ellers opptar lyd</string>
+    <string name="settings_diag_hint">Hva Suflyor hører og hvem som ellers tar opp lyd</string>
 
     <string name="settings_section_autoscroll">Scrolling uten stemme</string>
     <string name="settings_wpm_title">Hastighet</string>
@@ -193,7 +193,7 @@
     <string name="settings_sum_ready_part">Ferdig %1$d av %2$d: trykk for å fullføre</string>
     <string name="settings_sum_overlay">Linjer: %1$d, tekst %2$d, bakgrunn %3$d%%</string>
     <string name="settings_sum_fullscreen">Tekst %1$d, speil: %2$s</string>
-    <string name="settings_sum_voice">Talemål: %1$s</string>
+    <string name="settings_sum_voice">Talespråk: %1$s</string>
     <string name="settings_sum_timed">%1$d o/min, nedtelling: %2$s</string>
     <string name="settings_sum_text_phrases">Fraser på opp til %1$d ord</string>
     <string name="settings_sum_text_paragraphs">Avsnitt som i teksten</string>
@@ -205,7 +205,7 @@
     <string name="settings_overlay_page_hint">Det samme kan endres rett i det flytende vinduet med Aa-knappen.</string>
     <string name="settings_fullscreen_page_hint">Øvingsskjermen: for øving, eller for telefonen under teleprompter-glass. Det samme finnes under Visning på øvingsskjermen.</string>
     <string name="settings_mirror_pick_hint">Velg den der teksten leses riktig vei i glasset.</string>
-    <string name="settings_speech_lang_default_title">Standard talemål</string>
+    <string name="settings_speech_lang_default_title">Standard talespråk</string>
     <string name="settings_speech_lang_default_hint">For manuser hvor intet språk er valgt på manusskjermen.</string>
     <string name="settings_timed_page_hint">For hastighets- og lydmodus og lengdeestimat. Hastighet endres også på manusskjermen og i vinduet.</string>
     <string name="settings_scripts_page_hint">Det samme finnes i ⋮-menyen i manuslisten.</string>
@@ -215,7 +215,7 @@
     <string name="mirror_both">Begge</string>
     <string name="speed_value">%1$d o/min</string>
     <string name="script_lang_chip">Tale: %1$s</string>
-    <string name="script_lang_sheet_title">Talemål for dette manuset</string>
+    <string name="script_lang_sheet_title">Talespråk for dette manuset</string>
     <string name="script_lang_sheet_hint">Talekjenneren for dette språket lytter, og ordene matches og telles etter dets regler.</string>
     <string name="script_lang_follow">Som i Innstillinger (%1$s nå)</string>
     <string name="script_speed_sheet_title">Hastighet uten stemme</string>
@@ -232,8 +232,8 @@
     <string name="speed_unit">ord per minutt</string>
 
     <!-- Speech packs -->
-    <string name="settings_packs_title">Talemål</string>
-    <string name="settings_packs_hint">Russisk, engelsk og tyrkisk er innebygget. Andre språk er ett enkelt nedlasting: nettleseren lagrer pakken, så trykk «Installer lastet ned pakke» og velg filen, eller åpne den med Suflyor fra nedlastinger. Suflyor har ingen internettilgang.</string>
+    <string name="settings_packs_title">Talespråk</string>
+    <string name="settings_packs_hint">Russisk, engelsk og tyrkisk er innebygget. Andre språk er en engangsnedlasting: nettleseren lagrer pakken, så trykk «Installer nedlastet pakke» og velg filen, eller åpne den med Suflyor fra nedlastinger. Suflyor har ingen internettilgang.</string>
     <string name="settings_pack_installed">Installert, %1$s</string>
     <string name="settings_pack_not_installed">Ikke installert, %1$s nedlasting</string>
     <string name="settings_pack_update">Ny versjon, %1$s nedlasting</string>
@@ -241,7 +241,7 @@
     <string name="settings_pack_delete">Slett</string>
     <string name="settings_pack_confirm_delete">Slett %1$s talepakke (%2$s)?</string>
     <string name="pack_delete_failed">Kunne ikke slette %1$s talepakke.</string>
-    <string name="settings_pack_install_file">Installer lastet ned pakke</string>
+    <string name="settings_pack_install_file">Installer nedlastet pakke</string>
     <string name="settings_pack_installing">Installerer pakke… %1$s</string>
     <string name="settings_pack_downloading">Laster ned… %1$s av %2$s</string>
     <string name="settings_update_title">Sjekk etter oppdateringer</string>

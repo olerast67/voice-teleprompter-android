@@ -46,7 +46,7 @@
     <string name="key_name_previous_track">Forrige spor</string>
     <string name="key_name_headset">Headset-knapp</string>
     <string name="key_name_fast_forward">Rask fremover</string>
-    <string name="key_name_rewind">Tilbake</string>
+    <string name="key_name_rewind">Spol tilbake</string>
     <string name="key_name_gamepad_a">Gamepad A</string>
     <string name="overlay_status_error">feil</string>
     <string name="overlay_status_sound">ved lyd</string>
@@ -60,6 +60,6 @@
     <string name="overlay_tune_margin_end">Høyre</string>
 
     <!-- Speech packs -->
-    <string name="session_error_pack_missing">Et tale-pakke trengs for %1$s: Innstillinger → Stemmefølging → Talemål</string>
+    <string name="session_error_pack_missing">En talepakke trengs for %1$s: Innstillinger → Stemmefølging → Talespråk</string>
     <string name="section_eta">Tid igjen for seksjon</string>
 </resources>

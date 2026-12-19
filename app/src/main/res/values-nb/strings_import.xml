@@ -52,7 +52,7 @@
     <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
     <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
     <string name="script_setup_mic">Tillat mikrofon så Suflyor kan høre deg</string>
-    <string name="script_setup_a11y">Slå på Suflyor-tjenesten i Tilgjengelighet. Ellers kan ikke Suflyor høre deg mens du opptar</string>
+    <string name="script_setup_a11y">Slå på Suflyor-tjenesten i Tilgjengelighet. Ellers kan ikke Suflyor høre deg mens du tar opp</string>
     <string name="script_action_overlay">Suflyor over en app</string>
     <string name="script_launch_other">Annen</string>
     <string name="script_action_rehearse">Øv</string>
@@ -62,5 +62,5 @@
         **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
     -->
     <string name="sample_title">Eksempel</string>
-    <string name="sample_script"># Eksempelmanus\n\nHei! I dag viser jeg deg hvordan denne teleprompteren følger stemmen din og scroller teksten av seg selv, så du aldri trenger å jakte etter den.\n\n**Les et par linjer**, se inn i kameraet, kikk deretter tilbake til teksten. Hvis du glipper og starter en setning på nytt, hopper teksten tilbake til hvor setningen begynner.\n\n[Pause, smil] Og hvis du blir stille, venter teksten bare på deg.\n\nPrøv nå å lese dette avsnittet over kameraet, Instagram eller TikTok. Prompteren fortsetter å lytte til deg selv mens du opptar.</string>
+    <string name="sample_script"># Eksempelmanus\n\nHei! I dag viser jeg deg hvordan denne teleprompteren følger stemmen din og scroller teksten av seg selv, så du aldri trenger å jakte etter den.\n\n**Les et par linjer**, se inn i kameraet, kikk deretter tilbake til teksten. Hvis du glipper og starter en setning på nytt, hopper teksten tilbake til hvor setningen begynner.\n\n[Pause, smil] Og hvis du blir stille, venter teksten bare på deg.\n\nPrøv nå å lese dette avsnittet over kameraet, Instagram eller TikTok. Prompteren fortsetter å lytte til deg selv mens du tar opp.</string>
 </resources>
