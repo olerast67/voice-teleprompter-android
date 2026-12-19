@@ -1,0 +1,3 @@
+- Interface in Romanian, Norwegian Bokmål, Japanese and Traditional Chinese.
+- Position and style codes from SRT subtitles no longer get into the script.
+- TalkBack announces the countdown, errors and the status of the window over apps.

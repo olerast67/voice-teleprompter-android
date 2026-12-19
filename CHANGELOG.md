@@ -4,6 +4,12 @@ All notable changes to Suflyor. Versions follow `versionName` in `app/build.grad
 
 ## Unreleased
 
+## 0.29 — 2026-12-20
+
+- **Interface in four more languages:** Romanian, thanks to @maiaextenda (#180); Norwegian Bokmål, Japanese and Traditional Chinese, thanks to @stelle-w (#200, #188, #189). The menus are now in 19 languages.
+- Position and style codes in SRT files, such as `{\an8}` and `{\i1}`, no longer get into the script. Thanks to @gezerui888 (#201).
+- TalkBack announces the countdown, errors on the rehearsal screen and the status of the window over apps. Thanks to @FayazNoor (#181).
+- For developers: six entries left the lint baseline. Thanks to @gunaselvib859 (#179).
 - For developers: an APK built on a computer with the Android NDK is now the same as the one from GitHub. Before, `libonnxruntime.so` differed in its section name table.
 
 ## 0.28 — 2026-12-18
