@@ -18,4 +18,6 @@
     <locale android:name="bn" />
     <locale android:name="ro" />
     <locale android:name="zh-TW" />
+    <locale android:name="ja" />
+    <locale android:name="nb" />
 </locale-config>
