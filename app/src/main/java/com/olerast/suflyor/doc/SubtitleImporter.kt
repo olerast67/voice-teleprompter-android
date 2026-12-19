@@ -7,6 +7,7 @@ object SubtitleImporter {
     private val TIMING = Regex("""$TIME[ \t]*-->[ \t]*$TIME(?:[ \t].*)?""")
     private val METADATA = Regex("""NOTE(?:[ \t].*)?|STYLE|REGION""")
     private val TAG = Regex("""</?[a-zA-Z][^<>]*>|<$TIME>""")
+    private val SRT_OVERRIDE = Regex("""\{\\[^{}]*\}""")
 
     fun hasWebVttHeader(bytes: ByteArray): Boolean {
         // At most a UTF-8 BOM, "WEBVTT" and one delimiter.
@@ -39,8 +40,9 @@ object SubtitleImporter {
                     inCue = true
                 }
                 inCue -> {
+                    val cueText = if (format == "SRT") SRT_OVERRIDE.replace(line, "") else line
                     cue.append(" ")
-                    cue.append(HtmlImporter.decode(TAG.replace(line, "")))
+                    cue.append(HtmlImporter.decode(TAG.replace(cueText, "")))
                 }
             }
         }
