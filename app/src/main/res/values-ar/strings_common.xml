@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">رجوع</string>
+    <string name="common_cd_restart">العودة للبداية</string>
+    <string name="common_cd_line_back">السطر السابق</string>
+    <string name="common_cd_line_forward">السطر التالي</string>
+    <string name="common_cd_pause">إيقاف مؤقت</string>
+    <string name="common_cd_resume">استئناف</string>
+    <string name="common_cd_scroll_mode">وضع التمرير: صوت، سرعة أو صوت</string>
+    <string name="common_cancel">إلغاء</string>
+    <string name="common_delete">حذف</string>
+    <string name="common_untitled">بدون عنوان</string>
+
+    <plurals name="words_count">
+        <item quantity="zero">%d كلمة</item>
+        <item quantity="one">%d كلمة</item>
+        <item quantity="two">%d كلمتين</item>
+        <item quantity="few">%d كلمات</item>
+        <item quantity="many">%d كلمة</item>
+        <item quantity="other">%d كلمة</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">نص</string>
+    <string name="format_sample">مدمج</string>
+
+    <string name="key_action_pause">إيقاف مؤقت / استئناف</string>
+    <string name="key_action_back">السطر السابق</string>
+    <string name="key_action_forward">السطر التالي</string>
+    <string name="key_action_restart">العودة للبداية</string>
+    <string name="camera_target_camera">كاميرا</string>
+    <string name="camera_target_window_only">نافذة فقط</string>
+
+    <string name="start_problem_no_host">شغل خدمة الوصول Suflyor أو اسمح بالظهور فوق التطبيقات الأخرى</string>
+    <string name="start_problem_window_failed">تعذر عرض نافذة Suflyor. تحقق من خدمة الوصول Suflyor.</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">تلقائي</string>
+
+    <!-- Script sections (by headings) and the choice of microphone. -->
+    <string name="sections_title">أقسام</string>
+    <string name="sections_chip">أقسام %1$d/%2$d</string>
+    <string name="section_filmed">مصور</string>
+    <string name="sections_clear">مسح العلامات</string>
+    <string name="key_action_next_section">القسم التالي</string>
+    <string name="key_action_previous_section">بداية القسم / القسم السابق</string>
+    <string name="mic_chip">ميكروفون: %1$s</string>
+    <string name="mic_phone">هاتف</string>
+    <string name="mic_wired">سماعة سلكية</string>
+    <string name="mic_usb">ميكروفون USB</string>
+    <string name="mic_bluetooth">سماعة بلوتوث</string>
+    <string name="mic_not_connected">%1$s (غير متصل)</string>
+    <string name="common_undo">تراجع</string>
+    <string name="common_copied">تم النسخ</string>
+    <string name="script_copy_text">نسخ النص</string>
+    <plurals name="library_deleted">
+        <item quantity="zero">تم حذف سيناريو</item>
+        <item quantity="one">تم حذف سيناريو</item>
+        <item quantity="two">تم حذف سيناريوهين</item>
+        <item quantity="few">تم حذف %1$d سيناريوهات</item>
+        <item quantity="many">تم حذف %1$d سيناريو</item>
+        <item quantity="other">تم حذف %1$d سيناريو</item>
+    </plurals>
+</resources>

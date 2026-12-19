@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">سيناريوهات من بوت Telegram</string>
+    <string name="telegram_about">السيناريوهات المرسلة إلى %1$s تأتي عبر الخادم %2$s. يحذف السيناريو بمجرد أن كل هاتف متصل أخذه، بعد 7 أيام على الأكثر.</string>
+    <string name="telegram_connect">اتصل بـ Telegram</string>
+    <string name="telegram_open">افتح Telegram</string>
+    <string name="telegram_code">Telegram على جهاز آخر: أرسل للبوت /link %1$s</string>
+    <string name="telegram_working">جاري الاتصال بالخادم</string>
+    <string name="telegram_connected">متصّل: %1$s</string>
+    <string name="telegram_disconnect">قطع الاتصال</string>
+    <string name="telegram_offline">لا يوجد اتصال إنترنت</string>
+    <string name="telegram_server_down">الخادم لا يستجيب</string>
+    <string name="telegram_busy">طلبات كثيرة جداً، جاري المحاولة مرة أخرى خلال دقيقة</string>
+    <string name="telegram_unlinked">تم قطع الاتصال في Telegram</string>
+    <string name="telegram_received">من Telegram: “%1$s”</string>
+    <string name="telegram_import_failed">“%1$s” من Telegram لم يفتح: %2$s</string>
+    <string name="chat_sent">تم الإرسال</string>
+    <string name="send_chat">أرسل إلى Telegram</string>
+    <string name="telegram_background">سيناريوهات Telegram</string>
+    <string name="telegram_background_check">تحقق من السيناريوهات أثناء إغلاق التطبيق</string>
+    <string name="telegram_send_rejected">الخادم لم يقبل السيناريو</string>
+</resources>

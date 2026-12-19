@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">الملف فارغ</string>
+    <string name="import_error_file_too_big">حجم الملف أكثر من %1$d ميجابايت. هل هو حقاً سيناريو؟</string>
+    <string name="import_error_text_file_too_big">ملف النص هذا كبير جداً لسيناريو</string>
+    <string name="import_error_legacy_doc">تنسيق .doc القديم (Word 97–2003) غير مدعوم. احفظ الملف كـ .docx أو .pdf.</string>
+    <string name="import_error_encrypted">المستند محمي بكلمة مرور. أزل كلمة المرور وافتحه مرة أخرى.</string>
+    <string name="import_error_unknown_zip">هذا أرشيف، لكن ليس ملف DOCX أو ODT</string>
+    <string name="import_error_no_text">لم يتم العثور على نص في الملف</string>
+    <string name="import_error_not_text">هذا ليس ملف نص</string>
+    <string name="import_error_pasted_too_long">النص طويل جداً لسيناريو</string>
+    <string name="import_error_text_too_long_count">النص طويل جداً: %1$dK حرف. Suflyor يقبل حتى %2$dK.</string>
+    <string name="import_error_text_too_long_max">النص طويل جداً: Suflyor يقبل حتى %1$dK حرف.</string>
+    <string name="import_error_not_rtf">هذا ليس ملف RTF</string>
+    <string name="import_error_zip_too_many_files">الأرشيف يحتوي على عدد كبير جداً من الملفات</string>
+    <string name="import_error_zip_too_large">الأرشيف يفك ضغطه لبيانات كثيرة جداً</string>
+    <string name="import_error_unsafe">المستند تالف أو غير آمن</string>
+    <string name="import_error_not_docx">لا يوجد word/document.xml بالداخل. هذا ليس مستند Word</string>
+    <string name="import_error_not_odt">لا يوجد content.xml بالداخل. هذا ليس مستند ODT</string>
+    <string name="import_error_pdf_unsupported">إصدار Android هذا لا يستطيع قراءة نصوص PDF بعد. افتح ملف DOCX أو TXT بدلاً من ذلك.</string>
+    <string name="import_error_pdf_password">PDF محمي بكلمة مرور</string>
+    <string name="import_error_pdf_scan">هذا PDF ليس له طبقة نص. يبدو كمسح ضوئي. دعم المسح سيأتي لاحقاً.</string>
+    <string name="import_error_open_failed">تعذر فتح الملف</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">تعذر قراءة الملف: %1$s</string>
+    <string name="import_error_generic">فشل الاستيراد</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">تم إعادة بناء الفقرات من أسطر PDF. تحقق كيف تم تقسيم النص.</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">المستند يحتوي على جدول: خلاياه تظهر بالترتيب كنص عادي.</item>
+        <item quantity="other">المستند يحتوي على %1$d جداول: خلاياها تظهر بالترتيب كنص عادي.</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">نص مشترك</string>
+    <string name="import_title_clipboard">من الحافظة</string>
+
+    <string name="import_opening">جاري الفتح…</string>
+    <string name="import_nothing">لا شيء للاستيراد</string>
+    <string name="import_clipboard_empty">لا يوجد نص في الحافظة</string>
+
+    <string name="main_mic_blocked">الميكروفون محظور. شغله في أذونات التطبيق</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">تعذر فتح %1$s</string>
+    <string name="main_no_words">لا توجد كلمات في النص</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">تحرير</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
+    <string name="script_setup_mic">اسمح للميكروفون حتى يسمعك Suflyor</string>
+    <string name="script_setup_a11y">شغل خدمة Suflyor في إمكانية الوصول. وإلا لن يسمعك Suflyor أثناء التسجيل</string>
+    <string name="script_action_overlay">Suflyor فوق تطبيق</string>
+    <string name="script_launch_other">أخرى</string>
+    <string name="script_action_rehearse">تمرين</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">نموذج</string>
+    <string name="sample_script"># سيناريو نموذجي\n\nمرحباً! اليوم سأريك كيف يتبع هذا الملقن الصوتي صوتك ويمرر النص تلقائياً، فلا تضطر أبداً لملاحقته.\n\n**اقرأ بضعة أسطر**، انظر للكاميرا، ثم ألق نظرة على النص. إذا زللت وبدأت جملة من جديد، يقفز النص للبداية حيث بدأت الجملة.\n\n[توقف، ابتسامة] وإذا صرت صامتاً، النص ببساطة ينتظر你.\n\nالآن جرب قراءة هذه الفقرة فوق الكاميرا، إنستغرام أو تيك توك. الملقن يستمر بسماعك حتى وأنت تسجل.</string>
+</resources>
