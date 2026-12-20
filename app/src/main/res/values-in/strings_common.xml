@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens and the floating window. -->
+<resources>
+    <string name="common_cd_back">Kembali</string>
+    <string name="common_cd_restart">Kembali ke awal</string>
+    <string name="common_cd_line_back">Baris sebelumnya</string>
+    <string name="common_cd_line_forward">Baris berikutnya</string>
+    <string name="common_cd_pause">Jeda</string>
+    <string name="common_cd_resume">Lanjutkan</string>
+    <string name="common_cd_scroll_mode">Mode geser layar: suara, kecepatan, atau bunyi</string>
+    <string name="common_cancel">Batal</string>
+    <string name="common_delete">Hapus</string>
+    <string name="common_untitled">Tanpa judul</string>
+
+    <plurals name="words_count">
+        <item quantity="other">%d kata</item>
+    </plurals>
+
+    <!-- Script formats saved as codes (TEXT, SAMPLE); file formats (DOCX, PDF, …) are shown as they are. -->
+    <string name="format_typed">teks</string>
+    <string name="format_sample">bawaan</string>
+
+    <string name="key_action_pause">Jeda / lanjutkan</string>
+    <string name="key_action_back">Baris sebelumnya</string>
+    <string name="key_action_forward">Baris berikutnya</string>
+    <string name="key_action_restart">Kembali ke awal</string>
+    <string name="camera_target_camera">Kamera</string>
+    <string name="camera_target_window_only">Hanya jendela</string>
+
+    <string name="start_problem_no_host">Aktifkan layanan aksesibilitas Suflyor atau izinkan tampil di atas aplikasi lain</string>
+    <string name="start_problem_window_failed">Tidak dapat menampilkan jendela Suflyor. Periksa layanan aksesibilitas Suflyor.</string>
+
+    <!-- Speech language: which recognizer listens. Language names are written in their own language. -->
+    <string name="speech_lang_auto">Otomatis</string>
+
+    <!-- Script sections (by headings) and the choice of microphone. -->
+    <string name="sections_title">Bagian</string>
+    <string name="sections_chip">Bagian %1$d/%2$d</string>
+    <string name="section_filmed">Sudah direkam</string>
+    <string name="sections_clear">Hapus tanda</string>
+    <string name="key_action_next_section">Bagian berikutnya</string>
+    <string name="key_action_previous_section">Awal bagian / bagian sebelumnya</string>
+    <string name="mic_chip">Mikrofon: %1$s</string>
+    <string name="mic_phone">Ponsel</string>
+    <string name="mic_wired">Headset kabel</string>
+    <string name="mic_usb">Mikrofon USB</string>
+    <string name="mic_bluetooth">Headset Bluetooth</string>
+    <string name="mic_not_connected">%1$s (tidak terhubung)</string>
+    <string name="common_undo">Urungkan</string>
+    <string name="common_copied">Disalin</string>
+    <string name="script_copy_text">Salin teks</string>
+    <plurals name="library_deleted">
+        <item quantity="other">%1$d skrip dihapus</item>
+    </plurals>
+</resources>

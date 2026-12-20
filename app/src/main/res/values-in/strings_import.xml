@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">File ini kosong</string>
+    <string name="import_error_file_too_big">Ukuran file lebih dari %1$d MB. Apakah ini benar-benar skrip?</string>
+    <string name="import_error_text_file_too_big">File teks ini terlalu besar untuk sebuah skrip</string>
+    <string name="import_error_legacy_doc">Format .doc lama (Word 97–2003) tidak didukung. Simpan file sebagai .docx atau .pdf.</string>
+    <string name="import_error_encrypted">Dokumen ini dilindungi kata sandi. Hapus kata sandinya, lalu buka lagi.</string>
+    <string name="import_error_unknown_zip">Ini file arsip, tetapi bukan file DOCX atau ODT</string>
+    <string name="import_error_no_text">Tidak menemukan teks di dalam file</string>
+    <string name="import_error_not_text">Ini bukan file teks</string>
+    <string name="import_error_pasted_too_long">Teks ini terlalu panjang untuk sebuah skrip</string>
+    <string name="import_error_text_too_long_count">Teks terlalu panjang: %1$d rb karakter. Suflyor menerima hingga %2$d rb.</string>
+    <string name="import_error_text_too_long_max">Teks terlalu panjang: Suflyor menerima hingga %1$d rb karakter.</string>
+    <string name="import_error_not_rtf">Ini bukan file RTF</string>
+    <string name="import_error_zip_too_many_files">Arsip ini berisi terlalu banyak file</string>
+    <string name="import_error_zip_too_large">Isi arsip ini terlalu besar setelah diekstrak</string>
+    <string name="import_error_unsafe">Dokumen ini rusak atau tidak aman</string>
+    <string name="import_error_not_docx">Tidak ada word/document.xml di dalamnya. Ini bukan dokumen Word</string>
+    <string name="import_error_not_odt">Tidak ada content.xml di dalamnya. Ini bukan dokumen ODT</string>
+    <string name="import_error_pdf_unsupported">Versi Android ini belum bisa membaca teks PDF. Buka file DOCX atau TXT saja.</string>
+    <string name="import_error_pdf_password">PDF ini dilindungi kata sandi</string>
+    <string name="import_error_pdf_scan">PDF ini tidak memiliki lapisan teks. Sepertinya ini hasil scan. Dukungan untuk hasil scan akan tersedia nanti.</string>
+    <string name="import_error_open_failed">Tidak dapat membuka file</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">Tidak dapat membaca file: %1$s</string>
+    <string name="import_error_generic">Gagal mengimpor</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">Paragraf disusun ulang dari baris-baris PDF. Periksa cara teksnya dipisah.</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="other">Dokumen ini memiliki %1$d tabel: isi selnya ditampilkan berurutan sebagai teks biasa.</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">Teks yang dibagikan</string>
+    <string name="import_title_clipboard">Dari papan klip</string>
+
+    <string name="import_opening">Membuka…</string>
+    <string name="import_nothing">Tidak ada yang bisa diimpor</string>
+    <string name="import_clipboard_empty">Tidak ada teks di papan klip</string>
+
+    <string name="main_mic_blocked">Mikrofon diblokir. Aktifkan di izin aplikasi</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">Tidak dapat membuka %1$s</string>
+    <string name="main_no_words">Tidak ada kata di dalam teks</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">Edit</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
+    <string name="script_setup_mic">Izinkan mikrofon agar Suflyor bisa mendengar Anda</string>
+    <string name="script_setup_a11y">Aktifkan layanan Suflyor di Aksesibilitas. Tanpa itu, Suflyor tidak bisa mendengar Anda saat merekam</string>
+    <string name="script_action_overlay">Suflyor di atas aplikasi</string>
+    <string name="script_launch_other">Lainnya</string>
+    <string name="script_action_rehearse">Latihan</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">Contoh</string>
+    <string name="sample_script"># Contoh skrip\n\nHalo! Hari ini saya akan menunjukkan bagaimana teleprompter ini mengikuti suara Anda dan teks bergeser dengan sendirinya, jadi Anda tidak perlu mengejarnya.\n\n**Bacalah beberapa baris**, tatap kamera, lalu lirik kembali teksnya. Kalau Anda salah ucap dan mengulang kalimat, teks akan melompat kembali ke awal kalimat itu.\n\n[Jeda, senyum] Dan jika Anda diam, teks akan menunggu Anda.\n\nSekarang baca paragraf ini di atas kamera, Instagram, atau TikTok. Teleprompter tetap mendengarkan Anda bahkan saat Anda merekam.</string>
+</resources>
