@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App screens: library, editor, rehearsal, settings, log. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Library -->
+    <string name="library_title">Skrip</string>
+    <string name="library_search_hint">Cari</string>
+    <string name="library_search_empty">Tidak ditemukan</string>
+    <string name="library_empty">Belum ada skrip.</string>
+    <string name="library_cd_add">Tambah skrip</string>
+    <string name="library_add_title">Skrip baru</string>
+    <string name="library_add_file">Buka file</string>
+    <string name="library_add_paste">Tempel dari papan klip</string>
+    <string name="library_add_paste_hint">Teks yang disalin dari aplikasi mana pun</string>
+    <string name="library_add_write">Tulis</string>
+    <string name="library_add_write_hint">Ketik atau tempel teks Anda sendiri</string>
+    <string name="library_setup_title">Siapkan perekaman saat aplikasi lain terbuka</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d dari %2$d selesai: memerlukan mikrofon dan layanan Suflyor</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">Skrip baru</string>
+    <string name="editor_title_edit">Edit skrip</string>
+    <string name="editor_action_done">Selesai</string>
+    <string name="editor_discard_title">Buang perubahan yang belum disimpan?</string>
+    <string name="editor_action_discard">Buang</string>
+    <string name="editor_keep_editing">Lanjutkan mengedit</string>
+    <string name="editor_hint_title">Judul</string>
+    <string name="editor_hint_text">Tempel atau ketik teks Anda. Mulai setiap paragraf di baris baru.</string>
+    <string name="editor_syntax_help">**tebal**: penekanan; # judul; [catatan]: ditampilkan, tetapi tidak dibaca</string>
+
+    <!-- Rehearsal: status next to the level meter -->
+    <string name="rehearsal_status_starting">memulai…</string>
+    <string name="rehearsal_status_idle">tidak mendengarkan</string>
+    <string name="rehearsal_status_paused">dijeda</string>
+    <string name="rehearsal_status_auto">kecepatan %1$d wpm</string>
+    <string name="rehearsal_status_mic_busy">aplikasi lain sedang menggunakan mikrofon</string>
+    <string name="rehearsal_status_fallback">suara Anda tidak terdengar; teks tetap berjalan sendiri</string>
+    <string name="rehearsal_status_listening">mendengarkan</string>
+
+    <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
+    <string name="journal_title">Log</string>
+    <string name="journal_clip_label">Log Suflyor</string>
+    <string name="journal_toast_copied">Log disalin</string>
+    <string name="journal_cd_copy">Salin</string>
+    <string name="journal_share_title">Kirim log</string>
+    <string name="journal_cd_share">Bagikan</string>
+    <string name="journal_cd_clear">Hapus</string>
+    <string name="journal_confirm_clear">Hapus log?</string>
+
+    <!-- −/+ buttons of a setting; %1$s is the setting's name -->
+    <string name="stepper_cd_decrease">Kurangi %1$s</string>
+    <string name="stepper_cd_increase">Tambah %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_action_allow">Izinkan</string>
+    <string name="settings_action_open">Buka</string>
+
+    <string name="settings_section_readiness">Siap digunakan saat aplikasi lain terbuka</string>
+    <string name="settings_mic_title">Mikrofon</string>
+    <!-- Quotes the choice in Android's own permission dialog. -->
+    <string name="settings_mic_hint">Pilihan terbaik: “Saat aplikasi digunakan”</string>
+    <string name="settings_a11y_title">Layanan aksesibilitas Suflyor</string>
+    <string name="settings_a11y_not_running">Aktif tetapi tidak berjalan. Matikan lalu nyalakan lagi</string>
+    <string name="settings_a11y_hint">Tanpa layanan ini, Android membisukan mikrofon saat aplikasi lain merekam video</string>
+    <!-- %1$s is the app name as Android lists it. -->
+    <string name="settings_a11y_restricted">Jika tombolnya berwarna abu-abu: Pengaturan → Aplikasi → %1$s → ⋮ → “Izinkan pengaturan terbatas”.</string>
+    <string name="settings_app_info">Info aplikasi</string>
+    <string name="settings_notifications_title">Notifikasi</string>
+    <string name="settings_notifications_hint">Ikon akan muncul di panel notifikasi saat Suflyor mendengarkan, dilengkapi tombol Stop</string>
+
+    <string name="settings_section_voice">Ikuti suara</string>
+    <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
+    <string name="settings_speech_lang_auto_hint">Otomatis memilih dari teks skrip, saat ini: %1$s</string>
+    <string name="settings_speech_lang_name_ru">Rusia</string>
+    <string name="settings_speech_lang_name_en">Inggris</string>
+    <string name="settings_speech_lang_name_tr">Turki</string>
+    <string name="settings_lead_title">Baca ke depan</string>
+    <plurals name="settings_lead_value">
+        <item quantity="other">%d kata</item>
+    </plurals>
+    <string name="settings_lead_hint">Mengatur berapa banyak kata yang ditampilkan di depan kata yang sedang Anda ucapkan</string>
+    <string name="settings_highlight_title">Sorot kata berikutnya</string>
+    <string name="settings_highlight_hint">Jika tidak, hanya baris saat ini yang ditandai</string>
+    <string name="settings_hotwords_title">Perkuat kata dari skrip</string>
+    <string name="settings_hotwords_hint">Lebih akurat mengenali kata-kata yang jarang digunakan. Perubahan berlaku saat aplikasi dibuka kembali</string>
+
+    <string name="settings_section_text">Teks</string>
+    <string name="settings_phrase_title">Satu frasa per baris</string>
+    <string name="settings_phrase_hint">Bagi teks menjadi frasa yang bisa diucapkan dalam satu tarikan napas</string>
+    <string name="settings_max_words_title">Kata per baris</string>
+    <string name="settings_max_words_value">hingga %1$d</string>
+    <string name="settings_font_title">Ukuran teks</string>
+    <string name="settings_line_spacing_title">Spasi baris</string>
+
+    <string name="settings_section_tile">Tombol Pengaturan Cepat</string>
+    <string name="settings_tile_hint">Tarik panel notifikasi ke bawah, lalu ketuk “Suflyor”. Jendela yang menampilkan skrip saat ini akan muncul di atas aplikasi yang sedang terbuka. Ketuk lagi untuk berhenti.</string>
+    <string name="settings_tile_add">Tambahkan tombol ke Pengaturan Cepat</string>
+    <string name="settings_tile_manual">Tarik panel ke bawah sepenuhnya → ✎ (edit) → seret tombol “Suflyor” ke atas.</string>
+    <!-- Name of the tile in Android's "add tile" dialog. -->
+    <string name="settings_tile_added">Tombol ditambahkan ke Pengaturan Cepat</string>
+    <string name="settings_tile_already_added">Tombol sudah ada di Pengaturan Cepat</string>
+
+    <string name="settings_section_keys">Remote dan tombol</string>
+    <string name="settings_keys_title">Kendalikan dengan tombol</string>
+    <string name="settings_keys_hint">Tombol volume, remote Bluetooth, remote cincin, dan keyboard tersedia di jendela pop-up maupun teleprompter layar penuh</string>
+    <string name="settings_volume_keys_title">Tombol volume juga</string>
+    <string name="settings_volume_keys_hint">Matikan jika remote Anda memulai rekaman kamera dengan tombol volume</string>
+    <string name="settings_key_waiting">Tekan tombol di remote…</string>
+    <string name="settings_key_none">belum ditetapkan</string>
+    <string name="settings_key_assign">Tetapkan</string>
+    <string name="settings_keys_reset">Kembalikan tombol ke pengaturan awal</string>
+
+    <string name="settings_section_overlay">Jendela pop-up</string>
+    <string name="settings_rotate_title">Putar ponsel untuk merekam dalam mode lanskap</string>
+    <string name="settings_rotate_hint">Ponsel dalam posisi miring: teks berpindah ke dekat lensa dan ikut berputar</string>
+    <string name="settings_lines_title">Baris di jendela</string>
+    <string name="settings_side_width_title">Lebar jendela saat miring</string>
+    <string name="settings_margin_start_title">Margin teks kiri</string>
+    <string name="settings_margin_end_title">Margin teks kanan</string>
+    <string name="settings_opacity_title">Opasitas latar</string>
+    <string name="settings_opacity_hint">Semakin rendah, semakin terlihat diri Anda melalui jendela</string>
+    <string name="settings_diag_title">Diagnostik di jendela</string>
+    <string name="settings_diag_hint">Apa yang didengar Suflyor dan aplikasi lain yang sedang merekam audio</string>
+
+    <string name="settings_section_autoscroll">Menggeser layar tanpa suara</string>
+    <string name="settings_wpm_title">Kecepatan</string>
+    <string name="settings_wpm_hint">Kata per menit (wpm): untuk geser layar otomatis dan memperkirakan durasi</string>
+    <string name="settings_countdown_title">Hitung mundur sebelum mulai</string>
+    <string name="settings_countdown_off">nonaktif</string>
+    <string name="settings_countdown_value">%1$d dtk</string>
+    <string name="settings_countdown_hint" tools:ignore="TypographyDashes">3-2-1 sebelum geser layar otomatis dimulai</string>
+
+    <string name="settings_section_mic">Mikrofon</string>
+    <string name="settings_audio_source">Sumber audio</string>
+    <string name="settings_source_speech">Ucapan</string>
+    <string name="settings_source_standard">Standar</string>
+    <string name="settings_source_raw">Tanpa pemrosesan</string>
+    <string name="settings_sample_rate">Frekuensi sampel</string>
+    <string name="settings_rate_khz">%1$d kHz</string>
+
+    <string name="settings_section_help">Bantu proyek ini</string>
+    <string name="settings_sum_help">Uji di ponsel, terjemahan, tugas</string>
+    <string name="settings_section_about">Tentang</string>
+    <!-- Android 13+ only: opens the system per-app language screen. -->
+    <string name="settings_language_title">Bahasa aplikasi</string>
+    <!-- The language this file is in: shows which translation the app uses now. -->
+    <string name="settings_language_value">Bahasa Indonesia</string>
+    <string name="settings_log_hint">Apa yang terjadi pada mikrofon dan pengenalan suara</string>
+    <string name="settings_about_version">Suflyor %1$s, pengenalan suara: sherpa-onnx</string>
+    <string name="settings_about_models">Model suara bawaan: alphacep (Rusia) dan icefall LibriSpeech (Inggris) berlisensi Apache-2.0, serta seda-v0.2-tiny oleh atasoglu (Turki) berlisensi CC BY-SA 4.0.</string>
+    <string name="rehearsal_status_error">error, lihat di bawah</string>
+    <string name="rehearsal_status_sound">saat Anda bicara, %1$d wpm</string>
+    <string name="library_save_failed">Tidak dapat menyimpan skrip: %1$s</string>
+    <string name="script_copy_title">%1$s (salinan)</string>
+    <string name="script_cd_share">Bagikan teks</string>
+    <string name="script_cd_duplicate">Duplikat</string>
+    <string name="script_share_title">Kirim skrip</string>
+    <string name="backup_saved">Skrip disimpan ke arsip: %1$d</string>
+    <string name="backup_failed">Tidak dapat menyimpan arsip: %1$s</string>
+    <string name="backup_restored">Skrip dipulihkan: %1$d.</string>
+    <string name="backup_skipped">Dilewati (kosong atau terlalu panjang): %1$d.</string>
+    <string name="backup_duplicates">Duplikat dilewati: %1$d.</string>
+    <string name="backup_write_failed">Gagal disimpan: %1$d.</string>
+    <string name="settings_section_fullscreen">Teleprompter layar penuh</string>
+    <string name="settings_mirror_title">Teks dicerminkan</string>
+    <string name="settings_section_scripts">Skrip</string>
+    <string name="settings_backup_title">Simpan semua skrip</string>
+    <string name="settings_backup_hint">File zip berisi satu file Markdown per skrip: untuk ponsel baru atau instal ulang</string>
+    <string name="settings_restore_title">Pulihkan dari arsip</string>
+    <string name="settings_restore_hint">Menambahkan skrip dari zip tersebut; skrip yang sudah ada tetap disimpan</string>
+    <string name="settings_link_site">Situs web</string>
+    <string name="settings_link_code">Kode sumber</string>
+    <string name="settings_link_licenses">Lisensi</string>
+    <string name="settings_link_licenses_hint">Pengenalan suara, model, dan pustaka</string>
+    <string name="settings_link_issue">Laporkan masalah</string>
+    <string name="settings_link_issue_hint">Di GitHub; lampirkan log dari Pengaturan, Tentang, Log, Bagikan</string>
+    <string name="settings_link_phone_report">Laporkan cara kerjanya di ponsel Anda</string>
+    <string name="settings_link_phone_report_hint">Formulir GitHub yang sudah terisi model ponsel dan versi Android ini</string>
+    <string name="settings_link_translate">Terjemahkan Suflyor</string>
+    <string name="settings_link_translate_hint">Ke bahasa Anda, di GitHub; teksnya bisa diedit langsung di browser</string>
+    <string name="settings_link_tasks">Bantu kodenya</string>
+    <string name="settings_link_tasks_hint">Tugas untuk kontributor baru di GitHub</string>
+    <string name="settings_link_donate">Dukung proyek ini</string>
+    <string name="settings_link_donate_hint">Boosty, kripto: donasi membiayai bahasa baru dan ponsel untuk pengujian</string>
+    <string name="settings_about_license">Perangkat lunak bebas dengan lisensi GPL-3.0, disediakan tanpa jaminan.</string>
+    <string name="editor_stats">%1$s, ≈%2$s pada %3$d wpm</string>
+    <string name="journal_crash_title">Penggunaan terakhir berakhir dengan crash</string>
+    <string name="journal_crash_hint">Laporan disimpan di ponsel ini. Ucapan yang dikenali, nama aplikasi, dan judul skrip tidak termasuk di dalamnya.</string>
+    <string name="journal_crash_share">Bagikan laporan</string>
+    <string name="settings_section_advanced">Untuk pengguna mahir</string>
+    <string name="settings_sum_ready_all">Semua sudah siap</string>
+    <string name="settings_sum_ready_part">Selesai %1$d dari %2$d: ketuk untuk menyelesaikan</string>
+    <string name="settings_sum_overlay">Baris: %1$d, teks %2$d, latar %3$d%%</string>
+    <string name="settings_sum_fullscreen">Teks %1$d, mirror: %2$s</string>
+    <string name="settings_sum_voice">Bahasa ucapan: %1$s</string>
+    <string name="settings_sum_timed">%1$d wpm, hitung mundur: %2$s</string>
+    <string name="settings_sum_text_phrases">Frasa hingga %1$d kata</string>
+    <string name="settings_sum_text_paragraphs">Paragraf sesuai teks</string>
+    <string name="settings_sum_keys_on">Aktif</string>
+    <string name="settings_sum_keys_off">Nonaktif</string>
+    <string name="settings_sum_scripts">Simpan semua ke arsip atau pulihkan</string>
+    <string name="settings_sum_advanced">Sumber dan laju mikrofon, baris diagnostik</string>
+    <string name="settings_sum_about">Versi %1$s, log, tautan</string>
+    <string name="settings_overlay_page_hint">Hal yang sama bisa diubah langsung di jendela pop-up dengan tombol Aa.</string>
+    <string name="settings_fullscreen_page_hint">Layar latihan: untuk berlatih, atau untuk ponsel di bawah kaca teleprompter. Pengaturan yang sama ada di Tampilan pada layar latihan.</string>
+    <string name="settings_mirror_pick_hint">Pilih yang membuat teks terbaca dengan benar di kaca.</string>
+    <string name="settings_speech_lang_default_title">Bahasa ucapan bawaan</string>
+    <string name="settings_speech_lang_default_hint">Untuk skrip yang bahasanya belum dipilih di layar skrip.</string>
+    <string name="settings_timed_page_hint">Untuk mode Kecepatan dan Bunyi serta perkiraan durasi. Kecepatan juga bisa diubah di layar skrip dan di jendela.</string>
+    <string name="settings_scripts_page_hint">Hal yang sama ada di menu ⋮ pada daftar skrip.</string>
+    <string name="mirror_off">Nonaktif</string>
+    <string name="mirror_horizontal">Horizontal</string>
+    <string name="mirror_vertical">Vertikal</string>
+    <string name="mirror_both">Keduanya</string>
+    <string name="speed_value">%1$d wpm</string>
+    <string name="script_lang_chip">Ucapan: %1$s</string>
+    <string name="script_lang_sheet_title">Bahasa ucapan skrip ini</string>
+    <string name="script_lang_sheet_hint">Model suara bahasa ini yang mendengarkan, dan kata-katanya dicocokkan serta dihitung menurut aturan bahasa tersebut.</string>
+    <string name="script_lang_follow">Sesuai Pengaturan (saat ini %1$s)</string>
+    <string name="script_speed_sheet_title">Kecepatan tanpa suara</string>
+    <string name="script_speed_sheet_hint">Untuk mode Kecepatan dan Bunyi serta perkiraan durasi.</string>
+    <string name="library_cd_menu">Lainnya</string>
+    <string name="library_add_archive">Dari cadangan</string>
+    <string name="library_add_archive_hint">Zip yang disimpan lewat “Simpan semua skrip”</string>
+    <string name="rehearsal_view">Tampilan</string>
+    <string name="rehearsal_hide_controls">Sembunyikan kontrol</string>
+    <string name="rehearsal_show_controls">Tampilkan kontrol</string>
+    <string name="scroll_mode_voice">Suara</string>
+    <string name="scroll_mode_auto">Kecepatan</string>
+    <string name="scroll_mode_sound">Bunyi</string>
+    <string name="speed_unit">kata per menit (wpm)</string>
+
+    <!-- Speech packs -->
+    <string name="settings_packs_title">Bahasa ucapan</string>
+    <string name="settings_packs_hint">Bahasa Rusia, Inggris, dan Turki sudah tersedia di dalam aplikasi. Bahasa lain perlu diunduh sekali: browser menyimpan paketnya, lalu ketuk “Instal paket yang diunduh” dan pilih filenya, atau buka file itu dengan Suflyor dari folder unduhan. Suflyor sendiri tidak punya akses internet.</string>
+    <string name="settings_pack_installed">Terinstal, %1$s</string>
+    <string name="settings_pack_not_installed">Belum terinstal, unduhan %1$s</string>
+    <string name="settings_pack_update">Versi baru, unduh %1$s</string>
+    <string name="settings_pack_download">Unduh</string>
+    <string name="settings_pack_delete">Hapus</string>
+    <string name="settings_pack_confirm_delete">Hapus paket suara %1$s (%2$s)?</string>
+    <string name="pack_delete_failed">Tidak bisa menghapus paket suara %1$s.</string>
+    <string name="settings_pack_install_file">Instal paket yang diunduh</string>
+    <string name="settings_pack_installing">Menginstal paket… %1$s</string>
+    <string name="settings_pack_downloading">Mengunduh… %1$s dari %2$s</string>
+    <string name="settings_update_title">Cek pembaruan</string>
+    <string name="settings_update_installed">Terinstal: %1$s</string>
+    <string name="settings_update_checking">Memeriksa GitHub…</string>
+    <string name="settings_update_latest">%1$s adalah versi terbaru</string>
+    <string name="settings_update_to">Perbarui ke %1$s</string>
+    <string name="settings_update_size">%1$s, dari GitHub</string>
+    <string name="settings_update_installing">Menginstal…</string>
+    <string name="settings_update_failed">Gagal: %1$s</string>
+    <string name="script_lang_pack_missing">perlu diunduh</string>
+    <string name="pack_installed">%1$s terinstal</string>
+    <string name="pack_unknown_file">File ini bukan paket suara Suflyor, atau unduhannya belum selesai. Unduh lagi.</string>
+    <string name="pack_no_space">Ruang penyimpanan tidak cukup: paket memerlukan %1$s</string>
+    <string name="pack_cannot_open">Tidak bisa membuka paket suara.</string>
+    <string name="pack_bad_contents">Isi paket suara tidak valid.</string>
+    <string name="pack_read_write_failed">Tidak bisa membaca atau menulis paket suara.</string>
+    <string name="pack_move_failed">Tidak bisa memindahkan paket suara ke tempatnya.</string>
+    <string name="pack_deleted">%1$s dihapus</string>
+    <string name="settings_packs_hint_online">Versi ini tidak punya model suara. Unduh paket suara bahasa yang Anda pakai untuk membaca, cukup sekali: paket ini berasal dari rilis Suflyor di GitHub dan hanya diinstal jika cocok dengan checksum yang tertanam di aplikasi.</string>
+    <string name="settings_ready_pack_hint">Butuh paket suara untuk bahasa Anda</string>
+    <string name="settings_ready_state_done">Selesai</string>
+    <string name="settings_ready_state_todo">Perlu tindakan</string>
+    <string name="library_setup_progress_online" tools:ignore="PluralsCandidate">%1$d dari %2$d selesai: butuh mikrofon, layanan Suflyor, dan paket suara</string>
+    <string name="shoot_queue">Antrean rekaman</string>
+    <string name="take_repeat">Diulang</string>
+    <string name="take_review">Tinjau rekaman</string>
+    <string name="take_skip">Dilewati</string>
+</resources>

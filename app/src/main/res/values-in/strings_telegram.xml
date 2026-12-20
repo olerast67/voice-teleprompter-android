@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Skrip dari bot Telegram</string>
+    <string name="telegram_about">Skrip yang dikirim ke %1$s melewati server %2$s. Server menghapus skrip setelah semua ponsel yang terhubung mengambilnya, paling lama setelah 7 hari.</string>
+    <string name="telegram_connect">Hubungkan Telegram</string>
+    <string name="telegram_open">Buka Telegram</string>
+    <string name="telegram_code">Telegram di perangkat lain: kirim /link %1$s ke bot</string>
+    <string name="telegram_working">Menghubungkan ke server</string>
+    <string name="telegram_connected">Terhubung: %1$s</string>
+    <string name="telegram_disconnect">Putuskan</string>
+    <string name="telegram_offline">Tidak ada koneksi internet</string>
+    <string name="telegram_server_down">Server tidak merespons</string>
+    <string name="telegram_busy">Terlalu banyak permintaan, coba lagi dalam satu menit</string>
+    <string name="telegram_unlinked">Terputus di Telegram</string>
+    <string name="telegram_received">Dari Telegram: “%1$s”</string>
+    <string name="telegram_import_failed">“%1$s” dari Telegram gagal dibuka: %2$s</string>
+    <string name="chat_sent">Terkirim</string>
+    <string name="send_chat">Kirim ke Telegram</string>
+    <string name="telegram_background">Skrip Telegram</string>
+    <string name="telegram_background_check">Periksa skrip baru saat aplikasi ditutup</string>
+    <string name="telegram_send_rejected">Server tidak menerima skrip tersebut</string>
+</resources>

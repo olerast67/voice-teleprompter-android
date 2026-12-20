@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default language; Russian lives in values-ru. Area-specific strings are in strings_*.xml. -->
+<resources>
+    <string name="app_name">Suflyor</string>
+    <string name="a11y_label">Suflyor: jendela pop-up dan suara</string>
+    <string name="a11y_description">Memungkinkan Suflyor mendengar suara Anda saat aplikasi lain merekam video, dan menampilkan teks Anda di atas kamera. Hanya bekerja selama sesi Suflyor berlangsung: layanan ini melihat aplikasi mana yang ada di layar (untuk log) dan menerima tombol volume, remote Bluetooth, dan keyboard yang diatur di Pengaturan. Layanan ini tidak membaca isi layar. Tidak ada yang dikirim ke mana pun: apa yang dilihat dan didengarnya tetap berada di ponsel Anda.</string>
+</resources>
