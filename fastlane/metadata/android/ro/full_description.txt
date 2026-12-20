@@ -1,0 +1,21 @@
+<p><b>Suflyor</b> este un teleprompter gratuit și open-source care vă ascultă. Plutește peste Instagram, TikTok sau aplicația camerei și derulează scenariul pe măsură ce vorbiți, ca să nu mai alergați după text.</p>
+
+<p><b>Vă urmărește vocea</b></p>
+<ul>
+<li>Recunoaștere a vorbirii în timp real, direct pe telefon (sherpa-onnx). Fără cloud, fără cont.</li>
+<li>Recitiți un rând și textul revine cu dvs. Săriți un paragraf și textul vă ajunge din urmă.</li>
+<li>Pauzele și vorbele din afara scenariului lasă textul pe loc.</li>
+</ul>
+
+<p><b>Plutește peste orice aplicație de cameră</b></p>
+<ul>
+<li>Ascultă în continuare în timp ce altă aplicație filmează, iar videoclipul dvs. păstrează sunetul.</li>
+<li>Textul stă chiar sub camera frontală; modul de blocare lasă atingerile să ajungă la butoanele camerei.</li>
+<li>Mod orizontal, comandă în Setări rapide, butoanele de volum și telecomenzi Bluetooth.</li>
+</ul>
+
+<p><b>Importă aproape orice</b>: TXT, Markdown, DOCX, ODT, RTF, HTML, PDF și subtitrări SRT sau WebVTT.</p>
+
+<p><b>Confidențial</b>: vorbirea este recunoscută pe telefon, iar sunetul nu părăsește niciodată telefonul. Suflyor Offline nu are permisiune de internet; Suflyor se conectează la GitHub doar când atingeți pentru a descărca un pachet de vorbire sau o actualizare, iar la serverul botului doar după ce conectați Telegram. Serviciul de accesibilitate funcționează doar în timpul unei sesiuni și nu poate citi conținutul ecranului.</p>
+
+<p>Urmărește vorbirea în 14 limbi: engleza, rusa și turca sunt incluse; portugheza, spaniola, germana, franceza, italiana, neerlandeza, suedeza, ebraica, coreeana, chineza și araba (egipteană) sunt pachete de vorbire pe care le descărcați o singură dată. Limba vorbirii este aleasă după textul scenariului. Interfața este în engleză, rusă, turcă, portugheză (Brazilia), coreeană, spaniolă, germană, franceză, italiană, suedeză, poloneză, chineză simplificată, ucraineană și română și urmează limba telefonului.</p>
