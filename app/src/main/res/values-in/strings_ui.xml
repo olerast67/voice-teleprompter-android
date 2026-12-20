@@ -9,7 +9,7 @@
     <string name="library_cd_add">Tambah skrip</string>
     <string name="library_add_title">Skrip baru</string>
     <string name="library_add_file">Buka file</string>
-    <string name="library_add_paste">Tempel dari clipboard</string>
+    <string name="library_add_paste">Tempel dari papan klip</string>
     <string name="library_add_paste_hint">Teks yang disalin dari aplikasi mana pun</string>
     <string name="library_add_write">Tulis</string>
     <string name="library_add_write_hint">Ketik atau tempel teks Anda sendiri</string>
@@ -66,7 +66,7 @@
     <string name="settings_a11y_restricted">Jika tombolnya berwarna abu-abu: Pengaturan → Aplikasi → %1$s → ⋮ → “Izinkan pengaturan terbatas”.</string>
     <string name="settings_app_info">Info aplikasi</string>
     <string name="settings_notifications_title">Notifikasi</string>
-    <string name="settings_notifications_hint">Ikon akan muncul di panel notifikasi saat Suflyor mendengarkan, dilengkapi tombol Hentikan</string>
+    <string name="settings_notifications_hint">Ikon akan muncul di panel notifikasi saat Suflyor mendengarkan, dilengkapi tombol Stop</string>
 
     <string name="settings_section_voice">Ikuti suara</string>
     <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
@@ -117,7 +117,7 @@
     <string name="settings_side_width_title">Lebar jendela saat miring</string>
     <string name="settings_margin_start_title">Margin teks kiri</string>
     <string name="settings_margin_end_title">Margin teks kanan</string>
-    <string name="settings_opacity_title">Keburaman latar</string>
+    <string name="settings_opacity_title">Opasitas latar</string>
     <string name="settings_opacity_hint">Semakin rendah, semakin terlihat diri Anda melalui jendela</string>
     <string name="settings_diag_title">Diagnostik di jendela</string>
     <string name="settings_diag_hint">Apa yang didengar Suflyor dan aplikasi lain yang sedang merekam audio</string>
@@ -139,7 +139,7 @@
     <string name="settings_rate_khz">%1$d kHz</string>
 
     <string name="settings_section_help">Bantu proyek ini</string>
-    <string name="settings_sum_help">Penguji ponsel, terjemahan, tugas</string>
+    <string name="settings_sum_help">Uji di ponsel, terjemahan, tugas</string>
     <string name="settings_section_about">Tentang</string>
     <!-- Android 13+ only: opens the system per-app language screen. -->
     <string name="settings_language_title">Bahasa aplikasi</string>
