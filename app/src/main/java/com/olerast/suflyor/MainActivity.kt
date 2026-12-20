@@ -26,7 +26,11 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.pm.ShortcutInfoCompat
+import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.core.graphics.drawable.IconCompat
 import androidx.core.net.toUri
+import com.olerast.suflyor.data.RecentScripts
 import com.olerast.suflyor.diag.DiagLog
 import com.olerast.suflyor.doc.DocumentImporter
 import com.olerast.suflyor.doc.ImportError
@@ -292,6 +296,8 @@ class MainActivity : ComponentActivity() {
             return
         }
         BackHandler(enabled = backStack.size > 1) { pop() }
+        // Every way into a script's screen counts as opening it, coming back from its editor too (a new title).
+        if (screen is Screen.Script) LaunchedEffect(screen) { pushShortcut(screen.id) }
         key(screen) {
             when (screen) {
                 Screen.Library -> LibraryScreen(
@@ -405,6 +411,45 @@ class MainActivity : ComponentActivity() {
         runCatching { startActivity(launch) }.onFailure { toast(getString(R.string.main_open_app_failed, LaunchTargets.entry(this, target)?.label.orEmpty())) }
     }
 
+    /**
+     * A long press on the app icon offers the scripts opened last (RecentScripts). The launcher keeps their order: the
+     * one opened now goes in at rank 0, and the oldest beyond the limit are taken out.
+     */
+    private fun pushShortcut(id: String) {
+        val title = app.scripts.documentOf(id)?.title?.takeIf { it.isNotBlank() } ?: getString(R.string.common_untitled)
+        runCatching {
+            val ranked = ShortcutManagerCompat.getDynamicShortcuts(this).sortedBy { it.rank }.map { it.id }
+            // Android shortens a long title to fit; the long label is used where the menu has room for it.
+            val shortcut = ShortcutInfoCompat.Builder(this, id)
+                .setShortLabel(title)
+                .setLongLabel(title)
+                .setIcon(IconCompat.createWithResource(this, R.mipmap.ic_launcher))
+                .setIntent(Intent(ACTION_SCRIPT, null, this, MainActivity::class.java).putExtra(EXTRA_SCRIPT_ID, id))
+                .setRank(0)
+                .build()
+            ShortcutManagerCompat.pushDynamicShortcut(this, shortcut)
+            ShortcutManagerCompat.removeDynamicShortcuts(this, ranked - RecentScripts.opened(ranked, id).toSet())
+        }.onFailure { DiagLog.e("Couldn't update the app icon shortcuts", it) }
+    }
+
+    /**
+     * A tap on a script's app icon shortcut does what a tap on the first app of its screen would: the prompter over
+     * the app used last. Until the setup is done only the script opens, so its setup card shows what is missing. A
+     * shortcut pinned to the home screen outlives a deleted script: then the library opens.
+     */
+    private fun openFromShortcut(id: String?) {
+        if (id == null || app.scripts.documentOf(id) == null) {
+            backStack.clear()
+            backStack.add(Screen.Library)
+            return
+        }
+        openScript(id)
+        // The same checks as the setup card on the script screen.
+        val lang = app.settings.speechLangFor(app.scripts.document)
+        if (!checkReadiness().overlayVoice || SpeechPacks.needsPack(lang) && !SpeechPacks.isInstalled(this, lang)) return
+        LaunchTargets.row(this, app.settings.launchRecent).firstOrNull()?.let { startOverlay(it.target) }
+    }
+
     private fun saveEditor(id: String?, old: ScriptDocument?, title: String, text: String) {
         val format = old?.format ?: ScriptDocument.FORMAT_TEXT
         val doc = try {
@@ -445,6 +490,11 @@ class MainActivity : ComponentActivity() {
         }
         // Relaunching the task from Recents replays the original share: do not import it a second time.
         if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        if (intent.action == ACTION_SCRIPT) {
+            if (backStack.lastOrNull() is Screen.Editor) return
+            openFromShortcut(intent.getStringExtra(EXTRA_SCRIPT_ID))
+            return
+        }
         runCatching {
             when (intent.action) {
                 Intent.ACTION_VIEW -> intent.data?.let(::importUri)
@@ -700,6 +750,8 @@ class MainActivity : ComponentActivity() {
         private const val KEY_BACK_STACK = "backStack"
         private const val EXTRA_SCREENSHOT_SCREEN = "screenshot_screen"
         private const val EXTRA_SCREENSHOT_READY = "screenshot_ready"
+        private const val ACTION_SCRIPT = "com.olerast.suflyor.SCRIPT"
+        private const val EXTRA_SCRIPT_ID = "script_id"
 
         /** PDF is offered in the picker only where the platform can extract its text. */
         private val MIME_TYPES: Array<String>
