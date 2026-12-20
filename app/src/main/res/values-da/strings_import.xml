@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Importing files and text, the main app flow, the script screen and the built-in sample. -->
+<resources>
+    <!-- Import errors (doc/ImportError, mapped in ui/Messages.kt). -->
+    <string name="import_error_empty_file">Filen er tom</string>
+    <string name="import_error_file_too_big">Filen er over %1$d MB. Er det virkelig et script?</string>
+    <string name="import_error_text_file_too_big">Denne tekstfil er for stor til et script</string>
+    <string name="import_error_legacy_doc">Det gamle .doc-format (Word 97–2003) understøttes ikke. Gem filen som .docx eller .pdf.</string>
+    <string name="import_error_encrypted">Dokumentet er beskyttet med adgangskode. Fjern adgangskoden, og åbn det igen.</string>
+    <string name="import_error_unknown_zip">Det er et arkiv, men ikke en DOCX- eller ODT-fil</string>
+    <string name="import_error_no_text">Der blev ikke fundet tekst i filen</string>
+    <string name="import_error_not_text">Det er ikke en tekstfil</string>
+    <string name="import_error_pasted_too_long">Teksten er for lang til et script</string>
+    <string name="import_error_text_too_long_count">Teksten er for lang: %1$dK tegn. Suflyor tager op til %2$dK.</string>
+    <string name="import_error_text_too_long_max">Teksten er for lang: Suflyor tager op til %1$dK tegn.</string>
+    <string name="import_error_not_rtf">Det er ikke en RTF-fil</string>
+    <string name="import_error_zip_too_many_files">Arkivet indeholder for mange filer</string>
+    <string name="import_error_zip_too_large">Arkivet fylder for meget, når det pakkes ud</string>
+    <string name="import_error_unsafe">Dokumentet er beskadiget eller usikkert</string>
+    <string name="import_error_not_docx">Der er ingen word/document.xml indeni. Det er ikke et Word-dokument</string>
+    <string name="import_error_not_odt">Der er ingen content.xml indeni. Det er ikke et ODT-dokument</string>
+    <string name="import_error_pdf_unsupported">Denne Android-version kan endnu ikke læse tekst i PDF-filer. Åbn en DOCX- eller TXT-fil i stedet.</string>
+    <string name="import_error_pdf_password">PDF-filen er beskyttet med adgangskode</string>
+    <string name="import_error_pdf_scan">Denne PDF har intet tekstlag. Den ligner en scanning. Understøttelse af scanninger kommer senere.</string>
+    <string name="import_error_open_failed">Kunne ikke åbne filen</string>
+    <!-- %1$s: the system's own error text. -->
+    <string name="import_error_read_failed">Kunne ikke læse filen: %1$s</string>
+    <string name="import_error_generic">Importen mislykkedes</string>
+
+    <!-- Import warnings, shown under the script. -->
+    <string name="import_warning_pdf_paragraphs">Afsnittene blev genopbygget ud fra PDF-filens linjer. Tjek, hvordan teksten blev delt op.</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="one">Dokumentet har en tabel: cellerne vises i rækkefølge som almindelig tekst.</item>
+        <item quantity="other">Dokumentet har %1$d tabeller: cellerne vises i rækkefølge som almindelig tekst.</item>
+    </plurals>
+
+    <!-- Default titles of imported text; saved with the script. -->
+    <string name="import_title_shared">Delt tekst</string>
+    <string name="import_title_clipboard">Fra udklipsholderen</string>
+
+    <string name="import_opening">Åbner…</string>
+    <string name="import_nothing">Intet at importere</string>
+    <string name="import_clipboard_empty">Der er ingen tekst i udklipsholderen</string>
+
+    <string name="main_mic_blocked">Mikrofonen er blokeret. Slå den til i appens tilladelser</string>
+    <!-- %1$s: the app that was to open after the window, e.g. Instagram or Camera. -->
+    <string name="main_open_app_failed">Kunne ikke åbne %1$s</string>
+    <string name="main_no_words">Der er ingen ord i teksten</string>
+
+    <!-- Script screen. -->
+    <string name="script_cd_edit">Rediger</string>
+    <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
+    <string name="script_stats">≈ %1$s, %2$s, %3$s</string>
+    <string name="script_setup_mic">Tillad mikrofonen, så Suflyor kan høre dig</string>
+    <string name="script_setup_a11y">Slå Suflyor-tjenesten til under Tilgængelighed. Ellers kan Suflyor ikke høre dig under optagelse</string>
+    <string name="script_action_overlay">Suflyor over en app</string>
+    <string name="script_launch_other">Andet</string>
+    <string name="script_action_rehearse">Øv</string>
+
+    <!--
+        Built-in sample, created once in the UI language when the library is empty. Markdown-light: # heading,
+        **bold**, [note] (shown, not read). One line with \n: the resource compiler would join wrapped lines.
+    -->
+    <string name="sample_title">Eksempel</string>
+    <string name="sample_script"># Eksempelscript\n\nHej! I dag viser jeg dig, hvordan denne teleprompter følger din stemme og ruller teksten af sig selv, så du aldrig behøver at jagte den.\n\n**Læs et par linjer**, kig ind i kameraet, og kast så et blik tilbage på teksten. Hvis du staver forkert og begynder en sætning forfra, hopper teksten tilbage til der, hvor sætningen begynder.\n\n[Pause, smil] Og hvis du bliver stille, venter teksten bare på dig.\n\nPrøv nu at læse dette afsnit højt over kameraet, Instagram eller TikTok. Prompteren bliver ved med at lytte til dig, selv mens du optager.</string>
+</resources>
