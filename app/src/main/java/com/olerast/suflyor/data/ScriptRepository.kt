@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.edit
+import androidx.core.content.pm.ShortcutManagerCompat
 import com.olerast.suflyor.App
 import com.olerast.suflyor.R
 import com.olerast.suflyor.Settings
@@ -191,6 +192,8 @@ class ScriptRepository(context: Context, private val settings: Settings) {
         AtomicFile(file(id)).delete()
         filmedPrefs.edit { remove(id) }
         setScriptFilmed(id, false)
+        // A copy pinned to the home screen can't be removed by the app: it opens the library (MainActivity).
+        ShortcutManagerCompat.removeDynamicShortcuts(appContext, listOf(id))
         items = LibraryIndex.remove(items, id, Meta::id)
         if (items.isEmpty()) add(sample())
         if (id == currentId) {
