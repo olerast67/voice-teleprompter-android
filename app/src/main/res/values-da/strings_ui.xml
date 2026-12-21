@@ -118,7 +118,7 @@
     <string name="settings_side_width_title">Vinduesbredde på tværs</string>
     <string name="settings_margin_start_title">Venstre tekstmargen</string>
     <string name="settings_margin_end_title">Højre tekstmargen</string>
-    <string name="settings_opacity_title">Baggrundens gennemsigtighed</string>
+    <string name="settings_opacity_title">Baggrundens uigennemsigtighed</string>
     <string name="settings_opacity_hint">Lavere værdi lader dig se dig selv gennem vinduet</string>
     <string name="settings_diag_title">Diagnostik i vinduet</string>
     <string name="settings_diag_hint">Hvad Suflyor hører, og hvem der ellers optager lyd</string>
@@ -154,7 +154,7 @@
     <string name="library_save_failed">Kunne ikke gemme scriptet: %1$s</string>
     <string name="script_copy_title">%1$s (kopi)</string>
     <string name="script_cd_share">Del tekst</string>
-    <string name="script_cd_duplicate">Dubletter</string>
+    <string name="script_cd_duplicate">Dupliker</string>
     <string name="script_share_title">Send script</string>
     <string name="backup_saved">Scripts gemt i arkivet: %1$d</string>
     <string name="backup_failed">Kunne ikke gemme arkivet: %1$s</string>
@@ -183,7 +183,7 @@
     <string name="settings_link_tasks_hint">Opgaver til nye bidragydere på GitHub</string>
     <string name="settings_link_donate">Støt projektet</string>
     <string name="settings_link_donate_hint">Boosty, krypto: donationer betaler for nye sprog og testtelefoner</string>
-    <string name="settings_about_license">Gratis software under GPL-3.0, leveres uden garanti.</string>
+    <string name="settings_about_license">Fri software under GPL-3.0, leveres uden garanti.</string>
     <string name="editor_stats">%1$s, ≈%2$s ved %3$d ord/min</string>
     <string name="journal_crash_title">Den sidste kørsel endte med et nedbrud</string>
     <string name="journal_crash_hint">Rapporten gemmes på denne telefon. Genkendt tale, appnavne og scripttitler er ikke med i den.</string>
