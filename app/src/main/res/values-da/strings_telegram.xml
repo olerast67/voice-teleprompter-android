@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_telegram">Telegram</string>
+    <string name="settings_sum_telegram">Scripts fra en Telegram-bot</string>
+    <string name="telegram_about">Scripts, der sendes til %1$s, går gennem serveren %2$s. Den sletter et script, når alle tilsluttede telefoner har hentet det, og senest efter 7 dage.</string>
+    <string name="telegram_connect">Tilslut Telegram</string>
+    <string name="telegram_open">Åbn Telegram</string>
+    <string name="telegram_code">Telegram på en anden enhed: send botten /link %1$s</string>
+    <string name="telegram_working">Forbinder til serveren</string>
+    <string name="telegram_connected">Tilsluttet: %1$s</string>
+    <string name="telegram_disconnect">Afbryd forbindelsen</string>
+    <string name="telegram_offline">Ingen internetforbindelse</string>
+    <string name="telegram_server_down">Serveren svarer ikke</string>
+    <string name="telegram_busy">For mange forespørgsler, prøver igen om et minut</string>
+    <string name="telegram_unlinked">Forbindelsen blev afbrudt i Telegram</string>
+    <string name="telegram_received">Fra Telegram: “%1$s”</string>
+    <string name="telegram_import_failed">“%1$s” fra Telegram kunne ikke åbnes: %2$s</string>
+    <string name="chat_sent">Sendt</string>
+    <string name="send_chat">Send til Telegram</string>
+    <string name="telegram_background">Telegram-scripts</string>
+    <string name="telegram_background_check">Tjek for scripts, mens appen er lukket</string>
+    <string name="telegram_send_rejected">Serveren accepterede ikke scriptet</string>
+</resources>
