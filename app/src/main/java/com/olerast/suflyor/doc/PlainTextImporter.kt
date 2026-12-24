@@ -5,10 +5,14 @@ import java.nio.charset.CharacterCodingException
 import java.nio.charset.Charset
 import java.nio.charset.CodingErrorAction
 
-/** Decodes text files of unknown encoding: BOMs, strict UTF-8, UTF-16 without BOM, then Cyrillic single-byte guesses. */
+/**
+ * Decodes text files of unknown encoding: BOMs, strict UTF-8, UTF-16 without BOM, then single-byte guesses: Windows-1252
+ * for Latin text, otherwise Windows-1251 or KOI8-R.
+ */
 object TextDecoding {
     private val CP1251: Charset = Charset.forName("windows-1251")
     private val KOI8R: Charset = Charset.forName("KOI8-R")
+    private val CP1252: Charset = Charset.forName("windows-1252")
 
     fun decode(bytes: ByteArray): String {
         if (bytes.size >= 3 && bytes[0] == 0xEF.toByte() && bytes[1] == 0xBB.toByte() && bytes[2] == 0xBF.toByte()) {
@@ -22,6 +26,7 @@ object TextDecoding {
         }
         utf16WithoutBom(bytes)?.let { return it }
         strictUtf8(bytes)?.let { return it }
+        if (looksLatin(bytes)) return String(bytes, CP1252)
         val cp1251 = String(bytes, CP1251)
         val koi8 = String(bytes, KOI8R)
         return if (cyrillicScore(koi8) > cyrillicScore(cp1251)) koi8 else cp1251
@@ -65,6 +70,32 @@ object TextDecoding {
             highEven > half * 0.7 && highOdd < half * 0.1 -> String(bytes, Charsets.UTF_16BE)
             else -> null
         }
+    }
+
+    /**
+     * In Cyrillic single-byte text, whole words are made of bytes 0x80-0xFF; in Latin text (German, French, Spanish...)
+     * those bytes sit next to ASCII letters in the same word, as in "für" or "¿Qué". Counts the words with such bytes.
+     */
+    private fun looksLatin(bytes: ByteArray): Boolean {
+        var mixed = 0
+        var highOnly = 0
+        var hasHigh = false
+        var hasAscii = false
+        for (i in 0..bytes.size) {
+            val b = if (i < bytes.size) bytes[i].toInt() and 0xFF else ' '.code
+            when {
+                b >= 0x80 -> hasHigh = true
+                b in 'a'.code..'z'.code || b in 'A'.code..'Z'.code -> hasAscii = true
+                else -> {
+                    if (hasHigh) {
+                        if (hasAscii) mixed++ else highOnly++
+                    }
+                    hasHigh = false
+                    hasAscii = false
+                }
+            }
+        }
+        return mixed > highOnly
     }
 
     /** Frequent lowercase Russian letters score up, uppercase letters inside words score down. */

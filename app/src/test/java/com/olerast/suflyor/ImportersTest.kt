@@ -43,6 +43,25 @@ class ImportersTest {
     }
 
     @Test
+    fun decodesWesternEuropeanWindows1252() {
+        val cp1252 = Charset.forName("windows-1252")
+        for (text in listOf(
+            "Für die Straße müssen wir früh los. Größe und Übung zählen.",
+            "Où est passé l'élève ? Il a déjà mangé à midi, ça va.",
+            "¿Qué pasó mañana? El niño comió piña.",
+        )) {
+            assertEquals(text, TextDecoding.decode(text.toByteArray(cp1252)))
+        }
+    }
+
+    @Test
+    fun keepsRussianWithLatinWordsAsCyrillic() {
+        val text = "Откройте файл в Google Docs и нажмите Сохранить, версия 2.1 уже готова."
+        assertEquals(text, TextDecoding.decode(text.toByteArray(Charset.forName("windows-1251"))))
+        assertEquals(text, TextDecoding.decode(text.toByteArray(Charset.forName("KOI8-R"))))
+    }
+
+    @Test
     fun plainTextParagraphs() {
         val lines = PlainTextImporter.parse("Первая строка\nВторая строка\nТретья", "t")
         assertEquals(3, lines.paragraphs.size)
