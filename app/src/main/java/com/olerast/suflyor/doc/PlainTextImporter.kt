@@ -75,27 +75,39 @@ object TextDecoding {
     /**
      * In Cyrillic single-byte text, whole words are made of bytes 0x80-0xFF; in Latin text (German, French, Spanish...)
      * those bytes sit next to ASCII letters in the same word, as in "für" or "¿Qué". Counts the words with such bytes.
+     * One-letter words ("è", "à", "é") and lone signs say little: Russian has "и" and "в" too. They only matter in a
+     * text without longer words of either kind, which is Latin if most of its words are plain ASCII.
      */
     private fun looksLatin(bytes: ByteArray): Boolean {
         var mixed = 0
         var highOnly = 0
+        var oneLetter = 0
+        var asciiOnly = 0
         var hasHigh = false
         var hasAscii = false
+        var highLetters = 0
         for (i in 0..bytes.size) {
             val b = if (i < bytes.size) bytes[i].toInt() and 0xFF else ' '.code
             when {
-                b >= 0x80 -> hasHigh = true
+                b >= 0x80 -> {
+                    hasHigh = true
+                    if (b >= 0xC0) highLetters++
+                }
                 b in 'a'.code..'z'.code || b in 'A'.code..'Z'.code -> hasAscii = true
                 else -> {
-                    if (hasHigh) {
-                        if (hasAscii) mixed++ else highOnly++
+                    when {
+                        hasHigh && hasAscii -> mixed++
+                        highLetters > 1 -> highOnly++
+                        highLetters == 1 -> oneLetter++
+                        hasAscii -> asciiOnly++
                     }
                     hasHigh = false
                     hasAscii = false
+                    highLetters = 0
                 }
             }
         }
-        return mixed > highOnly
+        return mixed > highOnly || (highOnly == 0 && asciiOnly > 2 * oneLetter)
     }
 
     /** Frequent lowercase Russian letters score up, uppercase letters inside words score down. */
