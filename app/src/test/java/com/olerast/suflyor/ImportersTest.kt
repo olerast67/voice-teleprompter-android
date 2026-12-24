@@ -49,6 +49,10 @@ class ImportersTest {
             "Für die Straße müssen wir früh los. Größe und Übung zählen.",
             "Où est passé l'élève ? Il a déjà mangé à midi, ça va.",
             "¿Qué pasó mañana? El niño comió piña.",
+            "La vita è bella. Tom è felice e Maria è a casa.",
+            "Questa città è bella, ma è lontana ed è cara.",
+            "Il est à Paris, à côté de la gare, à midi.",
+            "Het kost € 50.",
         )) {
             assertEquals(text, TextDecoding.decode(text.toByteArray(cp1252)))
         }
@@ -56,9 +60,14 @@ class ImportersTest {
 
     @Test
     fun keepsRussianWithLatinWordsAsCyrillic() {
-        val text = "Откройте файл в Google Docs и нажмите Сохранить, версия 2.1 уже готова."
-        assertEquals(text, TextDecoding.decode(text.toByteArray(Charset.forName("windows-1251"))))
-        assertEquals(text, TextDecoding.decode(text.toByteArray(Charset.forName("KOI8-R"))))
+        for (text in listOf(
+            "Откройте файл в Google Docs и нажмите Сохранить, версия 2.1 уже готова.",
+            "iPhone и Android",
+            "Instagram, TikTok, YouTube Shorts и Telegram: где снимать",
+        )) {
+            assertEquals(text, TextDecoding.decode(text.toByteArray(Charset.forName("windows-1251"))))
+            assertEquals(text, TextDecoding.decode(text.toByteArray(Charset.forName("KOI8-R"))))
+        }
     }
 
     @Test
