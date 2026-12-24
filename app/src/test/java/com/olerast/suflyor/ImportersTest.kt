@@ -60,6 +60,31 @@ class ImportersTest {
     }
 
     @Test
+    fun decodesPolishWindows1250() {
+        val text = "Zażółć gęślą jaźń. Wczoraj byłam na zakupach i książka leżała na półce."
+        assertEquals(text, TextDecoding.decode(text.toByteArray(Charset.forName("windows-1250"))))
+    }
+
+    @Test
+    fun decodesTurkishWindows1254() {
+        val text = "İyi akşamlar, bugün hava çok güzel. Işığı açıp yağmurun sesini dinliyorum."
+        assertEquals(text, TextDecoding.decode(text.toByteArray(Charset.forName("windows-1254"))))
+    }
+
+    @Test
+    fun keepsWindows1252TextThatSharesBytesWithPolishAndTurkish() {
+        val cp1252 = Charset.forName("windows-1252")
+        for (text in listOf(
+            "Das Becken fasst 50 m³ Wasser¹ und kostet 20 £.",
+            "¿Qué tal?¿Vienes mañana? La 1ª sesión es el nº 3.",
+            "Það er ný bók á borðinu og hún er mjög góð.",
+            "Hvernig býr maður til kökur? Ég veit það ekki.",
+        )) {
+            assertEquals(text, TextDecoding.decode(text.toByteArray(cp1252)))
+        }
+    }
+
+    @Test
     fun keepsRussianWithLatinWordsAsCyrillic() {
         for (text in listOf(
             "Откройте файл в Google Docs и нажмите Сохранить, версия 2.1 уже готова.",

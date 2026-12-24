@@ -6,13 +6,15 @@ import java.nio.charset.Charset
 import java.nio.charset.CodingErrorAction
 
 /**
- * Decodes text files of unknown encoding: BOMs, strict UTF-8, UTF-16 without BOM, then single-byte guesses: Windows-1252
- * for Latin text, otherwise Windows-1251 or KOI8-R.
+ * Decodes text files of unknown encoding: BOMs, strict UTF-8, UTF-16 without BOM, then single-byte guesses: Windows-1252,
+ * Windows-1250 (Polish) or Windows-1254 (Turkish) for Latin text, otherwise Windows-1251 or KOI8-R.
  */
 object TextDecoding {
     private val CP1251: Charset = Charset.forName("windows-1251")
     private val KOI8R: Charset = Charset.forName("KOI8-R")
     private val CP1252: Charset = Charset.forName("windows-1252")
+    private val CP1250: Charset = Charset.forName("windows-1250")
+    private val CP1254: Charset = Charset.forName("windows-1254")
 
     fun decode(bytes: ByteArray): String {
         if (bytes.size >= 3 && bytes[0] == 0xEF.toByte() && bytes[1] == 0xBB.toByte() && bytes[2] == 0xBF.toByte()) {
@@ -26,7 +28,7 @@ object TextDecoding {
         }
         utf16WithoutBom(bytes)?.let { return it }
         strictUtf8(bytes)?.let { return it }
-        if (looksLatin(bytes)) return String(bytes, CP1252)
+        if (looksLatin(bytes)) return decodeLatin(bytes)
         val cp1251 = String(bytes, CP1251)
         val koi8 = String(bytes, KOI8R)
         return if (cyrillicScore(koi8) > cyrillicScore(cp1251)) koi8 else cp1251
@@ -118,6 +120,33 @@ object TextDecoding {
         if (oneLetter == 0) return asciiOnly > 0
         return hasLowercaseWord && asciiOnly >= 2 * oneLetter
     }
+
+    /**
+     * Windows-1252 unless the text is clearly Polish or Turkish. The Polish "ł" and "ą" are "³" and "¹" in Windows-1252,
+     * which don't stand between two letters. The Turkish "ı", "ş", "ğ" and "İ" are Icelandic letters there, but Icelandic
+     * has more "ð" (the byte of "ğ") than "ý" (the byte of "ı") and many vowels that Turkish doesn't use.
+     */
+    private fun decodeLatin(bytes: ByteArray): String {
+        val polish = String(bytes, CP1250)
+        val insideWords = (1 until polish.length - 1).count {
+            polish[it] in "łą" && polish[it - 1].isLetter() && polish[it + 1].isLetter()
+        }
+        if (insideWords > foreignLetters(polish, "ąćęłńóśźżĄĆĘŁŃÓŚŹŻ")) return polish
+
+        val turkish = String(bytes, CP1254)
+        val dotlessI = turkish.count { it == 'ı' }
+        val softG = turkish.count { it == 'ğ' }
+        val otherMarks = turkish.count { it in "şŞİĞ" }
+        if (dotlessI > 0 && dotlessI >= softG && softG + otherMarks > 0 &&
+            dotlessI + softG + otherMarks > 4 * foreignLetters(turkish, "çğıöşüâîûÇĞİÖŞÜÂÎÛ")
+        ) return turkish
+
+        return String(bytes, CP1252)
+    }
+
+    /** Non-ASCII letters that are not in [alphabet]. */
+    private fun foreignLetters(s: String, alphabet: String): Int =
+        s.count { it.code >= 0x80 && it.isLetter() && it !in alphabet }
 
     /** Frequent lowercase Russian letters score up, uppercase letters inside words score down. */
     private fun cyrillicScore(s: String): Int {
