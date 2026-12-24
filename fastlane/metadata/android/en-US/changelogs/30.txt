@@ -1,0 +1,4 @@
+- The window follows your voice in 28 more languages, among them Hindi, Ukrainian, Polish, Czech, Greek and Indonesian. That makes 42.
+- Interface in Indonesian and Danish.
+- Long-press the app icon to open a recent script.
+- Windows-1252 text files open with the right letters.

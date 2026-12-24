@@ -44,7 +44,7 @@ Release builds (`./gradlew assembleRelease assembleOnline`) are signed only when
 
 ```mermaid
 flowchart LR
-    Mic["Microphone"] --> ASR["sherpa-onnx<br/>streaming recognizer<br/>(on the phone)"]
+    Mic["Microphone"] --> ASR["sherpa-onnx or tinyasr<br/>streaming recognizer<br/>(on the phone)"]
     ASR -->|"last recognized words"| Tracker["Script tracker<br/>fuzzy local alignment<br/>over the whole script"]
     Tracker -->|"position"| View["Prompter window<br/>over the camera app"]
     Script["Your script"] --> Tracker
@@ -64,7 +64,7 @@ The code: `ui` holds the Compose screens, `overlay` the floating window, accessi
 
 ## Translating the interface
 
-The interface is in English, Russian, Turkish, Brazilian Portuguese, Korean, Spanish, German, French, Italian, Swedish, Polish, Simplified Chinese, Ukrainian, Thai, Bengali, Romanian, Norwegian Bokmål, Japanese and Traditional Chinese. The voice following works in 14 languages, and speakers of 3 of them see the menus in English. A translation is about 390 short strings in six files.
+The interface is in English, Russian, Turkish, Brazilian Portuguese, Korean, Spanish, German, French, Italian, Swedish, Polish, Simplified Chinese, Ukrainian, Thai, Bengali, Romanian, Norwegian Bokmål, Japanese, Traditional Chinese, Indonesian and Danish. The voice following works in 42 languages, and speakers of 25 of them see the menus in English. A translation is about 390 short strings in six files.
 
 1. Copy the folder `app/src/main/res/values` to `values-<code>`, for example `values-es`, `values-de` or `values-zh-rCN`. Delete `colors.xml` and `themes.xml` from the copy. With Python, `python tools/new_translation.py es` does this step and step 4 for you.
 2. Translate the text between the tags. Leave out every string marked `translatable="false"`: those are brand names. Keep placeholders such as `%1$s` and `%d`, and escape apostrophes as `\'`.

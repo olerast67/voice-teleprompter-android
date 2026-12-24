@@ -23,13 +23,13 @@
 | | Size | |
 |---|---|---|
 | [**Suflyor**](https://github.com/olerast67/voice-teleprompter-android/releases/latest) `Suflyor-<version>-online.apk` | 30 MB | Downloads the speech pack of your language with one tap, updates itself and takes scripts from Telegram. |
-| [**Suflyor Offline**](https://github.com/olerast67/voice-teleprompter-android/releases/latest) `Suflyor-<version>-offline.apk` | 133 MB | Russian, English and Turkish inside, no internet permission. Updates by hand or with [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/olerast67/voice-teleprompter-android). |
+| [**Suflyor Offline**](https://github.com/olerast67/voice-teleprompter-android/releases/latest) `Suflyor-<version>-offline.apk` | 134 MB | Russian, English and Turkish inside, no internet permission. Updates by hand or with [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/olerast67/voice-teleprompter-android). |
 
 Both are one app signed with one key, so either installs over the other and keeps your scripts. Android 10 or newer on a 64-bit ARM phone.
 
 ## What it does
 
-Suflyor follows speech in 14 languages: English, Russian and Turkish, plus Portuguese, Spanish, German, French, Italian, Dutch, Swedish, Hebrew, Korean, Chinese and Arabic as [speech packs](docs/speech-models.md). The language is picked from the script. Pauses and off-script talk leave the text where it is.
+Suflyor follows speech in 42 languages, among them English, Spanish, Portuguese, German, French, Italian, Russian, Ukrainian, Polish, Turkish, Arabic, Hindi, Indonesian, Korean and Chinese. The [whole list](docs/speech-models.md#all-languages) has the size of each speech pack. The language is picked from the script. Pauses and off-script talk leave the text where it is.
 
 The window sits right under the front camera while Instagram, TikTok or any other app records, and the app keeps hearing you. Lock mode passes taps through to the camera's buttons; in landscape the window moves next to the lens.
 
@@ -88,4 +88,4 @@ Open tasks are in [issue #39](https://github.com/olerast67/voice-teleprompter-an
 
 ## License
 
-[GPL-3.0](LICENSE). Speech recognition is [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx); the models and libraries are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The author designed the app, directed it and tested it on real phones; much of the code was written with an AI coding assistant (Claude by Anthropic) and is covered by unit tests in `app/src/test`.
+[GPL-3.0](LICENSE). Speech recognition is [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and Telegram's [tinyasr](https://github.com/dkaraush/tinyasr); the models and libraries are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The author designed the app, directed it and tested it on real phones; much of the code was written with an AI coding assistant (Claude by Anthropic) and is covered by unit tests in `app/src/test`.

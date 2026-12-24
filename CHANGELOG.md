@@ -4,7 +4,9 @@ All notable changes to Suflyor. Versions follow `versionName` in `app/build.grad
 
 ## Unreleased
 
-- **Voice following in 28 more languages:** Hindi, Ukrainian, Belarusian, Bulgarian, Macedonian, Serbian, Croatian, Bosnian, Slovenian, Polish, Czech, Slovak, Romanian, Greek, Danish, Norwegian, Icelandic, Afrikaans, Finnish, Hungarian, Estonian, Indonesian, Malay, Lithuanian, Latvian, Azerbaijani, Georgian and Armenian. Each is a download of 32 to 39 MB. That makes 42 languages. Hindi was asked for in #211.
+## 0.30 — 2026-12-24
+
+- **Voice following in 28 more languages:** Hindi, Ukrainian, Belarusian, Bulgarian, Macedonian, Serbian, Croatian, Bosnian, Slovenian, Polish, Czech, Slovak, Romanian, Greek, Danish, Norwegian, Icelandic, Afrikaans, Finnish, Hungarian, Estonian, Indonesian, Malay, Lithuanian, Latvian, Azerbaijani, Georgian and Armenian. Each is a download of 33 to 40 MB. That makes 42 languages. Hindi was asked for in #211.
 - These languages run on a second speech engine, tinyasr by Telegram. It takes more processor time than the first one: on a Galaxy S24 FE, 0.42 of one core for Hindi and 0.83 for Romanian. It has not been tested on slower phones yet (#225).
 - Settings show the speech languages that are on the phone, and the rest behind "Show all languages".
 - The microphone buffer holds three seconds of sound, so nothing is lost when the phone is busy.
