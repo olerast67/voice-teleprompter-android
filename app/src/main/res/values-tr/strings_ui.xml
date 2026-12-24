@@ -227,6 +227,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Konuşma dilleri</string>
+    <string name="settings_packs_show_all">Tüm dilleri göster</string>
     <string name="settings_packs_hint">Rusça, İngilizce ve Türkçe yerleşiktir. Diğer diller bir kez indirilir: tarayıcı paketi kaydeder, sonra “İndirilen paketi yükle”ye dokunup dosyayı seçin veya indirilenlerden Suflyor ile açın. Suflyor\'un kendisi internete bağlanmaz.</string>
     <string name="settings_pack_installed">Yüklü, %1$s</string>
     <string name="settings_pack_not_installed">Yüklü değil, %1$s indirme</string>

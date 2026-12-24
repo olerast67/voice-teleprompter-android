@@ -234,6 +234,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Idiomas de reconocimiento</string>
+    <string name="settings_packs_show_all">Mostrar todos los idiomas</string>
     <string name="settings_packs_hint">El ruso, el inglés y el turco vienen incluidos. Los demás idiomas solo se descargan una vez. El navegador guarda el paquete. Después, toca «Instalar paquete descargado» y selecciona el archivo, o ábrelo con Suflyor desde Descargas. Suflyor no tiene acceso a Internet.</string>
     <string name="settings_pack_installed">Instalado, %1$s</string>
     <string name="settings_pack_not_installed">Sin instalar, descarga de %1$s</string>

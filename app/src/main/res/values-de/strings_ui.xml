@@ -233,6 +233,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Sprachen für die Spracherkennung</string>
+    <string name="settings_packs_show_all">Alle Sprachen anzeigen</string>
     <string name="settings_packs_hint">Russisch, Englisch und Türkisch sind enthalten. Andere Sprachen musst du nur einmal herunterladen. Der Browser speichert das Paket. Tippe anschließend auf „Heruntergeladenes Paket installieren“ und wähle die Datei aus, oder öffne sie aus den Downloads mit Suflyor. Suflyor selbst hat keinen Internetzugriff.</string>
     <string name="settings_pack_installed">Installiert, %1$s</string>
     <string name="settings_pack_not_installed">Nicht installiert, %1$s Downloadgröße</string>

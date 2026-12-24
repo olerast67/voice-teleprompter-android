@@ -8,6 +8,7 @@ Suflyor is licensed under the GNU GPL v3.0 (see [LICENSE](LICENSE)). It includes
 |---|---|---|---|
 | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 1.13.8 (Android AAR) | Streaming speech recognition on the device | Apache-2.0 | [v1.13.8](https://github.com/k2-fsa/sherpa-onnx/tree/v1.13.8) |
 | [ONNX Runtime](https://github.com/microsoft/onnxruntime) (`libonnxruntime.so`, from the AAR) | Runs the neural network | MIT | https://github.com/microsoft/onnxruntime |
+| [tinyasr](https://github.com/dkaraush/tinyasr) by Telegram, at commit 39021c5372df3d311c9968583c60331e03ab097b (`libtinyasr_jni.so`, with the JNI layer from `tools/tinyasr`) | Streaming speech recognition for the languages with a tinyasr pack | GPL-3.0-or-later | Source: the commit above; build: `tools/tinyasr/build.py` |
 | [vosk-model-small-streaming-ru](https://huggingface.co/alphacep/vosk-model-small-streaming-ru), int8 export by sherpa-onnx | Russian speech model | Apache-2.0 | [model](https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-ru-vosk-int8-2025-08-16) |
 | Streaming Zipformer for English by the [icefall](https://github.com/k2-fsa/icefall) project (LibriSpeech, 2023-05-17), exported by sherpa-onnx | English speech model | Apache-2.0 | [model](https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-26), [checkpoint](https://huggingface.co/Zengwei/icefall-asr-librispeech-streaming-zipformer-2023-05-17) |
 | LibriSpeech BPE-500 vocabulary (icefall) | Script-word hints for the English model | Apache-2.0 | [vocab](https://huggingface.co/csukuangfj/icefall-asr-librispeech-conformer-ctc-jit-bpe-500-2021-11-09) |
@@ -45,10 +46,12 @@ The English model was trained on [LibriSpeech](https://www.openslr.org/12) by V.
 | Mandarin readings (kMandarin) from the Unicode Han Database (Unihan) 16.0 | `zh_pinyin.txt` in the APK: matching Chinese characters that sound alike | Unicode License v3 | [Unihan](https://www.unicode.org/charts/unihan.html), built by `tools/zh-pinyin/build.py` |
 | Streaming Zipformer for Arabic (multilingual, 2025-02) by [PengChengStarling](https://github.com/yangb05/PengChengStarling), sherpa-onnx export | Speech pack `suflyor-speech-ar-1.zip` | Apache-2.0 | [csukuangfj/sherpa-onnx-streaming-zipformer-ar_en_id_ja_ru_th_vi_zh-2025-02-10](https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-ar_en_id_ja_ru_th_vi_zh-2025-02-10) at revision c6726c1147387ad2a11148b33973135d92a55e6c |
 | Kroko ASR community model for German (2025-08), sherpa-onnx export | Speech pack `suflyor-speech-de-1.zip` | CC BY-SA | [csukuangfj/sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06](https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06) at revision 887db3d083240198c2d2b99fb66cfcfe6948ced8 |
+| tinyasr models (int4) by Telegram: `hi-mr-ur`, `en-ru-uk`, `be`, `bg-sr-hr-bs-sl-mk`, `pl-cs-sk`, `ro-sq`, `el`, `nl-sv-no-da-is-af`, `hu-fi-et`, `id-ms`, `lt-lv`, `tr-az`, `ka-hy` | The 28 speech packs of the `speech-packs-5` release, `suflyor-speech-<lang>-1.zip` | GPL-3.0-or-later | [dkaraush/tinyasr](https://github.com/dkaraush/tinyasr) at commit 39021c5372df3d311c9968583c60331e03ab097b |
+| [Silero VAD](https://github.com/snakers4/silero-vad) by Silero Team, as shipped with tinyasr | Finds pauses, in the same pack | MIT | [dkaraush/tinyasr](https://github.com/dkaraush/tinyasr) at the same commit |
 
 For the online APK, the Russian, English and Turkish models listed under "Shipped inside the APK" are also packs (`suflyor-speech-ru-1.zip`, `-en-1`, `-tr-1` in the `speech-packs-2` release), with the same files and licenses.
 
-Each pack contains the model files unchanged (split out of Kroko's `.data` container by `tools/speech-packs/build.py`, or taken as exported for German), a `LICENSE.md` with the attribution and a `manifest.json`.
+Each pack contains the model files unchanged (split out of Kroko's `.data` container by `tools/speech-packs/build.py`, or taken as exported for German; unpacked from gzip for tinyasr), a `LICENSE.md` with the attribution and a `manifest.json`.
 
 ## Not stored in this repository
 

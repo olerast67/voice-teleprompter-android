@@ -3,8 +3,11 @@ package com.olerast.suflyor.bench
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.BatteryManager
 import android.os.Handler
 import android.os.Looper
+import android.os.Process
 import android.os.SystemClock
 import android.util.Log
 import com.olerast.suflyor.App
@@ -14,8 +17,9 @@ import com.olerast.suflyor.script.ScriptLayout
 import com.olerast.suflyor.script.ScriptModel
 import com.olerast.suflyor.script.SpeechLang
 import com.olerast.suflyor.script.biasWords
+import com.olerast.suflyor.speech.AsrEngine
+import com.olerast.suflyor.speech.AsrEngines
 import com.olerast.suflyor.speech.AsrUpdate
-import com.olerast.suflyor.speech.SherpaAsr
 import com.olerast.suflyor.track.ScriptTracker
 import java.io.File
 import java.nio.ByteBuffer
@@ -32,11 +36,14 @@ import java.util.concurrent.atomic.AtomicBoolean
  *         --es wav take.wav --es lang en [--es script take.txt] [--ez hotwords true|false]
  *     adb logcat -s SuflyorBench
  *
- * The WAV is 16-bit PCM, mono or stereo (channels are averaged), at any rate: sherpa-onnx resamples to 16 kHz.
+ * The WAV is 16-bit PCM, mono or stereo (channels are averaged), at any rate: the engines convert it to 16 kHz.
  * It is fed in 100 ms chunks, then 1.5 s of silence closes the last utterance. Reported: model load time, real-time
  * factor, audio time of the first non-empty partial, the recognized text; with a script, the tracker is driven exactly
  * like SessionEngine (last 16 final words + the current partial) and the log gives the final position against the
  * script's spoken words and the updates where new words were heard but the position did not move ("lagged").
+ * The slowest 100 ms chunk shows whether the recognizer can fall behind the microphone.
+ * With --ez realtime true the audio is fed at the speed of speech, --ei loops N times over, and every minute the log
+ * gives the processor time (1.0 is one core busy all the time) and the battery temperature: the load of a long take.
  * Hotwords follow the app setting unless --ez hotwords is given; with a script they are the script's words.
  *
  * A background broadcast must finish within a minute: after [BROADCAST_BUDGET_MS] the broadcast is released and the
@@ -87,13 +94,13 @@ class AsrBench : BroadcastReceiver() {
 
         val t0 = SystemClock.elapsedRealtime()
         // --es model <dir in filesDir>: a speech pack's model files instead of the built-in model of [lang].
-        // --es type <sherpa-onnx model type>: "zipformer2" by default; "auto" lets sherpa-onnx read it from the model.
+        // --es type <sherpa-onnx model type>: "zipformer2" by default; "auto" lets sherpa-onnx read it from the model; "tinyasr" is the other engine.
         val type = intent.getStringExtra("type")?.let { if (it == "auto") "" else it } ?: "zipformer2"
         val asr = intent.getStringExtra("model")?.let { name ->
             val dir = File(context.filesDir, name)
             require(dir.isDirectory) { "$name: no such folder in filesDir" }
-            SherpaAsr.createFromFiles(dir, lang, name, type, hot)
-        } ?: SherpaAsr.create(context, lang, hot)
+            AsrEngines.createFromFiles(dir, lang, name, type, hot)
+        } ?: AsrEngines.create(context, lang, hot)
         log("init ${SystemClock.elapsedRealtime() - t0} ms: ${asr.description}")
         try {
             val model = doc?.let { ScriptLayout.build(it, phraseMode = true, lang = lang) }
@@ -102,7 +109,11 @@ class AsrBench : BroadcastReceiver() {
                 asr.setBiasWords(bias)
                 log("script $scriptName: ${model.spokenTokens} spoken words, ${bias.size} bias words")
             }
-            Run(asr.lang, model).feed(asr, wav, audioSec)
+            val realtime = intent.getBooleanExtra("realtime", false)
+            repeat(intent.getIntExtra("loops", 1)) {
+                Run(asr.lang, model).feed(asr, wav, audioSec, if (realtime) context else null)
+                asr.reset()
+            }
         } finally {
             asr.release()
         }
@@ -123,22 +134,54 @@ class AsrBench : BroadcastReceiver() {
         private var lagRun = 0
         private var longestLag = 0
 
-        fun feed(asr: SherpaAsr, wav: Wav, audioSec: Double) {
+        /** [pace]: feed at the speed of speech and log the load with the battery temperature read through this context. */
+        fun feed(asr: AsrEngine, wav: Wav, audioSec: Double, pace: Context?) {
             val rate = wav.sampleRate
             val chunk = maxOf(1, rate / 10)
             val n = wav.samples.size
             val started = SystemClock.elapsedRealtimeNanos()
             var fed = 0
+            var slowest = 0.0
+            var slow = 0
+            var behind = 0.0
+            val cpuStart = Process.getElapsedCpuTime()
+            var minuteCpu = cpuStart
+            var minuteAt = started
             while (fed < n) {
                 val end = minOf(n, fed + chunk)
+                if (pace != null) {
+                    // A chunk is ready when the microphone would have recorded it.
+                    val late = (SystemClock.elapsedRealtimeNanos() - started) / 1e9 - end.toDouble() / rate
+                    if (late < 0) Thread.sleep((-late * 1000).toLong()) else behind = maxOf(behind, late)
+                }
+                val chunkStarted = SystemClock.elapsedRealtimeNanos()
                 asr.accept(wav.samples.copyOfRange(fed, end), rate)?.let { onUpdate(it, end.toDouble() / rate) }
+                val now = SystemClock.elapsedRealtimeNanos()
+                val ms = (now - chunkStarted) / 1e6
+                slowest = maxOf(slowest, ms)
+                if (ms > 100) slow++
                 fed = end
+                if (pace != null && now - minuteAt >= 60_000_000_000L) {
+                    val cpu = Process.getElapsedCpuTime()
+                    log(
+                        "  %.0f s: processor %.2f, battery %.1f C".format(
+                            Locale.ROOT, end.toDouble() / rate, (cpu - minuteCpu) * 1e6 / (now - minuteAt), batteryTemperature(pace),
+                        ),
+                    )
+                    minuteCpu = cpu
+                    minuteAt = now
+                }
             }
             val decodeSec = (SystemClock.elapsedRealtimeNanos() - started) / 1e9
+            val cpuSec = (Process.getElapsedCpuTime() - cpuStart) / 1000.0
             // The endpoint needs 0.8 s of silence after speech: close the last utterance like a pause would.
             repeat(15) { k -> asr.accept(FloatArray(chunk), rate)?.let { onUpdate(it, audioSec + (k + 1) * 0.1) } }
 
             log("decode %.2f s for %.1f s of audio: real-time factor %.3f".format(Locale.ROOT, decodeSec, audioSec, decodeSec / audioSec))
+            log(
+                "processor %.3f s per second of audio; slowest chunk %.0f ms, %d chunks over 100 ms".format(Locale.ROOT, cpuSec / audioSec, slowest, slow) +
+                    if (pace != null) ", at most %.2f s behind".format(Locale.ROOT, behind) else "",
+            )
             log(if (firstPartialAt < 0) "no speech recognized" else "first partial at %.2f s of audio".format(Locale.ROOT, firstPartialAt))
             val text = (finals.toString() + lastPartial).trim()
             text.chunked(1000).forEachIndexed { i, part -> log((if (i == 0) "text: " else "      ") + part) }
@@ -148,6 +191,9 @@ class AsrBench : BroadcastReceiver() {
                     .format(Locale.ROOT, t.position, t.size, heardWords, updates, lagged, longestLag),
             )
         }
+
+        private fun batteryTemperature(context: Context): Float =
+            (context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0) / 10f
 
         private fun onUpdate(upd: AsrUpdate, atSec: Double) {
             if (upd.text.isNotEmpty() && firstPartialAt < 0) firstPartialAt = atSec

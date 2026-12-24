@@ -232,6 +232,7 @@
 
     <!-- 语音包 -->
     <string name="settings_packs_title">语音语言</string>
+    <string name="settings_packs_show_all">显示所有语言</string>
     <string name="settings_packs_hint">内置俄语、英语和土耳其语。其他语言需要一次性下载：浏览器会保存语音包，然后点按“安装已下载的语音包”并选择文件，或从下载内容中用 Suflyor 打开。Suflyor 本身没有网络访问权限。</string>
     <string name="settings_pack_installed">已安装，%1$s</string>
     <string name="settings_pack_not_installed">未安装，%1$s 下载</string>

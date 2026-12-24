@@ -68,6 +68,7 @@ import com.olerast.suflyor.overlay.KeyBindings
 import com.olerast.suflyor.overlay.OverlayController
 import com.olerast.suflyor.overlay.PrompterTileService
 import com.olerast.suflyor.script.SpeechLang
+import com.olerast.suflyor.speech.SpeechPacks
 import com.olerast.suflyor.speech.SpeechPack
 import com.olerast.suflyor.inbox.InboxProblem
 import com.olerast.suflyor.inbox.InboxState
@@ -381,13 +382,19 @@ private fun VoicePage(onInstallSpeechPack: () -> Unit, onDownloadSpeechPack: (Sp
             color = Palette.TextMuted,
         )
     }
+    // Languages whose model is on the phone, and the chosen one; the others appear here after a download.
+    val packs = SpeechPackUi.version
+    val context = LocalContext.current
+    val ready = remember(packs, speechLang) {
+        SpeechLang.entries.filter { !SpeechPacks.needsPack(it) || SpeechPacks.isInstalled(context, it) || it.code == speechLang }
+    }
     @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
     androidx.compose.foundation.layout.FlowRow(
         Modifier.padding(horizontal = 20.dp).padding(bottom = 6.dp).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        (listOf(AUTO to stringResource(R.string.speech_lang_auto)) + SpeechLang.entries.map { it.code to it.label }).forEach { (value, label) ->
+        (listOf(AUTO to stringResource(R.string.speech_lang_auto)) + ready.map { it.code to it.label }).forEach { (value, label) ->
             Pill(label, speechLang == value) {
                 if (speechLang != value) {
                     speechLang = value

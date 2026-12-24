@@ -236,6 +236,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Speech languages</string>
+    <string name="settings_packs_show_all">Show all languages</string>
     <string name="settings_packs_hint">Russian, English and Turkish are built in. Other languages are a one-time download: the browser saves the pack, then tap “Install downloaded pack” and pick the file, or open it with Suflyor from the downloads. Suflyor itself has no internet access.</string>
     <string name="settings_pack_installed">Installed, %1$s</string>
     <string name="settings_pack_not_installed">Not installed, %1$s download</string>

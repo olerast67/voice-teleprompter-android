@@ -235,6 +235,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Мови мовлення</string>
+    <string name="settings_packs_show_all">Показати всі мови</string>
     <string name="settings_packs_hint">Російська, англійська й турецька вбудовані. Інші мови завантажуються один раз: браузер зберігає пакет, після чого торкніться «Установити завантажений пакет» і виберіть файл або відкрийте його із завантажень за допомогою Suflyor. Сам Suflyor не має доступу до інтернету.</string>
     <string name="settings_pack_installed">Установлено, %1$s</string>
     <string name="settings_pack_not_installed">Не встановлено, завантаження %1$s</string>

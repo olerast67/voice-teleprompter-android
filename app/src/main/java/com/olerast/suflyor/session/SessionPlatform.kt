@@ -7,8 +7,8 @@ import com.olerast.suflyor.App
 import com.olerast.suflyor.diag.DiagLog
 import com.olerast.suflyor.script.SpeechLang
 import com.olerast.suflyor.speech.AsrEngine
+import com.olerast.suflyor.speech.AsrEngines
 import com.olerast.suflyor.speech.MicRouter
-import com.olerast.suflyor.speech.SherpaAsr
 
 /** Android services used by the session engine. */
 internal interface SessionPlatform {
@@ -55,7 +55,7 @@ internal class AndroidSessionPlatform(private val app: App) : SessionPlatform {
         main.removeCallbacks(task)
     }
 
-    override fun createRecognizer(lang: SpeechLang) = SherpaAsr.create(app, lang)
+    override fun createRecognizer(lang: SpeechLang) = AsrEngines.create(app, lang)
 
     override fun createMonitor(sessionId: () -> Int, onUpdate: (List<RecordingMonitor.Rec>) -> Unit) =
         RecordingMonitor(app, sessionId, onUpdate)

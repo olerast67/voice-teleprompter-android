@@ -33,6 +33,38 @@ Kroko models recognize in steps of 1.28 s (the built-in Russian, English and Tur
 - FLEURS clips are recorded much quieter than a phone microphone; at their original level the Korean model printed nothing for half of them. The numbers above are with the clips normalized to a peak of 0.6.
 - Not used: the large Chinese Zipformer (161 MB, 10% wrong characters, real-time factor 0.14 on the laptop): no license is stated for its weights.
 
+## tinyasr, the second engine
+
+[tinyasr](https://github.com/dkaraush/tinyasr) is Telegram's streaming recognizer with int4 models for about 75 languages, 30 to 38 MB each. The app uses it for languages without a small sherpa-onnx model, Hindi first. Measured on 2026-12-24 on a laptop, 40 FLEURS dev clips in Hindi (455 s, 996 words), one thread, 100 ms chunks:
+
+| Model | WER | Processor time per second of audio | Slowest chunk |
+|---|---|---|---|
+| tinyasr hi-mr-ur, beam 4 | 9.0% | 0.450 s | 637 ms |
+| tinyasr hi-mr-ur, greedy, `low_cpu` (used in the app) | 10.0% | 0.263 s | 510 ms |
+| betterflow CTC for sherpa-onnx, 66 MB | 34.5% | 0.206 s | 128 ms |
+
+The app's own code (JNI, `TinyAsr`, tracker) on the same laptop with two threads: 5 minutes of Hindi, 613 of 613 words; 5 minutes of Russian with the en-ru-uk model, 471 of 471.
+
+On a Galaxy S24 FE, the screen on and no camera:
+
+| Model | Processor time per second of audio | Slowest 100 ms chunk | Tracker |
+|---|---|---|---|
+| Russian, the built-in model | 0.094 s | 32 ms | 471 of 471 |
+| Russian, tinyasr | 0.265 s | 298 ms | 471 of 471 |
+| Hindi | 0.318 s | 288 ms | 613 of 613 |
+| Polish | 0.270 s | 301 ms | 330 of 330 |
+| Romanian | 0.731 s | 539 ms | 391 of 391 |
+| Danish | 0.641 s | 460 ms | 291 of 291 |
+
+Fed at the speed of speech, Hindi took 0.42 of one core for 10 minutes and was at most 0.25 s behind; Romanian took 0.83 for 3 minutes and was at most 0.47 s behind. The battery temperature did not change during either run.
+
+Telegram's models come in two sizes of computing: the files in the newer format (`TZF7`) need two to three times more than the older ones, at about the same file size. 27 more languages were run on a laptop over 3 minutes of FLEURS dev speech each, and the tracker reached the end of the script in all of them. The share of wrong words, on 200 to 390 words per language:
+
+- lighter models: Ukrainian 12.1%, Polish 7.9%, Czech 6.8%, Slovak 6.8%, Indonesian 9.2%, Malay 10.9%, Azerbaijani 8.8%;
+- heavier models: Belarusian 13.0%, Bulgarian 8.2%, Serbian 1.4%, Croatian 12.2%, Bosnian 9.5%, Macedonian 3.9%, Slovenian 12.0%, Romanian 11.8%, Greek 6.3%, Danish 18.9%, Norwegian 11.0%, Afrikaans 19.4%, Finnish 7.9%, Hungarian 14.6%, Estonian 12.0%, Lithuanian 16.3%, Latvian 10.1%, Georgian 14.3%, Armenian 18.6%, Icelandic 12.1%.
+
+The language of a script is detected by its alphabet, letters and function words. Bosnian is taken for Croatian, and Malay often for Indonesian: choose these by hand.
+
 ## Next languages
 
 Bengali (Vosk 2026-02-09) has a streaming model and needs word rules of its own. Japanese can be followed by characters like Chinese but has no small streaming model. Polish and Vietnamese wait for one too.

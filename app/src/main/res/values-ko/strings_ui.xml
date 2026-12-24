@@ -225,6 +225,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">음성 언어</string>
+    <string name="settings_packs_show_all">모든 언어 보기</string>
     <string name="settings_packs_hint">러시아어, 영어, 튀르키예어는 기본으로 들어 있습니다. 다른 언어는 한 번만 내려받으면 됩니다. 브라우저로 팩을 저장한 뒤 “내려받은 팩 설치”를 눌러 파일을 고르거나, 다운로드 폴더에서 Suflyor로 여세요. Suflyor 자체는 인터넷에 접근하지 않습니다.</string>
     <string name="settings_pack_installed">설치됨, %1$s</string>
     <string name="settings_pack_not_installed">설치 안 됨, %1$s 다운로드</string>

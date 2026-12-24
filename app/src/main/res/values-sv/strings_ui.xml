@@ -233,6 +233,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Språk för taligenkänning</string>
+    <string name="settings_packs_show_all">Visa alla språk</string>
     <string name="settings_packs_hint">Ryska, engelska och turkiska ingår. För andra språk behöver du bara ladda ned ett språkpaket en gång. Webbläsaren sparar paketet. Tryck sedan på ”Installera nedladdat paket” och välj filen, eller öppna den med Suflyor från dina nedladdningar. Suflyor har ingen internetåtkomst.</string>
     <string name="settings_pack_installed">Installerat, %1$s</string>
     <string name="settings_pack_not_installed">Inte installerat, %1$s att ladda ned</string>

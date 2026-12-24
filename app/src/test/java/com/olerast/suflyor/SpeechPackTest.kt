@@ -145,7 +145,7 @@ class SpeechPackTest {
         assertFalse(SpeechPacks.needsPack(SpeechLang.RU))
         assertTrue(SpeechPacks.needsPack(SpeechLang.PT))
         assertTrue(SpeechPacks.needsPack(SpeechLang.AR))
-        assertEquals(11, SpeechPacks.offered.size)
+        assertEquals(39, SpeechPacks.offered.size)
         assertTrue(SpeechPacks.downloadUrl(SpeechPacks.forLang(SpeechLang.RU)!!).endsWith("/speech-packs-2/suflyor-speech-ru-1.zip"))
     }
 
@@ -164,6 +164,20 @@ class SpeechPackTest {
         // Installing again over an existing pack keeps exactly one folder and no temporary files.
         SpeechPacks.installInto(root, bytes.inputStream(), listOf(packFor(bytes)))
         assertEquals(setOf("pt"), root.list()!!.toSet())
+    }
+
+    @Test
+    fun installsATinyasrPack() {
+        val root = tmp.newFolder("speech")
+        val bytes = zip(
+            mapOf(
+                "manifest.json" to """{"format":1,"lang":"hi","version":1,"model":{"type":"tinyasr","label":"test"}}""",
+                "hi-mr-ur.tzf" to "m", "silero_vad.onnx" to "v", "LICENSE.md" to "GPL",
+            ),
+        )
+        val result = SpeechPacks.installInto(root, bytes.inputStream(), listOf(packFor(bytes, SpeechLang.HI)))
+        assertTrue(result.toString(), result is InstallResult.Installed)
+        assertEquals("m", File(root, "hi/hi-mr-ur.tzf").readText())
     }
 
     @Test

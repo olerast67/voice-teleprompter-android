@@ -228,6 +228,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Языки речи</string>
+    <string name="settings_packs_show_all">Показать все языки</string>
     <string name="settings_packs_hint">Русский, английский и турецкий встроены. Остальные языки скачиваются один раз: браузер сохранит пакет, потом нажми «Установить скачанный пакет» и выбери файл или открой его Суфлёром из загрузок. Сам Суфлёр в интернет не ходит.</string>
     <string name="settings_pack_installed">Установлен, %1$s</string>
     <string name="settings_pack_not_installed">Не установлен, скачать %1$s</string>

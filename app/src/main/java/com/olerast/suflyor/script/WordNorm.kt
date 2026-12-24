@@ -10,7 +10,7 @@ import java.util.Locale
  * apostrophes ("l'homme"), Hebrew vowel points and digits. One class, one instance per language: the word lists and a
  * few switches differ (the alphabet, Hebrew's one-letter prefixes, Korean syllables).
  */
-class WordNorm private constructor(
+class WordNorm internal constructor(
     val code: String,
     val locale: Locale,
     stop: String,
@@ -31,11 +31,22 @@ class WordNorm private constructor(
     private val customJoinMin: Int = 0,
     /** Each character is a syllable (Korean Hangul): two characters are already a full word. */
     private val syllabic: Boolean = false,
+    /** Signs written inside a word that don't count: the Ukrainian apostrophe ("п'ять"), the Armenian "՞" ("ինչպե՞ս"). */
+    private val ignored: String = "",
+    /** Letters of a second alphabet of the language, rewritten in the first (Serbian Cyrillic in Latin). */
+    private val transliterate: Map<Char, String> = emptyMap(),
+    /** The script may be written in Latin letters too (Serbian). */
+    private val alsoLatin: Boolean = false,
 ) : PackRules {
-    override val wordRegex: Regex get() = WORD
+    override val wordRegex: Regex =
+        if (ignored.isEmpty()) WORD else Regex("[\\p{L}\\p{N}\\p{M}]+(?:[$ignored]+[\\p{L}\\p{N}\\p{M}]+)*")
+
+    /** Alphabets with capital letters, where a single letter before a period is an initial ("M."). */
+    private val hasCapitals = script == Character.UnicodeScript.LATIN || script == Character.UnicodeScript.CYRILLIC ||
+        script == Character.UnicodeScript.GREEK || script == Character.UnicodeScript.ARMENIAN
 
     /** Written in the Latin alphabet: its function words decide between the Latin-script languages. */
-    val isLatin: Boolean get() = script == Character.UnicodeScript.LATIN
+    val isLatin: Boolean get() = script == Character.UnicodeScript.LATIN || alsoLatin
 
     override fun canBePrefix(partial: String): Boolean = partial !in stop
 
@@ -43,17 +54,20 @@ class WordNorm private constructor(
     private val joinMin = if (customJoinMin > 0) customJoinMin else if (syllabic) 2 else 5
     private fun set(words: String) = words.split(Regex("\\s+")).filter { it.isNotEmpty() }.toSet()
 
+    /** Lists are normalized like the words they are compared with ("п'ять" -> "пять", "ş" -> "ș"). */
+    private fun normalizedSet(words: String) = set(words).map(::normalizeWord).filter { it.isNotEmpty() }.toSet()
+
     /** Function words: they prove little about the position (weight 0.2) and may not stand for a longer word's start. */
-    val stop: Set<String> = set(stop)
+    val stop: Set<String> = normalizedSet(stop)
 
     /** Hesitations the recognizer prints that never appear in a script. */
-    override val fillers: Set<String> = set(fillers)
+    override val fillers: Set<String> = normalizedSet(fillers)
 
     /** Fillers that are also real words: dropped from what was heard only when the script lacks them. */
-    override val softFillers: Set<String> = set(softFillers)
+    override val softFillers: Set<String> = normalizedSet(softFillers)
 
     /** How the recognizer spells out numbers. Dropped from what was heard when the script writes numbers in digits. */
-    val numberWords: Set<String> = set(numberWords)
+    val numberWords: Set<String> = normalizedSet(numberWords)
 
     /** Lowercase, without the final period: "Sr." or "z.B." does not end a sentence. */
     private val abbreviations: Set<String> = set(abbreviations)
@@ -69,6 +83,12 @@ class WordNorm private constructor(
         val lower = Normalizer.normalize(raw, Normalizer.Form.NFC).lowercase(locale)
         val sb = StringBuilder(lower.length)
         for (ch in lower) {
+            if (ch in ignored) continue
+            val latin = transliterate[ch]
+            if (latin != null) {
+                sb.append(latin)
+                continue
+            }
             if (ch == '\u0640' || ch.code in 0x064B..0x065F || ch == '\u0670' || ch.code in 0x06D6..0x06ED) continue
             val mapped = when (ch) {
                 in '\u0660'..'\u0669' -> ('0'.code + (ch.code - 0x0660)).toChar()
@@ -82,7 +102,7 @@ class WordNorm private constructor(
 
     /** Normalized words of a text: apostrophes and hyphens split ("l'homme" -> l, homme; "Foi-se" -> foi, se). */
     override fun words(text: String): List<String> =
-        WORD.findAll(text).map { normalizeWord(it.value) }.filter { it.isNotEmpty() }.toList()
+        wordRegex.findAll(text).map { normalizeWord(it.value) }.filter { it.isNotEmpty() }.toList()
 
     /** How much a matched word proves the position: function words prove little, long words a lot, numbers nothing. */
     override fun weight(norm: String, foreign: Boolean): Float = when {
@@ -102,7 +122,8 @@ class WordNorm private constructor(
         for (ch in raw) {
             if (!ch.isLetter()) continue
             letters = true
-            if (Character.UnicodeScript.of(ch.code) == script) return false
+            val s = Character.UnicodeScript.of(ch.code)
+            if (s == script || (alsoLatin && s == Character.UnicodeScript.LATIN)) return false
         }
         return letters
     }
@@ -213,7 +234,7 @@ class WordNorm private constructor(
     override fun isAbbreviation(word: String): Boolean {
         val core = word.trimStart { !it.isLetterOrDigit() }.trimEnd { !it.isLetterOrDigit() }.lowercase(locale)
         // An initial ("M.") exists only in alphabets with capitals; a Korean syllable before a period ends a sentence.
-        if (script == Character.UnicodeScript.LATIN && core.length == 1 && core[0].isLetter() && core !in stop) return true
+        if (hasCapitals && core.length == 1 && core[0].isLetter() && core !in stop) return true
         return core in abbreviations || core.replace(".", "") in abbreviations
     }
 

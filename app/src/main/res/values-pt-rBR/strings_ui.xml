@@ -221,6 +221,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Idiomas de fala</string>
+    <string name="settings_packs_show_all">Mostrar todos os idiomas</string>
     <string name="settings_packs_hint">Russo, inglês e turco já vêm no app. Os outros idiomas são baixados uma vez: o navegador salva o pacote, depois toque em “Instalar pacote baixado” e escolha o arquivo, ou abra-o com o Suflyor nos downloads. O Suflyor em si não acessa a internet.</string>
     <string name="settings_pack_installed">Instalado, %1$s</string>
     <string name="settings_pack_not_installed">Não instalado, baixar %1$s</string>
