@@ -112,7 +112,7 @@ if ($Manual) {
 
 $apk = Join-Path $root 'app\build\outputs\apk\debug\app-debug.apk'
 if (-not (Test-Path $apk)) { throw 'Build the debug APK first: .\build.ps1' }
-Adb install -r $apk | Out-Null
+Adb install -r --user 0 $apk | Out-Null
 Adb shell cmd locale set-app-locales $package --user 0 --locales $Locale | Out-Null
 # Fresh scripts and settings, but granted permissions stay (pm clear would revoke them).
 Adb shell run-as $package rm -rf files/scripts files/script.json shared_prefs | Out-Null

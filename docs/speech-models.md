@@ -1,4 +1,55 @@
-# Speech models: how they were chosen
+# Speech models and how they were chosen
+
+## All languages
+
+| Language | Size of the pack | Engine |
+|---|---|---|
+| Afrikaans | 40 MB | tinyasr |
+| Arabic (Egyptian) | 253 MB | sherpa-onnx |
+| Armenian | 39 MB | tinyasr |
+| Azerbaijani | 33 MB | tinyasr |
+| Belarusian | 39 MB | tinyasr |
+| Bosnian | 39 MB | tinyasr |
+| Bulgarian | 39 MB | tinyasr |
+| Chinese | 27 MB | sherpa-onnx |
+| Croatian | 39 MB | tinyasr |
+| Czech | 34 MB | tinyasr |
+| Danish | 40 MB | tinyasr |
+| Dutch | 120 MB | sherpa-onnx |
+| English | 60 MB | sherpa-onnx |
+| Estonian | 40 MB | tinyasr |
+| Finnish | 40 MB | tinyasr |
+| French | 120 MB | sherpa-onnx |
+| Georgian | 39 MB | tinyasr |
+| German | 55 MB | sherpa-onnx |
+| Greek | 38 MB | tinyasr |
+| Hebrew | 119 MB | sherpa-onnx |
+| Hindi | 34 MB | tinyasr |
+| Hungarian | 40 MB | tinyasr |
+| Icelandic | 40 MB | tinyasr |
+| Indonesian | 33 MB | tinyasr |
+| Italian | 119 MB | sherpa-onnx |
+| Korean | 123 MB | sherpa-onnx |
+| Latvian | 39 MB | tinyasr |
+| Lithuanian | 39 MB | tinyasr |
+| Macedonian | 39 MB | tinyasr |
+| Malay | 33 MB | tinyasr |
+| Norwegian | 40 MB | tinyasr |
+| Polish | 34 MB | tinyasr |
+| Portuguese | 119 MB | sherpa-onnx |
+| Romanian | 39 MB | tinyasr |
+| Russian | 23 MB | sherpa-onnx |
+| Serbian | 39 MB | tinyasr |
+| Slovak | 34 MB | tinyasr |
+| Slovenian | 39 MB | tinyasr |
+| Spanish | 120 MB | sherpa-onnx |
+| Swedish | 120 MB | sherpa-onnx |
+| Turkish | 6 MB | sherpa-onnx |
+| Ukrainian | 35 MB | tinyasr |
+
+Russian, English and Turkish are inside Suflyor Offline. In the app the packs are in Settings → Voice following → Speech languages.
+
+## The first languages
 
 Measured on 2026-11-04. Test audio: 10 to 20 clips per language from the test split of Multilingual LibriSpeech (read audiobooks), FLEURS dev for Swedish, Common Voice for Turkish. "WER" is the share of wrong words after lowercasing and removing punctuation, measured on a laptop with sherpa-onnx 2.0.1 (2 threads). The phone numbers come from the debug bench (`AsrBench`) on a Galaxy S24 FE with the app in the foreground: 2 to 3 minutes of speech joined from the clips, with the script made of their transcripts.
 
@@ -67,6 +118,6 @@ The language of a script is detected by its alphabet, letters and function words
 
 ## Next languages
 
-Bengali (Vosk 2026-02-09) has a streaming model and needs word rules of its own. Japanese can be followed by characters like Chinese but has no small streaming model. Polish and Vietnamese wait for one too.
+tinyasr has models for more languages, and each group has an issue with what it needs: [Japanese](https://github.com/olerast67/voice-teleprompter-android/issues/212), [Vietnamese](https://github.com/olerast67/voice-teleprompter-android/issues/213), [Thai and Lao](https://github.com/olerast67/voice-teleprompter-android/issues/214), [Bengali and Assamese](https://github.com/olerast67/voice-teleprompter-android/issues/216), [Persian and Urdu](https://github.com/olerast67/voice-teleprompter-android/issues/220), [Albanian](https://github.com/olerast67/voice-teleprompter-android/issues/226) and the others from #212 to #223.
 
 One large pack for many languages: NVIDIA's Nemotron streaming model covers 35 languages (Japanese, Hindi, Ukrainian, Polish, Vietnamese and others). It keeps up with speech on a Galaxy S24 FE, but it is 680 MB and needs six times the computing of the current packs, so it waits for reports from mid-range phones ([#165](https://github.com/olerast67/voice-teleprompter-android/issues/165)).

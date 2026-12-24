@@ -68,7 +68,7 @@ if (-not $SkipSecrets) {
 # A failing gh writes to stderr; with ErrorActionPreference=Stop that would end the script before the hints below.
 $ErrorActionPreference = 'Continue'
 & gh repo edit $Repo `
-    --description 'Suflyor (Суфлёр): free voice-following teleprompter app for Android. Scrolls as you speak, floats over Instagram, TikTok and the camera. Speech recognized on the phone in 14 languages; scripts from Telegram; an offline APK without internet permission. Телесуфлёр по голосу для Android.' `
+    --description 'Suflyor (Суфлёр): free voice-following teleprompter app for Android. Scrolls as you speak, floats over Instagram, TikTok and the camera. Speech recognized on the phone in 42 languages; scripts from Telegram; an offline APK without internet permission. Телесуфлёр по голосу для Android.' `
     --add-topic teleprompter --add-topic android --add-topic speech-recognition --add-topic offline `
     --add-topic kotlin --add-topic jetpack-compose --add-topic sherpa-onnx --add-topic content-creation | Out-Null
 if ($LASTEXITCODE -eq 0) { Write-Host 'description and topics: set' }
