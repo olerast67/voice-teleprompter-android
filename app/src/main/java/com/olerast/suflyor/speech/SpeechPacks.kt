@@ -13,7 +13,7 @@ import java.util.zip.ZipException
 import java.util.zip.ZipInputStream
 
 /**
- * One downloadable speech pack: a zip with a streaming transducer model for one language.
+ * One downloadable speech pack: a zip with a streaming model for one language, for sherpa-onnx or tinyasr (see [AsrEngines]).
  * @param sha256 of the zip file; the app installs only files whose hash is in [SpeechPacks.catalog].
  */
 data class SpeechPack(
@@ -198,5 +198,5 @@ object SpeechPacks {
 
     const val MANIFEST = "manifest.json"
     private val MANIFEST_LANG = Regex("\"lang\"\\s*:\\s*\"([a-z]{2,3})\"")
-    private val ALLOWED = Regex("[A-Za-z0-9_.-]{1,64}\\.(onnx|txt|json|md|vocab)")
+    private val ALLOWED = Regex("[A-Za-z0-9_.-]{1,64}\\.(onnx|tzf|txt|json|md|vocab)")
 }

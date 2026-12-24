@@ -7,7 +7,7 @@ import java.util.Locale
 /**
  * Language the reader speaks: picks the recognizer model and the rules for comparing heard and written words.
  * Russian calls [TextNorm] exactly as before English existed; English uses [EnglishNorm], Turkish [TurkishNorm],
- * the speech-pack languages their [PackRules]: word by word ([WordNorm]) or, for Chinese and Korean, character by
+ * the speech-pack languages their [PackRules]: word by word ([WordNorm], [HindiNorm]) or, for Chinese and Korean, character by
  * character ([CharNorm]).
  * @param label the language's name in that language.
  * @param rules the rules of a speech-pack language; null for Russian, English and Turkish, which have their own.
@@ -26,7 +26,35 @@ enum class SpeechLang(val code: String, val label: String, val rules: PackRules?
     HE("he", "עברית", WordNorm.HE),
     AR("ar", "العربية (مصر)", WordNorm.AR),
     KO("ko", "한국어", CharNorm.KO),
-    ZH("zh", "中文", CharNorm.ZH);
+    ZH("zh", "中文", CharNorm.ZH),
+    HI("hi", "हिन्दी", HindiNorm),
+    UK("uk", "Українська", MoreLanguages.UK),
+    BE("be", "Беларуская", MoreLanguages.BE),
+    BG("bg", "Български", MoreLanguages.BG),
+    SR("sr", "Српски", MoreLanguages.SR),
+    HR("hr", "Hrvatski", MoreLanguages.HR),
+    BS("bs", "Bosanski", MoreLanguages.BS),
+    MK("mk", "Македонски", MoreLanguages.MK),
+    SL("sl", "Slovenščina", MoreLanguages.SL),
+    PL("pl", "Polski", MoreLanguages.PL),
+    CS("cs", "Čeština", MoreLanguages.CS),
+    SK("sk", "Slovenčina", MoreLanguages.SK),
+    RO("ro", "Română", MoreLanguages.RO),
+    EL("el", "Ελληνικά", MoreLanguages.EL),
+    DA("da", "Dansk", MoreLanguages.DA),
+    NO("no", "Norsk", MoreLanguages.NO),
+    IS("is", "Íslenska", MoreLanguages.IS),
+    AF("af", "Afrikaans", MoreLanguages.AF),
+    FI("fi", "Suomi", MoreLanguages.FI),
+    HU("hu", "Magyar", MoreLanguages.HU),
+    ET("et", "Eesti", MoreLanguages.ET),
+    ID("id", "Bahasa Indonesia", MoreLanguages.ID),
+    MS("ms", "Bahasa Melayu", MoreLanguages.MS),
+    LT("lt", "Lietuvių", MoreLanguages.LT),
+    LV("lv", "Latviešu", MoreLanguages.LV),
+    AZ("az", "Azərbaycanca", MoreLanguages.AZ),
+    KA("ka", "ქართული", MoreLanguages.KA),
+    HY("hy", "Հայերեն", MoreLanguages.HY);
 
     /** The recognizer model comes as a speech pack the user installs (see SpeechPacks), not inside the APK. */
     val isPack: Boolean
@@ -174,6 +202,11 @@ enum class SpeechLang(val code: String, val label: String, val rules: PackRules?
             var hebrew = 0
             var arabic = 0
             var han = 0
+            var devanagari = 0
+            var greek = 0
+            var georgian = 0
+            var armenian = 0
+            var schwa = 0
             val spoken = StringBuilder()
             for (p in doc.paragraphs) {
                 if (p.kind != Paragraph.Kind.BODY) continue
@@ -190,8 +223,13 @@ enum class SpeechLang(val code: String, val label: String, val rules: PackRules?
                             Character.UnicodeScript.HEBREW -> hebrew++
                             Character.UnicodeScript.ARABIC -> arabic++
                             Character.UnicodeScript.HAN -> han++
+                            Character.UnicodeScript.DEVANAGARI -> devanagari++
+                            Character.UnicodeScript.GREEK -> greek++
+                            Character.UnicodeScript.GEORGIAN -> georgian++
+                            Character.UnicodeScript.ARMENIAN -> armenian++
                             Character.UnicodeScript.LATIN -> {
                                 latin++
+                                if (ch == 'ə' || ch == 'Ə') schwa++
                                 if (TurkishNorm.isTurkishLetter(ch)) turkishAll++
                                 if (TurkishNorm.isStrongTurkishLetter(ch)) turkishStrong++
                             }
@@ -201,19 +239,91 @@ enum class SpeechLang(val code: String, val label: String, val rules: PackRules?
                 }
             }
             // Another alphabet in the majority picks its language; Han characters count double (one stands for a word part).
-            val other = maxOf(hangul, hebrew, arabic, han * 2)
+            val other = maxOf(maxOf(hangul, hebrew, arabic), maxOf(han * 2, devanagari, greek), maxOf(georgian, armenian))
             if (other > maxOf(latin, cyrillic)) {
                 return when (other) {
                     hangul -> KO
                     hebrew -> HE
                     arabic -> AR
+                    devanagari -> HI
+                    greek -> EL
+                    georgian -> KA
+                    armenian -> HY
                     else -> ZH
                 }
             }
-            if (latin <= cyrillic) return RU
-            if (turkishStrong > 0 || (turkishAll >= 3 && turkishAll * 50 >= latin)) return TR
+            if (latin <= cyrillic) return cyrillicByLetters(spoken)
+            // "ə" is in every Azerbaijani sentence and in no other Latin alphabet here.
+            if (schwa * 50 >= latin) return AZ
+            if (turkishStrong > 0 || (turkishAll >= 3 && turkishAll * 50 >= latin)) {
+                // Hungarian and Estonian are full of ö and ü too, old Romanian texts have ş: their function words decide.
+                val other = latinByFunctionWords(spoken)
+                if (other == EN) return TR
+                val turkish = TurkishNorm.words(spoken.toString()).count { it in TurkishNorm.STOP }
+                val hits = (other.rules as WordNorm).let { it.stopHits(it.words(spoken.toString())) }
+                return if (hits > turkish * 2) other else TR
+            }
             return latinByFunctionWords(spoken)
         }
+
+        /**
+         * Cyrillic is Russian unless letters that Russian lacks are common: "ў" is Belarusian, "і" and "ї" Ukrainian,
+         * "ђ", "ћ" Serbian, "ѓ", "ќ", "ѕ" Macedonian. Bulgarian has no letters of its own: no "ы", "э", "ё" and
+         * mostly its function words.
+         */
+        private fun cyrillicByLetters(text: CharSequence): SpeechLang {
+            var letters = 0
+            var belarusian = 0
+            var ukrainian = 0
+            var i = 0
+            var serbian = 0
+            var macedonian = 0
+            var je = 0
+            var russian = 0
+            for (raw in text) {
+                val ch = raw.lowercaseChar()
+                if (!ch.isLetter()) continue
+                letters++
+                when (ch) {
+                    'ў' -> belarusian++
+                    'ї', 'є', 'ґ' -> ukrainian++
+                    'і' -> i++
+                    'ђ', 'ћ' -> serbian++
+                    'ѓ', 'ќ', 'ѕ' -> macedonian++
+                    'ј', 'љ', 'њ', 'џ' -> je++
+                    'ы', 'э', 'ё' -> russian++
+                }
+            }
+            val own = i + ukrainian + belarusian
+            // One name ("Київ") in a text with Russian letters does not make it Ukrainian.
+            if (own * 50 >= letters && own >= (if (russian > 0) 3 else 1)) {
+                return if (belarusian > ukrainian || (ukrainian == 0 && russian > 0)) BE else UK
+            }
+            if (russian == 0 && je + serbian + macedonian > 0) {
+                if (serbian != macedonian) return if (serbian > macedonian) SR else MK
+                val sr = MoreLanguages.SR.let { it.stopHits(it.words(text.toString())) }
+                val mk = MoreLanguages.MK.let { it.stopHits(it.words(text.toString())) }
+                return if (sr >= mk) SR else MK
+            }
+            if (russian > 0) return RU
+            val words = MoreLanguages.BG.words(text.toString())
+            val bulgarian = words.count { it in BULGARIAN_ONLY }
+            return if (bulgarian >= 2 && bulgarian * 20 >= words.size) BG else RU
+        }
+
+        /** Latin-script pack languages with their rules, in the order that wins a tie (Croatian before Serbian in Latin). */
+        private val LATIN: List<Pair<SpeechLang, WordNorm>> by lazy {
+            entries.mapNotNull { l -> (l.rules as? WordNorm)?.takeIf { it.isLatin }?.let { l to it } }.sortedBy { it.first == SR }
+        }
+
+        /** In how many of [LATIN] a word is a function word. */
+        private val LATIN_SHARED: Map<String, Int> by lazy { LATIN.flatMap { it.second.stop }.groupingBy { it }.eachCount() }
+
+        /** Frequent Bulgarian words that Russian does not have. */
+        private val BULGARIAN_ONLY = setOf(
+            "е", "са", "че", "се", "ще", "си", "със", "във", "като", "това", "този", "тази", "тези", "които", "който", "която",
+            "което", "бъде", "беше", "също", "съм", "сме", "ги", "много", "след", "той", "тя",
+        )
 
         /**
          * Counts the function words of English and of each speech-pack language ("the", "and"; "de", "que", "não";
@@ -225,15 +335,21 @@ enum class SpeechLang(val code: String, val label: String, val rules: PackRules?
             val english = words.count { it in EnglishNorm.STOP }
             var best = EN
             var bestHits = 0
-            for (lang in entries) {
-                val norm = (lang.rules as? WordNorm)?.takeIf { it.isLatin } ?: continue
-                val hits = norm.stopHits(words.map { norm.normalizeWord(it) })
-                if (hits > bestHits) {
+            var bestScore = 0f
+            for ((lang, norm) in LATIN) {
+                val normalized = words.map { norm.normalizeWord(it) }
+                // "og" is Danish, Norwegian and Icelandic, "af" only Danish and Icelandic: the rarer word tells more.
+                var score = 0f
+                for (w in normalized) if (w in norm.stop) score += 1f / LATIN_SHARED.getValue(w)
+                if (score > bestScore) {
                     best = lang
-                    bestHits = hits
+                    bestScore = score
+                    bestHits = norm.stopHits(normalized)
                 }
             }
-            return if (bestHits >= 3 && bestHits * 5 > english * 6) best else EN
+            // A single sentence without one English function word needs less proof.
+            val enough = if (english == 0) 2 else 3
+            return if (bestHits >= enough && bestHits * 5 > english * 6) best else EN
         }
     }
 }

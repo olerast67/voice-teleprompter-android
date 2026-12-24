@@ -10,6 +10,7 @@ app/src/main/java/com/olerast/suflyor/speech/SpeechPackCatalog.kt with each zip'
 Upload each zip to the speech-packs-<n> pre-release its catalog entry names (see RELEASING.md). Needs only Python 3.
 """
 import argparse
+import gzip
 import hashlib
 import io
 import json
@@ -136,7 +137,73 @@ BUNDLED['ar'] = ('AR', 'speech-packs-4', 'Apache-2.0', 'Zipformer ar multilingua
 # Models that publish only a SentencePiece bpe.model: its SHA-256, checked before bpe.vocab is exported from it.
 BPE_MODEL_SHA = {'ar': '027731f33cff7266f2878c6fb7e478cf4af983962e311bb565112792794c13cd'}
 
-NAMES = {'pt': 'Portuguese', 'es': 'Spanish', 'de': 'German', 'fr': 'French', 'it': 'Italian', 'nl': 'Dutch', 'sv': 'Swedish', 'he': 'Hebrew', 'ko': 'Korean', 'zh': 'Chinese', 'ar': 'Arabic (Egyptian)'}
+# Telegram's int4 models for tinyasr, the app's second engine (tools/tinyasr). One file covers several languages; a
+# pack holds it with the Silero VAD that tinyasr needs. code -> (Kotlin enum name, release, label, model file, SHA-256
+# of the .gz).
+_TINY = 'https://raw.githubusercontent.com/dkaraush/tinyasr/39021c5372df3d311c9968583c60331e03ab097b/models'
+_TINY_VAD = ('silero_vad.onnx.gz', '4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13')
+_TINY_MODELS = {
+    'hi-mr-ur': '5f537351717b1770462a9d5b5c073e02a8f861b7610afcf517f7b7127cff3840',
+    'en-ru-uk': '5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53',
+    'be': '550c75a2e67f7d9a8f9a294a30d174ea3d4e6823035ce7905581f034c406f744',
+    'bg-sr-hr-bs-sl-mk': '633afa5ce0d5f8395bf340c40d74135e8c688e9039d7a29b2f3793ceb1fe55a9',
+    'pl-cs-sk': '571550b959e5214de3d8426db75cf108eda63bb532795200c32f0838fbb91849',
+    'ro-sq': '3ded1e7a2330cf38ebabbf1521d90f91ab6f3c32fbf01be009910fc190546d91',
+    'el': 'd3f8672c1908d2bcc34c92ee33b32ea89deea0c0e94559b923d5b4a7f3cc2361',
+    'nl-sv-no-da-is-af': 'f3953e13b986071c11fc333ae6d9ca973fc0a67e9364fb5203e4ac7082e8d234',
+    'hu-fi-et': '1a9748a89206e1dd0d34111d36e9c26e6ce81118da9258287601adcaaebca353',
+    'id-ms': '6182c427226c7ac59e92690fb86cde8414eba8ecb41af1d048bfb19d0e552756',
+    'lt-lv': '908d833e27a77289c20ff114b9567e45836d33eb7b79af037df649906b7d6991',
+    'tr-az': '84120b4649fa4d0d44888ef149d03cac9e4cdfd895d3dd17739f07cc63c85f67',
+    'ka-hy': '28977ea8f4dae34968e1bc8f717dc8c34773fdbad97e5991c4fa369e22e5d73b',
+}
+_TINY_LANGS = {
+    'hi': 'hi-mr-ur',
+    'uk': 'en-ru-uk',
+    'be': 'be',
+    'bg': 'bg-sr-hr-bs-sl-mk',
+    'sr': 'bg-sr-hr-bs-sl-mk',
+    'hr': 'bg-sr-hr-bs-sl-mk',
+    'bs': 'bg-sr-hr-bs-sl-mk',
+    'mk': 'bg-sr-hr-bs-sl-mk',
+    'sl': 'bg-sr-hr-bs-sl-mk',
+    'pl': 'pl-cs-sk',
+    'cs': 'pl-cs-sk',
+    'sk': 'pl-cs-sk',
+    'ro': 'ro-sq',
+    'el': 'el',
+    'da': 'nl-sv-no-da-is-af',
+    'no': 'nl-sv-no-da-is-af',
+    'is': 'nl-sv-no-da-is-af',
+    'af': 'nl-sv-no-da-is-af',
+    'fi': 'hu-fi-et',
+    'hu': 'hu-fi-et',
+    'et': 'hu-fi-et',
+    'id': 'id-ms',
+    'ms': 'id-ms',
+    'lt': 'lt-lv',
+    'lv': 'lt-lv',
+    'az': 'tr-az',
+    'ka': 'ka-hy',
+    'hy': 'ka-hy',
+}
+TINYASR = {
+    code: (code.upper(), 'speech-packs-5', f'tinyasr {model} int4', f'{model}.tzf.gz', _TINY_MODELS[model])
+    for code, model in _TINY_LANGS.items()
+}
+TINYASR_NOTICE = """# {name} speech pack for Suflyor
+
+Model: `{file}` of tinyasr by Telegram (https://github.com/dkaraush/tinyasr), unpacked and otherwise unchanged.
+License: GPL-3.0-or-later. The library's source code is in the same repository.
+
+`silero_vad.onnx`: Silero VAD by Silero Team (https://github.com/snakers4/silero-vad), as shipped with tinyasr.
+License: MIT, Copyright (c) 2020-present Silero Team.
+
+Suflyor itself is GPL-3.0: https://github.com/olerast67/voice-teleprompter-android
+"""
+
+NAMES = {'hi': 'Hindi', 'uk': 'Ukrainian', 'be': 'Belarusian', 'bg': 'Bulgarian', 'sr': 'Serbian', 'hr': 'Croatian', 'bs': 'Bosnian', 'mk': 'Macedonian', 'sl': 'Slovenian', 'pl': 'Polish', 'cs': 'Czech', 'sk': 'Slovak', 'ro': 'Romanian', 'el': 'Greek', 'da': 'Danish', 'no': 'Norwegian', 'is': 'Icelandic', 'af': 'Afrikaans', 'fi': 'Finnish', 'hu': 'Hungarian', 'et': 'Estonian', 'id': 'Indonesian', 'ms': 'Malay', 'lt': 'Lithuanian', 'lv': 'Latvian', 'az': 'Azerbaijani', 'ka': 'Georgian', 'hy': 'Armenian',
+         'pt': 'Portuguese', 'es': 'Spanish', 'de': 'German', 'fr': 'French', 'it': 'Italian', 'nl': 'Dutch', 'sv': 'Swedish', 'he': 'Hebrew', 'ko': 'Korean', 'zh': 'Chinese', 'ar': 'Arabic (Egyptian)'}
 ZIP_TIME = (2026, 1, 1, 0, 0, 0)
 
 
@@ -227,6 +294,32 @@ def build_bundled(code, out, cache):
     return write_zip(code, enum, release, lic, label, parts, out)
 
 
+def build_tinyasr(code, out, cache):
+    enum, release, label, file, want = TINYASR[code]
+    parts = {}
+    for name, sha in ((file, want), _TINY_VAD):
+        path = os.path.join(cache, name)
+        if not (os.path.isfile(path) and sha256(path) == sha):
+            print('download', f'{_TINY}/{name}')
+            urllib.request.urlretrieve(f'{_TINY}/{name}', path + '.part')
+            os.replace(path + '.part', path)
+        if sha256(path) != sha:
+            raise SystemExit(f'{name}: wrong SHA-256')
+        parts[name.removesuffix('.gz')] = gzip.open(path).read()
+    lic = 'GPL-3.0-or-later'
+    manifest = {
+        'format': 1,
+        'lang': code,
+        'version': PACK_VERSION,
+        'model': {'type': 'tinyasr', 'label': label},
+        'license': lic,
+        'source': f'{_TINY}/{file}',
+    }
+    parts['manifest.json'] = (json.dumps(manifest, indent=1) + '\n').encode()
+    parts['LICENSE.md'] = TINYASR_NOTICE.format(name=NAMES[code], file=file.removesuffix('.gz')).encode()
+    return write_zip(code, enum, release, lic, label, parts, out)
+
+
 def write_zip(code, enum, release, lic, label, files, out):
     name = f'suflyor-speech-{code}-{PACK_VERSION}.zip'
     path = os.path.join(out, name)
@@ -245,6 +338,8 @@ def write_zip(code, enum, release, lic, label, files, out):
 
 
 def build(code, out, cache):
+    if code in TINYASR:
+        return build_tinyasr(code, out, cache)
     if code in BUNDLED:
         return build_bundled(code, out, cache)
     enum, file, want = SOURCES[code]
@@ -295,7 +390,7 @@ def write_catalog(packs, path):
             }
     for p in packs:
         existing[p['enum']] = p
-    canonical = [SOURCES[c][0] for c in SOURCES] + [BUNDLED[c][0] for c in BUNDLED]
+    canonical = [SOURCES[c][0] for c in SOURCES] + [BUNDLED[c][0] for c in BUNDLED] + [TINYASR[c][0] for c in TINYASR]
     ordered = [existing[e] for e in canonical if e in existing] + [
         p for e, p in existing.items() if e not in canonical
     ]
@@ -320,7 +415,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('out')
     ap.add_argument('--cache', default=None)
-    ap.add_argument('--only', default=','.join(list(SOURCES) + list(BUNDLED)))
+    ap.add_argument('--only', default=','.join(list(SOURCES) + list(BUNDLED) + list(TINYASR)))
     a = ap.parse_args()
     cache = a.cache or os.path.join(a.out, 'cache')
     os.makedirs(cache, exist_ok=True)

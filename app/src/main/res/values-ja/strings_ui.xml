@@ -233,6 +233,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">音声言語</string>
+    <string name="settings_packs_show_all">すべての言語を表示</string>
     <string name="settings_packs_hint">ロシア語、英語、トルコ語は内蔵。他の言語は一度だけダウンロード: ブラウザがパックを保存、その後「ダウンロードしたパックをインストール」をタップしてファイルを選択、またはダウンロードから Suflyor で開く。Suflyor 自身にインターネットアクセスはありません。</string>
     <string name="settings_pack_installed">インストール済み, %1$s</string>
     <string name="settings_pack_not_installed">未インストール, %1$s ダウンロード</string>

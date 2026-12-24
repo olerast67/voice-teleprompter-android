@@ -233,6 +233,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Talespråk</string>
+    <string name="settings_packs_show_all">Vis alle språk</string>
     <string name="settings_packs_hint">Russisk, engelsk og tyrkisk er innebygget. Andre språk er en engangsnedlasting: nettleseren lagrer pakken, så trykk «Installer nedlastet pakke» og velg filen, eller åpne den med Suflyor fra nedlastinger. Suflyor har ingen internettilgang.</string>
     <string name="settings_pack_installed">Installert, %1$s</string>
     <string name="settings_pack_not_installed">Ikke installert, %1$s nedlasting</string>

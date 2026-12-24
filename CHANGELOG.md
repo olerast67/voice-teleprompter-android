@@ -4,6 +4,16 @@ All notable changes to Suflyor. Versions follow `versionName` in `app/build.grad
 
 ## Unreleased
 
+- **Voice following in 28 more languages:** Hindi, Ukrainian, Belarusian, Bulgarian, Macedonian, Serbian, Croatian, Bosnian, Slovenian, Polish, Czech, Slovak, Romanian, Greek, Danish, Norwegian, Icelandic, Afrikaans, Finnish, Hungarian, Estonian, Indonesian, Malay, Lithuanian, Latvian, Azerbaijani, Georgian and Armenian. Each is a download of 32 to 39 MB. That makes 42 languages. Hindi was asked for in #211.
+- These languages run on a second speech engine, tinyasr by Telegram. It takes more processor time than the first one: on a Galaxy S24 FE, 0.42 of one core for Hindi and 0.83 for Romanian. It has not been tested on slower phones yet (#225).
+- Settings show the speech languages that are on the phone, and the rest behind "Show all languages".
+- The microphone buffer holds three seconds of sound, so nothing is lost when the phone is busy.
+- **Interface in two more languages:** Indonesian, thanks to @najwazfrh (#204), and Danish, thanks to @noahboiden (#207). The menus are now in 21 languages.
+- Long-press the app icon to open one of the scripts you used last. Thanks to @FayazNoor (#206).
+- Text files saved in the Windows-1252 encoding open with the right letters. Thanks to @FayazNoor (#208).
+- The store description in Romanian, thanks to @maiaextenda (#205).
+- For developers: the PDF text extractor is marked with its Android version, and its entries left the lint baseline. Thanks to @labibrafat (#209).
+
 ## 0.29 — 2026-12-20
 
 - **Interface in four more languages:** Romanian, thanks to @maiaextenda (#180); Norwegian Bokmål, Japanese and Traditional Chinese, thanks to @stelle-w (#200, #188, #189). The menus are now in 19 languages.

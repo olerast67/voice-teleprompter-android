@@ -232,6 +232,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">ภาษาของเสียงพูด</string>
+    <string name="settings_packs_show_all">แสดงทุกภาษา</string>
     <string name="settings_packs_hint">ภาษารัสเซีย อังกฤษ และตุรกีมีมาในตัว ส่วนภาษาอื่นต้องดาวน์โหลดครั้งเดียว: เบราว์เซอร์จะบันทึกชุดเสียงพูด จากนั้นแตะ “ติดตั้งชุดที่ดาวน์โหลดแล้ว” แล้วเลือกไฟล์ หรือเปิดไฟล์ด้วย Suflyor จากรายการดาวน์โหลด ตัวแอป Suflyor เองไม่ได้เชื่อมต่ออินเทอร์เน็ต</string>
     <string name="settings_pack_installed">ติดตั้งแล้ว, %1$s</string>
     <string name="settings_pack_not_installed">ยังไม่ได้ติดตั้ง, ดาวน์โหลด %1$s</string>

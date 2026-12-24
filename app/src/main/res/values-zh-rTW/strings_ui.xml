@@ -233,6 +233,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">語音語言</string>
+    <string name="settings_packs_show_all">顯示所有語言</string>
     <string name="settings_packs_hint">俄語、英語、土耳其語內建。其他語言一次下載：瀏覽器儲存語音包，再點「安裝已下載語音包」選檔案，或從下載項目用 Suflyor 開啟。Suflyor 本身無網路存取。</string>
     <string name="settings_pack_installed">已安裝, %1$s</string>
     <string name="settings_pack_not_installed">未安裝, %1$s 下載</string>

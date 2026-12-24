@@ -85,6 +85,8 @@ The recognizer is sherpa-onnx, which has streaming models for many languages. En
 3. **Tests.** A tracker test like `EnglishTrackerTest` and a stress test in `TrackerStressTest.kt` with the language's own recognizer noise.
 4. **Interface** (optional, separately): `values-<code>/strings*.xml` and the language in `res/xml/locales_config.xml` and `localeFilters`.
 
+The second engine is [tinyasr](https://github.com/dkaraush/tinyasr) with Telegram's models, for languages that sherpa-onnx has no small streaming model for; Hindi (`script/HindiNorm.kt`) shows the pattern. Its model goes into a speech pack: add it to `TINYASR` in `tools/speech-packs/build.py`. The native library is kept in git, and `tools/tinyasr/build.py` rebuilds it.
+
 Open an issue first so we can plan it together.
 
 ## License

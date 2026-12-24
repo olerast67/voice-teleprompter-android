@@ -288,6 +288,31 @@ class TrackerSimulation(val lang: SpeechLang, lines: List<String>, private val o
             لو لسه بتبدأ، هات الموديل الأول ووفر باقي الفلوس عشان تشتري بطاريات إضافية.
             وفي الآخر: قبل ما تطير في أي بلد، راجع دايماً قوانين التصوير هناك عشان متعملش لنفسك مشكلة.
         """.trimIndent().lines()
+
+        val HI_SCRIPT = """
+            नमस्ते दोस्तों! आज मैं आपको बताऊंगा कि यात्रा की शूटिंग के लिए अपना पहला ड्रोन कैसे चुनें और ज़्यादा पैसे खर्च न करें।
+            मुख्य नियम बहुत आसान है: पहले तय कीजिए कि आप क्या फिल्माना चाहते हैं, और उसके बाद ही कैमरे की तरफ देखिए।
+            अगर आप पहाड़ और झीलें फिल्माते हैं, तो स्थिरता और उड़ान का समय ज़्यादा ज़रूरी है। अगर खेल, तो तेज़ रफ़्तार और अच्छी ट्रैकिंग चाहिए।
+            [तीन मॉडल दिखाएं] अब तीन मॉडल की तुलना करते हैं, जिन्हें नए लोग सबसे अक्सर खरीदते हैं।
+            पहला मॉडल हल्का है और मुड़ जाता है, इसे हाथ के सामान में ले जा सकते हैं और पंजीकरण की ज़रूरत नहीं पड़ती।
+            दूसरा मॉडल भारी है, लेकिन उसका कैमरा दस बिट में रिकॉर्ड करता है और सूर्यास्त के रंग बेहतर संभालता है।
+            तीसरा मॉडल सबसे महंगा है, मगर उसमें हर दिशा से रुकावट पहचानने वाले सेंसर लगे हैं।
+            अगर आप अभी शुरुआत कर रहे हैं, तो पहला मॉडल लीजिए और बचे हुए पैसों से अतिरिक्त बैटरियां खरीदिए।
+            और आखिर में: उड़ान भरने से पहले हमेशा उस देश के शूटिंग के नियम जांचिए, जहां आप जा रहे हैं।
+        """.trimIndent().lines()
+        val HI_OFF_TALK = listOf("एक", "मिनट", "रुकिए")
+
+        // 12% of words lost, 15% of the longer ones with a wrong last sign.
+        val HI_NOISE: Hearing = { rnd, token, _ ->
+            val x = rnd.nextInt(100)
+            val w = token.norm
+            when {
+                x < 12 -> emptyList()
+                x < 27 && w.length > 4 -> listOf(w.dropLast(1) + "े")
+                else -> listOf(w)
+            }
+        }
+
         val RU_OFF_TALK = listOf("так", "сейчас", "секунду")
 
         // Every word has a 12% chance to be lost and a 15% chance to get a wrong ending.
@@ -485,6 +510,12 @@ class EgyptianArabicStressTest : TrackerStressTest() {
     override val sim = TrackerSimulation(SpeechLang.AR, TrackerSimulation.AR_SCRIPT, TrackerSimulation.AR_OFF_TALK)
     override val maxNeighbourWords = 2.8
     override val noise = TrackerSimulation.AR_NOISE
+}
+
+class HindiStressTest : TrackerStressTest() {
+    override val sim = TrackerSimulation(SpeechLang.HI, TrackerSimulation.HI_SCRIPT, TrackerSimulation.HI_OFF_TALK)
+    override val maxNeighbourWords = 2.8
+    override val noise = TrackerSimulation.HI_NOISE
 }
 
 /** Prints one combined Markdown table for every stress suite and saves it to app/build/reports/tracker-metrics.md. */

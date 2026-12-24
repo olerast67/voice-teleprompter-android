@@ -234,6 +234,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Limbi de vorbire</string>
+    <string name="settings_packs_show_all">Arată toate limbile</string>
     <string name="settings_packs_hint">Rusa, engleza și turca sunt incluse. Celelalte limbi se descarcă o singură dată: browserul salvează pachetul, apoi atingeți „Instalează pachetul descărcat” și alegeți fișierul sau deschideți-l cu Suflyor din descărcări. Suflyor însuși nu are acces la internet.</string>
     <string name="settings_pack_installed">Instalat, %1$s</string>
     <string name="settings_pack_not_installed">Neinstalat, descărcare de %1$s</string>

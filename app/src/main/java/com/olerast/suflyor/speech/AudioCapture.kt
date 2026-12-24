@@ -126,7 +126,8 @@ class AudioCapture(
         val builder = AudioRecord.Builder()
             .setAudioSource(source)
             .setAudioFormat(format)
-            .setBufferSizeInBytes(maxOf(minBuf * 4, sampleRate * 2))
+            // Three seconds: a tinyasr model can think over one piece for half a second, longer on a slow phone.
+            .setBufferSizeInBytes(maxOf(minBuf * 4, sampleRate * 2 * 3))
         if (Build.VERSION.SDK_INT >= 30) builder.setPrivacySensitive(false)
         val rec = try {
             builder.build()

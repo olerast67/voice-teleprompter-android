@@ -234,6 +234,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Langues de reconnaissance vocale</string>
+    <string name="settings_packs_show_all">Afficher toutes les langues</string>
     <string name="settings_packs_hint">Le russe, l\'anglais et le turc sont intégrés. Pour les autres langues, il suffit de télécharger le pack vocal une fois. Le navigateur enregistre le fichier. Touchez ensuite « Installer le pack téléchargé » et sélectionnez le fichier, ou ouvrez-le avec Suflyor depuis les téléchargements. Suflyor n\'a pas accès à Internet.</string>
     <string name="settings_pack_installed">Installé, %1$s</string>
     <string name="settings_pack_not_installed">Non installé, %1$s à télécharger</string>

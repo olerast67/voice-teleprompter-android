@@ -219,6 +219,7 @@
     <string name="speed_unit">প্রতি মিনিটে শব্দ</string>
 
     <string name="settings_packs_title">কণ্ঠের ভাষা</string>
+    <string name="settings_packs_show_all">সব ভাষা দেখান</string>
     <string name="settings_packs_hint">রুশ, ইংরেজি ও তুর্কি বিল্ট-ইন। অন্য ভাষা একবার ডাউনলোড করতে হয়: ব্রাউজার প্যাকটি সংরক্ষণ করে, তারপর “ডাউনলোড করা প্যাক ইনস্টল করুন”-এ ছুঁয়ে ফাইলটি বেছে নিন, অথবা ডাউনলোড থেকে Suflyor দিয়ে খুলুন। Suflyor-এর নিজের ইন্টারনেট সংযোগ নেই।</string>
     <string name="settings_pack_installed">ইনস্টল করা, %1$s</string>
     <string name="settings_pack_not_installed">ইনস্টল করা নেই, %1$s ডাউনলোড</string>

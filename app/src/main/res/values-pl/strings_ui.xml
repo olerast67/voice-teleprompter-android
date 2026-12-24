@@ -235,6 +235,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Języki rozpoznawania mowy</string>
+    <string name="settings_packs_show_all">Pokaż wszystkie języki</string>
     <string name="settings_packs_hint">Rosyjski, angielski i turecki są wbudowane. Pakiety pozostałych języków wystarczy pobrać raz. Przeglądarka zapisze pakiet. Następnie dotknij „Zainstaluj pobrany pakiet” i wybierz plik albo otwórz go w Suflyor z pobranych plików. Suflyor nie ma dostępu do internetu.</string>
     <string name="settings_pack_installed">Zainstalowano, %1$s</string>
     <string name="settings_pack_not_installed">Nie zainstalowano, do pobrania: %1$s</string>

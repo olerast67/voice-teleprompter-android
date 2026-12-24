@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -83,6 +84,14 @@ fun speechLangDisplayName(lang: SpeechLang): String {
     return if (appLocale.language == "en" || appLocale.language == "pt") name.replaceFirstChar { it.titlecase(appLocale) } else name
 }
 
+/** A locale's language as [SpeechLang] codes write it: Android still says "iw", "in" and "nb" for Hebrew, Indonesian and Norwegian. */
+private fun languageCode(locale: Locale): String = when (val code = locale.language) {
+    "iw" -> "he"
+    "in" -> "id"
+    "nb", "nn" -> "no"
+    else -> code
+}
+
 /** Settings → Voice following: the downloadable languages, their state, and the install button. */
 @Composable
 fun SpeechPacksSection(onInstallFile: () -> Unit, onDownload: (SpeechPack) -> Unit) {
@@ -95,9 +104,23 @@ fun SpeechPacksSection(onInstallFile: () -> Unit, onDownload: (SpeechPack) -> Un
         color = Palette.TextMuted,
         modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
     )
-    SpeechPacks.offered.forEach { pack ->
-        val installedVersion = remember(version, pack) { SpeechPacks.installedVersion(context, pack.lang) }
-        PackRow(pack, installedVersion, context, onDownload)
+    val installed = remember(version) { SpeechPacks.offered.associateWith { SpeechPacks.installedVersion(context, it.lang) } }
+    // The list is long: first what the user has or likely needs, the rest on request.
+    val locales = LocalConfiguration.current.locales
+    val near = (0 until locales.size()).map { languageCode(locales[it]) } + App.instance.settings.speechLangFor(App.instance.scripts.document).code
+    val (first, rest) = installed.keys.partition { installed[it] != null || it.lang.code in near }
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    first.forEach { PackRow(it, installed[it], context, onDownload) }
+    if (showAll) {
+        rest.sortedBy { it.lang.label.lowercase() }.forEach { PackRow(it, installed[it], context, onDownload) }
+    } else if (rest.isNotEmpty()) {
+        Text(
+            stringResource(R.string.settings_packs_show_all),
+            style = MaterialTheme.typography.labelLarge,
+            color = Palette.Accent,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp).clip(RoundedCornerShape(12.dp))
+                .clickable(role = Role.Button) { showAll = true }.padding(horizontal = 12.dp, vertical = 14.dp),
+        )
     }
     val installing = SpeechPackUi.installing
     Text(

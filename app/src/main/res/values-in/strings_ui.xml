@@ -232,6 +232,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Bahasa ucapan</string>
+    <string name="settings_packs_show_all">Tampilkan semua bahasa</string>
     <string name="settings_packs_hint">Bahasa Rusia, Inggris, dan Turki sudah tersedia di dalam aplikasi. Bahasa lain perlu diunduh sekali: browser menyimpan paketnya, lalu ketuk “Instal paket yang diunduh” dan pilih filenya, atau buka file itu dengan Suflyor dari folder unduhan. Suflyor sendiri tidak punya akses internet.</string>
     <string name="settings_pack_installed">Terinstal, %1$s</string>
     <string name="settings_pack_not_installed">Belum terinstal, unduhan %1$s</string>

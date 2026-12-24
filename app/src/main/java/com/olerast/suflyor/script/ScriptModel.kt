@@ -172,8 +172,8 @@ object ScriptLayout {
                 (curly && text[i] in "“”‘’「」『』"))
         ) i--
         if (i < 0) return true
-        // Chinese and Japanese full-width punctuation ends sentences and clauses too.
-        if (text[i] !in "\n.!?…:;]。！？；：") return false
+        // Chinese and Japanese full-width punctuation the Hindi danda and the Armenian "։" end sentences and clauses too.
+        if (text[i] !in "\n.!?…:;]。！？；：।॥։") return false
         return !(text[i] == '.' && isAbbreviation(wordEndingAt(text, i), lang))
     }
 
@@ -229,7 +229,7 @@ object PhraseBreaker {
         "ve", "ama", "fakat", "ancak", "çünkü", "ki", "eğer", "veya", "ya", "yani", "oysa", "halbuki", "ayrıca",
         "dolayısıyla", "örneğin", "sonra", "yoksa", "hem", "ne",
     )
-    private val SENTENCE_END = Regex("[.!?…。！？]+[\"'»”’)\\]」』]*$")
+    private val SENTENCE_END = Regex("[.!?…。！？।॥։]+[\"'»”’)\\]」』]*$")
     private val CLAUSE_END = Regex("[,;:]+[\"'»”’)\\]]*$")
     private val DASHES = setOf("—", "–", "-")
 
