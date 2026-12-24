@@ -45,6 +45,9 @@ jobs:
       - name: Test the claim detector
         run: bash .github/scripts/test-is-claim.sh
 
+      - name: Check the version on the website
+        run: bash .github/scripts/check-site-version.sh
+
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
