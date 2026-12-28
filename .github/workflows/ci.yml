@@ -45,6 +45,9 @@ jobs:
       - name: Test the claim detector
         run: bash .github/scripts/test-is-claim.sh
 
+      - name: Test task assignments and the 24-hour limit
+        run: python3 .github/scripts/test_claim.py
+
       - name: Check the version on the website
         run: bash .github/scripts/check-site-version.sh
 
