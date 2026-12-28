@@ -111,6 +111,12 @@ object LaunchTargets {
         }
     }
 
+        /** Name for messages about [target]: its label, or the package name when the app has no label to show. */
+    fun displayName(context: Context, target: LaunchTarget): String = displayName(entry(context, target)?.label, target)
+
+    fun displayName(label: String?, target: LaunchTarget): String =
+        label?.takeIf { it.isNotBlank() } ?: target.key.removePrefix(LaunchTarget.PREFIX_APP)
+
     /** Every app with a launcher icon except Suflyor, by name. Slow on phones with many apps: call off the main thread. */
     fun installedApps(context: Context): List<LaunchEntry> {
         val pm = context.packageManager

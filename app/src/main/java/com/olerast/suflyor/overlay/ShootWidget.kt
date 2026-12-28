@@ -49,7 +49,7 @@ class ShootActivity : ComponentActivity() {
                     runCatching { startActivity(target.launchIntent(this) ?: LaunchTarget.Camera.launchIntent(this)) }
                         .onFailure {
                             OverlayHost.stopSession(this)
-                            Toast.makeText(this, getString(R.string.main_open_app_failed, target.key), Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this, getString(R.string.main_open_app_failed, LaunchTargets.displayName(this, target)), Toast.LENGTH_SHORT).show()
                         }
                 }
             }

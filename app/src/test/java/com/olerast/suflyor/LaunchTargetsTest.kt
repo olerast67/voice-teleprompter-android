@@ -20,6 +20,14 @@ class LaunchTargetsTest {
     }
 
     @Test
+    fun displayNameShowsTheLabelOrThePackageWithoutThePrefix() {
+        val instagram = LaunchTarget.App("com.instagram.android")
+        assertEquals("Instagram", LaunchTargets.displayName("Instagram", instagram))
+        assertEquals("com.instagram.android", LaunchTargets.displayName(null, instagram))
+        assertEquals("com.instagram.android", LaunchTargets.displayName("", instagram))
+    }
+
+    @Test
     fun defaultsAreTheInstalledFilmingAppsThenTheCamera() {
         assertEquals(listOf(ig, tt, "camera"), LaunchTargets.recentKeys(null, null) { true })
         assertEquals(listOf("camera"), LaunchTargets.recentKeys(null, null) { false })
