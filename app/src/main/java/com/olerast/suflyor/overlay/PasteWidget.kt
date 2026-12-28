@@ -68,7 +68,7 @@ class PasteActivity : ComponentActivity() {
             val launch = target.launchIntent(this@PasteActivity) ?: LaunchTarget.Camera.launchIntent(this@PasteActivity)
             if (launch != null) runCatching { startActivity(launch) }.onFailure {
                 OverlayHost.stopSession(this@PasteActivity)
-                close(getString(R.string.main_open_app_failed, target.key))
+                close(getString(R.string.main_open_app_failed, LaunchTargets.displayName(this@PasteActivity, target)))
             }
             finish()
         }
