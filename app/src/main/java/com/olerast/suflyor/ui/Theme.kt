@@ -22,7 +22,7 @@ object Palette {
     val Outline = Color(0xFF2A2A31)
     val Text = Color(0xFFF2F2F4)
     val TextSecondary = Color(0xFFA1A1AA)
-    val TextMuted = Color(0xFF6E6E77)
+    val TextMuted = Color(0xFF888892)
     val Accent = Color(0xFFFFB020)
     val OnAccent = Color(0xFF241800)
     val AccentSoft = Color(0xFF3A2C0C)
