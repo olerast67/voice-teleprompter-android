@@ -2,9 +2,13 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
-## Unreleased
+## 0.32 — 2026-12-29
 
 - Scroll the script with a mouse wheel in the unlocked floating window. Voice following resumes after three seconds, just as it does after a drag (#231).
+- Import Polish and Turkish text files saved in Windows-1250 and Windows-1254 (#234).
+- TalkBack announces the selected take during review (#238).
+- Secondary text has higher contrast, and round controls have larger touch targets with more room between rehearsal buttons on narrow screens (#239, #240).
+- The Telegram bot now replies in Spanish (#237).
 
 ## 0.31 — 2026-12-28
 
