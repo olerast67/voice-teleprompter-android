@@ -1,4 +1,4 @@
-"""What the bot says, in Russian, Ukrainian and English. Picked by the Telegram language of the person."""
+"""What the bot says, in Russian, Ukrainian, Spanish and English. Picked by the Telegram language of the person."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ CYRILLIC_LANGS = {"ru", "uk"}
 
 def lang_of(user: dict | None) -> str:
     code = ((user or {}).get("language_code") or "").split("-")[0].lower()
-    if code == "uk":
-        return "uk"
+    if code in ("uk", "es"):
+        return code
     return "ru" if code in RU_LANGS else "en"
 
 
@@ -33,7 +33,7 @@ def size(lang: str, n: int) -> str:
     if kb < 1024:
         return f"{number(kb)} {'КБ' if cyr else 'KB'}"
     mb = n / 1024 / 1024
-    return f"{mb:.1f} {'МБ' if cyr else 'MB'}".replace(".", "," if cyr else ".")
+    return f"{mb:.1f} {'МБ' if cyr else 'MB'}".replace(".", "," if cyr or lang == "es" else ".")
 
 
 WORDS_PER_MINUTE = 130
@@ -47,6 +47,8 @@ def stats(lang: str, words: int) -> str:
     if lang == "uk":
         return (f"{number(words)} {plural_ru(words, 'слово', 'слова', 'слів')}, "
                 f"близько {minutes} {plural_ru(minutes, 'хвилини', 'хвилин', 'хвилин')} читання")
+    if lang == "es":
+        return f"{number(words)} {'palabra' if words == 1 else 'palabras'}, alrededor de {minutes} min de lectura"
     return f"{number(words)} {'word' if words == 1 else 'words'}, about {minutes} min to read"
 
 
@@ -177,6 +179,67 @@ T = {
         "split_done": "Розділив на {n} {word}.",
         "split_word": ("сценарій", "сценарії", "сценаріїв"),
     },
+    "es": {
+        "welcome": ("Este bot envía guiones a la app de teleprompter Suflyor en tu teléfono.\n\n"
+                    "Para conectar el teléfono, abre Suflyor: Ajustes, Telegram, Conectar. Suflyor Offline no tiene esta sección, la versión normal sí. "
+                    "Después reenvía aquí mensajes o archivos y aparecerán en Suflyor."),
+        "help": ("Envía o reenvía un guion como mensaje o como archivo: docx, odt, rtf, txt, md, html, pdf, srt, vtt. "
+                 "Un texto largo que Telegram dividió en varios mensajes se convierte en un solo guion.\n\n"
+                 "El guion aparece en Suflyor al abrir la app. Si editas un mensaje aquí, el guion del teléfono "
+                 "también se actualiza. Los cambios en Mensajes guardados no llegan al bot.\n\n"
+                 "El bot guarda el guion hasta que lo recogen todos los teléfonos conectados, 7 días como máximo.\n\n"
+                 "/inbox qué espera al teléfono\n/devices teléfonos conectados\n\n"
+                 "Código fuente: github.com/olerast67/voice-teleprompter-android"),
+        "not_linked": ("Primero conecta el teléfono: abre Suflyor, Ajustes, Telegram, Conectar. "
+                       "Si no tienes Telegram en ese teléfono, verás un código de 6 caracteres; envíalo aquí así: /link CÓDIGO."),
+        "linked": "El teléfono «{model}» está conectado. Reenvía aquí tus guiones.",
+        "confirm_link": "¿Conectar el teléfono «{model}»? Recibirá todos los guiones que envíes aquí.",
+        "confirm_link_more": "Ya conectados: {names}. Conecta solo tu propio teléfono.",
+        "btn_link": "Conectar",
+        "btn_no": "No",
+        "link_declined": "No se ha conectado.",
+        "not_opened": "Suflyor no pudo abrir este archivo: {names}",
+        "why_too_long": "Tiene más de 300 000 caracteres, demasiado para un guion. Envía la parte que necesitas.",
+        "why_no_text": "No contiene texto. Si es un documento escaneado, Suflyor no puede leerlo.",
+        "why_pdf_unsupported": "Este teléfono no puede leer el texto de un PDF. Envía un docx o el texto como mensaje.",
+        "why_password": "El archivo está protegido con contraseña.",
+        "why_unsupported": "Suflyor no puede leer este formato. Envía docx, odt, rtf, txt, md, html, pdf, srt, vtt o un mensaje de texto.",
+        "bad_code": "El código no es correcto o ha caducado. Vuelve a tocar Conectar en Suflyor.",
+        "link_usage": "Envía el código de Suflyor así: /link 4F7K2Q",
+        "too_many_tries": "Demasiados intentos. Espera 10 minutos.",
+        "waiting": "Esperando al teléfono",
+        "on_phone": "En el teléfono: {names}",
+        "still_waiting": "En espera: {names}",
+        "cancelled": "Cancelado, no llegará al teléfono.",
+        "expired": "El teléfono no recogió este guion en 7 días, así que se ha borrado.",
+        "btn_rename": "Cambiar título",
+        "btn_cancel": "Cancelar",
+        "btn_split": "Dividir",
+        "rename_prompt": "Nuevo título para «{title}»:",
+        "renamed": "Título: «{title}»",
+        "already_taken": "El guion ya está en el teléfono. Cámbialo allí.",
+        "file_kind": "archivo {ext}, {size}",
+        "unsupported_file": ("Suflyor no puede abrir este archivo. Acepta docx, odt, rtf, txt, md, html, pdf, srt y vtt, "
+                             "o envía el texto como mensaje."),
+        "file_too_big": "El archivo ocupa más de 20 MB, así que el bot no puede descargarlo.",
+        "not_text": "Solo acepto texto y archivos.",
+        "queue_full": "Ya hay {n} guiones esperando al teléfono. Abre Suflyor para que los recoja.",
+        "server_full": "El servidor del bot no tiene espacio ahora mismo. Inténtalo de nuevo en unas horas.",
+        "download_failed": "No se pudo descargar el archivo de Telegram. Prueba a enviarlo otra vez.",
+        "empty_text": "Este mensaje no contiene texto.",
+        "edit_multi": ("Este guion ya está en el teléfono y se formó con varios mensajes. "
+                       "Para actualizarlo, envía de nuevo el texto completo."),
+        "edit_sent": "«{title}» actualizado, la nueva versión espera al teléfono.",
+        "inbox_empty": "El teléfono lo ha recogido todo, no hay nada en espera.",
+        "inbox_head": "Esperando al teléfono:",
+        "devices_none": "No hay teléfonos conectados.",
+        "devices_head": "Teléfonos conectados:",
+        "device_line": "{model}, desde el {date}",
+        "btn_unlink": "Desconectar {model}",
+        "unlinked": "{model} se ha desconectado.",
+        "split_done": "Dividido en {n} {word}.",
+        "split_word": ("guion", "guiones", "guiones"),
+    },
     "en": {
         "welcome": ("This bot sends scripts to the Suflyor teleprompter app on your phone.\n\n"
                     "To connect your phone, open Suflyor: Settings, Telegram, Connect. Suflyor Offline doesn't have this section, the regular version does. "
@@ -252,6 +315,11 @@ DESCRIPTIONS = {
            "Щоб підключити телефон, відкрий Suflyor: Налаштування, Telegram, Підключити.\n\n"
            "Бот зберігає сценарій, доки його не заберуть усі підключені телефони, та не довше 7 днів. "
            "Вихідний код: github.com/olerast67/voice-teleprompter-android"),
+    "es": ("Envía o reenvía un guion como mensaje o como archivo (docx, odt, rtf, txt, md, html, pdf, srt, vtt) "
+           "y aparecerá en la app de teleprompter Suflyor en tu teléfono.\n\n"
+           "Para conectar el teléfono, abre Suflyor: Ajustes, Telegram, Conectar.\n\n"
+           "El bot guarda el guion hasta que lo recogen todos los teléfonos conectados, 7 días como máximo. "
+           "Código fuente: github.com/olerast67/voice-teleprompter-android"),
     "en": ("Send or forward a script as a message or a file (docx, odt, rtf, txt, md, html, pdf, srt, vtt), "
            "and it appears in the Suflyor teleprompter app on your phone.\n\n"
            "To connect your phone, open Suflyor: Settings, Telegram, Connect.\n\n"
@@ -261,21 +329,26 @@ DESCRIPTIONS = {
 SHORT_DESCRIPTIONS = {
     "ru": "Перешли сюда сценарий, и он откроется в Суфлёре на телефоне.",
     "uk": "Перешли сюди сценарій, і він відкриється в Suflyor на телефоні.",
+    "es": "Reenvía aquí un guion y se abrirá en el teleprompter Suflyor de tu teléfono.",
     "en": "Forward a script here and it opens in the Suflyor teleprompter on your phone.",
 }
 
 COMMANDS = {
     "ru": [("inbox", "Что ждёт телефона"), ("devices", "Подключённые телефоны"), ("help", "Как пользоваться")],
     "uk": [("inbox", "Що чекає на телефон"), ("devices", "Підключені телефони"), ("help", "Як користуватися")],
+    "es": [("inbox", "Qué espera al teléfono"), ("devices", "Teléfonos conectados"), ("help", "Cómo funciona")],
     "en": [("inbox", "What waits for the phone"), ("devices", "Connected phones"), ("help", "How it works")],
 }
 COMMANDS["ru"].append(("last", "Повторить последний сценарий"))
 COMMANDS["en"].append(("last", "Resend the last script"))
 COMMANDS["uk"].append(("last", "Повторити останній сценарій"))
+COMMANDS["es"].append(("last", "Reenviar el último guion"))
 T["ru"].update(remove="Удалить с телефона", missing="Исходное сообщение недоступно", queued="Удаление в очереди")
 T["en"].update(remove="Delete from phone", missing="Original message unavailable", queued="Removal queued")
 T["uk"].update(remove="Видалити з телефона", missing="Вихідне повідомлення недоступне",
                queued="Видалення в черзі")
+T["es"].update(remove="Borrar del teléfono", missing="El mensaje original no está disponible",
+               queued="Borrado en cola")
 
 
 def t(lang: str, key: str, **kw) -> str:
