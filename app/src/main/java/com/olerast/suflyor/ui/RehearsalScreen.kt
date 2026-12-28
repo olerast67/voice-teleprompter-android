@@ -144,7 +144,7 @@ fun RehearsalScreen(onBack: () -> Unit) {
                     { setHidden(false) },
                     size = 40.dp,
                     bg = Palette.SurfaceHigh.copy(alpha = 0.6f),
-                    modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
+                    modifier = Modifier.align(Alignment.TopEnd).padding(4.dp),
                 )
             }
         }
@@ -320,7 +320,7 @@ private fun Transport(state: SessionEngine.State, compact: Boolean, modifier: Mo
     val small = if (compact) 40.dp else 48.dp
     Row(
         modifier,
-        horizontalArrangement = if (compact) Arrangement.spacedBy(12.dp) else Arrangement.SpaceBetween,
+        horizontalArrangement = if (compact) Arrangement.spacedBy(8.dp) else Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RoundIcon(R.drawable.ic_replay, stringResource(R.string.common_cd_restart), { app.engine.restart() }, size = small)

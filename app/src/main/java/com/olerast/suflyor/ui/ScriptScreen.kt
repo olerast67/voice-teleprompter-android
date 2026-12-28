@@ -135,7 +135,7 @@ fun ScriptScreen(
                         .background(Brush.verticalGradient(listOf(Color.Black, Color.Black.copy(alpha = 0f)))),
                 )
                 if (state.position > 0) {
-                    Box(Modifier.align(Alignment.TopEnd).padding(10.dp)) {
+                    Box(Modifier.align(Alignment.TopEnd).padding(4.dp)) {
                         RoundIcon(
                             R.drawable.ic_replay,
                             stringResource(R.string.common_cd_restart),

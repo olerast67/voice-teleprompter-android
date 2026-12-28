@@ -28,6 +28,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -185,8 +186,9 @@ fun StatusDot(color: Color, size: Dp = 8.dp) {
 /** Setting with a value and −/+ buttons. */
 @Composable
 fun StepperRow(title: String, value: String, subtitle: String? = null, onMinus: () -> Unit, onPlus: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
+    // Each button's touch area is 5 dp larger than its circle on every side, so the paddings next to them are 5 dp smaller.
+    Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 15.dp, top = 3.dp, bottom = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).padding(vertical = 5.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
             if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Palette.TextMuted)
         }
@@ -197,7 +199,7 @@ fun StepperRow(title: String, value: String, subtitle: String? = null, onMinus: 
             value,
             style = MaterialTheme.typography.titleMedium,
             maxLines = 1,
-            modifier = Modifier.widthIn(min = 56.dp),
+            modifier = Modifier.widthIn(min = 46.dp),
             textAlign = TextAlign.Center,
         )
         RoundIcon(R.drawable.ic_plus, stringResource(R.string.stepper_cd_increase, title), onPlus)
@@ -215,7 +217,8 @@ fun RoundIcon(
     tint: Color = Palette.Text,
 ) {
     Box(
-        modifier.size(size).clip(CircleShape).background(bg).clickable(role = Role.Button, onClick = onClick),
+        // The circle keeps its size; the area that reacts to a touch is at least 48 dp.
+        modifier.minimumInteractiveComponentSize().size(size).clip(CircleShape).background(bg).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Ic(res, description, tint = tint, size = size * 0.55f) }
 }
