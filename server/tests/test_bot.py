@@ -373,6 +373,29 @@ def test_english(env):
     run(body())
 
 
+def test_spanish(env):
+    from string import Formatter
+
+    from suflyor_inbox import texts
+
+    assert texts.lang_of({"language_code": "es"}) == "es"
+    assert texts.lang_of({"language_code": "es-MX"}) == "es"
+    assert set(texts.T["es"]) == set(texts.T["en"])
+    for key, text in texts.T["en"].items():
+        if isinstance(text, str):
+            fields = [{f for _, f, _, _ in Formatter().parse(s) if f} for s in (text, texts.T["es"][key])]
+            assert fields[0] == fields[1], key
+    assert texts.size("es", 2 * 1024 * 1024) == "2,0 MB"
+    assert texts.stats("es", 1) == "1 palabra, alrededor de 1 min de lectura"
+
+    async def body():
+        await env.send("/start", lang="es")
+        assert "Ajustes, Telegram, Conectar" in env.tg.last_text()
+        await env.send("Mi guion", lang="es")
+        assert "Primero conecta el teléfono" in env.tg.last_text()
+    run(body())
+
+
 def test_ukrainian(env):
     from suflyor_inbox import texts
 
@@ -392,5 +415,5 @@ def test_ukrainian(env):
 
         await env.bot.setup()
         scoped_langs = [p.get("language_code") for p in env.tg.sent("setMyCommands")]
-        assert scoped_langs == [None, "ru", "uk"]
+        assert scoped_langs == [None, "ru", "uk", "es"]
     run(body())
