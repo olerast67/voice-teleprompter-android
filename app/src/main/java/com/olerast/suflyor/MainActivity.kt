@@ -408,7 +408,7 @@ class MainActivity : ComponentActivity() {
             return
         }
         val launch = target.launchIntent(this) ?: return
-        runCatching { startActivity(launch) }.onFailure { toast(getString(R.string.main_open_app_failed, LaunchTargets.entry(this, target)?.label.orEmpty())) }
+        runCatching { startActivity(launch) }.onFailure { toast(getString(R.string.main_open_app_failed, LaunchTargets.displayName(this, target))) }
     }
 
     /**
