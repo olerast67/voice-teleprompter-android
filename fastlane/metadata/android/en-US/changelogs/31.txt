@@ -1,0 +1,2 @@
+- Improved text import for Italian and French files saved in Windows-1252 and Russian scripts with app names in quotes.
+- If an app fails to open from a widget, the message now shows its name or package name.

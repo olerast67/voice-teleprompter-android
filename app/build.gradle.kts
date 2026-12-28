@@ -31,8 +31,8 @@ android {
         applicationId = "com.olerast.suflyor"
         minSdk = 29
         targetSdk = 36
-        versionCode = 30
-        versionName = "0.30"
+        versionCode = 31
+        versionName = "0.31"
         ndk {
             abiFilters += providers.gradleProperty("suflyor.abis")
                 .orElse("arm64-v8a")

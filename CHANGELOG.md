@@ -4,6 +4,12 @@ All notable changes to Suflyor. Versions follow `versionName` in `app/build.grad
 
 ## Unreleased
 
+## 0.31 — 2026-12-28
+
+- Suflyor now recognises short Italian and French sentences saved in Windows-1252 more reliably. Quoted app names in Russian Windows-1251 scripts no longer count as accented words. Thanks to @FayazNoor (#230).
+- When an app fails to open, the Shooting and From clipboard widgets show its name. If the name is unavailable, the widgets and the script screen show the package name without the internal prefix. Thanks to @Vuap12 (#232).
+- Fixed the APK download links on the English and Russian websites and added a check that they match the app version (#229).
+
 ## 0.30 — 2026-12-24
 
 - **Voice following in 28 more languages:** Hindi, Ukrainian, Belarusian, Bulgarian, Macedonian, Serbian, Croatian, Bosnian, Slovenian, Polish, Czech, Slovak, Romanian, Greek, Danish, Norwegian, Icelandic, Afrikaans, Finnish, Hungarian, Estonian, Indonesian, Malay, Lithuanian, Latvian, Azerbaijani, Georgian and Armenian. Each is a download of 33 to 40 MB. That makes 42 languages. Hindi was asked for in #211.
