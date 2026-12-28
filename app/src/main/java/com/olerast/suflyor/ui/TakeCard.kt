@@ -4,11 +4,15 @@ import android.text.format.DateUtils
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.graphics.Color
@@ -48,9 +52,12 @@ private fun TakeDetails(id: String) {
                         Ic(R.drawable.ic_close, stringResource(R.string.overlay_cd_close))
                     }
                 }
-                Row {
+                Row(Modifier.selectableGroup()) {
                     repeat(history.length()) { n ->
-                        TextButton(onClick = { index = n }, modifier = Modifier.weight(1f)) {
+                        TextButton(onClick = { index = n }, modifier = Modifier.weight(1f).semantics {
+                            selected = index == n
+                            role = Role.RadioButton
+                        }) {
                             Text((history.length() - n).toString(), color = if (index == n) Palette.Accent else Palette.TextSecondary)
                         }
                     }
