@@ -49,6 +49,7 @@ class ImportersTest {
             "Für die Straße müssen wir früh los. Größe und Übung zählen.",
             "Où est passé l'élève ? Il a déjà mangé à midi, ça va.",
             "¿Qué pasó mañana? El niño comió piña.",
+            "Tom è felice",
             "La vita è bella. Tom è felice e Maria è a casa.",
             "Questa città è bella, ma è lontana ed è cara.",
             "Il est à Paris, à côté de la gare, à midi.",
@@ -63,10 +64,25 @@ class ImportersTest {
         for (text in listOf(
             "Откройте файл в Google Docs и нажмите Сохранить, версия 2.1 уже готова.",
             "iPhone и Android",
+            "Meta, Google и Apple",
+            "Google Docs for her и её Mac",
             "Instagram, TikTok, YouTube Shorts и Telegram: где снимать",
         )) {
             assertEquals(text, TextDecoding.decode(text.toByteArray(Charset.forName("windows-1251"))))
             assertEquals(text, TextDecoding.decode(text.toByteArray(Charset.forName("KOI8-R"))))
+        }
+    }
+
+    @Test
+    fun quotedAppNamesDoNotTurnWindows1251IntoLatin() {
+        val cp1251 = Charset.forName("windows-1251")
+        for (text in listOf(
+            "Я снимаю «Reels» и «Shorts»",
+            "Я работаю в “Google” и “Apple”",
+            "Я в «Telegram»",
+            "Я снимаю «Reels» и «Shorts».\n".repeat(4),
+        )) {
+            assertEquals(text, TextDecoding.decode(text.toByteArray(cp1251)))
         }
     }
 
