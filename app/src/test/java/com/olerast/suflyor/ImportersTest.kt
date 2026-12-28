@@ -66,6 +66,19 @@ class ImportersTest {
     }
 
     @Test
+    fun shortLatinTextsKeepTheirDistinctiveLetters() {
+        for ((encoding, samples) in listOf(
+            "windows-1250" to listOf("książka", "Włącz nagrywanie"),
+            "windows-1254" to listOf("yağmur", "Bugün yağmur yağıyor.", "İyi akşamlar, bugün hava çok güzel."),
+            "windows-1252" to listOf("Þetta er nýtt.", "Það er nýtt.", "Þýska", "x³y + x¹y"),
+        )) {
+            for (sample in samples) {
+                assertEquals(sample, TextDecoding.decode(sample.toByteArray(Charset.forName(encoding))))
+            }
+        }
+    }
+
+    @Test
     fun decodesTurkishWindows1254() {
         val text = "İyi akşamlar, bugün hava çok güzel. Işığı açıp yağmurun sesini dinliyorum."
         assertEquals(text, TextDecoding.decode(text.toByteArray(Charset.forName("windows-1254"))))
