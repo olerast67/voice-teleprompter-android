@@ -123,13 +123,14 @@ object TextDecoding {
 
     /**
      * Windows-1252 unless the text is clearly Polish or Turkish. The Polish "ł" and "ą" are "³" and "¹" in Windows-1252,
-     * which don't stand between two letters. The Turkish "ı", "ş", "ğ" and "İ" are Icelandic letters there, but Icelandic
-     * has more "ð" (the byte of "ğ") than "ý" (the byte of "ı") and many vowels that Turkish doesn't use.
+     * which can also occur in formulas. Turkish "ı", "ş", "ğ" and "İ" share bytes with Icelandic letters.
+     * In particular Icelandic thorn normally starts a word, while Turkish ş also occurs inside words.
      */
     private fun decodeLatin(bytes: ByteArray): String {
         val polish = String(bytes, CP1250)
         val insideWords = (1 until polish.length - 1).count {
-            polish[it] in "łą" && polish[it - 1].isLetter() && polish[it + 1].isLetter()
+            polish[it] in "łą" && polish[it - 1].isLetter() && polish[it + 1].isLetter() &&
+                (polish.getOrNull(it - 2)?.isLetter() == true || polish.getOrNull(it + 2)?.isLetter() == true)
         }
         if (insideWords > foreignLetters(polish, "ąćęłńóśźżĄĆĘŁŃÓŚŹŻ")) return polish
 
@@ -137,7 +138,11 @@ object TextDecoding {
         val dotlessI = turkish.count { it == 'ı' }
         val softG = turkish.count { it == 'ğ' }
         val otherMarks = turkish.count { it in "şŞİĞ" }
-        if (dotlessI > 0 && dotlessI >= softG && softG + otherMarks > 0 &&
+        val internalS = turkish.indices.any { it > 0 && turkish[it] in "şŞ" && turkish[it - 1].isLetter() }
+        // A lone word-initial thorn plus ý ("Þetta er nýtt") is not evidence of Turkish.
+        val likelyTurkish = internalS || (softG > 0 && (dotlessI > 0 || "ğm" in turkish) &&
+            turkish.none { it in "şŞ" }) || (dotlessI > 0 && 'İ' in turkish)
+        if (likelyTurkish &&
             dotlessI + softG + otherMarks > 4 * foreignLetters(turkish, "çğıöşüâîûÇĞİÖŞÜÂÎÛ")
         ) return turkish
 
