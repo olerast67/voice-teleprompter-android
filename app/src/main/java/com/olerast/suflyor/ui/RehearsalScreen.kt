@@ -4,8 +4,10 @@ import android.content.res.Configuration
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,6 +18,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -159,7 +162,14 @@ fun RehearsalScreen(onBack: () -> Unit) {
                     ViewPart(state, mirror, onView = { showView = true }, onSections = { showSections = true }, onHide = { setHidden(true) })
                 }
             } else {
-                Transport(state, compact = false, Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 14.dp))
+                BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 14.dp)) {
+                    val inset = transportInset(maxWidth)
+                    Transport(
+                        state, compact = false,
+                        Modifier.padding(horizontal = inset).horizontalScroll(rememberScrollState())
+                            .widthIn(min = maxWidth - inset * 2),
+                    )
+                }
             }
         }
     }
@@ -313,6 +323,10 @@ private fun ViewPart(state: SessionEngine.State, mirror: MirrorMode, onView: () 
     RoundIcon(R.drawable.ic_fullscreen, stringResource(R.string.rehearsal_hide_controls), onHide, size = 36.dp)
 }
 
+// Four 48 dp targets, one 68 dp target and four 8 dp gaps. Scroll if a translation needs more room.
+internal fun transportInset(width: androidx.compose.ui.unit.Dp) =
+    ((width - 292.dp) / 2).coerceIn(0.dp, 24.dp)
+
 /** Restart, line back, pause, line forward and the scroll mode. Compact: smaller, without the mode's name. */
 @Composable
 private fun Transport(state: SessionEngine.State, compact: Boolean, modifier: Modifier = Modifier) {
@@ -324,7 +338,9 @@ private fun Transport(state: SessionEngine.State, compact: Boolean, modifier: Mo
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RoundIcon(R.drawable.ic_replay, stringResource(R.string.common_cd_restart), { app.engine.restart() }, size = small)
+        if (!compact) Spacer(Modifier.width(8.dp))
         RoundIcon(R.drawable.ic_up, stringResource(R.string.common_cd_line_back), { app.engine.stepLine(-1) }, size = small)
+        if (!compact) Spacer(Modifier.width(8.dp))
         RoundIcon(
             if (state.paused) R.drawable.ic_play else R.drawable.ic_pause,
             stringResource(if (state.paused) R.string.common_cd_resume else R.string.common_cd_pause),
@@ -333,7 +349,9 @@ private fun Transport(state: SessionEngine.State, compact: Boolean, modifier: Mo
             bg = Palette.Accent,
             tint = Palette.OnAccent,
         )
+        if (!compact) Spacer(Modifier.width(8.dp))
         RoundIcon(R.drawable.ic_down, stringResource(R.string.common_cd_line_forward), { app.engine.stepLine(1) }, size = small)
+        if (!compact) Spacer(Modifier.width(8.dp))
         // The mode is named, not only drawn: three icons alone don't say what they do. Compact keeps only the icon.
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             RoundIcon(
