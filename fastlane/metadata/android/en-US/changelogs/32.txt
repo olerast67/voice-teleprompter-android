@@ -1,0 +1,4 @@
+- Scroll the script with a mouse wheel when the floating window is unlocked.
+- Import Polish and Turkish text files saved in Windows-1250 and Windows-1254.
+- TalkBack announces the selected take. Secondary text is easier to read and round buttons are easier to tap.
+- The Telegram bot now replies in Spanish.
