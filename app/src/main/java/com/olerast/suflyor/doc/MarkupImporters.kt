@@ -188,13 +188,33 @@ object HtmlImporter {
     )
     private val HEADINGS = setOf("h1", "h2", "h3", "h4", "h5", "h6")
     private val BOLD_STYLE = Regex("font-weight\\s*:\\s*(bold|[6-9]00)", RegexOption.IGNORE_CASE)
-    private val ENTITY = Regex("&(#[xX]?[0-9a-fA-F]+|[a-zA-Z]+);")
-    private val NAMED = mapOf(
-        "nbsp" to " ", "amp" to "&", "lt" to "<", "gt" to ">", "quot" to "\"", "apos" to "'",
-        "laquo" to "«", "raquo" to "»", "mdash" to "—", "ndash" to "–", "hellip" to "…", "shy" to "­",
-        "lsquo" to "‘", "rsquo" to "’", "ldquo" to "“", "rdquo" to "”", "bdquo" to "„", "bull" to "•",
-        "copy" to "©", "reg" to "®", "trade" to "™", "times" to "×", "minus" to "−", "deg" to "°",
+    private val ENTITY = Regex("&(#[xX]?[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);")
+
+    /** HTML 4's names of Latin-1 characters and Greek letters, in the order of their code points. */
+    private val NAMED_FROM = mapOf(
+        '\u00A0' to
+            "nbsp iexcl cent pound curren yen brvbar sect uml copy ordf laquo not shy reg macr deg plusmn " +
+                "sup2 sup3 acute micro para middot cedil sup1 ordm raquo frac14 frac12 frac34 iquest Agrave " +
+                "Aacute Acirc Atilde Auml Aring AElig Ccedil Egrave Eacute Ecirc Euml Igrave Iacute Icirc Iuml " +
+                "ETH Ntilde Ograve Oacute Ocirc Otilde Ouml times Oslash Ugrave Uacute Ucirc Uuml Yacute THORN " +
+                "szlig agrave aacute acirc atilde auml aring aelig ccedil egrave eacute ecirc euml igrave iacute " +
+                "icirc iuml eth ntilde ograve oacute ocirc otilde ouml divide oslash ugrave uacute ucirc uuml " +
+                "yacute thorn yuml",
+        '\u0391' to "Alpha Beta Gamma Delta Epsilon Zeta Eta Theta Iota Kappa Lambda Mu Nu Xi Omicron Pi Rho",
+        '\u03A3' to "Sigma Tau Upsilon Phi Chi Psi Omega",
+        '\u03B1' to
+            "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigmaf " +
+                "sigma tau upsilon phi chi psi omega",
     )
+
+    private val NAMED = mapOf(
+        "amp" to "&", "lt" to "<", "gt" to ">", "quot" to "\"", "apos" to "'",
+        "mdash" to "—", "ndash" to "–", "hellip" to "…", "bull" to "•", "trade" to "™", "minus" to "−",
+        "lsquo" to "‘", "rsquo" to "’", "sbquo" to "‚", "ldquo" to "“", "rdquo" to "”", "bdquo" to "„",
+        "lsaquo" to "‹", "rsaquo" to "›", "prime" to "′", "Prime" to "″", "permil" to "‰", "euro" to "€",
+        "OElig" to "Œ", "oelig" to "œ", "Scaron" to "Š", "scaron" to "š", "Yuml" to "Ÿ",
+        "ensp" to " ", "emsp" to " ", "thinsp" to " ", "zwnj" to "", "zwj" to "", "lrm" to "", "rlm" to "",
+    ) + NAMED_FROM.flatMap { (first, names) -> names.split(' ').mapIndexed { i, name -> name to (first + i).toString() } }
 
     /**
      * Drops comments, declarations (<!DOCTYPE>, <?xml?>, Word's <![if …]>) and script/style/head blocks in one

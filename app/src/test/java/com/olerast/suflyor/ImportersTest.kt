@@ -14,6 +14,7 @@ import com.olerast.suflyor.doc.PlainTextImporter
 import com.olerast.suflyor.doc.RtfImporter
 import com.olerast.suflyor.doc.Sax
 import com.olerast.suflyor.doc.ScriptDocument
+import com.olerast.suflyor.doc.SubtitleImporter
 import com.olerast.suflyor.doc.TextDecoding
 import com.olerast.suflyor.script.PhraseBreaker
 import com.olerast.suflyor.script.ScriptLayout
@@ -278,6 +279,21 @@ class ImportersTest {
         val doc = HtmlImporter.parse(html, "t")
         assertEquals(listOf("Тема", "Раз «два» три", "Четыре", "пять"), doc.paragraphs.map { it.text })
         assertEquals(Paragraph.Kind.HEADING, doc.paragraphs[0].kind)
+    }
+
+    @Test
+    fun htmlLettersSavedByName() {
+        val html = "<head><title>Caf&eacute;</title></head><p>&iquest;D&oacute;nde est&aacute; el ni&ntilde;o? &Uuml;ber die Stra&szlig;e, &oelig;uvre, " +
+            "&Alpha;&rho;&chi;&iota;&kappa;&#972;&sigmaf; &Sigma;&omega;, 5&nbsp;&euro;, &frac12;, a&zwnj;b</p><p>&AMP; &unknown; R&D;</p>"
+        val doc = HtmlImporter.parse(html, "t")
+        assertEquals("Café", doc.title)
+        assertEquals(
+            listOf("¿Dónde está el niño? Über die Straße, œuvre, Αρχικός Σω, 5 €, ½, ab", "&AMP; &unknown; R&D;"),
+            doc.paragraphs.map { it.text },
+        )
+        assertEquals("\u00A0 \u00FF \u0391 \u03A1 \u03A3 \u03A9 \u03B1 \u03C9", HtmlImporter.decode("&nbsp; &yuml; &Alpha; &Rho; &Sigma; &Omega; &alpha; &omega;"))
+        val srt = "1\n00:00:01,000 --> 00:00:02,000\nVoil&agrave; d&eacute;j&agrave;\n"
+        assertEquals("Voilà déjà", SubtitleImporter.parse(srt, "t", "SRT").paragraphs.single().text)
     }
 
     @Test
