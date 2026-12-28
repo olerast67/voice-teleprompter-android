@@ -19,18 +19,28 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.util.TypedValue
 import android.view.GestureDetector
+import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import androidx.core.graphics.withSave
 import com.olerast.suflyor.script.ScriptModel
 import kotlin.math.abs
 import kotlin.math.exp
 
+/** Positive wheel values scroll up. A vertical mirror reverses the canvas, just as for drags. */
+internal fun wheelDeltaPx(vertical: Float, factor: Float, mirrorY: Boolean): Float =
+    if (mirrorY) vertical * factor else -vertical * factor
+
+/** Keep the last line visible even when a wheel or drag moves more than a screen at once. */
+internal fun manualScrollPosition(current: Float, delta: Float, lastLineTop: Int): Float =
+    if (delta.isFinite()) (current + delta).coerceIn(0f, lastLineTop.toFloat()) else current
+
 /**
  * Teleprompter text. Progress is shown by lines, not words: lines already read are dimmed, the current line stays
  * bright with an accent mark and sits on the reading line (smooth scrolling). Word-level highlighting is optional —
  * with ~0.5 s of recognition latency it tends to look "behind" the voice.
- * Tap a word to jump there; drag to look around (following resumes a few seconds later).
+ * Tap a word to jump there. Drag or scroll the mouse wheel to look around until following resumes.
  */
 class PrompterView(context: Context) : View(context) {
     private val paint = TextPaint(TextPaint.ANTI_ALIAS_FLAG).apply {
@@ -125,6 +135,7 @@ class PrompterView(context: Context) : View(context) {
             text.setSpan(StyleSpan(Typeface.ITALIC), r.first, r.last + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         }
         nextToken = 0
+        manualUntil = 0L
         rebuildLayout()
         posY = targetY
     }
@@ -214,16 +225,29 @@ class PrompterView(context: Context) : View(context) {
         if (posY != targetY || now < manualUntil) postInvalidateOnAnimation() else lastFrame = 0L
     }
 
+    private fun scrollManually(dy: Float): Boolean {
+        val l = layout ?: return false
+        val next = manualScrollPosition(posY, dy, l.getLineTop(l.lineCount - 1))
+        if (next == posY) return false
+        posY = next
+        manualUntil = SystemClock.uptimeMillis() + MANUAL_HOLD_MS
+        invalidate()
+        return true
+    }
+
+    override fun onGenericMotionEvent(event: MotionEvent): Boolean {
+        if (event.actionMasked == MotionEvent.ACTION_SCROLL && event.isFromSource(InputDevice.SOURCE_CLASS_POINTER)) {
+            val axis = event.getAxisValue(MotionEvent.AXIS_VSCROLL)
+            val factor = ViewConfiguration.get(context).scaledVerticalScrollFactor
+            if (scrollManually(wheelDeltaPx(axis, factor, mirrorY))) return true
+        }
+        return super.onGenericMotionEvent(event)
+    }
+
     private val gestures = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
         override fun onDown(e: MotionEvent) = true
 
-        override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float): Boolean {
-            val l = layout ?: return false
-            manualUntil = SystemClock.uptimeMillis() + MANUAL_HOLD_MS
-            posY = (posY + dy).coerceIn(0f, l.height.toFloat())
-            invalidate()
-            return true
-        }
+        override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float) = scrollManually(dy)
 
         override fun onSingleTapUp(e: MotionEvent): Boolean {
             val l = layout ?: return false

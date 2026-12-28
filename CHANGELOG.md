@@ -4,6 +4,8 @@ All notable changes to Suflyor. Versions follow `versionName` in `app/build.grad
 
 ## Unreleased
 
+- Scroll the script with a mouse wheel in the unlocked floating window. Voice following resumes after three seconds, just as it does after a drag (#231).
+
 ## 0.31 — 2026-12-28
 
 - Suflyor now recognises short Italian and French sentences saved in Windows-1252 more reliably. Quoted app names in Russian Windows-1251 scripts no longer count as accented words. Thanks to @FayazNoor (#230).
