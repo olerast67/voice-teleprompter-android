@@ -20,7 +20,10 @@ object MarkdownImporter {
     private val CODE = Regex("`+([^`]*)`+")
     private val AUTOLINK = Regex("<(https?://|mailto:)[^<>\\s]+>")
     private val HTML_TAG = Regex("</?[a-zA-Z][^<>]*>")
-    private val ESCAPE = Regex("\\\\([\\\\`*_{}\\[\\]()#+\\-.!=~|<>%])")
+    private val ESCAPE = Regex("\\\\([\\\\`*_{}\\[\\]()#+\\-.!=~|<>%&])")
+
+    /** <br> and characters written by name or number (&amp;, &#8212;). Code spans match too, to be left as they are. */
+    private val HTML_TEXT = Regex("${CODE.pattern}|<[bB][rR]\\s*/?>|${HtmlImporter.ENTITY.pattern}")
 
     /** Linear: an opener without a partner means no later delimiter of its kind exists, so it fails only once. */
     private val STRONG = Regex("(\\*\\*|__|==)(.+?)\\1")
@@ -121,6 +124,17 @@ object MarkdownImporter {
         var s = ESCAPE.replace(raw) { m ->
             escapes += m.groupValues[1]
             "\uE000${escapes.size - 1}\uE001"
+        }
+        s = HTML_TEXT.replace(s) { m ->
+            when (m.value[0]) {
+                '`' -> m.value
+                '<' -> " "
+                // Protected as well: "&lt;b&gt;" is text, not a tag.
+                else -> {
+                    escapes += HtmlImporter.decode(m.value)
+                    "\uE000${escapes.size - 1}\uE001"
+                }
+            }
         }
         s = IMAGE.replace(s, "")
         s = WIKI.replace(s) { m -> m.groupValues[2].ifEmpty { m.groupValues[1] } }
@@ -252,7 +266,7 @@ object MarkdownImporter {
         }
     }
 
-    private const val ESCAPABLE = "\\`*_{}[]()#+-.!=~|<>%"
+    private const val ESCAPABLE = "\\`*_{}[]()#+-.!=~|<>%&"
 
     private fun escapeInline(t: String): String = buildString(t.length + 8) {
         for (i in t.indices) {
@@ -270,6 +284,7 @@ object MarkdownImporter {
                 '(' -> prev == ']' // [link](target)
                 '<' -> next.isLetter() || next == '/' || next == '!' // <tag>, </tag>, <!-- comment -->, <https://…>
                 '!' -> prev == '<'
+                '&' -> HtmlImporter.ENTITY.matchesAt(t, i) // &amp;
                 else -> false
             }
             if (escape) append('\\')

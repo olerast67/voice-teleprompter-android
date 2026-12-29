@@ -355,6 +355,18 @@ class ImportersTest {
     }
 
     @Test
+    fun markdownReadsNamedCharactersAndLineBreaks() {
+        fun text(md: String) = MarkdownImporter.parse(md, "t").paragraphs.map { it.text }
+        assertEquals(listOf("Tom & Jerry — café"), text("Tom &amp; Jerry &#8212; caf&eacute;"))
+        assertEquals(listOf("one two three"), text("one<br>two<BR />three"))
+        // A line of its own that only keeps a distance.
+        assertEquals(listOf("one", "two"), text("one\n\n&nbsp;\n\ntwo"))
+        // What they stand for is text, not markup; in code and after a backslash they are not read at all.
+        assertEquals(listOf("<b> is *not* bold"), text("&lt;b&gt; is &#42;not&#42; bold"))
+        assertEquals(listOf("&amp; and &amp; and &unknown; and R&D;"), text("`&amp;` and \\&amp; and &unknown; and R&D;"))
+    }
+
+    @Test
     fun markdownLongSpansAndHostileLines() {
         val cut = "вырезано ".repeat(150)
         assertEquals(
