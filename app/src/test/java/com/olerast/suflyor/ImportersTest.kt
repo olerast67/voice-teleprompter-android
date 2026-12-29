@@ -264,6 +264,23 @@ class ImportersTest {
     }
 
     @Test
+    fun odtLeavesOutFootnoteNumbersAndPictureDescriptions() {
+        val content = """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+                xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+                xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
+                xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"><office:body><office:text>
+              <text:p>Sales grew<text:note text:note-class="footnote"><text:note-citation>1</text:note-citation><text:note-body><text:p>Report, page 4</text:p></text:note-body></text:note> again.</text:p>
+              <text:p>Look<draw:frame><draw:image/><svg:title>Chart</svg:title><svg:desc>A rising line</svg:desc></draw:frame> here.</text:p>
+              <text:p><draw:frame><draw:text-box><text:p>In a box</text:p></draw:text-box><svg:desc>Box</svg:desc></draw:frame></text:p>
+            </office:text></office:body></office:document-content>
+        """.trimIndent()
+        val doc = OdtImporter.parse(zip("content.xml" to content), "t")
+        assertEquals(listOf("Sales grew again.", "Look here.", "In a box"), doc.paragraphs.map { it.text })
+    }
+
+    @Test
     fun rtfWithCodepageUnicodeAndBold() {
         val rtf = "{\\rtf1\\ansi\\ansicpg1251{\\fonttbl{\\f0 Arial;}}\\f0 \\'cf\\'f0\\'e8\\'e2\\'e5\\'f2 {\\b \\u1084?\\u1080?\\u1088?}!\\par Второй\\par}"
         val doc = RtfImporter.parse(rtf.toByteArray(Charsets.UTF_8), "t")
