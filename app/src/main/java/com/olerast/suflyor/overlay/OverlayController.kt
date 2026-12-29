@@ -182,12 +182,12 @@ class OverlayController(private val context: Context, private val windowType: In
                 addView(statusDot, LinearLayout.LayoutParams(dp(8), dp(8)))
                 addView(statusText)
             })
-            addView(level, LinearLayout.LayoutParams(dp(56), dp(3)).apply { topMargin = dp(4) })
+            addView(level, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(3)).apply { topMargin = dp(4) })
         }
         controls = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(14), 0, dp(6), 0)
+            setPadding(dp(6), 0, dp(2), 0)
             addView(status, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             addView(icon(R.drawable.ic_up, R.string.common_cd_line_back) { app.engine.stepLine(-1) })
             addView(pauseBtn)
@@ -221,12 +221,12 @@ class OverlayController(private val context: Context, private val windowType: In
             this.background = this@OverlayController.background
             addView(topSpacer, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0))
             addView(textBox, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, prompterHeight()))
-            addView(controls, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(44)))
+            addView(controls, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(48)))
             addView(sectionBar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(40)))
             addView(sectionList, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
             addView(tuneRow, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
             addView(diag, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
-            addView(grabber, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(18)))
+            addView(grabber, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(14)))
         }
         val root = RotatedFrame(context).apply {
             addView(panel, android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT))
@@ -860,7 +860,7 @@ class OverlayController(private val context: Context, private val windowType: In
             textSize = 18f
             gravity = Gravity.CENTER
             background = ripple()
-            layoutParams = LinearLayout.LayoutParams(dp(34), dp(36))
+            layoutParams = LinearLayout.LayoutParams(dp(48), dp(48))
             setOnClickListener {
                 action()
                 tuneValues.forEach { it() }
@@ -874,6 +874,7 @@ class OverlayController(private val context: Context, private val windowType: In
                 setTextColor(Color.argb(170, 255, 255, 255))
                 textSize = 11f
                 maxLines = 1
+                ellipsize = TextUtils.TruncateAt.END
                 setPadding(dp(4), 0, dp(2), 0)
             }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             addView(step("−", context.getString(R.string.stepper_cd_decrease, name), onMinus))
@@ -970,7 +971,7 @@ class OverlayController(private val context: Context, private val windowType: In
         contentDescription = context.getString(description)
         scaleType = ImageView.ScaleType.CENTER
         background = ripple()
-        layoutParams = LinearLayout.LayoutParams(dp(38), dp(40))
+        layoutParams = LinearLayout.LayoutParams(dp(48), dp(48))
         setOnClickListener { onClick() }
     }
 
@@ -982,7 +983,7 @@ class OverlayController(private val context: Context, private val windowType: In
         typeface = Typeface.DEFAULT_BOLD
         gravity = Gravity.CENTER
         background = ripple()
-        layoutParams = LinearLayout.LayoutParams(dp(36), dp(40))
+        layoutParams = LinearLayout.LayoutParams(dp(48), dp(48))
         setOnClickListener { onClick() }
     }
 }
