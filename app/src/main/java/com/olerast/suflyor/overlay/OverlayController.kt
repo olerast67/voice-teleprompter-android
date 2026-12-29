@@ -24,6 +24,7 @@ import android.view.View
 import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.FrameLayout
+import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -162,7 +163,6 @@ class OverlayController(private val context: Context, private val windowType: In
             setTextColor(Color.argb(200, 255, 255, 255))
             textSize = 11f
             maxLines = 1
-            // Shares the row with eight buttons: on narrow phones only ~40dp are left for it.
             ellipsize = TextUtils.TruncateAt.END
             setPadding(dp(6), 0, dp(4), 0)
             // A change such as "mic busy" must reach TalkBack users while focus stays in the camera app.
@@ -184,17 +184,55 @@ class OverlayController(private val context: Context, private val windowType: In
             })
             addView(level, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(3)).apply { topMargin = dp(4) })
         }
-        controls = LinearLayout(context).apply {
+        val playback = listOf(
+            icon(R.drawable.ic_up, R.string.common_cd_line_back) { app.engine.stepLine(-1) },
+            pauseBtn,
+            icon(R.drawable.ic_down, R.string.common_cd_line_forward) { app.engine.stepLine(1) },
+        )
+        val options = listOf(
+            modeBtn,
+            textButton("Aa", R.string.overlay_cd_tune) { setTuneOpen(tuneRow.visibility != View.VISIBLE) },
+            icon(R.drawable.ic_lock, R.string.overlay_cd_lock) { setLocked(true) },
+        )
+        val buttons = LinearLayout(context).apply {
+            (playback + options).forEach { addView(it) }
+        }
+        val strip = HorizontalScrollView(context).apply {
+            addView(buttons)
+            isScrollbarFadingEnabled = false
+        }
+        var showingOptions = false
+        lateinit var more: ImageView
+        fun showPage(compact: Boolean, expanded: Boolean) {
+            showingOptions = compact && expanded
+            playback.forEach { it.isVisible = !showingOptions }
+            options.forEach { it.isVisible = !compact || showingOptions }
+            more.isVisible = compact
+            more.setImageResource(if (showingOptions) R.drawable.ic_back else R.drawable.ic_more)
+            more.contentDescription = context.getString(if (showingOptions) R.string.common_cd_back else R.string.settings_title)
+            strip.scrollTo(0, 0)
+        }
+        more = icon(R.drawable.ic_more, R.string.settings_title) { showPage(true, !showingOptions) }
+        controls = object : LinearLayout(context) {
+            private var compact: Boolean? = null
+
+            override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+                val available = MeasureSpec.getSize(widthMeasureSpec) - paddingLeft - paddingRight
+                val layout = overlayButtons(available, dp(48), dp(64))
+                if (compact != layout.compact) {
+                    compact = layout.compact
+                    showPage(layout.compact, false)
+                }
+                strip.layoutParams.width = layout.stripWidth
+                super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+            }
+        }.apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(6), 0, dp(2), 0)
             addView(status, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-            addView(icon(R.drawable.ic_up, R.string.common_cd_line_back) { app.engine.stepLine(-1) })
-            addView(pauseBtn)
-            addView(icon(R.drawable.ic_down, R.string.common_cd_line_forward) { app.engine.stepLine(1) })
-            addView(modeBtn)
-            addView(textButton("Aa", R.string.overlay_cd_tune) { setTuneOpen(tuneRow.visibility != View.VISIBLE) })
-            addView(icon(R.drawable.ic_lock, R.string.overlay_cd_lock) { setLocked(true) })
+            addView(strip, LinearLayout.LayoutParams(0, dp(48)))
+            addView(more)
             addView(icon(R.drawable.ic_close, R.string.overlay_cd_close) { OverlayHost.stopSession(context) })
         }
         buildSections()
@@ -763,11 +801,14 @@ class OverlayController(private val context: Context, private val windowType: In
 
     private fun buildTuneRow(): View {
         val s = app.settings
-        // Two by two: four groups in one row don't fit a phone, and a row that scrolls sideways hides half of them.
-        fun row(vararg groups: View) = LinearLayout(context).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            groups.forEach { addView(it, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)) }
+        // On a narrow side panel, allow each pair to scroll instead of clipping the second stepper.
+        fun row(vararg groups: View) = HorizontalScrollView(context).apply {
+            isFillViewport = true
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                groups.forEach { addView(it, LinearLayout.LayoutParams(dp(168), LinearLayout.LayoutParams.WRAP_CONTENT, 1f)) }
+            })
         }
         return LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
