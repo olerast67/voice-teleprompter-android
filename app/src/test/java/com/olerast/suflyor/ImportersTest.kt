@@ -226,6 +226,24 @@ class ImportersTest {
     }
 
     @Test
+    fun markdownItalicAroundAndInsideBold() {
+        fun check(md: String, text: String, vararg bold: String) {
+            val p = MarkdownImporter.parse(md, "t").paragraphs.single()
+            assertEquals(md, text, p.text)
+            assertEquals(md, bold.toList(), p.emphasis.map { text.substring(it.first, it.last + 1) })
+        }
+        check("Say ***this*** now", "Say this now", "this")
+        check("___All of it___", "All of it", "All of it")
+        check("*all **of** it*", "all of it", "of")
+        check("**bold *both***", "bold both", "bold both")
+        check("*soft **both***", "soft both", "both")
+        check("***both** soft*", "both soft", "both")
+        check("**a***b* and _**c**_", "ab and c", "a", "c")
+        check("5 * **3** * 2 and **5***", "5 * 3 * 2 and 5*", "3", "5")
+        check("Files `*.kt` and **not** `*.java`, `<b>` or `\\*x*`", "Files *.kt and not *.java, <b> or *x*", "not")
+    }
+
+    @Test
     fun docxParagraphsHeadingsBoldAndDeletions() {
         val w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
         val document = """
