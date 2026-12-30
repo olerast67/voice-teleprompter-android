@@ -25,6 +25,10 @@ object MarkdownImporter {
     /** <br> and characters written by name or number (&amp;, &#8212;). Code spans match too, to be left as they are. */
     private val HTML_TEXT = Regex("${CODE.pattern}|<[bB][rR]\\s*/?>|${HtmlImporter.ENTITY.pattern}")
 
+    /** Lines of a YAML block: "key: value" or, inside of a value, an indented line, "- item", a comment, "]". */
+    private val YAML_KEY = Regex("[^\\s:]+( [^\\s:]+){0,2}\\s*:(\\s.*)?")
+    private val YAML_MORE = Regex("|\\s.*|-(\\s.*)?|#.*|[\\]}],?\\s*")
+
     /** Linear: an opener without a partner means no later delimiter of its kind exists, so it fails only once. */
     private val STRONG = Regex("(\\*\\*|__|==)(.+?)\\1")
 
@@ -57,14 +61,7 @@ object MarkdownImporter {
     }
 
     fun parse(text: String, title: String): ScriptDocument {
-        var src = text.replace("\r\n", "\n").replace('\r', '\n')
-        if (src.startsWith("---\n")) {
-            val end = src.indexOf("\n---", 3)
-            if (end > 0) {
-                val after = src.indexOf('\n', end + 4)
-                src = if (after < 0) "" else src.substring(after + 1)
-            }
-        }
+        var src = skipFrontMatter(text.replace("\r\n", "\n").replace('\r', '\n'))
         src = stripDelimited(stripDelimited(src, "<!--", "-->"), "%%", "%%")
 
         val paragraphs = mutableListOf<Paragraph>()
@@ -122,6 +119,17 @@ object MarkdownImporter {
         }
         flush()
         return ScriptDocument(title, "Markdown", paragraphs)
+    }
+
+    /** Drops the properties of the note (tags, dates) between "---" lines. Two rules around a part of the script look alike. */
+    private fun skipFrontMatter(src: String): String {
+        if (!src.startsWith("---\n")) return src
+        val lines = src.split('\n')
+        val end = (1 until lines.size).firstOrNull { lines[it].trimEnd() == "---" } ?: return src
+        val block = lines.subList(1, end)
+        val isYaml = block.isEmpty() ||
+            (YAML_KEY.matches(block[0]) && block.all { YAML_KEY.matches(it) || YAML_MORE.matches(it) })
+        return if (isYaml) lines.subList(end + 1, lines.size).joinToString("\n") else src
     }
 
     /** Converts inline markdown of one paragraph to text with emphasis ranges. */

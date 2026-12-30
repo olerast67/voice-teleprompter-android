@@ -442,6 +442,17 @@ class ImportersTest {
     }
 
     @Test
+    fun markdownRuleAtTheStartIsNotFrontMatter() {
+        fun texts(md: String) = MarkdownImporter.parse(md, "t").paragraphs.map { it.text }
+        assertEquals(listOf("Welcome to the show!", "First topic.", "Bye."), texts("---\nWelcome to the show!\n\n---\n\nFirst topic.\n\n---\nBye."))
+        assertEquals(listOf("Welcome", "First topic."), texts("---\r\n\r\n# Welcome\r\n\r\n---\r\nFirst topic."))
+        assertEquals(listOf("We start at 10:30.", "First topic."), texts("---\nWe start at 10:30.\n---\nFirst topic."))
+        val properties = "tags:\n- script\n  - video\nDue date: 2026-12-31\n# comment\n\naliases: [\n  a\n]\nsummary: >\n  Long\n  text"
+        assertEquals(listOf("Text."), texts("---\n$properties\n---\nText."))
+        assertEquals(listOf("Text."), texts("---\n---\nText."))
+    }
+
+    @Test
     fun htmlDeclarationsDataUrisAndOptionalHead() {
         val html = "<!DOCTYPE html><html><head><meta charset=utf-8><title>Мой</title>\n<body>" +
             "<p>Первый <img src=\"data:image/png;base64,${"A".repeat(6000)}\"> абзац.</p>" +
