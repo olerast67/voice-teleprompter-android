@@ -197,7 +197,7 @@ object HtmlImporter {
     private val BLOCK = setOf(
         "p", "div", "br", "li", "tr", "section", "article", "blockquote", "ul", "ol", "table", "hr",
         "header", "footer", "main", "aside", "nav", "dd", "dt", "pre", "figure", "figcaption",
-        "h1", "h2", "h3", "h4", "h5", "h6",
+        "h1", "h2", "h3", "h4", "h5", "h6", "caption", "details", "summary", "address", "center",
     )
     private val HEADINGS = setOf("h1", "h2", "h3", "h4", "h5", "h6")
     private val BOLD_STYLE = Regex("font-weight\\s*:\\s*(bold|[6-9]00)", RegexOption.IGNORE_CASE)
@@ -318,6 +318,8 @@ object HtmlImporter {
                     flush()
                     if (!closing && name in HEADINGS) kind = Paragraph.Kind.HEADING
                 }
+                // A row stays one paragraph, as in Markdown and RTF tables.
+                name == "td" || name == "th" -> pb.append(" ")
                 name == "b" || name == "strong" -> boldDepth = (boldDepth + if (closing) -1 else 1).coerceAtLeast(0)
                 name == "span" -> if (closing) {
                     if (spanBold.removeLastOrNull() == true) boldDepth = (boldDepth - 1).coerceAtLeast(0)
