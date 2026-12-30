@@ -188,9 +188,17 @@ object RtfImporter {
     }
 }
 
-/** HTML / saved web pages / Google Docs HTML export: block tags become paragraphs, <b>/<strong> and bold spans become emphasis. */
+/**
+ * HTML / saved web pages / Google Docs HTML export: block tags become paragraphs, <b>/<strong> and bold spans become
+ * emphasis; skips deleted, struck and hidden text.
+ */
 object HtmlImporter {
     private val REMOVED_BLOCKS = listOf("script", "style", "head", "noscript", "template")
+    private val CUT_TAGS = setOf("s", "strike", "del")
+    private val STYLE = Regex("\\sstyle\\s*=\\s*(\"[^\"]*\"|'[^']*'|[^\\s\"']+)", RegexOption.IGNORE_CASE)
+    private val CUT_STYLE = Regex("display\\s*:\\s*none|text-decoration[^;<>]{0,60}line-through", RegexOption.IGNORE_CASE)
+    private val HIDDEN = Regex("\\shidden(?![^\\s=/])", RegexOption.IGNORE_CASE)
+    private val VALUE = Regex("=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s\"']+)")
 
     /** The attribute run stops at the next '<', so an unclosed tag can't make the scan quadratic. */
     private val TAG = Regex("<(/?)([a-zA-Z][a-zA-Z0-9]{0,30})([^<>]*)>")
@@ -292,6 +300,30 @@ object HtmlImporter {
         return out.toString()
     }
 
+    private fun isCut(name: String, attrs: String): Boolean = name in CUT_TAGS ||
+        STYLE.find(attrs)?.let { CUT_STYLE.containsMatchIn(it.groupValues[1]) } == true ||
+        // The attribute, not a class with this name (class="menu hidden md:block").
+        (attrs.contains("hidden", ignoreCase = true) && HIDDEN.containsMatchIn(VALUE.replace(attrs, "=")))
+
+    /**
+     * For every tag of [src] whose text isn't part of the script, the number of its closing tag. A tag that is never
+     * closed is left out: better a struck word too many than the rest of the script gone.
+     */
+    private fun cutRanges(src: String): Map<Int, Int> {
+        val open = HashMap<String, ArrayDeque<Int>>()
+        val cuts = HashMap<Int, Int>()
+        for ((i, m) in TAG.findAll(src).withIndex()) {
+            val name = m.groupValues[2].lowercase(Locale.ROOT)
+            if (m.groupValues[1].isEmpty()) {
+                open.getOrPut(name) { ArrayDeque() }.addLast(if (isCut(name, m.groupValues[3])) i else -1)
+            } else {
+                val start = open[name]?.removeLastOrNull() ?: -1
+                if (start >= 0) cuts[start] = i
+            }
+        }
+        return cuts
+    }
+
     fun parse(html: String, title: String): ScriptDocument {
         val src = stripBlocks(html)
         val paragraphs = mutableListOf<Paragraph>()
@@ -307,12 +339,15 @@ object HtmlImporter {
         }
 
         var last = 0
-        for (m in TAG.findAll(src)) {
-            if (m.range.first > last) pb.append(decode(src.substring(last, m.range.first)), boldDepth > 0)
+        val cuts by lazy { cutRanges(src) }
+        var cutUntil = -1
+        for ((i, m) in TAG.findAll(src).withIndex()) {
+            if (m.range.first > last && i > cutUntil) pb.append(decode(src.substring(last, m.range.first)), boldDepth > 0)
             last = m.range.last + 1
             val closing = m.groupValues[1] == "/"
             val name = m.groupValues[2].lowercase(Locale.ROOT)
             val attrs = m.groupValues[3]
+            if (!closing && isCut(name, attrs)) cutUntil = maxOf(cutUntil, cuts[i] ?: -1)
             when {
                 name in BLOCK -> {
                     flush()
