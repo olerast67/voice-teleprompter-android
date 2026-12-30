@@ -392,6 +392,7 @@ class ImportersTest {
         val html = "<p>" + "<".repeat(20_000) + "a <!-- x" + "<script".repeat(2_000) + "</p>"
         val started = System.nanoTime()
         HtmlImporter.parse(html, "t")
+        HtmlImporter.parse("<s><p hidden \"' style=text-decoration:text-decoration:>".repeat(20_000) + "</p>".repeat(20_000), "t")
         val md = "[".repeat(20_000) + "**".repeat(10_000) + "~~".repeat(10_000) + "<!--" + "%%x".repeat(1)
         MarkdownImporter.parse(md, "t")
         assertTrue((System.nanoTime() - started) / 1_000_000 < 3_000)
@@ -492,6 +493,31 @@ class ImportersTest {
         assertEquals(listOf("Первый абзац.", "1.", "Второй.", "без закрытия", "Третий."), doc.paragraphs.map { it.text })
         val xhtml = "<?xml version=\"1.0\" encoding=\"utf-8\"?><html><body><p>Текст</p></body></html>"
         assertEquals(listOf("Текст"), HtmlImporter.parse(xhtml, "t").paragraphs.map { it.text })
+    }
+
+    @Test
+    fun htmlLeavesOutDeletedStruckAndHiddenText() {
+        fun texts(html: String) = HtmlImporter.parse(html, "t").paragraphs.map { it.text }
+        assertEquals(listOf("We meet on Friday."), texts("We meet on <s>Monday</s> <del>Tue<b>s</b>day</del> <strike>noon</strike> Friday."))
+        // How Word saves hidden text, and Google Docs copies struck text.
+        assertEquals(
+            listOf("Say this and this."),
+            texts(
+                "<p>Say this <span style='display:none;mso-hide:all'>not <span>this</span> </span>" +
+                    "<span style=\"font-weight:700;text-decoration:line-through\">nor this </span>and <span style=\"text-decoration:none\">this.</span></p>",
+            ),
+        )
+        assertEquals(
+            listOf("First", "Last"),
+            texts("<h1>First</h1><div style=\"DISPLAY: none\"><h2>Menu</h2><div>One</div><p>Two</div><del><p>Three</p></del><p hidden>Four</p><p>Last</p>"),
+        )
+        // A class called "hidden" says nothing, and a tag without its end must not take the script with it.
+        assertEquals(listOf("Shown", "Kept", "Rest"), texts("<p class=\"menu hidden md:block\">Shown</p><p><s>Kept</p><p>Rest</p>"))
+        // Nor does a value of another attribute.
+        assertEquals(listOf("One", "Two"), texts("<p title=\"display:none\" data-style='text-decoration:line-through'>One</p><p class = hidden>Two</p>"))
+        val bold = HtmlImporter.parse("<p><b>One <s>two</b> three</s> four</p>", "t").paragraphs.single()
+        assertEquals("One four", bold.text)
+        assertEquals(listOf(0..2), bold.emphasis)
     }
 
     @Test
