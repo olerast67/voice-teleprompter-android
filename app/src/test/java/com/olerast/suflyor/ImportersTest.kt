@@ -167,6 +167,18 @@ class ImportersTest {
     }
 
     @Test
+    fun srtWithoutBlankLinesLeavesOutCueNumbers() {
+        fun texts(srt: String) = SubtitleImporter.parse(srt, "t", "SRT").paragraphs.map { it.text }
+        val time = "00:00:01,000 --> 00:00:02,000"
+        assertEquals(
+            listOf("Count to three.", "123", "Done."),
+            texts("1\n$time\nCount to\nthree.\n2\n$time\n123\n3\n$time\n4\n$time\nDone."),
+        )
+        assertEquals(listOf("In", "2026", "we moved."), texts("$time\nIn\n$time\n2026\n$time\nwe moved."))
+        assertEquals(listOf("Ten", "9", "8"), texts("1\n$time\nTen\n\n2\n$time\n9\n\n3\n$time\n8"))
+    }
+
+    @Test
     fun webVttSkipsMetadataAndCueSettings() {
         val vtt = """
             WEBVTT - Captions
