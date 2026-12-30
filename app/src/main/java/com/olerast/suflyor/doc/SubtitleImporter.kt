@@ -19,7 +19,19 @@ object SubtitleImporter {
         val cue = ParagraphBuilder()
         var inCue = false
         var skipBlock = false
+        // The line before the current one. In a file without blank lines it can turn out to be the next cue's number.
+        var last = ""
+        var numbered: Boolean? = null
+        fun addLast() {
+            if (inCue) {
+                val cueText = if (format == "SRT") SRT_OVERRIDE.replace(last, "") else last
+                cue.append(" ")
+                cue.append(HtmlImporter.decode(TAG.replace(cueText, "")))
+            }
+            last = ""
+        }
         fun flush() {
+            addLast()
             cue.build()?.let { paragraphs += it }
             cue.clear()
         }
@@ -36,13 +48,16 @@ object SubtitleImporter {
                 // A WebVTT comment can contain an entire disabled cue, including its timing line.
                 !inCue && METADATA.matches(line) -> skipBlock = true
                 TIMING.matches(line) -> {
+                    val number = last.isNotEmpty() && last.all { it.isDigit() }
+                    // Without numbers in the file (the first cue has none), a number is something to say.
+                    val counts = numbered ?: number.also { numbered = it }
+                    if (format == "SRT" && number && counts) last = ""
                     flush()
                     inCue = true
                 }
-                inCue -> {
-                    val cueText = if (format == "SRT") SRT_OVERRIDE.replace(line, "") else line
-                    cue.append(" ")
-                    cue.append(HtmlImporter.decode(TAG.replace(cueText, "")))
+                else -> {
+                    addLast()
+                    last = line
                 }
             }
         }
