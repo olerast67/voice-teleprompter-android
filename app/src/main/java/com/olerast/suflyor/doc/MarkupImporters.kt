@@ -201,7 +201,7 @@ object HtmlImporter {
     )
     private val HEADINGS = setOf("h1", "h2", "h3", "h4", "h5", "h6")
     private val BOLD_STYLE = Regex("font-weight\\s*:\\s*(bold|[6-9]00)", RegexOption.IGNORE_CASE)
-    private val ENTITY = Regex("&(#[xX]?[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);")
+    internal val ENTITY = Regex("&(#[xX]?[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);")
 
     /** HTML 4's names of Latin-1 characters and Greek letters, in the order of their code points. */
     private val NAMED_FROM = mapOf(
