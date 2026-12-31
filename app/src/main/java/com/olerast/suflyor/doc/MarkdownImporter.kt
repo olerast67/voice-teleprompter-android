@@ -28,9 +28,12 @@ object MarkdownImporter {
     /** Linear: an opener without a partner means no later delimiter of its kind exists, so it fails only once. */
     private val STRONG = Regex("(\\*\\*|__|==)(.+?)\\1")
 
-    /** Stand for the delimiters of [STRONG] until the italic ones are gone. Unicode reserves both: no text has them. */
+    /** Stand for the delimiters of [STRONG] until the italic ones are gone. */
     private const val BOLD_START = '\uFDD0'
     private const val BOLD_END = '\uFDD1'
+    // Literal markers in the input must never be interpreted as an index or a formatting delimiter.
+    private val PROTECT = Regex("${ESCAPE.pattern}|[\uE000\uE001$BOLD_START$BOLD_END]")
+    private val PLACEHOLDER = Regex("\uE000([0-9]+)\uE001")
 
     /** Removes open…close spans in one pass; an unclosed opener is kept as text so nothing silently disappears. */
     private fun stripDelimited(src: String, open: String, close: String): String {
@@ -125,8 +128,8 @@ object MarkdownImporter {
     fun inline(raw: String, kind: Paragraph.Kind): Paragraph? {
         // Protect escaped characters first, so no other rule reads them as markup; restored at the end.
         val escapes = mutableListOf<String>()
-        var s = ESCAPE.replace(raw) { m ->
-            escapes += m.groupValues[1]
+        var s = PROTECT.replace(raw) { m ->
+            escapes += m.groups[1]?.value ?: m.value
             "\uE000${escapes.size - 1}\uE001"
         }
         s = HTML_TEXT.replace(s) { m ->
@@ -321,7 +324,7 @@ object MarkdownImporter {
     }
 
     private fun restore(s: String, escapes: List<String>): String =
-        if (escapes.isEmpty()) s else Regex("(\\d+)").replace(s) { m ->
+        if (escapes.isEmpty()) s else PLACEHOLDER.replace(s) { m ->
             escapes.getOrElse(m.groupValues[1].toInt()) { "" }
         }
 }

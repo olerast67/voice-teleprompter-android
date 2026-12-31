@@ -17,6 +17,19 @@ class MarkdownRoundTripTest {
     private fun body(text: String) = Paragraph(text)
 
     @Test
+    fun literalFormattingMarkersSurviveEditing() = roundTrip(
+        body("Keep \uE0000\uE001 and \uE000123456789012345\uE001 with * and &amp;"),
+        body("Keep \uFDD0 and \uFDD1 as written"),
+    )
+
+    @Test
+    fun namedCharactersInsideBoldItalicAndCode() {
+        val p = MarkdownImporter.parse("***caf&eacute;*** and `&amp; **raw**`", "t").paragraphs.single()
+        assertEquals("café and &amp; **raw**", p.text)
+        assertEquals(listOf(0..3), p.emphasis)
+    }
+
+    @Test
     fun lineStartMarkersStayText() = roundTrip(
         body("1. Intro"),
         body("12) Second point"),
