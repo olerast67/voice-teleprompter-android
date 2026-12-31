@@ -4,16 +4,24 @@ import java.io.ByteArrayOutputStream
 import java.nio.charset.Charset
 import java.util.Locale
 
-/** Minimal RTF reader: paragraphs, \b bold, \'hh bytes in the document code page, \uN escapes; skips tables of fonts, pictures etc. */
+/**
+ * Minimal RTF reader: paragraphs, \b bold, \'hh bytes in the document code page, \uN escapes; skips tables of fonts,
+ * pictures, list numbers, deleted, struck and hidden text etc.
+ */
 object RtfImporter {
     private val SKIP_DESTINATIONS = setOf(
         "fonttbl", "colortbl", "stylesheet", "info", "pict", "header", "footer", "headerl", "headerr", "headerf",
         "footerl", "footerr", "footerf", "object", "fldinst", "themedata", "colorschememapping", "latentstyles",
         "datastore", "xmlnstbl", "listtable", "listoverridetable", "rsidtbl", "generator", "filetbl", "revtbl",
         "footnote", "annotation", "bkmkstart", "bkmkend", "shppict", "nonshppict", "blipuid",
+        // Number or bullet of a list item, stored as text for readers that don't know lists.
+        "listtext", "pntext",
     )
 
-    private class State(var skip: Boolean, var bold: Boolean, var uc: Int, var font: Int)
+    /** Formatting that takes text out of the script: struck, hidden, deleted with tracked changes. */
+    private val CUT_FORMATS = setOf("strike", "striked", "v", "deleted")
+
+    private class State(var skip: Boolean, var bold: Boolean, var uc: Int, var font: Int, var cut: Set<String> = emptySet())
 
     /** RTF \fcharset numbers → code pages (Cyrillic WordPad text is \fcharset204 even with \ansicpg1252). */
     private val FONT_CHARSETS = mapOf(
@@ -45,14 +53,14 @@ object RtfImporter {
         fun flushBytes() {
             if (pendingBytes.size() > 0) {
                 val cs = fontCharsets[state.font] ?: charset
-                if (!state.skip) pb.append(String(pendingBytes.toByteArray(), cs), state.bold)
+                if (!state.skip && state.cut.isEmpty()) pb.append(String(pendingBytes.toByteArray(), cs), state.bold)
                 pendingBytes.reset()
             }
         }
 
         fun emitText(text: String) {
             flushBytes()
-            if (!state.skip) pb.append(text, state.bold)
+            if (!state.skip && state.cut.isEmpty()) pb.append(text, state.bold)
         }
 
         fun endParagraph() {
@@ -68,7 +76,7 @@ object RtfImporter {
                 c == '{' -> {
                     flushBytes()
                     stack.addLast(state)
-                    state = State(state.skip, state.bold, state.uc, state.font)
+                    state = State(state.skip, state.bold, state.uc, state.font, state.cut)
                     groupStart = true
                     i++
                     continue
@@ -130,9 +138,14 @@ object RtfImporter {
                                     flushBytes()
                                     state.bold = param != 0
                                 }
+                                in CUT_FORMATS -> {
+                                    flushBytes()
+                                    state.cut = if (param == 0) state.cut - word else state.cut + word
+                                }
                                 "plain" -> {
                                     flushBytes()
                                     state.bold = false
+                                    state.cut = emptySet()
                                 }
                                 "f" -> if (param != null && !state.skip) {
                                     flushBytes()

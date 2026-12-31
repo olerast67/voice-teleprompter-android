@@ -306,6 +306,25 @@ class ImportersTest {
     }
 
     @Test
+    fun rtfLeavesOutListNumbersAndCutText() {
+        fun texts(body: String) = RtfImporter.parse(
+            "{\\rtf1\\ansi\\ansicpg1251{\\fonttbl{\\f0\\fcharset204 Arial;}{\\f3\\fcharset2 Symbol;}}\\f0 $body}".toByteArray(Charsets.ISO_8859_1), "t",
+        ).paragraphs.map { it.text }
+
+        // TextEdit, Word and WordPad store the number or bullet as text in front of the item.
+        assertEquals(listOf("First", "Second", "Dot"), texts("{\\listtext\t1\t}First\\\n{\\listtext\t2\t}Second\\\n{\\listtext\t\\uc0\\u8226 \t}Dot\\\n"))
+        assertEquals(listOf("Раз", "Два"), texts("{\\listtext\\pard\\plain\\f3 \\'b7\\tab}\\'d0\\'e0\\'e7\\par{\\pntext\\f0 2.\\tab}\\'c4\\'e2\\'e0\\par"))
+        // A number typed by hand is part of the text.
+        assertEquals(listOf("1. Intro"), texts("1.\\tab Intro\\par"))
+
+        for (cut in listOf("strike", "striked1", "v", "deleted")) {
+            assertEquals(cut, listOf("Keep this"), texts("Keep {\\$cut \\'cd\\'e5\\u1090?}this\\par{\\$cut gone\\par}"))
+            assertEquals(cut, listOf("Keep this"), texts("Keep \\$cut not \\plain this\\par"))
+        }
+        assertEquals(listOf("ab", "d"), texts("a\\strike0\\striked0\\v0 b\\par\\strike\\v c\\strike0 c\\v0 d\\par"))
+    }
+
+    @Test
     fun hostileMarkupStaysLinear() {
         val html = "<p>" + "<".repeat(20_000) + "a <!-- x" + "<script".repeat(2_000) + "</p>"
         val started = System.nanoTime()
