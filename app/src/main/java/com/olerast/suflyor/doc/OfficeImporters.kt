@@ -284,10 +284,14 @@ object DocxImporter {
     }
 }
 
-/** ODT (LibreOffice / Google Docs export): text:p and text:h, skipping footnotes, comments and tracked deletions. */
+/**
+ * ODT (LibreOffice / Google Docs export): text:p and text:h, skipping footnotes, comments, descriptions of pictures and
+ * tracked deletions.
+ */
 object OdtImporter {
     private const val TEXT = "urn:oasis:names:tc:opendocument:xmlns:text:1.0"
     private const val OFFICE = "urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+    private const val SVG = "urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"
 
     fun parse(bytes: ByteArray, title: String): ScriptDocument {
         val content = Zip.read(bytes, setOf("content.xml"))["content.xml"]
@@ -299,9 +303,12 @@ object OdtImporter {
             var depth = 0
 
             // Deleted text of tracked changes lives in text:tracked-changes; inserted text is already inline.
+            // text:note holds the number of a footnote and its text; svg:title and svg:desc describe a picture to
+            // screen readers.
             private fun skipped(uri: String, localName: String) =
-                (uri == TEXT && (localName == "note-body" || localName == "tracked-changes")) ||
-                    (uri == OFFICE && localName == "annotation")
+                (uri == TEXT && (localName == "note" || localName == "tracked-changes")) ||
+                    (uri == OFFICE && localName == "annotation") ||
+                    (uri == SVG && (localName == "title" || localName == "desc"))
 
             override fun startElement(uri: String, localName: String, qName: String, attrs: Attributes) {
                 when {

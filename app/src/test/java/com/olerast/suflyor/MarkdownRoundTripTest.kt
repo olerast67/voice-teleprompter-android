@@ -39,6 +39,7 @@ class MarkdownRoundTripTest {
         body("2*3*4 = 24, snake_case, _under_ and *stars*"),
         body("Path C:\\Users\\me and a backslash at the end \\"),
         body("[note] stays a stage direction"),
+        body("&amp; and &#8212; in a lesson about HTML, R&D; and \\&amp;"),
     )
 
     @Test
@@ -52,8 +53,8 @@ class MarkdownRoundTripTest {
 
     @Test
     fun ordinaryTextIsNotEscaped() {
-        val doc = ScriptDocument("t", "Markdown", listOf(body("Hello, world! It costs 1.5 dollars (about 2-3 euros).")))
-        assertEquals("Hello, world! It costs 1.5 dollars (about 2-3 euros).", MarkdownImporter.toMarkdown(doc))
+        val doc = ScriptDocument("t", "Markdown", listOf(body("Hello, world! It costs 1.5 dollars (about 2-3 euros) & R&D.")))
+        assertEquals("Hello, world! It costs 1.5 dollars (about 2-3 euros) & R&D.", MarkdownImporter.toMarkdown(doc))
     }
 
     @Test

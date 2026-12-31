@@ -282,6 +282,23 @@ class ImportersTest {
     }
 
     @Test
+    fun odtLeavesOutFootnoteNumbersAndPictureDescriptions() {
+        val content = """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+                xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+                xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
+                xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"><office:body><office:text>
+              <text:p>Sales grew<text:note text:note-class="footnote"><text:note-citation>1</text:note-citation><text:note-body><text:p>Report, page 4</text:p></text:note-body></text:note> again.</text:p>
+              <text:p>Look<draw:frame><draw:image/><svg:title>Chart</svg:title><svg:desc>A rising line</svg:desc></draw:frame> here.</text:p>
+              <text:p><draw:frame><draw:text-box><text:p>In a box</text:p></draw:text-box><svg:desc>Box</svg:desc></draw:frame></text:p>
+            </office:text></office:body></office:document-content>
+        """.trimIndent()
+        val doc = OdtImporter.parse(zip("content.xml" to content), "t")
+        assertEquals(listOf("Sales grew again.", "Look here.", "In a box"), doc.paragraphs.map { it.text })
+    }
+
+    @Test
     fun rtfWithCodepageUnicodeAndBold() {
         val rtf = "{\\rtf1\\ansi\\ansicpg1251{\\fonttbl{\\f0 Arial;}}\\f0 \\'cf\\'f0\\'e8\\'e2\\'e5\\'f2 {\\b \\u1084?\\u1080?\\u1088?}!\\par Второй\\par}"
         val doc = RtfImporter.parse(rtf.toByteArray(Charsets.UTF_8), "t")
@@ -321,6 +338,25 @@ class ImportersTest {
             "\\f1 \\'cf\\'f0\\'e8\\'e2\\'e5\\'f2 \\f0 caf\\'e9\\par}"
         val doc = RtfImporter.parse(rtf.toByteArray(Charsets.ISO_8859_1), "t")
         assertEquals("Привет café", doc.paragraphs[0].text)
+    }
+
+    @Test
+    fun rtfLeavesOutListNumbersAndCutText() {
+        fun texts(body: String) = RtfImporter.parse(
+            "{\\rtf1\\ansi\\ansicpg1251{\\fonttbl{\\f0\\fcharset204 Arial;}{\\f3\\fcharset2 Symbol;}}\\f0 $body}".toByteArray(Charsets.ISO_8859_1), "t",
+        ).paragraphs.map { it.text }
+
+        // TextEdit, Word and WordPad store the number or bullet as text in front of the item.
+        assertEquals(listOf("First", "Second", "Dot"), texts("{\\listtext\t1\t}First\\\n{\\listtext\t2\t}Second\\\n{\\listtext\t\\uc0\\u8226 \t}Dot\\\n"))
+        assertEquals(listOf("Раз", "Два"), texts("{\\listtext\\pard\\plain\\f3 \\'b7\\tab}\\'d0\\'e0\\'e7\\par{\\pntext\\f0 2.\\tab}\\'c4\\'e2\\'e0\\par"))
+        // A number typed by hand is part of the text.
+        assertEquals(listOf("1. Intro"), texts("1.\\tab Intro\\par"))
+
+        for (cut in listOf("strike", "striked1", "v", "deleted")) {
+            assertEquals(cut, listOf("Keep this"), texts("Keep {\\$cut \\'cd\\'e5\\u1090?}this\\par{\\$cut gone\\par}"))
+            assertEquals(cut, listOf("Keep this"), texts("Keep \\$cut not \\plain this\\par"))
+        }
+        assertEquals(listOf("ab", "d"), texts("a\\strike0\\striked0\\v0 b\\par\\strike\\v c\\strike0 c\\v0 d\\par"))
     }
 
     @Test
@@ -370,6 +406,18 @@ class ImportersTest {
         m.tokens.forEach { t -> assertEquals(t.norm, m.displayText.substring(t.start, t.end).lowercase()) }
         assertEquals("два", m.displayText.substring(m.emphasis[0].first, m.emphasis[0].last + 1))
         assertTrue(m.displayText.contains('\n'))
+    }
+
+    @Test
+    fun markdownReadsNamedCharactersAndLineBreaks() {
+        fun text(md: String) = MarkdownImporter.parse(md, "t").paragraphs.map { it.text }
+        assertEquals(listOf("Tom & Jerry — café"), text("Tom &amp; Jerry &#8212; caf&eacute;"))
+        assertEquals(listOf("one two three"), text("one<br>two<BR />three"))
+        // A line of its own that only keeps a distance.
+        assertEquals(listOf("one", "two"), text("one\n\n&nbsp;\n\ntwo"))
+        // What they stand for is text, not markup; in code and after a backslash they are not read at all.
+        assertEquals(listOf("<b> is *not* bold"), text("&lt;b&gt; is &#42;not&#42; bold"))
+        assertEquals(listOf("&amp; and &amp; and &unknown; and R&D;"), text("`&amp;` and \\&amp; and &unknown; and R&D;"))
     }
 
     @Test
