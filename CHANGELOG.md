@@ -2,6 +2,13 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
+## 0.33 — 2026-12-31
+
+- The floating window has larger touch targets. On narrow screens, the controls share a row in two groups or scroll sideways while Close stays in place (#243).
+- HTML and subtitles now display more named characters, including accented letters and Greek letters (#242).
+- Markdown now handles named and numeric characters, HTML line breaks and combined bold and italic formatting. Literal formatting markers survive editing and backup round trips (#245, #246).
+- RTF import skips automatic list labels and hidden, struck or deleted text. ODT import skips footnote numbers and picture descriptions (#244, #247).
+
 ## 0.32 — 2026-12-29
 
 - Scroll the script with a mouse wheel in the unlocked floating window. Voice following resumes after three seconds, just as it does after a drag (#231).

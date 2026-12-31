@@ -1,0 +1,3 @@
+- Larger buttons in the floating window. Close stays in reach on narrow screens.
+- HTML, Markdown and subtitles display more special characters correctly. Markdown also handles line breaks and combined bold and italic text.
+- RTF import skips automatic list labels, hidden text and deletions. ODT import skips footnote numbers and picture descriptions.
