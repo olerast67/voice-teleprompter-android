@@ -175,6 +175,8 @@ class ImportersTest {
             texts("1\n$time\nCount to\nthree.\n2\n$time\n123\n3\n$time\n4\n$time\nDone."),
         )
         assertEquals(listOf("In", "2026", "we moved."), texts("$time\nIn\n$time\n2026\n$time\nwe moved."))
+        assertEquals(listOf("In 2026", "we moved."), texts("1\n$time\nIn\n2026\n$time\nwe moved."))
+        assertEquals(listOf("First", "Second"), texts("\uFEFF09\n$time\nFirst\n10\n$time\nSecond"))
         assertEquals(listOf("Ten", "9", "8"), texts("1\n$time\nTen\n\n2\n$time\n9\n\n3\n$time\n8"))
     }
 
