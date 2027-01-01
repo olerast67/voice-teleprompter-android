@@ -652,19 +652,27 @@ class SessionEngine internal constructor(
                 if (autoCarry >= 1.0) {
                     val steps = autoCarry.toInt()
                     autoCarry -= steps
-                    val pos: Int
-                    val next: Int
-                    synchronized(lock) {
-                        tracker.reset(tracker.position + steps)
-                        pos = tracker.position
-                        displayPos = pos
-                        next = tracker.nextTokenIndex()
-                    }
-                    update { copy(position = pos, nextToken = next, actualToken = next, manualMove = false, matchStart = -1) }
+                    advance(steps)
                 }
             }
             platform.post(this, 100)
         }
+    }
+
+    /** Timed scrolling moves the text on by [steps] words. */
+    internal fun advance(steps: Int) {
+        val pos: Int
+        val next: Int
+        synchronized(lock) {
+            tracker.reset(tracker.position + steps)
+            // Heard before the timer took over: once the voice leads again, they would pull the text back to where it was.
+            finalWords.clear()
+            partialWords = emptyList()
+            pos = tracker.position
+            displayPos = pos
+            next = tracker.nextTokenIndex()
+        }
+        update { copy(position = pos, nextToken = next, actualToken = next, manualMove = false, matchStart = -1) }
     }
 
     private fun resetStats() {

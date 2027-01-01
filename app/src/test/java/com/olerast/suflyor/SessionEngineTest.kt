@@ -102,6 +102,24 @@ class SessionEngineTest {
     }
 
     @Test
+    fun voiceTakesOverWhereTimedScrollingGotTo() {
+        val session = Session()
+        session.hear(FIRST_LINE, isFinal = true)
+        session.hear("QUIET RIVERS CARRY PAINTED BOATS DOWNSTREAM", isFinal = true)
+
+        session.engine.setScroll(SessionEngine.Scroll.AUTO)
+        session.engine.advance(3)
+        session.assertPosition(15, "nesting")
+        session.engine.setScroll(SessionEngine.Scroll.VOICE)
+        // Talk that is not in the script, then the next word of it.
+        session.hear("OKAY")
+        session.assertPosition(15, "nesting")
+        session.hear("NESTING")
+
+        assertEquals(16, session.engine.state.position)
+    }
+
+    @Test
     fun sectionKeysGoToTheNextSectionThenToThisOnesStartThenToTheOneBefore() {
         val session = Session()
         val model = ScriptLayout.build(
