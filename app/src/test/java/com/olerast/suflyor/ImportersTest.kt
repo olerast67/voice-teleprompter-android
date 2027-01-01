@@ -317,6 +317,20 @@ class ImportersTest {
     }
 
     @Test
+    fun htmlTableCellsAndSmallBlocksStayApart() {
+        fun texts(html: String) = HtmlImporter.parse(html, "t").paragraphs.map { it.text }
+        assertEquals(
+            listOf("Plan", "Time Topic", "9:30 Opening words", "10:00 Questions"),
+            texts(
+                "<table><caption>Plan</caption><tr><th>Time</th><th>Topic</th></tr>" +
+                    "<tr><td>9:30</td><td></td><td>Opening <b>words</b></td></tr><tr><td>10:00<td>Questions</table>",
+            ),
+        )
+        assertEquals(listOf("One", "Two"), texts("<table><tr><td><p>One</p></td><td><p>Two</p></td></tr></table>"))
+        assertEquals(listOf("Question", "Answer", "End"), texts("<details><summary>Question</summary>Answer</details>End"))
+    }
+
+    @Test
     fun htmlLettersSavedByName() {
         val html = "<head><title>Caf&eacute;</title></head><p>&iquest;D&oacute;nde est&aacute; el ni&ntilde;o? &Uuml;ber die Stra&szlig;e, &oelig;uvre, " +
             "&Alpha;&rho;&chi;&iota;&kappa;&#972;&sigmaf; &Sigma;&omega;, 5&nbsp;&euro;, &frac12;, a&zwnj;b</p><p>&AMP; &unknown; R&D;</p>"
