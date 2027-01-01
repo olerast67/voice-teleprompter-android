@@ -89,6 +89,19 @@ class SpeechPackTest {
     }
 
     @Test
+    fun aSentenceStartsAfterTheMarksThatOpenIt() {
+        fun starts(text: String, lang: SpeechLang) =
+            ScriptLayout.build(ScriptDocument("t", "test", listOf(Paragraph(text))), phraseMode = false, lang = lang)
+                .tokens.filter { it.anchor }.map { it.norm }
+        assertEquals(listOf("graba", "cuánto", "barato"), starts("Graba bien. ¿Cuánto cuesta? ¡Barato!", SpeechLang.ES))
+        assertEquals(listOf("sie", "warum", "er"), starts("Sie fragte: „Warum jetzt?“ Er schwieg.", SpeechLang.DE))
+        assertEquals(listOf("sie", "warum", "er"), starts("Sie fragte: »Warum jetzt?« Er schwieg.", SpeechLang.DE))
+        assertEquals(listOf("elle", "pourquoi", "il"), starts("Elle demande :\u00A0«\u00A0Pourquoi maintenant\u00A0?\u00A0» Il se tait.", SpeechLang.FR))
+        // Inside a sentence they start nothing.
+        assertEquals(listOf("das"), starts("Das Wort „Kamera“ ist kurz", SpeechLang.DE))
+    }
+
+    @Test
     fun tracksPortugueseWithRecognizerNoise() {
         val lines = listOf(
             "Foi-se, cortou o pescoço do animal.",

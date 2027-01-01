@@ -162,14 +162,15 @@ object ScriptLayout {
 
     /**
      * A word starts a line if only spaces separate it from a line break, sentence end or stage direction.
-     * In English and Turkish, curly quotes are skipped too (“Stop.” ‘Why?’ he asked), and the period of an
-     * abbreviation ("Mr.", "e.g.", "Dr.", "vb.") is not a sentence end.
+     * In every language but Russian, curly quotes are skipped too (“Stop.” ‘Why?’ he asked), as are „low“ and »angle« quotes,
+     * the marks that open a Spanish question or exclamation and the no-break spaces of French quotes, and the period
+     * of an abbreviation ("Mr.", "e.g.", "Dr.", "vb.") is not a sentence end.
      */
     private fun startsLine(text: String, offset: Int, lang: SpeechLang): Boolean {
         val curly = lang != SpeechLang.RU
         var i = offset - 1
         while (i >= 0 && (text[i] == ' ' || text[i] == '"' || text[i] == '«' || text[i] == '(' || text[i] == '—' || text[i] == '–' ||
-                (curly && text[i] in "“”‘’「」『』"))
+                (curly && text[i] in "“”‘’「」『』„‚»¿¡\u00A0\u202F"))
         ) i--
         if (i < 0) return true
         // Chinese and Japanese full-width punctuation the Hindi danda and the Armenian "։" end sentences and clauses too.
