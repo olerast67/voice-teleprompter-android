@@ -449,6 +449,8 @@ class ImportersTest {
         assertEquals(listOf("We start at 10:30.", "First topic."), texts("---\nWe start at 10:30.\n---\nFirst topic."))
         val properties = "tags:\n- script\n  - video\nDue date: 2026-12-31\n# comment\n\naliases: [\n  a\n]\nsummary: >\n  Long\n  text"
         assertEquals(listOf("Text."), texts("---\n$properties\n---\nText."))
+        assertEquals(listOf("Text."), texts("---\n\n# metadata\n$properties\n---\nText."))
+        assertEquals(listOf("Intro", "Text."), texts("---\n# Intro\n---\nText."))
         assertEquals(listOf("Text."), texts("---\n---\nText."))
     }
 

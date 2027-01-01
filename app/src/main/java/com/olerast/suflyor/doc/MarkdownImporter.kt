@@ -126,9 +126,11 @@ object MarkdownImporter {
         if (!src.startsWith("---\n")) return src
         val lines = src.split('\n')
         val end = (1 until lines.size).firstOrNull { lines[it].trimEnd() == "---" } ?: return src
-        val block = lines.subList(1, end)
-        val isYaml = block.isEmpty() ||
-            (YAML_KEY.matches(block[0]) && block.all { YAML_KEY.matches(it) || YAML_MORE.matches(it) })
+        // YAML permits blank lines and comments before the first property.
+        val block = lines.subList(1, end).dropWhile { it.isBlank() || it.trimStart().startsWith("# ") }
+        val isYaml = end == 1 ||
+            (block.isNotEmpty() && YAML_KEY.matches(block.first()) &&
+                block.all { YAML_KEY.matches(it) || YAML_MORE.matches(it) })
         return if (isYaml) lines.subList(end + 1, lines.size).joinToString("\n") else src
     }
 
