@@ -41,6 +41,18 @@ class EgyptianArabicTrackerTest {
     }
 
     @Test
+    fun breaksLinesAtArabicPunctuation() {
+        val m = model("جاهز نبدأ؟ النهارده هنتكلم عن الكاميرا، وبعدين هنجرب الصوت؛ خليك معايا لحد الآخر.")
+        assertEquals(
+            listOf("جاهز نبدأ؟", "النهارده هنتكلم عن الكاميرا،", "وبعدين هنجرب الصوت؛", "خليك معايا لحد الآخر."),
+            m.displayText.lines(),
+        )
+        // Without line breaks of its own, a sentence after "؟" is still a place to restart from.
+        val whole = ScriptLayout.build(doc("جاهز نبدأ؟ النهارده هنتكلم عن الكاميرا."), phraseMode = false, lang = SpeechLang.AR)
+        assertEquals(listOf("جاهز", "النهارده"), whole.tokens.filter { it.anchor }.map { it.norm })
+    }
+
+    @Test
     fun normalizesTashkeelTatweelOrthographyAndEasternDigits() {
         val ar = WordNorm.AR
         // Strips tashkeel and tatweel; normalizes Alef variants, Ta Marbuta -> ه, Alef Maqsura -> ي
