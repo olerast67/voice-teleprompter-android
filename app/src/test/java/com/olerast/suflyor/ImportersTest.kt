@@ -514,6 +514,11 @@ class ImportersTest {
         // A class called "hidden" says nothing, and a tag without its end must not take the script with it.
         assertEquals(listOf("Shown", "Kept", "Rest"), texts("<p class=\"menu hidden md:block\">Shown</p><p><s>Kept</p><p>Rest</p>"))
         // Nor does a value of another attribute.
+        assertEquals(
+            listOf("Visible", "Still here"),
+            texts("""<p title='use style="display:none" here'>Visible</p><p style="--display:none">Still here</p>"""),
+        )
+        assertEquals(listOf("Shown"), texts("<p style='display: none !important'>Hidden</p><p>Shown</p>"))
         assertEquals(listOf("One", "Two"), texts("<p title=\"display:none\" data-style='text-decoration:line-through'>One</p><p class = hidden>Two</p>"))
         val bold = HtmlImporter.parse("<p><b>One <s>two</b> three</s> four</p>", "t").paragraphs.single()
         assertEquals("One four", bold.text)

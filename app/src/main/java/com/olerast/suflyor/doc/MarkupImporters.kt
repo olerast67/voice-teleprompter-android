@@ -195,10 +195,13 @@ object RtfImporter {
 object HtmlImporter {
     private val REMOVED_BLOCKS = listOf("script", "style", "head", "noscript", "template")
     private val CUT_TAGS = setOf("s", "strike", "del")
-    private val STYLE = Regex("\\sstyle\\s*=\\s*(\"[^\"]*\"|'[^']*'|[^\\s\"']+)", RegexOption.IGNORE_CASE)
-    private val CUT_STYLE = Regex("display\\s*:\\s*none|text-decoration[^;<>]{0,60}line-through", RegexOption.IGNORE_CASE)
-    private val HIDDEN = Regex("\\shidden(?![^\\s=/])", RegexOption.IGNORE_CASE)
-    private val VALUE = Regex("=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s\"']+)")
+    // Consume entire attribute values so a quoted example such as title='use style="display:none"'
+    // cannot turn a visible paragraph into hidden content.
+    private val ATTR = Regex("""([^\s=/"']+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s"']+))?""")
+    private val CUT_STYLE = Regex(
+        """(?:^|;)\s*(?:display\s*:\s*none(?=\s*(?:!important\s*)?(?:;|$))|text-decoration(?:-line)?\s*:[^;]{0,60}\bline-through\b)""",
+        RegexOption.IGNORE_CASE,
+    )
 
     /** The attribute run stops at the next '<', so an unclosed tag can't make the scan quadratic. */
     private val TAG = Regex("<(/?)([a-zA-Z][a-zA-Z0-9]{0,30})([^<>]*)>")
@@ -300,10 +303,15 @@ object HtmlImporter {
         return out.toString()
     }
 
-    private fun isCut(name: String, attrs: String): Boolean = name in CUT_TAGS ||
-        STYLE.find(attrs)?.let { CUT_STYLE.containsMatchIn(it.groupValues[1]) } == true ||
-        // The attribute, not a class with this name (class="menu hidden md:block").
-        (attrs.contains("hidden", ignoreCase = true) && HIDDEN.containsMatchIn(VALUE.replace(attrs, "=")))
+    private fun isCut(name: String, attrs: String): Boolean {
+        if (name in CUT_TAGS) return true
+        if (!attrs.contains("hidden", true) && !attrs.contains("style", true)) return false
+        return ATTR.findAll(attrs).any { match ->
+            val key = match.groupValues[1]
+            key.equals("hidden", true) || (key.equals("style", true) &&
+                CUT_STYLE.containsMatchIn(match.groupValues[2].trim('"', '\'')))
+        }
+    }
 
     /**
      * For every tag of [src] whose text isn't part of the script, the number of its closing tag. A tag that is never
