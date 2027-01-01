@@ -115,6 +115,33 @@ class SpeechPackTest {
         assertTrue("position ${tracker.position} of $total", tracker.position >= total - 2)
     }
 
+    @Test
+    fun findsALineThatStartsWithAWordAlsoUsedAsAFiller() {
+        // "Este" and "É" are hesitations too, but here they are the first words of the script.
+        for ((lang, lines, again) in listOf(
+            Triple(SpeechLang.ES, listOf("Este teléfono cuesta menos que una cena.", "La cámara graba de noche sin ruido."), "Este teléfono"),
+            Triple(SpeechLang.PT, listOf("É preciso carregar a bateria.", "A câmera grava de noite sem ruído."), "É preciso"),
+        )) {
+            val model = ScriptLayout.build(ScriptDocument("t", "test", lines.map { Paragraph(it) }), phraseMode = true, lang = lang)
+            val tracker = ScriptTracker(model.tokens, lang)
+            val heard = mutableListOf<String>()
+            for (w in lang.words(lines.joinToString(" ") + " " + again)) {
+                heard += w
+                tracker.onHypothesis(heard.takeLast(lang.history))
+            }
+            assertEquals("$lang", 2, tracker.position)
+        }
+    }
+
+    @Test
+    fun noFillerIsAFunctionWord() {
+        // Fillers are dropped from what was heard even when the script has them; a word of the language is a soft filler.
+        for (lang in SpeechLang.entries) {
+            val rules = lang.rules as? WordNorm ?: continue
+            assertEquals("$lang", emptySet<String>(), rules.fillers intersect rules.stop)
+        }
+    }
+
     // ---- installing a pack file ------------------------------------------------------------------------------------
 
     private fun zip(files: Map<String, String>): ByteArray {

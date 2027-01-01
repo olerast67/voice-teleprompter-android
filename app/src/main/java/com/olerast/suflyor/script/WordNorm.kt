@@ -254,8 +254,8 @@ class WordNorm internal constructor(
                 eu tu ele ela nós vós eles elas você vocês me te lhe nos vos lhes meu minha seu sua isso isto aquilo
                 esse essa este esta aquele aquela quando onde porque então
             """,
-            fillers = "ah eh hum hmm humm é ãh uhm ahn",
-            softFillers = "tipo né então bom assim",
+            fillers = "ah eh hum hmm humm ãh uhm ahn",
+            softFillers = "é tipo né então bom assim",
             numberWords = """
                 zero um uma dois duas três quatro cinco seis sete oito nove dez onze doze treze catorze quatorze quinze
                 dezesseis dezessete dezoito dezenove vinte trinta quarenta cinquenta sessenta setenta oitenta noventa cem
@@ -275,8 +275,8 @@ class WordNorm internal constructor(
                 ustedes me te le lo nos os les mi tu su mis tus sus esto eso aquello este esta ese esa cuando donde
                 porque entonces
             """,
-            fillers = "eh ah em mm mmm hmm este pues",
-            softFillers = "bueno pues o sea vale entonces",
+            fillers = "eh ah em mm mmm hmm",
+            softFillers = "este bueno pues o sea vale entonces",
             numberWords = """
                 cero uno una dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis
                 diecisiete dieciocho diecinueve veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa cien
