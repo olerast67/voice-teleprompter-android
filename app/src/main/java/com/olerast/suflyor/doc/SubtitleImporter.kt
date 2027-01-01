@@ -21,7 +21,7 @@ object SubtitleImporter {
         var skipBlock = false
         // The line before the current one. In a file without blank lines it can turn out to be the next cue's number.
         var last = ""
-        var numbered: Boolean? = null
+        var expectedNumber: Long? = null
         fun addLast() {
             if (inCue) {
                 val cueText = if (format == "SRT") SRT_OVERRIDE.replace(last, "") else last
@@ -48,10 +48,17 @@ object SubtitleImporter {
                 // A WebVTT comment can contain an entire disabled cue, including its timing line.
                 !inCue && METADATA.matches(line) -> skipBlock = true
                 TIMING.matches(line) -> {
-                    val number = last.isNotEmpty() && last.all { it.isDigit() }
-                    // Without numbers in the file (the first cue has none), a number is something to say.
-                    val counts = numbered ?: number.also { numbered = it }
-                    if (format == "SRT" && number && counts) last = ""
+                    // With no blank separator only a sequential index is reliable evidence.
+                    // A year or count before an unnumbered cue is still spoken text.
+                    if (format == "SRT") {
+                        val number = last.removePrefix("\uFEFF").toIntOrNull()?.takeIf { it >= 0 }
+                        if (!inCue) {
+                            expectedNumber = number?.toLong()?.plus(1)
+                        } else if (number != null && number.toLong() == expectedNumber) {
+                            last = ""
+                            expectedNumber = number.toLong() + 1
+                        }
+                    }
                     flush()
                     inCue = true
                 }
